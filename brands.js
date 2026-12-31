@@ -69,6 +69,7 @@ export function brand(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
+import{SIGN}from'./signs.js?v=f3848026';
 export const SW=4096,SH=4096;
 export function lettering(){
   const L=[],M=new Map();let x=0,y=0;
@@ -89,10 +90,11 @@ const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
   ring(c){c.lineWidth=11;c.beginPath();c.arc(32,32,24,0,7);c.stroke()},disc(c){c.beginPath();c.arc(32,32,30,0,7);c.fill()},
   left(c){c.beginPath();for(const[i,p]of[[10,42],[14,20],[22,27],[44,8],[54,18],[32,38],[40,46]].entries())c[i?'lineTo':'moveTo'](p[0],64-p[1]);c.fill()},
   swag(c,w){for(let i=0;i<9;i++){c.beginPath();c.arc(w/2+(i-4)*12,34+Math.cos((i-4)*.5)*10,7-Math.abs(i-4)*.7,0,7);c.fill()}},
+  cart(c,w){c.lineWidth=5;c.beginPath();c.roundRect(11,5,w-16,54,27);c.stroke();c.fillRect(4,3,8,58)},
   rail(c){c.lineWidth=7;c.beginPath();c.moveTo(4,24);c.lineTo(60,24);c.moveTo(4,40);c.lineTo(60,40);c.moveTo(20,8);c.lineTo(44,24);c.lineTo(20,40);c.lineTo(44,56);c.stroke()},
 };
 export function drawLettering(list){
   const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,SH);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
+  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g?.[0]==='@'){const g=SIGN[q.g.slice(1)],k=Math.min(60/g[1],(q.w-4)/g[0]);x.translate((q.w-g[0]*k)/2,(64-g[1]*k)/2);x.scale(k,k);x.fill(new Path2D(g[3]),'evenodd')}else if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
   const o=new Uint8Array(SW*SH);for(let y=0;y<SH;y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=y*SW;i<SW*256;i++)o[k+i]=d[i*4]}c.width=c.height=1;return o
 }

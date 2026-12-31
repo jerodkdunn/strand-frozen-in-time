@@ -1,6 +1,6 @@
 // Victoria Embankment: the quay at the height the laser survey gives it, the granite river wall with its dolphin lamps, and Cleopatra's Needle.
-import{MAT,Frame}from'./builder.js?v=09a0424d';
-import{lump}from'./orders.js?v=09a0424d';
+import{MAT,Frame}from'./builder.js?v=f3848026';
+import{lump}from'./orders.js?v=f3848026';
 const O=[156,-151],T=[.62524,.78043],N=[.78043,-.62524]; // u runs downstream along the quay, d towards the river
 const Q=4.55,P0=-9.5,P1=24.2,PD=6.4,NU=7.7,ND=-3.2,LOWF=3.75;
 const W=(u,d)=>[O[0]+T[0]*u+N[0]*d,O[1]+T[1]*u+N[1]*d],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*N[0]+b*N[1]]};
@@ -19,6 +19,7 @@ export const needle=[W(NU,ND),W(NU-10.2,ND),W(NU+10.2,ND)];
 const GRAN=[172,166,156],PINK=[176,150,134],BRZ=[58,62,54],IRON=[34,40,38];
 const set=(B,m,c)=>{B.m=m;B.c=c};
 // a swept tube through points [x,y,h] with a radius for each
+import{SIGN}from'./signs.js?v=f3848026';import{SW,SH}from'./brands.js?v=f3848026';
 function tube(B,P,R,seg){const rows=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...t)||1;t=t.map(v=>v/l);let e=Math.abs(t[2])>.95?[1,0,0]:[0,0,1];let s=[t[1]*e[2]-t[2]*e[1],t[2]*e[0]-t[0]*e[2],t[0]*e[1]-t[1]*e[0]];const m=Math.hypot(...s);s=s.map(v=>v/m);const q=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],row=[];
     for(let j=0;j<=seg;j++){const A=j/seg*6.2832,c=Math.cos(A),n=Math.sin(A),[ra,rb]=Array.isArray(R[i])?R[i]:[R[i],R[i]],v=[0,1,2].map(k=>s[k]*c+q[k]*n);row.push(B.v(P[i][0]+s[0]*c*ra+q[0]*n*rb,P[i][1]+s[1]*c*ra+q[1]*n*rb,P[i][2]+s[2]*c*ra+q[2]*n*rb,...v,j*.1,i*.1,1/2048,1/2048,.75+.25*Math.max(-.5,v[2])))}rows.push(row)}
   for(let i=0;i<rows.length-1;i++)for(let j=0;j<seg;j++){B.tri(rows[i][j],rows[i][j+1],rows[i+1][j+1]);B.tri(rows[i][j],rows[i+1][j+1],rows[i+1][j])}}
@@ -35,8 +36,18 @@ function dolphinLamp(ctx,x,y,h,hd,lit){const{B}=ctx,n=B.low?8:14,L=p=>p.map(q=>[
 function lionRing(B,F,s,h,x){ // bronze mooring head with its ring, on the river face
   set(B,MAT.PLAIN,BRZ);lump(B,F,s,h,.34,.36,.10,x);lump(B,F,s,h+.02,.24,.27,.22,x);lump(B,F,s,h-.1,.13,.11,.32,x);for(const e of[-1,1]){lump(B,F,s+e*.1,h+.08,.06,.04,.27,x);lump(B,F,s+e*.2,h+.22,.07,.07,.2,x);for(let k=0;k<5;k++){const a=-1.2+k*.6;lump(B,F,s+e*Math.cos(a)*.3,h+Math.sin(a)*.32,.09,.13,.15,x,e*(a))}}
   const P=[];for(let i=0;i<=12;i++){const a=i/12*6.2832,p=F.at(s+Math.sin(a)*.2,x+.3+(1-Math.cos(a))*.02);P.push([p[0],p[1],h-.36+Math.cos(a)*.22])}tube(B,P,P.map(()=>.03),5)}
-// ---- hieroglyphs, simplified to a few strokes each on a unit square: r rectangle, e ellipse, a triangle
-const GL=[['r',0,.35,1,.12],['r',0,.5,1,.1,'r',0,.25,1,.1],['e',.5,.5,.42,.2],['e',.5,.62,.2,.2,'r',.44,0,.12,.5],['a',.1,0,.8,.9],['r',.1,.1,.15,.8,'r',.42,.1,.15,.8,'r',.74,.1,.15,.8],['e',.38,.55,.3,.22,'r',.3,.05,.08,.4,'r',.5,.05,.08,.4,'e',.72,.8,.13,.12,'r',.62,.6,.1,.2],['r',.44,0,.12,1,'r',.2,.8,.6,.12],['e',.5,.5,.36,.36],['r',.05,.1,.9,.1,'r',.05,.1,.1,.7,'r',.85,.1,.1,.7,'r',.05,.75,.9,.1],['e',.3,.4,.24,.16,'e',.6,.6,.3,.14,'r',.78,.1,.1,.5],['a',.0,.1,.45,.6,'a',.55,.1,.45,.6]];
+// ---- the carving: real signs by Gardiner number, ':' stacks, '*' sits side by side, <> is a royal ring. The two kings' titles and stock
+// phrases of dedication, Thutmose III down the middle of each face and Ramesses II either side. In their spirit, not a transcript.
+const T3='G5 E1:D44 N5:U7 M23*X1:L2*X1 V30:N16:N16 <N5:Y5:L1> G39:N5 <G26,F31*S29> D4:N35:I9 G17 Y5:N35:W24 I9:N35 M17*X1:I9 N5 G9*N27 X8*S34 I10*X1:N17',T4='G5 E1:D44 G17 R8*R8 N16:N16 M23*X1:L2*X1 <N5:Y5:L1> D4:N35:I9 M17*G43 V28*S42 O10 N5:U7 G39:N5 <G26,F31*S29> X8*S34 W19:N5 I10*X1:N17',
+  R2='G5 E1:D44 N5:U7 M23*X1:L2*X1 V30:N16:N16 <N5,F12*C10,U21:N35> G39:N5 <N5*F31,S29*M23,M17*U7> X8*S34 W19:N5 I10*X1:N17';
+function carve(B,ctx,side,R,DIR,at,low){const f=B.flag;B.flag=2;B.m=MAT.PLAIN;
+  const put=(k,g,s,h,w,H,flip,v)=>{const S=g==='cart'?null:SIGN[g],e=ctx.glyph(S?'@'+g:g,S?Math.min(148,Math.ceil(S[0]/S[1]*60)+4):160);if(!e)return;const u0=(e.x+1.5)/SW,u1=(e.x+e.w-1.5)/SW,v1=(e.y+1.5)/SH,v0=(e.y+62.5)/SH;let q=v?[[u1,v0],[u1,v1],[u0,v1],[u0,v0]]:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];if(flip&&!v)q=[q[1],q[0],q[3],q[2]];
+    for(const[o,z,c]of low?[[0,.008,[104,82,70]]]:[[.013,.005,[214,190,170]],[0,.011,[98,77,66]]]){B.c=c;const i=[[-w/2,0],[w/2,0],[w/2,H],[-w/2,H]].map(([a,b],j)=>{const y=h+b-o,t=side(k,s+a+o*.5,R(y)+z,y),W=at(t);return B.v(W[0],W[1],W[2],...at.n(DIR[k]),.02,q[j][0],q[j][1],1/2048,1/2048,1)});B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3])}};
+  // one square group of signs, top at h, w wide; returns how deep it went
+  const group=(k,g,s,h,w,flip,dry)=>{const rows=g.split(':').map(r=>{const c=r.split('*');if(flip)c.reverse();const z=c.map(n=>{const S=SIGN[n];return[n,S[2]*S[0]/S[1],S[2]]}),W=z.reduce((a,x)=>a+x[1],0)+.1*(z.length-1),q=Math.min(1,1/W);return{z,W:W*q,q,H:Math.max(...z.map(x=>x[2]))*q}}),T=rows.reduce((a,r)=>a+r.H,0)+.12*(rows.length-1),K=w*Math.min(1,1.2/T);let y=h;for(const r of rows){let x=s-r.W*K/2;for(const[n,a,b]of r.z){const ww=a*r.q*K,hh=b*r.q*K;if(!dry)put(k,n,x+ww/2,y-r.H*K/2-hh/2,ww,hh,flip);x+=ww+.1*r.q*K}y-=(r.H+.12)*K}return h-y-.12*K};
+  for(let k=0;k<4;k++)for(let col=-1;col<=1;col++){const t=(col?R2:k%2?T4:T3).split(' '),sc=h=>R(h)/R(4.6),wd=col?.40:.47;let h=R.top-(col?.75:.45),i=0;while(h>7.35){const g=t[i++%t.length],q=sc(h),s=col*.735*q,w=wd*q*.86;
+      if(g[0]==='<'){const p=g.slice(1,-1).split(','),H=p.reduce((a,x)=>a+group(k,x,s,h,w*.8,0,1)+.05*q,0)+.26*q;if(h-H<7.1)break;put(k,'cart',s,h-H,w*1.22,H,0,1);let y=h-.12*q;for(const x of p)y-=group(k,x,s,y,w*.8,col>0)+.05*q;h-=H+.07}else h-=group(k,g,s,h,w,col>0)+.075}}
+  B.flag=f}
 export function embank(ctx){const{B,GH,triF}=ctx,low=B.low;B.flag=0;B.emis=0;B.bake=true;
   const pts=[...UP,[P0,PD],[P1,PD],...DN].map(p=>W(...p)),F=new Frame(pts);F.R=null;B.ao=1;
   const pr=[[1.0,-1],[.85,1.2],[.68,2.6],[.55,3.45],[.55,3.6],[.68,3.68],[.74,3.82],[.68,3.96],[.5,4.04],[.42,4.12],[.42,5.12],[.52,5.17],[.56,5.26],[.5,5.36],[.3,5.42],[.02,5.42],[-.18,5.36],[-.24,5.26],[-.2,5.17],[-.1,5.12],[-.1,Q-1]];
@@ -58,16 +69,14 @@ export function embank(ctx){const{B,GH,triF}=ctx,low=B.low;B.flag=0;B.emis=0;B.b
   set(B,MAT.GRANITE,GRAN);prof([[2.6,0],[2.6,.36],[2.3,.36],[2.3,.72],[2.0,.72],[2.0,1.5],[1.86,1.62],[1.66,1.7],[1.62,1.8],[1.56,3.9],[1.62,3.98],[1.8,4.1],[1.9,4.2],[1.9,4.42],[1.5,4.5],[1.42,4.62]]);
   B.bake=false;set(B,MAT.PLAIN,BRZ);// bronze plates with inscriptions, and the winged casings that hide the broken corners
   for(let k=0;k<4;k++){quad([side(k,-1.0,1.625,2.1),side(k,1.0,1.625,2.1),side(k,1.0,1.6,3.6),side(k,-1.0,1.6,3.6)],[DIR[k][0],DIR[k][1],0]);if(!low){set(B,MAT.PLAIN,[92,92,78]);for(let i=0;i<9;i++)quad([side(k,-.85+.1*(i%3),1.632,3.42-i*.14),side(k,.85-.1*(i%2),1.632,3.42-i*.14),side(k,.85-.1*(i%2),1.63,3.47-i*.14),side(k,-.85+.1*(i%3),1.63,3.47-i*.14)],[DIR[k][0],DIR[k][1],0]);set(B,MAT.PLAIN,BRZ)}
-    // feathers fan from each corner across the foot of the shaft
-    for(const e of[-1,1])for(let i=0;i<(low?3:7);i++){const n=low?3:7,a=i/n,b=(i+.92)/n,H=1.3*(1-.72*a),r=h=>1.22-.0205*(h-4.6)*1.0+.045,z=[side(k,e*(1.24-a*.8),r(4.6),4.6),side(k,e*(1.24-b*.8),r(4.6),4.6),side(k,e*(1.24-b*.8),r(4.6+H*.9)-.01,4.6+H*.9),side(k,e*(1.24-a*.8),r(4.6+H)-.01,4.6+H)];quad(z,[DIR[k][0],DIR[k][1],.05],[.6,.6,1,1])}
+    // wings fold up each corner and curve down to a winged sun over the king's ring
+    const rr=h=>1.19-.0204*(h-4.6)+.05,lit=(o,e)=>[(DIR[k][0]-DIR[k][1]*o*e)*.85,(DIR[k][1]+DIR[k][0]*o*e)*.85,.05],rib=(s0,s1,h1,x,e,h0=4.6)=>{const m=(s0+s1)/2,v=(s,h,o)=>side(k,s*(rr(h)/rr(4.6)),rr(h)+o,h),A=Math.min(s0,s1),C=Math.max(s0,s1);quad([v(A,h0,x),v(m,h0,x+.045),v(m,h1,x+.045),v(A,h1-.05,x)],lit(.6,-1),[.55,.7,1,1]);quad([v(m,h0,x+.045),v(C,h0,x),v(C,h1-.05,x),v(m,h1,x+.045)],lit(.6,1),[.7,.55,1,1]);quad([v(A,h1-.05,x),v(m,h1,x+.045),v(C,h1-.05,x),v(m,h1-.05,-.03)],[DIR[k][0]*.2,DIR[k][1]*.2,.97])};
+    const n=low?5:11,Hw=a=>2.3*(.40+.60*Math.sqrt(1-a*a));for(const e of[-1,1]){for(let i=0;i<n;i++)rib(e*(1.235-i/n*.86),e*(1.235-(i+1)/n*.86),4.6+Hw((i+.3)/n),0,e);if(!low)for(let j=0;j<2;j++)for(let i=0;i<8;i++){const a=(i+.5)/8*.8;rib(e*(1.235-i/8*.7),e*(1.235-(i+1)/8*.7),4.6+Hw(a)*(.62-.27*j),.035+j*.03,e)}}
+    rib(-.375,.375,5.45,.01,1);rib(-.17,.17,5.95,.06,1);{const P=[];for(let j=0;j<=10;j++){const a=j/10*2*Math.PI;P.push([Math.cos(a)*.17,6.05+Math.sin(a)*.17])}for(let j=0;j<10;j++)quad([side(k,0,rr(6)+.12,6.05),side(k,P[j][0],rr(6)+.06,P[j][1]),side(k,P[j+1][0],rr(6)+.06,P[j+1][1]),side(k,0,rr(6)+.12,6.05)],[DIR[k][0]*.99,DIR[k][1]*.99,.1])}
     quad([side(k,-1.3,1.3,4.5),side(k,1.3,1.3,4.5),side(k,1.27,1.27,4.72),side(k,-1.27,1.27,4.72)],[DIR[k][0],DIR[k][1],0])}
   ring(1.27,4.72,1.15,4.76);
-  const y0=4.6,y1=23.7,r0=1.19,r1=.80,R=h=>r0+(r1-r0)*(h-y0)/(y1-y0);set(B,MAT.GRANITE,PINK);for(let i=0;i<6;i++){const a=y0+(y1-y0)*i/6,b=y0+(y1-y0)*(i+1)/6;ring(R(a),a,R(b),b)}ring(r1,y1,.06,25.45);ring(.06,25.45,0,25.47);
-  if(!low){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let k=0;k<4;k++)for(let col=-1;col<=1;col++){let h=y1-.55;const wd=.40;set(B,MAT.PLAIN,[112,90,78]);
-      while(h>6.4){const g=GL[Math.floor(rnd()*GL.length)],H=.30+rnd()*.22,sc=R(h)/r0,w=wd*sc,x0=col*.66*sc-w/2;const pt=(a,b)=>side(k,x0+a*w,R(h-H+b*H)+.004,h-H+b*H),nn=[DIR[k][0],DIR[k][1],.02];
-        for(let i=0;i<g.length;){const t=g[i];const[a,b,c1,d1]=g.slice(i+1,i+5);i+=5;if(t==='r')quad([pt(a,b),pt(a+c1,b),pt(a+c1,b+d1),pt(a,b+d1)],nn);else if(t==='a'){quad([pt(a,b),pt(a+c1,b),pt(a+c1/2,b+d1),pt(a+c1/2,b+d1)],nn)}else for(let j=0;j<4;j++){const q=(m,n)=>pt(a+Math.cos(m)*c1*n,b+Math.sin(m)*d1*n),A=j*Math.PI/2,C=A+Math.PI/4,D2=A+Math.PI/2;quad([q(A,1),q(C,1),q(D2,1),q(0,0)],nn)}}
-        h-=H+.09}
-      for(const e of[-1,1]){const a=6.2,b=y1-.4,q=(h,o)=>side(k,(col*.66+e*.29+o)*R(h)/r0,R(h)+.003,h);quad([q(a,-.008),q(a,.008),q(b,.008),q(b,-.008)],[DIR[k][0],DIR[k][1],0])}}}
+  const y0=4.6,y1=23.7,r0=1.19,r1=.80,R=h=>r0+(r1-r0)*(h-y0)/(y1-y0);set(B,MAT.STUCCO,PINK);for(let i=0;i<6;i++){const a=y0+(y1-y0)*i/6,b=y0+(y1-y0)*(i+1)/6;ring(R(a),a,R(b),b)}ring(r1,y1,.06,25.45);ring(.06,25.45,0,25.47);
+  {const Rf=h=>R(h);Rf.top=y1;const at=t=>{const w=W(NU+t[0],ND+t[1]);return[w[0],w[1],Q+t[2]]};at.n=d=>[T[0]*d[0]+N[0]*d[1],T[1]*d[0]+N[1]*d[1]];carve(B,ctx,side,Rf,DIR,at,low)}
   ctx.colliders.push([...needle[0],2.9]);
   // the sphinxes' pedestals
   for(const e of[-1,1]){const U=NU+e*10.2,S=(hl,hw,a,b)=>{const f=[[W(U-hl,ND+hw),W(U+hl,ND+hw)],[W(U+hl,ND+hw),W(U+hl,ND-hw)],[W(U+hl,ND-hw),W(U-hl,ND-hw)],[W(U-hl,ND-hw),W(U-hl,ND+hw)]];set(B,MAT.GRANITE,GRAN);B.bake=true;for(const p of f){const f0=new Frame(p,1,1);f0.R=null;B.mould(f0,0,f0.L,b)}B.bake=false};
