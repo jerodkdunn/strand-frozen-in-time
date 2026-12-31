@@ -1,10 +1,10 @@
 // Admiralty Arch: two crescents back to back, three vaulted carriageways and two footways. Plan from the map, roof from the laser survey,
 // every level and width from one photograph on the Mall (camera solved on the six columns; 2.0 px over 16 points).
-import{MAT,Frame}from'./builder.js?v=10361006';
-import{cornice,balustrade,glass}from'./facade.js?v=10361006';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=10361006';
-import{gablet,recess,hood}from'./gallery.js?v=10361006';
-import{archHole,ring}from'./stmartin.js?v=10361006';
+import{MAT,Frame}from'./builder.js?v=f840cbd0';
+import{cornice,balustrade,glass}from'./facade.js?v=f840cbd0';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=f840cbd0';
+import{gablet,recess,hood}from'./gallery.js?v=f840cbd0';
+import{archHole,ring}from'./stmartin.js?v=f840cbd0';
 const GR=7.5,PB=9.76,CAP=18.27,C1=20.35,A2=22.23,C2=22.62,BT=24.2,TOP=29.2;
 const PORT=[204,199,186],SOOT=[142,138,128],ROCK=[168,160,143],LEAD=[128,132,134],IRON=[20,21,22],GOLD=[222,170,72],WHITE=[232,230,222],DARK=[150,143,128],D2=Math.PI/180;
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT),rock=B=>set(B,MAT.CONCRETE,ROCK);
@@ -17,6 +17,7 @@ const MC=[-442.76,-356.54],TC=[-396.32,-319.41],mall=()=>cres(MC,24.35,34,112.3,
 const MK={da:7.56,pav:4.13,w:2.9,left:'tall',right:'three',no:1.5,pt:2.12},TK={da:7.2,pav:4.1,w:2.8,left:'three',right:'tall',no:1.5,pt:2.12};
 const NW=[[-419.24,-307.45],[-420.3,-306.93],[-420.13,-306.14],[-424.33,-305.44],[-447.88,-301.93],[-448.37,-302.33],[-453.79,-326.62],[-455.46,-328.48],[-452.52,-333.15]];
 const SE=[[-425.68,-374.17],[-422.2,-379.25],[-402.67,-375.19],[-401.2,-376.35],[-399.21,-376.47],[-397.46,-375.37],[-396.75,-373.8],[-375.76,-369.54],[-373.09,-365.1],[-373.7,-364.67],[-378.77,-345.28],[-379.06,-343.94],[-385.36,-342.16]];
+export const inset=(p,d)=>{const n=p.length;return p.map((q,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n];let u=[q[0]-a[0],q[1]-a[1]],v=[b[0]-q[0],b[1]-q[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,x=-(u[1]/lu+v[1]/lv),y=u[0]/lu+v[0]/lv,k=2*d/Math.max(.8,x*x+y*y);return[q[0]+x*k,q[1]+y*k]})};
 const at=(F,s,d)=>F.at(s,d).slice(0,2),arcPts=(F,a,z,d,n=10)=>[...Array(n+1)].map((_,i)=>at(F,a+(z-a)*i/n,d));
 const lanes=(M,T)=>{const o=[];for(const[i,wm,wt]of[[-1,MK.w,TK.w],[0,MK.w,TK.w],[1,MK.w,TK.w],[-2,1.14,1.14],[2,1.14,1.14]]){const cm=Math.abs(i)===2?Math.sign(i)*(1.5*MK.da+MK.pav/2):i*MK.da,ct=Math.abs(i)===2?-Math.sign(i)*(1.5*TK.da+TK.pav/2):-i*TK.da;o.push({i,cm:M.mid+cm,ct:T.mid+ct,wm,wt})}return o};
 let OPEN=null;
@@ -27,14 +28,14 @@ export function archPlan(D,b){ // the two solid wings become the building outlin
   const M=mall(),T=traf(),e=MK.pav+1.5*MK.da,f=TK.pav+1.5*TK.da,fl=p=>p.flat().map(v=>Math.round(v*100));
   const nw=[...arcPts(T,T.mid+f,T.L,0,6),...NW.slice(1,-1),...arcPts(M,0,M.mid-e,0,6)],se=[...arcPts(M,M.mid+e,M.L,0,6),...SE.slice(1,-1),...arcPts(T,0,T.mid-f,0,6)];
   b.p=fl(nw);b.e=nw.map(()=>2);b.nh=nw.map(()=>0);b.q=null;b.h=17;D.b.push({...b,i:16610,p:fl(se),e:se.map(()=>2),nh:se.map(()=>0)})}
-const sub=(F,a,z,d)=>{const S=new Frame([at(F,a,d),at(F,z,d)]);S.R=F.R?{...F.R,x:F.R.x+(a/F.L)*(F.R.w-1),w:1+(F.R.w-1)*((z-a)/F.L),L:S.L,pts:S.p}:null;return S};
+export const sub=(F,a,z,d)=>{const S=new Frame([at(F,a,d),at(F,z,d)]);S.R=F.R?{...F.R,x:F.R.x+(a/F.L)*(F.R.w-1),w:1+(F.R.w-1)*((z-a)/F.L),L:S.L,pts:S.p}:null;return S};
 function sash(B,F,c,w,y0,y1,seed,o={}){ // a sash window in a plain moulded frame; o.arch: a low curved head with a keystone
   const a=c-w,z=c+w;cw(B);recess(B,F,a,z,y0,y1,.24);glass(B,F,a,z,y0,y1,-.24,0,seed,WHITE);if(!o.fine)return;const t=.15,x=.06;
   B.box(F,a-t,a,y0,y1+t,0,x,'flr');B.box(F,z,z+t,y0,y1+t,0,x,'flr');B.box(F,a,z,y1,y1+t,0,x,'fb');B.box(F,a-t-.05,z+t+.05,y0-.14,y0,0,.14,'flrtb');
   if(o.arch){const n=4,W=w+.32;for(let i=0;i<n;i++){const u=-1+2*i/n,v=-1+2*(i+1)/n,h=k=>y1+.42-.2*k*k;B.q(F,[c+u*W,h(u)-.2,.22],[c+v*W,h(v)-.2,.22],[c+v*W,h(v),.26],[c+u*W,h(u),.26],[0,0,1]);B.q(F,[c+u*W,h(u),.26],[c+v*W,h(v),.26],[c+v*W,h(v)+.05,0],[c+u*W,h(u)+.05,0],[0,1,0],'t');B.q(F,[c+u*W,h(u)-.2,.22],[c+v*W,h(v)-.2,.22],[c+v*W,h(v)-.22,0],[c+u*W,h(u)-.22,0],[0,-1,0],'t',[.5,.5,.4,.4])}B.box(F,c-.11,c+.11,y1,y1+.36,0,.3,'flr')}
   if(o.apron){B.box(F,a-.05,z+.05,y0-.62,y0-.2,0,.05,'flrb');for(const e of[a+.12,z-.12])B.box(F,e-.05,e+.05,y0-.32,y0-.14,0,.1,'flrb')}}
 // wall between two heights with the windows of one column cut out
-function column(B,F,a,z,c,w,wins,r0,r1){B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);let y=r0;for(const[y0,y1]of wins){B.panel(F,c-w,c+w,y,y0);y=y1}B.panel(F,c-w,c+w,y,r1)}
+export function column(B,F,a,z,c,w,wins,r0,r1){B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);let y=r0;for(const[y0,y1]of wins){B.panel(F,c-w,c+w,y,y0);y=y1}B.panel(F,c-w,c+w,y,r1)}
 // voussoirs that turn into level courses at the columns, rough and smooth by turns
 function voussoirs(B,F,c,w,sp,ed,hb){const N=8,R=w+.95,P=(t,r,e,d)=>[c+e*Math.cos(t)*r,sp+Math.sin(t)*r,d];
   for(const e of[-1,1]){for(let i=0;i<N;i++){const t=Math.PI/2*(i+.04)/(N+.35),u=Math.PI/2*(i+.96)/(N+.35),d=i&1?.12:.07;i&1?cw(B):rock(B);const h0=sp+Math.sin(t)*R,h1=Math.min(CAP-.02,sp+Math.sin(u)*R),x0=Math.cos(t)*R,x1=Math.cos(u)*R;
@@ -115,7 +116,7 @@ export function arch(B,ctx,GH){const{triF}=ctx,M=mall(),T=traf(),lit=(S,H,y0,res
   ctx.archLamps=[[M,MK],[T,TK]].flatMap(([F,K])=>[-1,1].map(e=>at(F,F.mid+e*(1.5*K.da+K.pav/2+.2),4.2)));
   for(const[F,k,o]of fr)if(o.niche){const p=F.at(F.L/2,-.5);ctx.statues.push({k:'arms1',x:p[0],y:p[1],h:15.45,hd:(Math.atan2(p[4],p[5])*180/Math.PI+360)%360,s:1.25})}
   // roofs: gutter, slate slope, lead flat; the attic mass over the arches
-  const e=MK.pav+1.5*MK.da,f=TK.pav+1.5*TK.da,inset=(p,d)=>{const n=p.length;return p.map((q,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n];let u=[q[0]-a[0],q[1]-a[1]],v=[b[0]-q[0],b[1]-q[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,x=-(u[1]/lu+v[1]/lv),y=u[0]/lu+v[0]/lv,k=2*d/Math.max(.8,x*x+y*y);return[q[0]+x*k,q[1]+y*k]})};
+  const e=MK.pav+1.5*MK.da,f=TK.pav+1.5*TK.da;
   for(const p of[[...arcPts(T,T.mid+f,T.L,-.4,5),NW[2],NW[3],NW[4],NW[6],NW[7],...arcPts(M,0,M.mid-e,-.4,5)],[...arcPts(M,M.mid+e,M.L,-.4,5),SE[1],SE[2],SE[6],SE[7],SE[8],SE[10],...arcPts(T,0,T.mid-f,-.4,5)]]){const a=inset(p,1.7),z=inset(p,2.9);B.bake=true;set(B,MAT.LEAD,LEAD);B.poly(p,[],C2+.05,1,triF);B.poly(z,[],26.05,1,triF);set(B,MAT.SLATE,[96,100,108]);for(let i=0;i<p.length;i++){const j=(i+1)%p.length,F=new Frame([a[i],a[j]]),dx=F.nx,dy=F.ny,V=(q,h)=>B.v(q[0],q[1],h,dx*.8,dy*.8,.6,(q[0]-F.ax)*F.tx+(q[1]-F.ay)*F.ty,h,1/2048,1/2048,1),I=[V(a[i],C2),V(a[j],C2),V(z[j],26.05),V(z[i],26.05)];B.tri(I[0],I[1],I[2]);B.tri(I[0],I[2],I[3])}B.bake=false}
   {const b1=e+.4,b2=f+.4,p=[...arcPts(M,M.mid-b1,M.mid+b1,-1.6,12),...arcPts(T,T.mid-b2,T.mid+b2,-1.6,12)];B.bake=true;set(B,MAT.LEAD,LEAD);B.poly(p,[],TOP-.7,1,triF);cw(B);for(const[a,z]of[[at(M,M.mid+b1,-1.6),at(T,T.mid-b2,-1.6)],[at(T,T.mid+b2,-1.6),at(M,M.mid-b1,-1.6)]]){const F=lit(new Frame([a,z]),7,C2,1);B.panel(F,0,F.L,C2,TOP);B.q(F,[0,TOP-.8,-.4],[F.L,TOP-.8,-.4],[F.L,TOP,-.4],[0,TOP,-.4],[0,0,-1]);B.box(F,0,F.L,TOP-.1,TOP,-.4,0,'t')}B.bake=false;
     const c=at(M,M.mid,-4.5);set(B,MAT.PLAIN,WHITE);B.lathe(...c,[[.5,TOP-.8],[.45,TOP+.4],[.17,TOP+.5],[.15,TOP+9],[.09,TOP+9.1],[.06,47]],8);set(B,MAT.PLAIN,GOLD);B.lathe(...c,[[0,46.95],[.14,47.1],[.14,47.2],[0,47.35]],8);for(const[F,k]of[[M,.07],[M,.93],[T,.08],[T,.92],[M,.2],[T,.8]]){const q=F.at(F.L*k,-4.2),G=new Frame([[q[0]-q[2]*1.6,q[1]-q[3]*1.6],[q[0]+q[2]*1.6,q[1]+q[3]*1.6]]);B.bake=true;cw(B);B.box(G,0,3.2,26,29.1,-.9,0,'flr');B.q(G,[0,26,-.9],[3.2,26,-.9],[3.2,29.1,-.9],[0,29.1,-.9],[0,0,-1]);B.c=SOOT;B.box(G,-.12,3.32,29.1,29.4,-1.02,.12,'flrt');B.bake=false;set(B,MAT.CONCRETE,[176,112,76]);for(let i=0;i<5;i++){const u=G.at(.4+i*.6,-.45);B.lathe(u[0],u[1],[[.16,29.4],[.13,30.1],[.17,30.15],[.1,30.16]],7)}}

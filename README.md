@@ -64,5 +64,10 @@ python3 -m http.server 8000
   - [Personification of Navigation Admiralty Arch](https://commons.wikimedia.org/wiki/File:Personification_of_Navigation_Admiralty_Arch.jpg), Matt Brown, CC BY 2.0
   - [Admiralty Arch, London (2014)](https://commons.wikimedia.org/wiki/File:Admiralty_Arch,_London_%282014%29.JPG), Another Believer, CC BY-SA 4.0
   - [Admiralty Arch, The Mall London - geograph.org.uk - 2372643](https://commons.wikimedia.org/wiki/File:Admiralty_Arch,_The_Mall_London_-_geograph.org.uk_-_2372643.jpg), PAUL FARMER, CC BY-SA 2.0
+  - [Grand arch of Somerset House](https://commons.wikimedia.org/wiki/File:Grand_arch_of_Somerset_House.jpg), Matt Brown, CC BY 2.0
+  - [Somerset House New Wing entrance](https://commons.wikimedia.org/wiki/File:Somerset_House_New_Wing_entrance.jpg), The wub, CC BY-SA 4.0
+  - [Exterior of Somerset House, City of Westminster, Londres 03](https://commons.wikimedia.org/wiki/File:Exterior_of_Somerset_House,_City_of_Westminster,_Londres_03.jpg), GualdimG, CC BY-SA 4.0
+  - [City of Westminster , courtyard, Somerset House - geograph.org.uk - 7747768](https://commons.wikimedia.org/wiki/File:City_of_Westminster_,_courtyard,_Somerset_House_-_geograph.org.uk_-_7747768.jpg), Jim Osley, CC BY-SA 2.0
+  - [Somerset House, South Frontage - geograph.org.uk - 2701062](https://commons.wikimedia.org/wiki/File:Somerset_House,_South_Frontage_-_geograph.org.uk_-_2701062.jpg), Colin Smith, CC BY-SA 2.0
 - The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

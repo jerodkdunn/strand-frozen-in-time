@@ -1,18 +1,19 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=10361006';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=10361006';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=10361006';
-import{heroes,preHero}from'./heroes.js?v=10361006';
-import{props}from'./props.js?v=10361006';
-import{arch,archPlan}from'./arch.js?v=10361006';
-import{places}from'./places.js?v=10361006';
-import{lettering}from'./brands.js?v=10361006';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=f840cbd0';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=f840cbd0';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=f840cbd0';
+import{heroes,preHero}from'./heroes.js?v=f840cbd0';
+import{props}from'./props.js?v=f840cbd0';
+import{arch,archPlan}from'./arch.js?v=f840cbd0';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=f840cbd0';
+import{places}from'./places.js?v=f840cbd0';
+import{lettering}from'./brands.js?v=f840cbd0';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export const BASIN=9.4;
 export function heights(D){
   const g=D.hc,f=D.hf,s=(q,x,y,k)=>{const u=Math.max(0,Math.min(q.nx-1.001,(x-q.x0)/q.d)),v=Math.max(0,Math.min(q.ny-1.001,(y-q.y0)/q.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*q.nx+i;return((q.v[o]*(1-a)+q.v[o+1]*a)*(1-b)+(q.v[o+q.nx]*(1-a)+q.v[o+q.nx+1]*a)*b)/k};
-  const far=(x,y)=>s(f,x,y,10),raw=(x,y)=>x>-590&&x<550&&y>-430&&y<390?s(g,x,y,100):far(x,y);
+  const far=(x,y)=>s(f,x,y,10),raw=(x,y)=>courtGround(x,y,x>-590&&x<550&&y>-430&&y<390?s(g,x,y,100):far(x,y));
   const bs=D.basin,st=D.steps,A=st[1],Bb=st[0]; // steps run from A (top) to B (bottom)
   const dx=Bb[0]-A[0],dy=Bb[1]-A[1],l2=dx*dx+dy*dy;
   const floor=(x,y)=>{const t=Math.min(1,Math.max(0,(-214-y)/26));return BASIN*(1-t)+Math.min(BASIN,raw(x,y))*t};
@@ -26,11 +27,11 @@ export function generate(D,triF,opt={}){
   const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
   const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
-  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}}
+  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}for(const b of D.b)if(b.i===546||b.i===547||b.i===642)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
-  heroes(ctx);arch(B,ctx,GH);bridge(ctx);
+  heroes(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],inst:ctx.inst,ms:Date.now()-T0}
@@ -138,7 +139,7 @@ function ground(ctx){
     B.bake=true;
     for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
         const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
-        const inB=m===5,h=(inB?ctx.floor(X,Y):ctx.raw(X,Y))-(m===1?.11:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw(X,Y))-(m===1?.11:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
     B.tri(id[0],id[1],id[2])}
   B.bake=false;
   // kerbs

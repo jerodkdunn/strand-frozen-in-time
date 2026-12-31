@@ -1,11 +1,12 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=10361006';
-import{archOpen}from'./arch.js?v=10361006';
-import{PATH}from'./props.js?v=10361006';
-import{handsUI}from'./hands.js?v=10361006';
+import{inPoly}from'./core.js?v=f840cbd0';
+import{archOpen}from'./arch.js?v=f840cbd0';
+import{courtOpen}from'./somerset.js?v=f840cbd0';
+import{PATH}from'./props.js?v=f840cbd0';
+import{handsUI}from'./hands.js?v=f840cbd0';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=10361006';
-import{pane}from'./window.js?v=10361006';
+import{deck}from'./bridge.js?v=f840cbd0';
+import{pane}from'./window.js?v=f840cbd0';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -37,7 +38,7 @@ export function ui(app){
   const circ=G.colliders.filter(c=>c[0]!=='w'),segs=G.colliders.filter(c=>c[0]==='w').map(c=>[[c[1],c[2]],[c[3],c[4]]]);
   // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
   const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
-  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const c=courtOpen(x,y);if(c!==undefined)return c;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
   const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
   const near=(x,y,R=420)=>{if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
   // buildings as height blocks for free flight
