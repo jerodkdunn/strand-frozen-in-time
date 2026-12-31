@@ -1,5 +1,5 @@
-import{brand,SW,SH}from'./brands.js?v=28c4bf86';
-import{MAT,rng,Frame}from'./builder.js?v=28c4bf86';
+import{brand,SW,SH}from'./brands.js?v=d8ad86ac';
+import{MAT,rng,Frame}from'./builder.js?v=d8ad86ac';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];

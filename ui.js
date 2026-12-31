@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=28c4bf86';
-import{PATH}from'./props.js?v=28c4bf86';
-import{handsUI}from'./hands.js?v=28c4bf86';
+import{inPoly}from'./core.js?v=d8ad86ac';
+import{PATH}from'./props.js?v=d8ad86ac';
+import{handsUI}from'./hands.js?v=d8ad86ac';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=28c4bf86';
-import{pane}from'./window.js?v=28c4bf86';
+import{deck}from'./bridge.js?v=d8ad86ac';
+import{pane}from'./window.js?v=d8ad86ac';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]

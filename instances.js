@@ -1,6 +1,6 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=28c4bf86';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=28c4bf86';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=d8ad86ac';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=d8ad86ac';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
@@ -65,7 +65,9 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
     else{const[c,d]=tree(v+1,true);add(geo(a),mat,L,{far:D0,cell:70});add(geo(b),leaf,L,{depth:leafD,far:D0,cell:70});add(geo(c),mat,L,{near:D0,cell:70,cast:false});add(geo(d),leaf,L,{near:D0,cell:70,depth:leafD,cast:false})}}
   // droplets hanging in the air above the fountains
   {const P=[],r=rng(12);for(const[x,y,h]of ctxF(GG))for(let i=0;i<(LOW?1700:6000);i++){let px,py,pz,s;const k=r();if(k<.42){const a=r()*6.283,sp=r()*.55,t=r()*2.0,v0=9.2;px=x+Math.cos(a)*sp*t;py=y+Math.sin(a)*sp*t;pz=h+5.2+v0*.42*t-4.9*t*t*.42;if(pz<h+(Math.hypot(px-x,py-y)<2.4?4.9:2.4))continue;s=.5+r()}
-      else if(k<.62){const j=Math.floor(r()*3),a=.26+(j>1?Math.PI:0),t=r(),R0=j===1?8.85:7.95,z0=j===1?1.75:1.72,R=R0-t*(j===1?1.7:2.5),w=.05+.16*t;const q=(r()-.5)*w;px=x+Math.cos(a)*R-Math.sin(a)*q;py=y+Math.sin(a)*R+Math.cos(a)*q;pz=h+z0+(j===1?.3:1.1)*t-(j===1?1.6:2.3)*t*t+(r()-.5)*w;s=.4+r()*.7}
+      else if(k<.55){    // from the mouths of the triton's three dolphins: across, height, forward, drift, reach, drop
+        const[u,z,f,dr,re,dp]=[[-1.27,1.84,1.25,-.25,2.5,1.9],[1.56,1.95,1.33,.45,2.5,2.0],[-.24,.86,1.15,-.35,1.9,.95]][Math.floor(r()*3)],t=r(),w=.05+.15*t,F=f+re*t,V=u+dr*t+(r()-.5)*w,R=9.4-F;px=x+Math.cos(.26)*R+Math.sin(.26)*V;py=y+Math.sin(.26)*R-Math.cos(.26)*V;pz=h+z+.5*t-dp*t*t+(r()-.5)*w;if(pz<h+.44)continue;s=.4+r()*.7}
+      else if(k<.62){const j=2,a=.26+Math.PI,t=r(),R0=j===1?8.85:7.95,z0=j===1?1.75:1.72,R=R0-t*(j===1?1.7:2.5),w=.05+.16*t;const q=(r()-.5)*w;px=x+Math.cos(a)*R-Math.sin(a)*q;py=y+Math.sin(a)*R+Math.cos(a)*q;pz=h+z0+(j===1?.3:1.1)*t-(j===1?1.6:2.3)*t*t+(r()-.5)*w;s=.4+r()*.7}
       else{const a=r()*6.283,t=r(),lo=r()<.22,R=(lo?1.6:2.42)+.32*t+r()*.08;px=x+Math.cos(a)*R;py=y+Math.sin(a)*R;pz=h+(lo?3.55-1.15*t*t:4.9-2.5*t*t);s=.4+r()*.6}P.push(px,pz,-py,s)}
     const gg=new THREE.BufferGeometry(),a=new THREE.InterleavedBuffer(new Float32Array(P),4);gg.setAttribute('position',new THREE.InterleavedBufferAttribute(a,3,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(a,1,3));const m=mk(S.DROP_V,S.DROP_F,{p:{transparent:true,depthWrite:false}});U.uPx={value:innerHeight};const pt=new THREE.Points(gg,m);pt.frustumCulled=false;pt.renderOrder=5;scene.add(pt)}
   const c=new THREE.Vector3();
