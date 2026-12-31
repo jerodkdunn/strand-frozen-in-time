@@ -1,10 +1,10 @@
 // Admiralty Arch: two crescents back to back, three vaulted carriageways and two footways. Plan from the map, roof from the laser survey,
 // every level and width from one photograph on the Mall (camera solved on the six columns; 2.0 px over 16 points).
-import{MAT,Frame}from'./builder.js?v=1631348d';
-import{cornice,balustrade,glass}from'./facade.js?v=1631348d';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=1631348d';
-import{gablet,recess,hood}from'./gallery.js?v=1631348d';
-import{archHole,ring}from'./stmartin.js?v=1631348d';
+import{MAT,Frame}from'./builder.js?v=a504e575';
+import{cornice,balustrade,glass}from'./facade.js?v=a504e575';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=a504e575';
+import{gablet,recess,hood}from'./gallery.js?v=a504e575';
+import{archHole,ring}from'./stmartin.js?v=a504e575';
 const GR=7.5,PB=9.76,CAP=18.27,C1=20.35,A2=22.23,C2=22.62,BT=24.2,TOP=29.2;
 const PORT=[204,199,186],SOOT=[142,138,128],ROCK=[168,160,143],LEAD=[128,132,134],IRON=[20,21,22],GOLD=[222,170,72],WHITE=[232,230,222],DARK=[150,143,128],D2=Math.PI/180;
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT),rock=B=>set(B,MAT.CONCRETE,ROCK);
@@ -122,3 +122,5 @@ export function arch(B,ctx,GH){const{triF}=ctx,M=mall(),T=traf(),lit=(S,H,y0,res
     const c=at(M,M.mid,-4.5);set(B,MAT.PLAIN,WHITE);B.lathe(...c,[[.5,TOP-.8],[.45,TOP+.4],[.17,TOP+.5],[.15,TOP+9],[.09,TOP+9.1],[.06,47]],8);set(B,MAT.PLAIN,GOLD);B.lathe(...c,[[0,46.95],[.14,47.1],[.14,47.2],[0,47.35]],8);for(const[F,k]of[[M,.07],[M,.93],[T,.08],[T,.92],[M,.2],[T,.8]]){const q=F.at(F.L*k,-4.2),G=new Frame([[q[0]-q[2]*1.6,q[1]-q[3]*1.6],[q[0]+q[2]*1.6,q[1]+q[3]*1.6]]);B.bake=true;cw(B);B.box(G,0,3.2,26,29.1,-.9,0,'flr');B.q(G,[0,26,-.9],[3.2,26,-.9],[3.2,29.1,-.9],[0,29.1,-.9],[0,0,-1]);B.c=SOOT;B.box(G,-.12,3.32,29.1,29.4,-1.02,.12,'flrt');B.bake=false;set(B,MAT.CONCRETE,[176,112,76]);for(let i=0;i<5;i++){const u=G.at(.4+i*.6,-.45);B.lathe(u[0],u[1],[[.16,29.4],[.13,30.1],[.17,30.15],[.1,30.16]],7)}}
     ctx.arch={M,sub,flag:[...c,46.6]}}
 }
+// where the lamp standards stand: on the kerbs either side of the carriageways, on both faces; with the direction along the wall
+export function archLampAt(){return[[traf(),14.7,4.3],[mall(),15.4,4.3]].flatMap(([F,u,d])=>[-1,1].map(e=>{const p=F.at(F.mid+e*u,d);return[p[0],p[1],p[2],p[3]]}))}
