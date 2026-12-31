@@ -1,0 +1,152 @@
+import{MAT,rng,Builder,Frame}from'./builder.js';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js';
+import{heroes,preHero}from'./heroes.js';
+import{props}from'./props.js';
+export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
+const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
+export const BASIN=9.4;
+export function heights(D){
+  const g=D.hc,f=D.hf,s=(q,x,y,k)=>{const u=Math.max(0,Math.min(q.nx-1.001,(x-q.x0)/q.d)),v=Math.max(0,Math.min(q.ny-1.001,(y-q.y0)/q.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*q.nx+i;return((q.v[o]*(1-a)+q.v[o+1]*a)*(1-b)+(q.v[o+q.nx]*(1-a)+q.v[o+q.nx+1]*a)*b)/k};
+  const far=(x,y)=>s(f,x,y,10),raw=(x,y)=>x>-590&&x<550&&y>-430&&y<390?s(g,x,y,100):far(x,y);
+  const bs=D.basin,st=D.steps,A=st[1],Bb=st[0]; // steps run from A (top) to B (bottom)
+  const dx=Bb[0]-A[0],dy=Bb[1]-A[1],l2=dx*dx+dy*dy;
+  const floor=(x,y)=>{const t=Math.min(1,Math.max(0,(-214-y)/26));return BASIN*(1-t)+Math.min(BASIN,raw(x,y))*t};
+  const GH=(x,y,e=0)=>{if(x>-440&&x<-318&&y<-150&&y>-248){
+      if(inPoly(st,x,y)){const t=Math.min(1,Math.max(0,((x-A[0])*dx+(y-A[1])*dy)/l2));return raw(A[0]-1,A[1]+3)*(1-t)+BASIN*t}
+      if(inPoly(bs,x,y))return floor(x,y)}
+    return raw(x,y)};
+  return{GH,raw,far,floor}
+}
+export function generate(D,triF,opt={}){
+  const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const signs=[],colliders=[],shopEm=[];
+  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt};
+  const T0=Date.now();
+  for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
+  ground(ctx);
+  ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
+  heroes(ctx);
+  ctx.inst=props(ctx);
+  return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,inst:ctx.inst,ms:Date.now()-T0}
+}
+function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){
+  B.sel(cx,cy,kind);const m=B.m,e=B.emis,p=B.p2,f=B.flag,c=B.c;B.m=Math.min(255,Math.round(fh*40));B.emis=Math.min(255,Math.round(bw*40));B.p2=seed&255;B.flag=(Math.min(15,floors)|(style<<4));B.c=col;B.bake=true;
+  const br=F.breaks(0,F.L);for(let i=0;i<br.length-1;i++){const P=[[br[i],F.hb],[br[i+1],F.hb],[br[i+1],h1],[br[i],h1]];const id=P.map(q=>{const w=F.at(q[0],0),l=B.lmuv(F.R,q[0],q[1]);return B.v(w[0],w[1],q[1],w[4],w[5],0,q[0],q[1]-h0,l[0],l[1],1)});B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}
+  B.bake=false;B.m=m;B.emis=e;B.p2=p;B.flag=f;B.c=c
+}
+const FST={S:0,T:0,P:0,Q:0,C:0,CB:1,H:0,N:2,V:1,G:1,D:0,M:3,B:4};
+function offsetRing(p,d){const n=p.length,o=[];for(let i=0;i<n;i++){
+    const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],d0=d[(i+n-1)%n],d1=d[i];
+    const e0=[b[0]-a[0],b[1]-a[1]],e1=[c[0]-b[0],c[1]-b[1]],l0=Math.hypot(...e0),l1=Math.hypot(...e1);
+    const n0=[e0[1]/l0,-e0[0]/l0],n1=[e1[1]/l1,-e1[0]/l1],x=e0[0]/l0*e1[1]/l1-e0[1]/l0*e1[0]/l1;
+    if(Math.abs(x)<.17){const m=(d0+d1)/2;o.push([b[0]+(n0[0]+n1[0])/2*m,b[1]+(n0[1]+n1[1])/2*m]);continue}
+    // intersect offset lines
+    const p0=[b[0]+n0[0]*d0,b[1]+n0[1]*d0],p1=[b[0]+n1[0]*d1,b[1]+n1[1]*d1],t=((p1[0]-p0[0])*e1[1]/l1-(p1[1]-p0[1])*e1[0]/l1)/x;o.push([p0[0]+e0[0]/l0*t,p0[1]+e0[1]/l0*t])}
+  return o}
+function okRing(p,q){const A=area(p),a=area(q);if(!(a>A*.3))return false;for(let i=0;i<p.length;i++){const j=(i+1)%p.length,e=[p[j][0]-p[i][0],p[j][1]-p[i][1]],f=[q[j][0]-q[i][0],q[j][1]-q[i][1]];if(e[0]*f[0]+e[1]*f[1]<0)return false;if(Math.hypot(q[i][0]-p[i][0],q[i][1]-p[i][1])>9)return false}return true}
+function ringSkirt(B,P,Q,h0,h1,ao=1){for(let i=0,n=P.length;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j],c=Q[j],d=Q[i];let ex=b[0]-a[0],ey=b[1]-a[1];const l=Math.hypot(ex,ey);if(l<.02)continue;ex/=l;ey/=l;
+    const run=(a[0]+b[0]-c[0]-d[0])/2*ey-(a[1]+b[1]-c[1]-d[1])/2*ex,rise=h1-h0,L=Math.hypot(run,rise)||1,nh=run/L,no=rise/L,nx=ey*no,ny=-ex*no;
+    const s=(a[0]*ex+a[1]*ey),u=p=>p[0]*ex+p[1]*ey-s,sky=[1/2048,1/2048];
+    const i0=B.v(a[0],a[1],h0,nx,ny,nh,u(a),h0,...sky,ao*.8),i1=B.v(b[0],b[1],h0,nx,ny,nh,u(b),h0,...sky,ao*.8),i2=B.v(c[0],c[1],h1,nx,ny,nh,u(c),h0+L,...sky,ao),i3=B.v(d[0],d[1],h1,nx,ny,nh,u(d),h0+L,...sky,ao);
+    B.tri(i0,i1,i2);B.tri(i0,i2,i3)}}
+export function pots(B,x,y,h,dx,dy,n,r){for(let i=0;i<n;i++){const t=(i-(n-1)/2)*.42;B.c=[168,98,66];B.m=MAT.PLAIN;if(B.low)B.lathe(x+dx*t,y+dy*t,[[.13,h],[.15,h+.72]],4);else B.lathe(x+dx*t,y+dy*t,[[.13,h],[.12,h+.5+r()*.25],[.15,h+.62],[.15,h+.72],[.09,h+.74]],6)}}
+function chimney(B,x,y,dx,dy,h0,h1,L,col,r){
+  const F=new Frame([[x-dx*L/2+dy*.38,y-dy*L/2-dx*.38],[x+dx*L/2+dy*.38,y+dy*L/2-dx*.38]]);
+  B.m=MAT.BRICK;B.c=col;B.bake=true;B.box(F,0,L,h0,h1,-.76,0,'flrt');B.q(F,[0,h0,-.76],[L,h0,-.76],[L,h1,-.76],[0,h1,-.76],[0,0,-1]);B.bake=false;
+  B.box(F,-.07,L+.07,h1-.3,h1-.08,-.83,.07,'flrtb');B.q(F,[-.07,h1-.3,-.83],[L+.07,h1-.3,-.83],[L+.07,h1-.08,-.83],[-.07,h1-.08,-.83],[0,0,-1]);
+  pots(B,x,y,h1,dx,dy,Math.min(7,Math.max(2,Math.floor(L/.45))),r)
+}
+function building(ctx,b){
+  const{B,GH,triF,un}=ctx,r=rng(b.i+17),p=un(b.p),n=p.length,st=styleOf(b.s,r);if(n<3)return;
+  const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
+  const turn=i=>{const e=E[(i+n-1)%n],f=E[i],x=((e.c[0]-e.a[0])*(f.c[1]-f.a[1])-(e.c[1]-e.a[1])*(f.c[0]-f.a[0]))/(e.l*f.l),d=((e.c[0]-e.a[0])*(f.c[0]-f.a[0])+(e.c[1]-e.a[1])*(f.c[1]-f.a[1]))/(e.l*f.l);return Math.atan2(x,d)};
+  const rt=E.filter(e=>e.e===2),ref=rt.length?rt:E.filter(e=>e.e===1).length?E.filter(e=>e.e===1):E;
+  let gs=0,gl=0;for(const e of ref){gs+=e.g*e.l;gl+=e.l}const hg=gs/gl,top=hg+b.h;
+  // merge edges into frames
+  const T=E.map((_,i)=>turn(i)),mer=i=>{const e=E[(i+n-1)%n],f=E[i];if(e.e!==f.e||!f.e)return false;const a=Math.abs(T[i]);return a<.1||(a<.75&&e.l<6.5&&f.l<6.5)};
+  let start=0;for(let i=0;i<n;i++)if(!mer(i)){start=i;break}
+  const runs=[];for(let k=0;k<n;k++){const i=(start+k)%n;if(k&&mer(i))runs[runs.length-1].push(i);else runs.push([i])}
+  let cx=0,cy=0;for(const q of p){cx+=q[0]/n;cy+=q[1]/n}
+  const route=rt.length>0,names=(b.sg||[]).slice();let ds=[];
+  const mans=st.roof==='mansard'||st.roof==='gable';
+  for(const R of runs){
+    const e0=E[R[0]],e1=E[R[R.length-1]],kind=e0.e;
+    if(kind===0){for(const i of R){const e=E[i],h0=Math.max(hg,hg-1+e.nh),h1=top+(mans?3.1:.9);if(h1-h0<.4)continue;const F=new Frame([e.a,e.c]);B.sel(cx,cy,'base');B.m=MAT.BRICK;B.c=st.mat===MAT.BRICK?st.col.map(v=>v*.92):[154,138,112];B.bake=true;B.panel(F,0,F.L,h0,h1);B.bake=false;if(e.l>5&&r()<.62&&'VGNST'.includes(b.s))chimney(B,(e.a[0]+e.c[0])/2-F.nx*.4,(e.a[1]+e.c[1])/2-F.ny*.4,F.tx,F.ty,h1-.5,h1+1.5+r()*.8,1.3+r()*1.8,[150,112,80],r)}continue}
+    const pts=[e0.a,...R.map(i=>E[i].c)],ip=R[0],im=(R[R.length-1]+1)%n;
+    const mk=(i,o)=>E[o].e?Math.max(-1.2,Math.min(1.2,Math.tan(T[i]/2))):0;
+    const F=new Frame(pts,mk(ip,(ip+n-1)%n),mk(im,im));
+    let g0=1e9,gm=0;for(let s=0;s<=4;s++){const q=F.at(F.L*s/4,.3),h=GH(q[0],q[1]);g0=Math.min(g0,h);gm+=h/5}
+    F.hb=g0-.25;const h0=gm,H=top-h0;const mid=F.at(F.L/2,0);
+    F.R=B.rect(F.L,top+1.4-F.hb,kind===2?.62:1.3);F.R.y0=F.hb;F.R.pts=pts;
+    const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
+    farQuad(B,F,kind===2?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
+    if(kind===2){B.sel(mid[0],mid[1],'hi');const shop=!st.noShop&&F.L>3&&(names.length>0||r()<.5);
+      let q=names;facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,names:k=>{if(!q.length)return null;const nm=q.shift();if(ctx.signs.length>=128)return null;ctx.signs.push(nm);return ctx.signs.length-1}});
+      if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
+    ds.push([R,F,kind])
+  }
+  roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy)
+}
+function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
+  const{B,triF}=ctx,n=p.length;B.sel(cx,cy,'base');B.bake=true;
+  const D=v=>E.map(e=>e.e?-v:0);let done=false;if(st.roof==='none'){B.bake=false;return}
+  if((st.roof==='mansard'||st.roof==='gable')&&n<60)for(const k of[1,.6]){
+    const a=offsetRing(p,D(.42)),q=offsetRing(p,D(.42+1.25*k)),z=offsetRing(p,D(.42+3.2*k));
+    if(okRing(p,a)&&okRing(p,q)&&okRing(p,z)){
+      B.m=MAT.SLATE;B.c=pick(r,[[92,98,108],[84,88,96],[100,102,106]]);ringSkirt(B,p,a,top+.02,top+.05,.6);ringSkirt(B,a,q,top+.05,top+2.75);B.m=MAT.LEAD;B.c=[108,112,116];ringSkirt(B,q,z,top+2.75,top+3.2);B.poly(z,[],top+3.2,1,triF);
+      done=true;B.bake=false;
+      if(st.dorm)for(const[R,F,kind]of ds){if(kind!==2||F.L<3.2||F.curved&&F.L<9)continue;B.sel(F.at(F.L/2,0)[0],F.at(F.L/2,0)[1],'hi');const nb=Math.max(1,Math.round((F.L-1.4)/st.bw)),w=(F.L-1.4)/nb;
+        for(let j=0;j<nb;j++){if(nb>3&&(j&1)&&b.i%3===0)continue;const c=.7+(j+.5)*w;if(st.roof==='gable'&&nb>1&&j===nb>>1){gable(B,F,c,Math.min(4.6,w*1.5),top,st,b.i+j);continue}
+          const hw=Math.min(.78,w*.3),y0=top+.75,y1=top+2.35;B.m=MAT.PLAIN;B.c=st.frame[0]>150?[226,222,212]:[70,74,76];
+          B.box(F,c-hw-.12,c-hw,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c+hw,c+hw+.12,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c-hw,c+hw,y0-.25,y0,-1.2,-.6,'ft');
+          glass(B,F,c-hw,c+hw,y0,y1,-.72,st.bars,(b.i*5+j*11)&255,st.frame);B.m=MAT.LEAD;B.c=[126,132,138];
+          if(b.i%2)B.box(F,c-hw-.22,c+hw+.22,y1,y1+.16,-2.3,-.5,'flrtb');else pediment(B,F,c-hw-.22,c+hw+.22,y1,.2,-.72,b.i%4===0,.42),B.box(F,c-hw-.16,c+hw+.16,y1,y1+.2,-2.4,-.72,'lrt')}}
+      break}}
+  if(!done){B.m=MAT.LEAD;B.c=pick(r,[[120,118,114],[104,104,106],[136,132,124]]);B.sel(cx,cy,'base');B.bake=true;const ho=(b.q?[]:[]);{const e=E.reduce((a,b)=>b.l>a.l?b:a);B.flag=3;B.p2=b.i&255;B.poly(p,ho,top-.25,1,triF,{rot:[(e.c[0]-e.a[0])/e.l,(e.c[1]-e.a[1])/e.l]});B.flag=0;B.p2=0}B.bake=false;
+    const A=area(p);if(st.roof==='step'||st.roof==='plant'||A>300){let up=false;const q=offsetRing(p,D(3.4)),q2=offsetRing(p,E.map(e=>e.e?-3.4:-.5));if(st.roof!=='flat'&&okRing(p,q)){up=true;B.m=st.roof==='step'?st.mat:MAT.PLAIN;B.c=st.roof==='step'?st.col:[128,130,130];B.bake=true;ringSkirt(B,q,q,top-.25,top+3.1);B.m=MAT.LEAD;B.c=[118,118,116];B.poly(q,[],top+3.1,1,triF);B.bake=false}
+      // plant
+      const nP=Math.min(7,Math.floor(A/220)+1);for(let i=0;i<nP;i++){const k=Math.floor(r()*n),t=r()*.6+.1,x=p[k][0]*(1-t)*.6+cx*(t+(1-t)*.4),y=p[k][1]*(1-t)*.6+cy*(t+(1-t)*.4);const e=E[0],dx=(e.c[0]-e.a[0])/e.l,dy=(e.c[1]-e.a[1])/e.l,s=1+r()*2.2,F=new Frame([[x-dx*s,y-dy*s],[x+dx*s,y+dy*s]]);B.m=MAT.PLAIN;B.c=pick(r,[[150,152,150],[120,124,126],[172,170,164]]);const h=top+(up?3.1:-.3),H=1.2+r()*1.8,d=1+r()*2;B.box(F,0,2*s,h-.5,h+H,-d,0,'flrt');B.q(F,[0,h-.5,-d],[2*s,h-.5,-d],[2*s,h+H,-d],[0,h+H,-d],[0,0,-1])}}}
+  B.bake=false
+}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function gable(B,F,c,w,top,st,seed){
+  const a=c-w/2,z=c+w/2,h=top+2.1,ap=top+4.9;B.m=st.mat;B.c=st.col;const pts=[[a,top],[z,top],[z,h],[c+w*.3,h+.55],[c+w*.27,h+1.2],[c+w*.1,ap-.4],[c+w*.07,ap],[c-w*.07,ap],[c-w*.1,ap-.4],[c-w*.27,h+1.2],[c-w*.3,h+.55],[a,h]];
+  const o=B.fv(F,c,h,.03,0,0,1,c,h,1),id=pts.map(p=>B.fv(F,p[0],p[1],.03,0,0,1,p[0],p[1],1));for(let i=0;i<id.length;i++)B.tri(o,id[i],id[(i+1)%id.length]);
+  B.m=MAT.STUCCO;B.c=st.trim||[214,206,190];for(let i=1;i<pts.length-1;i++){const p=pts[i],q=pts[i+1],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);B.q(F,[p[0],p[1],.14],[q[0],q[1],.14],[q[0],q[1],-.4],[p[0],p[1],-.4],[dy/l,-dx/l,0],'t');B.q(F,[p[0],p[1],.14],[q[0],q[1],.14],[q[0]+dy/l*-.16,q[1]+dx/l*.16,.14],[p[0]+dy/l*-.16,p[1]+dx/l*.16,.14],[0,0,1])}
+  B.box(F,c-.75,c+.75,top+.72,top+.86,.03,.2,'flrtb');glass(B,F,c-.62,c+.62,top+.86,h+.45,.05,0,seed,st.frame,{arch:.62});
+  B.m=MAT.SLATE;B.c=[92,98,108];B.q(F,[a,h-.1,0],[c,ap-.6,0],[c,ap-.6,-4],[a,h-.1,-4],[-.7,.7,0],'t');B.q(F,[z,h-.1,0],[c,ap-.6,0],[c,ap-.6,-4],[z,h-.1,-4],[.7,.7,0],'t');
+  B.m=st.mat;B.c=st.col;B.q(F,[a,top,0],[a,h,0],[a,h,-3],[a,top,-3],[-1,0,0],'s');B.q(F,[z,top,0],[z,h,0],[z,h,-3],[z,top,-3],[1,0,0],'s')
+}
+// ---------------------------------------------------------------- ground
+function ground(ctx){
+  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147]];
+  B.flag=1;B.ao=1;const map=new Map(),ez=1/50;
+  for(let i=0;i<I.length;i+=3){
+    const x=V[I[i]*3]/100,y=V[I[i]*3+1]/100;B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'ground');const id=[];
+    B.bake=true;
+    for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
+        const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
+        const inB=m===5,h=(inB?ctx.floor(X,Y):ctx.raw(X,Y))-(m===1?.11:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+    B.tri(id[0],id[1],id[2])}
+  B.bake=false;
+  // kerbs
+  const flat=(a,b,nx,ny,d0,d1,h0,h1,nn)=>{ // strip along edge between offsets
+    const P=[[a,d0,h0],[b,d0,h0],[b,d1,h1],[a,d1,h1]].map(([p,d,h])=>{const x=p[0]+nx*d,y=p[1]+ny*d;return B.v(x,y,ctx.raw(p[0],p[1])+h,nn[0],nn[1],nn[2],p[0]*-ny+p[1]*nx,d+h,0,0,1)});
+    B.tri(P[0],P[1],P[2]);B.tri(P[0],P[2],P[3])};
+  for(const poly of D.road)poly.forEach((r,k)=>{let p=un(r);p.pop();const A=area(p);if((A>0)!==(k===0))p.reverse();
+    for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.03)continue;const nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L,m=Math.max(1,Math.ceil(L/10));
+      for(let s=0;s<m;s++){const q=[a[0]+(b[0]-a[0])*s/m,a[1]+(b[1]-a[1])*s/m],w=[a[0]+(b[0]-a[0])*(s+1)/m,a[1]+(b[1]-a[1])*(s+1)/m];B.sel(q[0],q[1],'ground');B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'ground');B.m=MAT.PLAIN;B.c=[150,148,144];
+        flat(q,w,nx,ny,0,0,-.13,.012,[-nx,-ny,0]);flat(q,w,nx,ny,0,.3,.012,.008,[0,0,1])}}});
+  // markings
+  for(const[t,c]of D.mk){const p=un(c);const w=[.075,.1,.16,.26][t],on=[1e9,2,.2,1e9][t],off=[0,4,.22,0][t];B.m=MAT.PLAIN;B.c=t===0?[206,164,52]:[214,214,206];let acc=0;
+    for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.02)continue;const dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L;let s=0;
+      while(s<L){let ph=on>1e8?0:acc%(on+off),run=on>1e8?Math.min(6,L-s):ph<on?Math.min(on-ph,L-s):Math.min(on+off-ph,L-s);if(run<1e-4)run=1e-3;
+        if(on>1e8||ph<on){const x0=a[0]+dx*s,y0=a[1]+dy*s,x1=x0+dx*run,y1=y0+dy*run,q=on>1e8&&run<L?0:0;B.sel(Math.floor(x0/160)*160+80,Math.floor(y0/160)*160+80,'marks');
+          const P=[[x0+dy*w/2,y0-dx*w/2],[x1+dy*w/2,y1-dx*w/2],[x1-dy*w/2,y1+dx*w/2],[x0-dy*w/2,y0+dx*w/2]].map(p=>B.v(p[0],p[1],ctx.raw(p[0],p[1])-.095,0,0,1,p[0],p[1],0,0,1));B.tri(P[0],P[1],P[2]);B.tri(P[0],P[2],P[3])}
+        s+=run;acc+=run}}}
+  // railings and garden walls along the surveyed fence lines
+  const mb=D.b.find(b=>b.hero==='market'),mkp=mb&&un(mb.p);for(const[t,l]of D.fence)if(!t||l.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-l[i][0],p[1]-l[i][1]),0)>5)for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const m=Math.ceil(L/8);for(let s=0;s<m;s++){const p=u=>[a[0]+(b[0]-a[0])*u/m,a[1]+(b[1]-a[1])*u/m],q=p(s),w=p(s+1);const c0=(q[0]+w[0])/2,c1=(q[1]+w[1])/2;if(inPoly(D.basin,c0,c1)||mkp&&inPoly(mkp,c0,c1))continue;
+      const F=new Frame([q,w]),h0=Math.min(ctx.raw(...q),ctx.raw(...w)),H=t?1.0:1.35;if(t){B.sel(q[0],q[1],'base');B.flag=5;B.m=MAT.ASHLAR;B.c=[178,170,154];B.box(F,0,F.L,h0-.2,h0+H,-.18,.18,'flrt');B.q(F,[0,h0-.2,-.18],[F.L,h0-.2,-.18],[F.L,h0+H,-.18],[0,h0+H,-.18],[0,0,-1])}
+      else{B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'marks');B.flag=10;B.m=MAT.PLAIN;B.c=[34,36,38];for(const g of[1,-1]){const id=[[q,0],[w,0],[w,H],[q,H]].map(([r,h],k)=>B.v(r[0],r[1],h0-.05+h,F.nx*g,F.ny*g,0,(k===1||k===2?F.L:0)+s*7.7,h,0,0,1));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}}}}
+  B.flag=0
+}

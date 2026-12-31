@@ -1,0 +1,133 @@
+// Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
+import{inPoly}from'./core.js';
+import{PATH}from'./props.js';
+const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
+const BOX=[-465,-332,500,336],EYE=1.68;
+// ---- the tour. node: x, y, eye height above ground, [stop index]
+export const STOPS=[
+  {n:'St Mary le Strand',at:[446,281],look:[401,266,27],t:'James Gibbs’s first church, finished in 1717. Traffic ran either side of it until this end of the Strand became a square for people on foot.'},
+  {n:'Waterloo Bridge',at:[252,184],look:[330,-12,17],t:'The turning to the river. Waterloo Bridge is concrete faced in Portland stone, and the South Bank is on the far side.'},
+  {n:'The Strand',at:[126,102],look:[20,36,19],t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
+  {n:'Market hall',at:[2,233.5],look:[-40,207,22],t:'Charles Fowler’s market opened in 1830. The iron and glass roofs over the two halls were added later in the century.'},
+  {n:'St Paul’s, Covent Garden',at:[-38,213],look:[-60,208,20],t:'Inigo Jones’s barn-like church, known as the actors’ church. This grand portico is a false front. You go in from the other side.'},
+  {n:'Over the rooftops',at:[-10,95],look:[-160,-420,-10],t:'The river, the Eye and Westminster. The city runs on for about four kilometres, each building on its mapped footprint. Only small ones far off are left out.'},
+  {n:'Charing Cross',at:[-172,-122],look:[-181,-158,23],t:'The cross in the forecourt is Victorian, a stand-in for the medieval one put up for Queen Eleanor.'},
+  {n:'St Martin-in-the-Fields',at:[-326,-139],look:[-300,-106,40],t:'James Gibbs again, a few years on. The steeple rising straight out of the roof was copied all over America.'},
+  {n:'National Gallery',at:[-379,-192],look:[-400,-118,19],t:'William Wilkins’s long, low front opened in 1838, and looks down over the square from its terrace.'},
+  {n:'Nelson’s Column',at:[-393,-221],look:[-370,-227,30],t:'About fifty-two metres to the top of his hat, with Landseer’s four bronze lions at the foot.'},
+  {n:'Whitehall',at:[-363,-262],look:[-300,-430,24],t:'Charles I on his horse, in the middle of the roundabout. Distances to London are measured from here. Big Ben is at the far end of the road.'},
+  {n:'Above the square',at:[-344,-272],look:[-376,-160,12],t:'The whole of it from the air. Switch to Fly to go where you like from here.'}];
+const NAMES=[['STRAND','WC2',[[470,285],[232,163],[-4,22],[-200,-122],[-306,-212]]],['SOUTHAMPTON STREET','WC2',[[60,102],[22,160]]],['COVENT GARDEN','WC2',[[-45,205],[-60,235],[-10,290],[45,265],[25,205],[-5,190]]],['COVENT GARDEN MARKET','WC2',[[-28,212],[25,248]]],['ALDWYCH','WC2',[[251,205],[258,275]]],['LANCASTER PLACE','WC2',[[254,172],[244,140]]],['DUNCANNON STREET','WC2',[[-225,-131],[-305,-131]]],['ADELAIDE STREET','WC2',[[-230,-50],[-228,-118]]],['WILLIAM IV STREET','WC2',[[-135,-35],[-285,-37]]],['ST MARTIN’S PLACE','WC2',[[-335,-28],[-322,-112]]],['TRAFALGAR SQUARE','WC2',[[-440,-155],[-345,-140],[-352,-190],[-400,-205],[-372,-240]]],['CHARING CROSS','SW1',[[-350,-268]]],['WHITEHALL','SW1',[[-338,-300],[-330,-330]]],['NORTHUMBERLAND AVENUE','WC2',[[-305,-278]]],['COCKSPUR STREET','SW1',[[-440,-250]]],['CRAVEN STREET','WC2',[[-230,-225]]]];
+const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
+export function ui(app){
+  const{D,GH,G,cam,rig,THREE,R}=app,$=id=>document.getElementById(id),V3=THREE.Vector3;
+  // ================= where you can stand
+  const walk=D.walk.map(q=>un(q)),solid=D.hp.mk.map(q=>({q,p:un(q.p)})).filter(o=>!o.q.m&&ar(o.p)>14).map(o=>o.p),hall=walk.slice(1).find(h=>inPoly(h,-5,231));
+  function ar(p){let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});return Math.abs(A/2)}
+  const circ=G.colliders.filter(c=>c[0]!=='w'),segs=G.colliders.filter(c=>c[0]==='w').map(c=>[[c[1],c[2]],[c[3],c[4]]]);
+  const open=(x,y)=>{if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
+  const near=(x,y)=>{if(free(x,y))return[x,y];for(let r=.5;r<420;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return[300,214]};
+  // buildings as height blocks for free flight
+  const cell=new Map(),CS=40;for(const b of D.b){const p=un(b.p);let a=1e9,c=1e9,d=-1e9,e=-1e9,X=0,Y=0;for(const q of p){a=Math.min(a,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);X+=q[0]/p.length;Y+=q[1]/p.length}const o={p,top:GH(X,Y)+(b.h||14)+1.2,mk:b.hero==='market'||b.hero==='nelson'};for(let i=Math.floor(a/CS);i<=Math.floor(d/CS);i++)for(let j=Math.floor(c/CS);j<=Math.floor(e/CS);j++){const k=i+','+j;(cell.get(k)||cell.set(k,[]).get(k)).push(o)}}
+  const roofAt=(x,y)=>{let h=-1;for(const o of cell.get(Math.floor(x/CS)+','+Math.floor(y/CS))||[])if(!o.mk&&o.top>h&&inPoly(o.p,x,y))h=o.top;return h};
+  // ================= tour spline, resampled every metre with a speed profile
+  const P=[];for(let i=0;i<PATH.length-1;i++){const a=PATH[Math.max(0,i-1)],b=PATH[i],c=PATH[i+1],d=PATH[Math.min(PATH.length-1,i+2)],L=Math.hypot(c[0]-b[0],c[1]-b[1],c[2]-b[2]),n=Math.max(2,Math.round(L));const tn=(p,q,r)=>{const u=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-3,v=Math.hypot(r[0]-q[0],r[1]-q[1])||1e-3;return[0,1,2].map(k=>((q[k]-p[k])/u*v+(r[k]-q[k])/v*u)/(u+v)*L)},m0=i?tn(a,b,c):[0,1,2].map(k=>c[k]-b[k]),m1=i<PATH.length-2?tn(b,c,d):[0,1,2].map(k=>c[k]-b[k]);
+    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;P.push([0,1,2].map(k=>(2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0[k]+(-2*t3+3*t2)*c[k]+(t3-t2)*m1[k]))}}P.push(PATH[PATH.length-1].slice());
+  const n=P.length,hs=P.map(p=>GH(p[0],p[1])+p[2]);for(let k=0;k<3;k++){const c=hs.slice();for(let i=1;i<n-1;i++)hs[i]=(c[i-1]+c[i]*2+c[i+1])/4}
+  const S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],hs[i]-hs[i-1]));
+  for(const s of STOPS){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-s.at[0],p[1]-s.at[1]);if(d<bd-.01){bd=d;b=i}});s.i=b;s.s=S[b]}STOPS[STOPS.length-1].i=n-1;STOPS[STOPS.length-1].s=S[n-1];
+  const T=[0];for(let i=1;i<n;i++){let v=P[i][2]>8?7.5:5;for(const s of STOPS){const d=Math.abs(S[i]-s.s);v=Math.min(v,.45+d*.45)}T.push(T[i-1]+(S[i]-S[i-1])/v)}const TT=T[n-1];STOPS.forEach(s=>s.t0=T[s.i]);
+  const ease=x=>x*x*(3-2*x);
+  function pose(t){let a=0,b=n-1;t=clamp(t,0,TT);while(b-a>1){const m=(a+b)>>1;T[m]<=t?a=m:b=m}const f=(t-T[a])/(T[b]-T[a]||1),mix=(u,v)=>u+(v-u)*f,x=mix(P[a][0],P[b][0]),y=mix(P[a][1],P[b][1]),h=mix(hs[a],hs[b]),s=mix(S[a],S[b]);
+    // look ahead, easing onto each stop's subject and off again
+    let k=a;while(k<n-1&&S[k]<s+13)k++;const q=k===n-1?[P[k][0]+(P[k][0]-P[k-8][0]),P[k][1]+(P[k][1]-P[k-8][1])]:P[k];let dx=q[0]-x,dy=q[1]-y,dh=(k===n-1?h:hs[k])-h;let l=Math.hypot(dx,dy,dh)||1;dx/=l;dy/=l;dh=dh/l*.5+.045;
+    for(const o of STOPS){const w=ease(clamp(1-Math.abs(s-o.s)/(o.r||17),0,1));if(w<=0)continue;let ux=o.look[0]-x,uy=o.look[1]-y,uh=o.look[2]-h;const m=Math.hypot(ux,uy,uh);const back=dx*ux+dy*uy<-.6*m;dx=dx*(1-w)+ux/m*w+(back?-uy/m*w*(1-w):0);dy=dy*(1-w)+uy/m*w+(back?ux/m*w*(1-w):0);dh=dh*(1-w)+uh/m*w}
+    return{x,y,h,yaw:Math.atan2(dx,dy),pitch:Math.atan2(dh,Math.hypot(dx,dy)),s,i:a}}
+  // ================= state
+  const st={mode:'tour',play:false,t:0,x:0,y:0,h:0,yaw:0,pitch:0,vx:0,vy:0,vh:0,ox:0,op:0,rate:1,vrYaw:0,idle:0};app.nav=st;
+  const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,drag=null;
+  function put(){if(vr){rig.position.set(st.x,st.h,-st.y);rig.rotation.y=-st.vrYaw;return}cam.position.set(st.x,st.h,-st.y);cam.rotation.order='YXZ';cam.rotation.set(clamp(st.pitch+st.op,-1.45,1.45),-(st.yaw+st.ox),0)}
+  const curStop=()=>{let b=0,bd=1e9;STOPS.forEach((s,i)=>{const d=st.mode==='tour'?Math.abs(st.t-s.t0)*2.5:Math.hypot(st.x-s.at[0],st.y-s.at[1]);if(d<bd){bd=d;b=i}});return[b,bd]};
+  function setMode(m){if(m===st.mode)return;if(st.mode==='tour'){st.yaw+=st.ox;st.pitch+=st.op;st.ox=st.op=0;st.play=false}st.mode=m;st.vx=st.vy=st.vh=0;
+    if(m==='walk'){[st.x,st.y]=near(st.x,st.y)}if(m==='fly'){const r=roofAt(st.x,st.y);st.h=Math.max(st.h,GH(st.x,st.y)+2,r+1)}if(m==='tour'){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-st.x,p[1]-st.y);if(d<bd){bd=d;b=i}});st.t=T[b]>=TT-1?0:T[b];st.play=true}sync()}
+  function go(i){const s=STOPS[i];if(st.mode==='tour'){st.t=s.t0;st.play=true;if(vr)turn(wrap(pose(st.t).yaw-headYaw()))}else{const p=pose(s.t0);st.x=p.x;st.y=p.y;st.h=p.h;st.yaw=p.yaw;st.pitch=p.pitch;if(vr)turn(wrap(p.yaw-headYaw()));if(vr)st.h-=EYE;if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);st.vx=st.vy=0}sync()}
+  function jump(x,y){if(st.mode==='tour')setMode('walk');st.x=clamp(x,BOX[0],BOX[2]);st.y=clamp(y,BOX[1],BOX[3]);if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)}
+  app.view=(x,y,e,yaw,pitch,fov=66)=>{st.mode='fly';st.x=x;st.y=y;st.h=GH(x,y)+e;st.yaw=yaw*DEG;st.pitch=pitch*DEG;st.ox=st.op=0;cam.fov=fov;put();cam.updateProjectionMatrix();cam.updateMatrixWorld(true)};
+  app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
+  // ================= motion
+  function tour(dt){if(st.play&&!drag){st.t+=dt*st.rate*(vr?.7:1);if(st.t>=TT){st.t=TT;st.play=false;sync()}}const p=pose(st.t);st.x=p.x;st.y=p.y;st.h=vr?p.h-EYE:p.h;if(!vr){st.yaw=p.yaw;st.pitch=p.pitch;if(!drag&&st.play){st.idle+=dt;if(st.idle>1.6){const k=Math.exp(-dt*1.3);st.ox*=k;st.op*=k}}}}
+  function move(dt,f,s,u,run,yaw,pitch){const walk=st.mode==='walk',v=walk?(run?7.5:2.7):(run?46:13);let fx=Math.sin(yaw),fy=Math.cos(yaw),fh=0;if(!walk){fh=Math.sin(pitch);fx*=Math.cos(pitch);fy*=Math.cos(pitch)}
+    const l=Math.max(1,Math.hypot(f,s)),tx=(fx*f+Math.cos(yaw)*s)/l*v,ty=(fy*f-Math.sin(yaw)*s)/l*v,th=walk?0:(fh*f/l+u)*v,k=1-Math.exp(-dt*(walk?11:5));st.vx+=(tx-st.vx)*k;st.vy+=(ty-st.vy)*k;st.vh+=(th-st.vh)*k;
+    if(walk){const L=Math.hypot(st.vx,st.vy)*dt,m=Math.max(1,Math.ceil(L/.15));for(let i=0;i<m;i++){const dx=st.vx*dt/m,dy=st.vy*dt/m;if(free(st.x+dx,st.y+dy)){st.x+=dx;st.y+=dy;continue}
+        // slide: try headings either side of the blocked one
+        let ok=false;for(const a of[.35,-.35,.7,-.7,1.05,-1.05,1.35,-1.35]){const c=Math.cos(a),q=Math.sin(a),X=dx*c-dy*q,Y=dx*q+dy*c;if(free(st.x+X*c,st.y+Y*c)){st.x+=X*c;st.y+=Y*c;ok=true;break}}if(!ok){st.vx=st.vy=0;break}}
+      const g=GH(st.x,st.y)+(vr?0:EYE);st.h+=(g-st.h)*(1-Math.exp(-dt*12))}
+    else{const x=clamp(st.x+st.vx*dt,BOX[0],BOX[2]),y=clamp(st.y+st.vy*dt,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*dt,0,170);const hit=(X,Y,H)=>H<Math.max(GH(X,Y)+.6,roofAt(X,Y));
+      if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}
+  const K=(...a)=>a.some(k=>keys.has(k))?1:0;let mapT=0,slow=0,warm=0;
+  app.step=(dt,fr)=>{
+    if(vr)xr(dt);else{const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x,u=K('KeyE','Space')-K('KeyQ','KeyC'),t=K('ArrowRight')-K('ArrowLeft');if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}
+      if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch)}
+    put();mapT-=dt;if(mapT<0){mapT=vr?.5:.08;hud()}
+    // eyes adapt: open up in shaded streets
+    if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],t=L.exp*(1+g*(L.night===1?.15:.85));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad}
+    // hold a smooth frame rate by trading internal resolution
+    if(!app.LOW&&!vr&&document.visibilityState==='visible'){warm+=dt;if(warm>4){if(app.fps<42)slow+=dt;else slow=Math.max(0,slow-dt*.5);if(slow>2.5&&(app.scale||1.5)>.7){app.scale=(app.scale||Math.min(1.5,devicePixelRatio||1))*.8;slow=0;warm=2;app.post()}}}};
+  let wv=0;function wheel(){wv*=.88;return Math.abs(wv)<.02?0:wv}
+  // ================= pointer: drag grabs the world
+  const cv=$('c');const sens=()=>cam.fov*DEG/innerHeight*1.15;
+  const look=(dx,dy)=>{const k=sens();if(st.mode==='tour'){st.ox-=dx*k;st.op=clamp(st.op+dy*k,-1.2,1.2);st.idle=0}else{st.yaw-=dx*k;st.pitch=clamp(st.pitch+dy*k,-1.45,1.45)}};
+  const jz=$('joy'),jn=$('nub');let jid=null,jo=null,pts=new Map(),pd=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);$('hint').classList.add('off');pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}drag=true;document.body.classList.add('drag')});
+  cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(pts.size===1)look(dx,dy);else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);wv=clamp(wv+(d-pd)*.03,-2,2);pd=d;look(dx/2,dy/2)}});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size){drag=null;document.body.classList.remove('drag')}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();if(st.mode==='tour'){st.t=clamp(st.t+e.deltaY*.02,0,TT)}else wv=clamp(wv-e.deltaY*.004,-2.2,2.2)},{passive:false});
+  const js=e=>{const r=44,dx=e.clientX-jo[0],dy=e.clientY-jo[1],l=Math.max(1,Math.hypot(dx,dy)/r);stick.x=dx/l/r;stick.y=dy/l/r;jn.style.transform=`translate(${dx/l}px,${dy/l}px)`};
+  jz.addEventListener('pointerdown',e=>{e.preventDefault();jz.setPointerCapture(e.pointerId);jid=e.pointerId;const b=jz.getBoundingClientRect();jo=[b.left+b.width/2,b.top+b.height/2];js(e)});jz.addEventListener('pointermove',e=>{if(e.pointerId===jid)js(e)});const ju=()=>{jid=null;stick.x=stick.y=0;jn.style.transform=''};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
+  if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code;if(/^(Arrow|Space)/.test(c)&&e.target.tagName!=='BUTTON'||c==='Space'&&e.target.tagName==='BUTTON'&&st.mode!=='tour'){e.preventDefault()}if(e.target.tagName==='INPUT'&&/^Arrow/.test(c))return;if(!e.repeat){if(c==='Space'&&st.mode==='tour'&&e.target.tagName!=='BUTTON')toggle();if(c==='KeyH')document.body.classList.toggle('bare');if(c==='Digit1')setMode('tour');if(c==='Digit2')setMode('walk');if(c==='Digit3')setMode('fly');if(c==='KeyL')nextLook();if(c==='Slash'||c==='Escape')$('help').hidden=c==='Escape'||!$('help').hidden}keys.add(c)});
+  addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
+  const toggle=()=>{if(st.t>=TT-.05)st.t=0;st.play=!st.play;sync()};
+  // ================= interface
+  const chips=$('chips');STOPS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>go(i);chips.append(b);s.el=b;const t=document.createElement('i');t.style.left=s.t0/TT*100+'%';$('ticks').append(t)});
+  const ms=[...document.querySelectorAll('#modes button')],ls=[...document.querySelectorAll('#looks button')];ms.forEach(b=>b.onclick=()=>setMode(b.dataset.m));ls.forEach(b=>b.onclick=()=>app.setLook(b.dataset.l));
+  const nextLook=()=>{const k=Object.keys(app.LOOK);app.setLook(k[(k.indexOf(app.look)+1)%k.length])};app.onLook=k=>ls.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));app.onLook(app.look);
+  const sc=$('scrub');sc.addEventListener('input',()=>{if(st.mode!=='tour')setMode('tour');st.play=false;st.t=sc.value/1000*TT;st.ox=st.op=0;sync()});$('play').onclick=()=>st.mode==='tour'?toggle():setMode('tour');$('rate').onclick=()=>{st.rate=st.rate===1?2:st.rate===2?.5:1;$('rate').textContent=(st.rate===.5?'½':st.rate)+'×'};
+  $('hb').onclick=()=>$('help').hidden=!$('help').hidden;$('hc').onclick=()=>$('help').hidden=true;$('fs').onclick=()=>{const d=document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.().catch(()=>note('Full screen isn’t allowed in this window.'))};
+  let nt;function note(t){const e=$('note');e.textContent=t;e.classList.add('on');clearTimeout(nt);nt=setTimeout(()=>e.classList.remove('on'),5200)}app.note=note;
+  function sync(){ms.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));document.body.dataset.mode=st.mode;const p=$('play');p.setAttribute('aria-label',st.play?'Pause tour':'Play tour');p.classList.toggle('pause',st.play)}
+  // ---- map
+  const mc=$('map'),MW=248,MH=168,dpr=Math.min(2,devicePixelRatio||1),B=[-486,-336,506,336];mc.width=MW*dpr;mc.height=MH*dpr;const mx=x=>(x-B[0])/(B[2]-B[0])*MW,my=y=>(B[3]-y)/(B[3]-B[1])*MH,base=document.createElement('canvas');base.width=mc.width;base.height=mc.height;
+  {const c=base.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#23262b';c.fillRect(0,0,MW,MH);const poly=p=>{p.forEach((q,i)=>i?c.lineTo(mx(q[0]),my(q[1])):c.moveTo(mx(q[0]),my(q[1])));c.closePath()};c.fillStyle='#3b3f45';for(const p of D.road){c.beginPath();for(const q of p)poly(un(q));c.fill('evenodd')}
+    c.fillStyle='rgba(243,238,222,.30)';c.beginPath();walk.forEach(poly);c.fill('evenodd');for(const b of D.b){c.fillStyle=b.hero?'#e9dfc4':'#6a6d70';c.beginPath();poly(un(b.p));c.fill()}c.strokeStyle='#e2262d';c.lineWidth=1.3;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(mx(p[0]),my(p[1])):c.moveTo(mx(p[0]),my(p[1])));c.stroke()}
+  mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect(),x=B[0]+(e.clientX-r.left)/r.width*(B[2]-B[0]),y=B[3]-(e.clientY-r.top)/r.height*(B[3]-B[1]);jump(x,y)});
+  const c2=mc.getContext('2d');let lastN='',lastS=-2;
+  function hud(){c2.setTransform(1,0,0,1,0,0);c2.drawImage(base,0,0);c2.scale(dpr,dpr);STOPS.forEach((s,i)=>{c2.fillStyle=i===lastS?'#fff':'#e2262d';c2.beginPath();c2.arc(mx(s.at[0]),my(s.at[1]),i===lastS?3:2,0,7);c2.fill()});
+    const yaw=vr?headYaw():st.yaw+st.ox;c2.save();c2.translate(mx(st.x),my(st.y));c2.rotate(yaw);c2.fillStyle='rgba(255,255,255,.26)';c2.beginPath();c2.moveTo(0,0);c2.arc(0,0,26,-Math.PI/2-.55,-Math.PI/2+.55);c2.fill();c2.fillStyle='#fff';c2.strokeStyle='#14161a';c2.lineWidth=1.4;c2.beginPath();c2.moveTo(0,-7);c2.lineTo(5,5.5);c2.lineTo(0,2.6);c2.lineTo(-5,5.5);c2.closePath();c2.stroke();c2.fill();c2.restore();
+    let bn=NAMES[0],bd=1e9;for(const m of NAMES){const l=m[2];for(let i=0;i<Math.max(1,l.length-1);i++){const d=segD(st.x,st.y,l[i],l[Math.min(i+1,l.length-1)]);if(d<bd){bd=d;bn=m}}}const N=bn[0]+'|'+bn[1];if(N!==lastN){lastN=N;$('nm').textContent=bn[0];$('pc').textContent=bn[1];wrist()}
+    const alt=Math.max(0,st.h-GH(st.x,st.y));$('alt').textContent=alt>4?Math.round(alt)+' m up':'';
+    const[i,d]=curStop(),k=d<(st.mode==='tour'?22:26)?i:-1;if(k!==lastS){lastS=k;STOPS.forEach((s,j)=>s.el.setAttribute('aria-current',j===k));const c=$('cap');if(k>=0){$('ct').textContent=STOPS[k].n;$('cp').textContent=STOPS[k].t;const e=STOPS[k].el;chips.scrollTo({left:e.offsetLeft-chips.clientWidth/2+e.clientWidth/2,behavior:'smooth'})}c.classList.toggle('on',k>=0);wrist()}
+    if(document.activeElement!==sc||st.play)sc.value=st.t/TT*1000;sc.style.setProperty('--p',st.t/TT*100+'%');const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');$('tm').textContent=f(st.t)+' / '+f(TT)}
+  // ================= WebXR
+  const head=new V3(),hq=new THREE.Quaternion();const headYaw=()=>{cam.getWorldQuaternion(hq);head.set(0,0,-1).applyQuaternion(hq);return Math.atan2(head.x,-head.z)};
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));let cool=0;const was={};let panel=null,snap=0;
+  function wrist(){if(!panel)return;const c=panel.cv,x=c.getContext('2d');x.fillStyle='#f4f1e8';x.fillRect(0,0,768,512);x.fillStyle='#14161a';x.font='700 54px "Arial Narrow",Arial,sans-serif';x.fillText($('nm').textContent,36,78);x.fillStyle='#c8161d';x.font='700 34px Arial,sans-serif';x.fillText($('pc').textContent+'   '+(st.mode==='tour'?(st.play?'Tour playing':'Tour paused'):st.mode==='walk'?'Walking':'Flying'),36,126);x.fillStyle='#14161a';x.font='28px Arial,sans-serif';let y=176;const para=t=>{let l='';for(const w of t.split(' ')){if(x.measureText(l+w).width>690){x.fillText(l,36,y);y+=36;l=''}l+=w+' '}x.fillText(l,36,y);y+=36};if(lastS>=0)para(STOPS[lastS].t);y=Math.max(y+8,344);x.font='26px Arial,sans-serif';x.fillStyle='#4a4d52';for(const l of['Left stick: move     Right stick: turn, rise, sink','A or X: play or pause the tour     B or Y: next stop','Trigger: change the light     Squeeze: move faster'])x.fillText(l,36,y),y+=40;panel.tx.needsUpdate=true}
+  function xr(dt){const s=R.xr.getSession();if(!s)return;let mx_=0,my_=0,tx=0,ty=0,run=false;for(const i of s.inputSources){const g=i.gamepad;if(!g)continue;const h=i.handedness,a=g.axes,X=a[2]??a[0]??0,Y=a[3]??a[1]??0,b=k=>!!g.buttons[k]?.pressed,ed=(k,f)=>{const q=h+k,p=b(k);if(p&&!was[q])f();was[q]=p};if(h==='left'){mx_=X;my_=Y}else{tx=X;ty=Y}if(b(1))run=true;
+      ed(4,()=>{st.mode==='tour'?toggle():setMode('tour');wrist()});ed(5,()=>{go((Math.max(0,curStop()[0])+1)%STOPS.length);wrist()});ed(0,nextLook)}
+    const dz=v=>Math.abs(v)<.18?0:v;mx_=dz(mx_);my_=dz(my_);ty=dz(ty);
+    if(Math.abs(tx)>.65){if(!snap){snap=1;turn(Math.sign(tx)*30*DEG)}}else if(Math.abs(tx)<.4)snap=0;
+    if(st.mode==='tour'&&(mx_||my_||ty)){setMode(ty?'fly':'walk');wrist()}if(st.mode==='walk'&&ty<-.5){setMode('fly');wrist()}
+    // on the tour, snap round to follow the route; smooth turning is what makes people queasy
+    if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&Math.abs(d)>42*DEG){turn(clamp(Math.round(d/(30*DEG)),-3,3)*30*DEG);cool=1.1}}else{move(dt,-my_,mx_,-ty,run,headYaw(),0);if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5){st.mode='walk';sync();wrist()}}}
+  // turn about the head, not the play-space origin
+  function turn(a){const c=t=>{const k=Math.cos(t),s=Math.sin(t),x=cam.position.x,z=cam.position.z;return[x*k-z*s,x*s+z*k]},b=c(st.vrYaw);st.vrYaw+=a;const e=c(st.vrYaw);st.x+=b[0]-e[0];st.y-=b[1]-e[1]}
+  let ok=null;const vb=$('vr');if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(v=>{ok=v;vb.classList.toggle('no',!v)}).catch(()=>{ok=false;vb.classList.add('no')});else{ok=false;vb.classList.add('no')}
+  vb.onclick=async()=>{if(!ok){note(isSecureContext&&navigator.xr?'No headset found here. Open this page directly in the Quest browser, not inside another site.':'VR needs a headset browser and an https:// address. Open this page directly in the Quest browser.');return}
+    try{const s=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','layers']});await R.xr.setSession(s);R.xr.setFoveation(1);
+      vr=true;st.vrYaw=st.yaw+st.ox;st.ox=st.op=0;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;cam.position.set(0,0,0);cam.rotation.set(0,0,0);if(st.mode==='tour')st.play=true;
+      if(!panel){const c=document.createElement('canvas');c.width=768;c.height=512;const t=new THREE.CanvasTexture(c),m=new THREE.Mesh(new THREE.PlaneGeometry(.21,.14),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));m.position.set(0,.05,-.10);m.rotation.x=-.75;panel={cv:c,tx:t,m};for(const i of[0,1]){const g=R.xr.getControllerGrip(i);rig.add(g);const b=new THREE.Mesh(new THREE.CapsuleGeometry(.018,.08,4,10),new THREE.MeshBasicMaterial({color:0x70767d}));b.rotation.x=Math.PI/2;g.add(b);g.addEventListener('connected',e=>{if(e.data.handedness==='left')g.add(m)})}}wrist();
+      s.addEventListener('end',()=>{vr=false;st.yaw=st.vrYaw;st.pitch=0;rig.position.set(0,0,0);rig.rotation.set(0,0,0);if(st.mode==='walk')st.h=GH(st.x,st.y)+EYE;else if(st.mode==='fly')st.h+=EYE;app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}};
+  // ================= begin on the tour, holding on the first view until told to go
+  st.t=0;st.play=!new URLSearchParams(location.search).has('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;tour(0);put();sync();hud();
+}
