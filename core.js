@@ -1,22 +1,22 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=f3848026';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=f3848026';
-import{frontsPlan,fronts}from'./fronts.js?v=f3848026';
-import{embank,embankGround,embankDeck}from'./embank.js?v=f3848026';
-import{lawns}from'./lawns.js?v=f3848026';
-import{drink}from'./drink.js?v=f3848026';
-import{coutts,couttsPlan}from'./coutts.js?v=f3848026';
-import{lamps}from'./lamps.js?v=f3848026';
-import{charing}from'./charing.js?v=f3848026';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=f3848026';
-import{heroes,preHero}from'./heroes.js?v=f3848026';
-import{props}from'./props.js?v=f3848026';
-import{arch,archPlan}from'./arch.js?v=f3848026';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=f3848026';
-import{marketGround,marketIn,marketPit}from'./market.js?v=f3848026';
-import{rohPlan}from'./roh.js?v=f3848026';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=f3848026';
-import{places}from'./places.js?v=f3848026';
-import{lettering}from'./brands.js?v=f3848026';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=e4b4dfd6';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=e4b4dfd6';
+import{frontsPlan,fronts}from'./fronts.js?v=e4b4dfd6';
+import{embank,embankGround,embankDeck}from'./embank.js?v=e4b4dfd6';
+import{lawns}from'./lawns.js?v=e4b4dfd6';
+import{drink}from'./drink.js?v=e4b4dfd6';
+import{coutts,couttsPlan}from'./coutts.js?v=e4b4dfd6';
+import{lamps}from'./lamps.js?v=e4b4dfd6';
+import{charing}from'./charing.js?v=e4b4dfd6';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=e4b4dfd6';
+import{heroes,preHero}from'./heroes.js?v=e4b4dfd6';
+import{props}from'./props.js?v=e4b4dfd6';
+import{arch,archPlan}from'./arch.js?v=e4b4dfd6';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=e4b4dfd6';
+import{marketGround,marketIn,marketPit}from'./market.js?v=e4b4dfd6';
+import{rohPlan}from'./roh.js?v=e4b4dfd6';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=e4b4dfd6';
+import{places}from'./places.js?v=e4b4dfd6';
+import{lettering}from'./brands.js?v=e4b4dfd6';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -74,9 +74,9 @@ function chimney(B,x,y,dx,dy,h0,h1,L,col,r){
   B.box(F,-.07,L+.07,h1-.3,h1-.08,-.83,.07,'flrtb');B.q(F,[-.07,h1-.3,-.83],[L+.07,h1-.3,-.83],[L+.07,h1-.08,-.83],[-.07,h1-.08,-.83],[0,0,-1]);
   pots(B,x,y,h1,dx,dy,Math.min(7,Math.max(2,Math.floor(L/.45))),r)
 }
-function building(ctx,b){
+export function building(ctx,b){
   const{B,GH,triF,un}=ctx,r=rng(b.i+17),p=un(b.p),n=p.length,st=styleOf(b.s,r);if(n<3)return;if(b.rf)st.roof=b.rf;if(b.sty)Object.assign(st,b.sty);
-  const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
+  const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i]===0&&st.back&&b.h-b.nh[i]>7&&Math.hypot(c[0]-a[0],c[1]-a[1])>5?1:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
   const turn=i=>{const e=E[(i+n-1)%n],f=E[i],x=((e.c[0]-e.a[0])*(f.c[1]-f.a[1])-(e.c[1]-e.a[1])*(f.c[0]-f.a[0]))/(e.l*f.l),d=((e.c[0]-e.a[0])*(f.c[0]-f.a[0])+(e.c[1]-e.a[1])*(f.c[1]-f.a[1]))/(e.l*f.l);return Math.atan2(x,d)};
   const rt=E.filter(e=>e.e===2),ref=rt.length?rt:E.filter(e=>e.e===1).length?E.filter(e=>e.e===1):E;
   let gs=0,gl=0;for(const e of ref){gs+=e.g*e.l;gl+=e.l}const hg=gs/gl,top=b.top??hg+b.h;
@@ -89,7 +89,7 @@ function building(ctx,b){
   const mans=st.roof==='mansard'||st.roof==='gable';
   for(const R of runs){
     const e0=E[R[0]],e1=E[R[R.length-1]],kind=e0.e;
-    if(kind===0){for(const i of R){const e=E[i],h0=Math.max(hg,hg-1+e.nh),h1=top+(mans?3.1:.9);if(h1-h0<.4)continue;const F=new Frame([e.a,e.c]);B.sel(cx,cy,'base');B.m=MAT.BRICK;B.c=st.mat===MAT.BRICK?st.col.map(v=>v*.92):[154,138,112];B.bake=true;B.panel(F,0,F.L,h0,h1);B.bake=false;if(e.l>5&&r()<.62&&'VGNST'.includes(b.s))chimney(B,(e.a[0]+e.c[0])/2-F.nx*.4,(e.a[1]+e.c[1])/2-F.ny*.4,F.tx,F.ty,h1-.5,h1+1.5+r()*.8,1.3+r()*1.8,[150,112,80],r)}continue}
+    if(kind===0){for(const i of R){const e=E[i],h0=Math.max(hg,hg-1+e.nh),h1=top+(mans?3.1:.9);if(h1-h0<.4)continue;const F=new Frame([e.a,e.c]);B.sel(cx,cy,'base');B.m=st.inner?st.mat:MAT.BRICK;B.c=st.inner||st.mat===MAT.BRICK?st.col.map(v=>v*.92):[154,138,112];B.bake=true;B.panel(F,0,F.L,h0,h1);B.bake=false;if(e.l>5&&r()<.62&&'VGNST'.includes(b.s))chimney(B,(e.a[0]+e.c[0])/2-F.nx*.4,(e.a[1]+e.c[1])/2-F.ny*.4,F.tx,F.ty,h1-.5,h1+1.5+r()*.8,1.3+r()*1.8,[150,112,80],r)}continue}
     const pts=[e0.a,...R.map(i=>E[i].c)],ip=R[0],im=(R[R.length-1]+1)%n;
     const mk=(i,o)=>E[o].e?Math.max(-1.2,Math.min(1.2,Math.tan(T[i]/2))):0;
     const F=new Frame(pts,mk(ip,(ip+n-1)%n),mk(im,im));
@@ -97,7 +97,8 @@ function building(ctx,b){
     F.hb=g0-.25;const h0=gm,H=top-h0;const mid=F.at(F.L/2,0);
     F.R=B.rect(F.L,top+1.4-F.hb,kind===2?.62:1.3);F.R.y0=F.hb;F.R.pts=pts;
     const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
-    farQuad(B,F,kind===2?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
+    const inr=kind===1&&st.inner&&b.fx;farQuad(B,F,kind===2||inr?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
+    if(inr){B.sel(mid[0],mid[1],'hi');facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shops:[],inner:1,clip:hg+Math.min(...R.map(i=>E[i].nh))-.3,ctx})}
     if(kind===2){B.sel(mid[0],mid[1],'hi');let run=0;const mine=[];for(const i of R){for(const q of sg)if(q.k===i)mine.push({n:q.n,s:run+q.t,c:q.c});run+=E[i].l}const shop=F.L>3&&!st.noShop&&(mine.length>0||(!b.fm&&(sg.length>0?F.L<30:r()<.5)));
       facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:b.fm,txt:ctx.txt,front:ctx.front,ctx});ctx.fr.push({F,h0,top,b:b.i,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
       if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
@@ -129,7 +130,7 @@ function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
   if(!done){B.m=MAT.LEAD;B.c=pick(r,[[120,118,114],[104,104,106],[136,132,124]]);B.sel(cx,cy,'base');B.bake=true;const ho=(b.q?[]:[]);{const e=E.reduce((a,b)=>b.l>a.l?b:a);B.flag=3;B.p2=b.i&255;B.poly(p,ho,top-.25,1,triF,{rot:[(e.c[0]-e.a[0])/e.l,(e.c[1]-e.a[1])/e.l]});B.flag=0;B.p2=0}B.bake=false;
     const A=area(p);if(st.roof==='step'||st.roof==='plant'||A>300){let up=false;const q=offsetRing(p,D(3.4)),q2=offsetRing(p,E.map(e=>e.e?-3.4:-.5));if(st.roof!=='flat'&&okRing(p,q)&&!b.up){up=true;B.m=st.roof==='step'?st.mat:MAT.PLAIN;B.c=st.roof==='step'?st.col:[128,130,130];B.bake=true;ringSkirt(B,q,q,top-.25,top+3.1);B.m=MAT.LEAD;B.c=[118,118,116];B.poly(q,[],top+3.1,1,triF);B.bake=false}
       // plant
-      const nP=b.up?0:Math.min(7,Math.floor(A/220)+1);for(let i=0;i<nP;i++){const k=Math.floor(r()*n),t=r()*.6+.1,x=p[k][0]*(1-t)*.6+cx*(t+(1-t)*.4),y=p[k][1]*(1-t)*.6+cy*(t+(1-t)*.4);const e=E[0],dx=(e.c[0]-e.a[0])/e.l,dy=(e.c[1]-e.a[1])/e.l,s=1+r()*2.2,F=new Frame([[x-dx*s,y-dy*s],[x+dx*s,y+dy*s]]);B.m=MAT.PLAIN;B.c=pick(r,[[150,152,150],[120,124,126],[172,170,164]]);const h=top+(up?3.1:-.3),H=1.2+r()*1.8,d=1+r()*2;B.box(F,0,2*s,h-.5,h+H,-d,0,'flrt');B.q(F,[0,h-.5,-d],[2*s,h-.5,-d],[2*s,h+H,-d],[0,h+H,-d],[0,0,-1])}}}
+      const nP=b.up||st.noPlant?0:Math.min(7,Math.floor(A/220)+1);for(let i=0;i<nP;i++){const k=Math.floor(r()*n),t=r()*.6+.1,x=p[k][0]*(1-t)*.6+cx*(t+(1-t)*.4),y=p[k][1]*(1-t)*.6+cy*(t+(1-t)*.4);const e=E[0],dx=(e.c[0]-e.a[0])/e.l,dy=(e.c[1]-e.a[1])/e.l,s=1+r()*2.2,F=new Frame([[x-dx*s,y-dy*s],[x+dx*s,y+dy*s]]);B.m=MAT.PLAIN;B.c=pick(r,[[150,152,150],[120,124,126],[172,170,164]]);const h=top+(up?3.1:-.3),H=1.2+r()*1.8,d=1+r()*2;B.box(F,0,2*s,h-.5,h+H,-d,0,'flrt');B.q(F,[0,h-.5,-d],[2*s,h-.5,-d],[2*s,h+H,-d],[0,h+H,-d],[0,0,-1])}}}
   B.bake=false
 }
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -142,8 +143,8 @@ function gable(B,F,c,w,top,st,seed){
   B.m=st.mat;B.c=st.col;B.q(F,[a,top,0],[a,h,0],[a,h,-3],[a,top,-3],[-1,0,0],'s');B.q(F,[z,top,0],[z,h,0],[z,h,-3],[z,top,-3],[1,0,0],'s')
 }
 // ---------------------------------------------------------------- ground
-function ground(ctx){
-  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147]];
+export function ground(ctx){
+  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE,MAT.ASPHALT,MAT.ASPHALT,MAT.GRASS,MAT.ASPHALT],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147],[214,190,150],[84,88,96],[96,74,48],[150,142,128]];
   B.flag=1;B.ao=1;const map=new Map(),ez=1/50;
   // the ground opens over the market's sunken courtyards
   const cut=(q,id,n)=>{if(!marketPit(...q[0],...q[1],...q[2]))return B.tri(...id);if(!n)return;const m=[[0,1],[1,2],[2,0]].map(([a,b])=>[(q[a][0]+q[b][0])/2,(q[a][1]+q[b][1])/2]),v=m.map(p=>B.v(p[0],p[1],ctx.raw0(...p)-.3,0,0,1,p[0],p[1],0,0,1));for(const[a,b,c]of[[0,3,5],[3,1,4],[5,4,2],[3,4,5]]){const Q=[...q,...m],J=[...id,...v];cut([Q[a],Q[b],Q[c]],[J[a],J[b],J[c]],n-1)}};
@@ -152,7 +153,7 @@ function ground(ctx){
     B.bake=true;
     for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
         const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
-        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1||m===7?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
     const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(marketPit(...q[0],...q[1],...q[2])){cut(q,id,4);continue}
     B.tri(id[0],id[1],id[2])}
   B.bake=false;
@@ -165,7 +166,7 @@ function ground(ctx){
       for(let s=0;s<m;s++){const q=[a[0]+(b[0]-a[0])*s/m,a[1]+(b[1]-a[1])*s/m],w=[a[0]+(b[0]-a[0])*(s+1)/m,a[1]+(b[1]-a[1])*(s+1)/m];B.sel(q[0],q[1],'ground');B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'ground');B.m=MAT.PLAIN;B.c=[150,148,144];
         flat(q,w,nx,ny,0,0,-.13,.012,[-nx,-ny,0]);flat(q,w,nx,ny,0,.3,.012,.008,[0,0,1])}}});
   // markings
-  for(const[t,c]of D.mk){const p=un(c);const w=[.075,.1,.16,.26][t],on=[1e9,2,.2,1e9][t],off=[0,4,.22,0][t];B.m=MAT.PLAIN;B.c=t===0?[206,164,52]:[214,214,206];let acc=0;
+  for(const[t,c]of D.mk){const p=un(c);const w=[.075,.1,.16,.26,.075,.08,.22][t],on=[1e9,2,.2,1e9,1e9,.9,.4][t],off=[0,4,.22,0,0,1.6,.4][t];B.m=MAT.PLAIN;B.c=t===0?[206,164,52]:t===4?[168,34,30]:[214,214,206];let acc=0;
     for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.02)continue;const dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L;let s=0;
       while(s<L){let ph=on>1e8?0:acc%(on+off),run=on>1e8?Math.min(6,L-s):ph<on?Math.min(on-ph,L-s):Math.min(on+off-ph,L-s);if(run<1e-4)run=1e-3;
         if(on>1e8||ph<on){const x0=a[0]+dx*s,y0=a[1]+dy*s,x1=x0+dx*run,y1=y0+dy*run,q=on>1e8&&run<L?0:0;B.sel(Math.floor(x0/160)*160+80,Math.floor(y0/160)*160+80,'marks');

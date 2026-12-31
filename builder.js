@@ -20,7 +20,7 @@ export class Builder{
   }
   // ---- chunks: hi / lo / glass / far / hero streams
   sel(x,y,kind='hi'){this.cx=Math.floor((x+640)/80);this.cy=Math.floor((y+480)/80);this.kind=kind;this.M=this.mesh(kind)}
-  mesh(kind){const k=kind+'|'+this.cx+'|'+this.cy;let m=this.chunks.get(k);if(!m){m=new Mesh();m.kind=kind;m.key=k;this.chunks.set(k,m)}return m}
+  mesh(kind){if(this.stand!=null){const g=kind==='glass'||kind==='hglass';kind=(g?'sglass':'stand')+this.stand}const k=this.stand!=null?kind+'|0|0':kind+'|'+this.cx+'|'+this.cy;let m=this.chunks.get(k);if(!m){m=new Mesh();m.kind=kind;m.key=k;this.chunks.set(k,m)}return m}
   // ---- lightmap rect allocation (shelf packer); first 4 rows are the constant "open sky" texel
   rect(L,H,res){
     const w=Math.max(2,Math.min(LMW-4,Math.ceil(L/res)+1)),h=Math.max(2,Math.min(120,Math.ceil(H/res)+1));

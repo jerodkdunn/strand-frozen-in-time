@@ -1,13 +1,13 @@
 // The rest of London: 27k real footprints, extruded and drawn with the shader-only facade material.
 import*as THREE from'three';
 const PAL={0:[[206,197,178],[190,182,166],[214,206,190]],1:[[136,98,82],[148,126,100],[122,88,74],[142,116,94],[132,108,92]],2:[[226,220,206],[214,208,196]],3:[[120,136,146],[96,112,124],[142,152,156]],4:[[160,156,148],[142,140,134],[176,170,160]]};
-export function decodeCity(buf,far,tri,TS=1000){
+export function decodeCity(buf,far,tri,TS=1000,AR=[]){const inA=(x,y)=>AR.findIndex(({box:b})=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
   const dv=new DataView(buf),n=dv.getUint32(0,true),H=[];let o=4,tot=0;
   for(let i=0;i<n;i++){H.push([dv.getUint8(o),dv.getUint8(o+1),dv.getUint16(o+2,true)/10,dv.getUint16(o+4,true)/10]);tot+=H[i][0];o+=6}
   const X=new Int16Array(buf.slice(o,o+tot*2)),Y=new Int16Array(buf.slice(o+tot*2,o+tot*4));
   const tiles=new Map();let k=0;
   for(let i=0;i<n;i++){const[c,st,h,m]=H[i];let cx=0,cy=0;const p=[];for(let j=0;j<c;j++){const x=X[k+j]/4,y=Y[k+j]/4;p.push([x,y]);cx+=x/c;cy+=y/c}k+=c;
-    const key=(TS>1000&&h>=24?'t':'')+Math.floor(cx/TS)+','+Math.floor(cy/TS);let t=tiles.get(key);if(!t)tiles.set(key,t={v:0,i:0,b:[]});
+    const ia=inA(cx,cy),key=ia>=0?'A'+ia:(TS>1000&&h>=24?'t':'')+Math.floor(cx/TS)+','+Math.floor(cy/TS);let t=tiles.get(key);if(!t)tiles.set(key,t={v:0,i:0,b:[]});
     let g=far(cx,cy);g=Math.max(g,3.2);const sq=c===4&&h<17&&m===0&&(st===1||st===2);t.b.push([p,st,h,m,g,i,sq]);t.v+=c*4+(sq?10:c);t.i+=c*6+(sq?18:(c-2)*3)}
   const out=[];
   for(const[tk,t]of tiles){
@@ -25,7 +25,7 @@ export function decodeCity(buf,far,tri,TS=1000){
         for(const[a,b,s]of[[w[1],w[2],r1]]){const i=put(...a,top,-ny*-1,nx*-1,0,c,0,0,[mat[0],mat[1],mat[2],1|(st<<4)]);put(...b,top,-ny*-1,nx*-1,0,c,1,0,mat);I.set([i,i+1,i],q);q+=3;q+=3}
       }else{const s=v,ex=p[1][0]-p[0][0],ey=p[1][1]-p[0][1],el=Math.hypot(ex,ey)||1;for(const a of p)put(...a,top,0,0,1,rc,((a[0]-p[0][0])*ex+(a[1]-p[0][1])*ey)/el,(-(a[0]-p[0][0])*ey+(a[1]-p[0][1])*ex)/el,mat);for(const f of tri(p,[])){const A=p[f[0]],B=p[f[1]],D=p[f[2]];const cr=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);I.set(cr>0?[s+f[0],s+f[1],s+f[2]]:[s+f[0],s+f[2],s+f[1]],q);q+=3}}
     }
-    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('aCol',new THREE.BufferAttribute(C,4,true));G.setAttribute('aUv',new THREE.BufferAttribute(U,2));G.setAttribute('aMat',new THREE.BufferAttribute(M,4,true));G.setAttribute('aLm',new THREE.BufferAttribute(new Uint16Array(t.v*2),2,true));G.setIndex(new THREE.BufferAttribute(I.subarray(0,q),1));G.computeBoundingSphere();G.userData={tall:tk[0]==='t'};out.push(G)}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('aCol',new THREE.BufferAttribute(C,4,true));G.setAttribute('aUv',new THREE.BufferAttribute(U,2));G.setAttribute('aMat',new THREE.BufferAttribute(M,4,true));G.setAttribute('aLm',new THREE.BufferAttribute(new Uint16Array(t.v*2),2,true));G.setIndex(new THREE.BufferAttribute(I.subarray(0,q),1));G.computeBoundingSphere();G.userData={tall:tk[0]==='t',area:tk[0]==='A'?+tk.slice(1):-1};out.push(G)}
   return out
 }
 export function farGround(hf){
@@ -37,11 +37,14 @@ export function farGround(hf){
 }
 
 // parks and embankments: tiny displaced crowns, one instanced draw per kilometre tile
-export function farTrees(buf,far,low){
+export function farTrees(buf,far,low,AR=[]){const inA=(x,y)=>AR.findIndex(({box:b})=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
   const dv=new DataView(buf),n=dv.getUint32(0,true);let o=4,t=0;for(let i=0;i<n;i++){t+=dv.getUint8(o);o+=6}o+=t*4;const k=dv.getUint32(o,true);o+=4;const P=new Int16Array(buf.slice(o,o+k*4));
-  const g=blobGeo(low?0:1);const tiles=new Map();for(let i=0;i<k;i+=low?2:1){const x=P[i*2],y=P[i*2+1],q=Math.floor(x/(low?2500:1000))+','+Math.floor(y/(low?2500:1000));(tiles.get(q)||tiles.set(q,[]).get(q)).push([x,y])}
-  const out=[],M=new THREE.Matrix4();for(const L of tiles.values()){const m=new THREE.InstancedMesh(g,null,L.length);L.forEach(([x,y],i)=>{const h=Math.abs(Math.sin(x*12.9+y*78.2)*43758.5)%1,s=4.2+h*3.6;M.makeRotationY(h*6.28).scale(new THREE.Vector3(s,s*1.05,s));M.setPosition(x,Math.max(3.5,far(x,y))-.5,-y);m.setMatrixAt(i,M)});m.computeBoundingSphere();m.matrixAutoUpdate=false;out.push(m)}
+  const g=blobGeo(low?0:1);const tiles=new Map();for(let i=0;i<k;i+=low?2:1){const x=P[i*2],y=P[i*2+1],ia=inA(x,y),q=ia>=0?'A'+ia:Math.floor(x/(low?2500:1000))+','+Math.floor(y/(low?2500:1000));(tiles.get(q)||tiles.set(q,[]).get(q)).push([x,y])}
+  const out=[],M=new THREE.Matrix4();for(const[q,L]of tiles){const m=new THREE.InstancedMesh(g,null,L.length);m.userData.area=q[0]==='A'?+q.slice(1):-1;L.forEach(([x,y],i)=>{const h=Math.abs(Math.sin(x*12.9+y*78.2)*43758.5)%1,s=4.2+h*3.6;M.makeRotationY(h*6.28).scale(new THREE.Vector3(s,s*1.05,s));M.setPosition(x,Math.max(3.5,far(x,y))-.5,-y);m.setMatrixAt(i,M)});m.computeBoundingSphere();m.matrixAutoUpdate=false;out.push(m)}
   return out
 }
-export function blobGeo(d){const g=new THREE.IcosahedronGeometry(1,d),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=1+.22*Math.sin(x*5.1+z*3.3)+.16*Math.sin(y*6.7+x*4.1);p.setXYZ(i,x*d,y*d*.85+1.25,z*d);c.push(.62+.38*y)}
-  {const q=new Float32Array(p.count*3),v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i),(p.getY(i)-1.25)*1.2,p.getZ(i)).normalize();q.set([v.x,v.y,v.z],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(q,3))}g.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(c),1));return g}
+export function blobGeo(d,trunk){const g=new THREE.IcosahedronGeometry(1,d),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=1+.22*Math.sin(x*5.1+z*3.3)+.16*Math.sin(y*6.7+x*4.1);p.setXYZ(i,x*d,y*d*.85+1.25,z*d);c.push(.62+.38*y)}
+  {const q=new Float32Array(p.count*3),v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i),(p.getY(i)-1.25)*1.2,p.getZ(i)).normalize();q.set([v.x,v.y,v.z],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(q,3))}g.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(c),1));if(!trunk)return g;
+  // seen from the street a crown needs something to stand on
+  const P=[...g.attributes.position.array],N=[...g.attributes.normal.array],C=[...c],R=[0,1,2].map(i=>[Math.cos(i*2.094)*.065,Math.sin(i*2.094)*.065]);for(let i=0;i<3;i++){const a=R[i],b=R[(i+1)%3],n=[(a[0]+b[0])*12,.05,(a[1]+b[1])*12];for(const[v,y]of[[a,-.72],[b,.7],[b,-.72],[a,-.72],[a,.7],[b,.7]]){P.push(v[0],y,v[1]);N.push(...n);C.push(.12)}}
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));o.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(N),3));o.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(C),1));return o}

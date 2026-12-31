@@ -1,6 +1,6 @@
 # strand-frozen-in-time
 
-A 3D piece of London you can walk, fly or tour, from St Mary le Strand to Trafalgar Square and the National Gallery. It runs in a browser and in VR.
+A 3D piece of London you can walk, fly or tour, from St Mary le Strand to Trafalgar Square and the National Gallery, then down Whitehall to Parliament Square, Westminster Abbey and Westminster Bridge. It runs in a browser and in VR.
 
 **Open it:** https://jerodkdunn.github.io/strand-frozen-in-time/
 
@@ -34,6 +34,36 @@ python3 -m http.server 8000
 - The Embankment sphinxes, James II, George IV, Charles I, Edith Cavell and the fountain triton: from Scan the World's scans of [a sphinx at Cleopatra's Needle](https://zenodo.org/records/21671073), [James II](https://zenodo.org/records/21678252), [George IV](https://zenodo.org/records/21677961), [Charles I](https://zenodo.org/records/21166251), [Edith Cavell](https://zenodo.org/records/21171394) and the [Triton](https://zenodo.org/records/21679621), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: print supports, plinths and surroundings removed, levelled, sealed, surface noise cleaned, scaled and lightened.
   - **These six are for non-commercial use only, and anything made from them must carry the same licence.** All the statues are packed together, so `sculpt.txt`, `sculpt.webp`, `sculpt-lo.txt` and `sculpt-lo.webp` are offered under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). To use this project commercially, take these statues out first.
 - Cleopatra's Needle: the bronze wings follow the proportions of Scan the World's [model](https://zenodo.org/records/21647748) (CC BY-NC-SA 4.0). The carved signs are outlines from Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1). They spell the names and titles of Thutmose III and Ramesses II, but are not a copy of the actual inscription.
+- In Parliament Square and Whitehall: from Scan the World's scans of [Winston Churchill](https://zenodo.org/records/21678090), [David Lloyd George](https://zenodo.org/records/21693198), [Viscount Palmerston](https://zenodo.org/records/21375129), [Robert Peel](https://zenodo.org/records/21648114) and the [Women of World War II](https://zenodo.org/records/21353187), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: print supports removed, sealed, cleaned, scaled and lightened; the plinths and lettering are new.
+  - **Also for non-commercial use only, under the same licence.** That covers `sculpt-whitehall.txt`, `sculpt-whitehall.webp`, `sculpt-whitehall-lo.txt` and `sculpt-whitehall-lo.webp`.
+- Palace of Westminster, Westminster Abbey and the Cenotaph: modelled in code, with proportions measured from these photographs on Wikimedia Commons and checked against open Environment Agency LiDAR. No part of a photograph is included.
+  - [At London 2025 566 - Westminster Bridge with Palace of Westminster ](https://commons.wikimedia.org/wiki/File:At_London_2025_566_-_Westminster_Bridge_with_Palace_of_Westminster_.jpg), Photograph by Mike Peel ( www.mikepeel.net )., CC BY-SA 4.0
+  - [Lambeth, London, UK - panoramio (101)](https://commons.wikimedia.org/wiki/File:Lambeth,_London,_UK_-_panoramio_%28101%29.jpg), Dmitrij M, CC BY 3.0
+  - [London, UK - panoramio (270)](https://commons.wikimedia.org/wiki/File:London,_UK_-_panoramio_%28270%29.jpg), Mike Hudson, CC BY-SA 3.0
+  - [London, England (45011277105)](https://commons.wikimedia.org/wiki/File:London,_England_%2845011277105%29.jpg), Pedro Szekely from Los Angeles, USA, CC BY-SA 2.0
+  - [London November 2013-25](https://commons.wikimedia.org/wiki/File:London_November_2013-25.jpg), Alvesgaspar, CC BY-SA 3.0
+  - [London MMB »0Y7 Palace of Westminster](https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB0Y7_Palace_of_Westminster.jpg), mattbuck ( category ), CC BY-SA 4.0
+  - [Famous old Wesminster (8382444373)](https://commons.wikimedia.org/wiki/File:Famous_old_Wesminster_%288382444373%29.jpg), Blandine Le Cain from Paris, CC BY 2.0
+  - [EH1226284 Palace of Westminster 02](https://commons.wikimedia.org/wiki/File:EH1226284_Palace_of_Westminster_02.jpg), Katie Chan, CC BY-SA 3.0
+  - [Torre Victoria, Palacio de Westminster, Londres, Inglaterra, 2014-08-07, DD 022](https://commons.wikimedia.org/wiki/File:Torre_Victoria,_Palacio_de_Westminster,_Londres,_Inglaterra,_2014-08-07,_DD_022.JPG), Diego Delso, CC BY-SA 4.0
+  - [Exterior of Westminster Abbey 20160816](https://commons.wikimedia.org/wiki/File:Exterior_of_Westminster_Abbey_20160816.jpg), Suicasmo, CC BY-SA 4.0
+  - [Side Westminster Abbey London England](https://commons.wikimedia.org/wiki/File:Side_Westminster_Abbey_London_England.jpg), amanderson2, CC BY 2.0
+  - [London-Westminster-Abbey](https://commons.wikimedia.org/wiki/File:London-Westminster-Abbey.jpg), SchiDD, CC BY-SA 4.0
+  - [London Westminster Abbey Eglise Abbatiale Eglise Sainte-Margaret 07052004 - panoramio](https://commons.wikimedia.org/wiki/File:London_Westminster_Abbey_Eglise_Abbatiale_Eglise_Sainte-Margaret_07052004_-_panoramio.jpg), rene boulay, CC BY-SA 3.0
+  - [Westminster Abbey - 01](https://commons.wikimedia.org/wiki/File:Westminster_Abbey_-_01.jpg), Carlos Delgado, CC BY-SA 3.0
+  - [Abbaye de Westminster (Londres, Angleterre) (3)](https://commons.wikimedia.org/wiki/File:Abbaye_de_Westminster_%28Londres,_Angleterre%29_%283%29.jpg), Gzen92, CC BY-SA 4.0
+  - [Westminster Abbey, London, UK - West facade - detail](https://commons.wikimedia.org/wiki/File:Westminster_Abbey,_London,_UK_-_West_facade_-_detail.jpg), dconvertini, CC BY-SA 2.0
+  - [London, Westminster Abbey -- 2016 -- 4811](https://commons.wikimedia.org/wiki/File:London,_Westminster_Abbey_--_2016_--_4811.jpg), Dietmar Rabich, CC BY-SA 4.0
+  - [Westminster Abbey - London (51777575317)](https://commons.wikimedia.org/wiki/File:Westminster_Abbey_-_London_%2851777575317%29.jpg), Mark from Brighton, CC BY 2.0
+  - [Westminster Abbey - 51369493656](https://commons.wikimedia.org/wiki/File:Westminster_Abbey_-_51369493656.jpg), amandabhslater, CC BY-SA 2.0
+  - [Westminster Abbey, Chapter House City of Westminster 1003579 20230820 0294](https://commons.wikimedia.org/wiki/File:Westminster_Abbey,_Chapter_House_City_of_Westminster_1003579_20230820_0294.jpg), Tilman2007, CC BY-SA 4.0
+  - [Cenotaph, London, September 2023](https://commons.wikimedia.org/wiki/File:Cenotaph,_London,_September_2023.JPG), Benoît Prieur, CC0
+  - [London Whitehall - The Cenotaph - geograph.org.uk - 8323542](https://commons.wikimedia.org/wiki/File:London_Whitehall_-_The_Cenotaph_-_geograph.org.uk_-_8323542.jpg), Colin Smith, CC BY-SA 2.0
+  - [Cenotaph (16804995822)](https://commons.wikimedia.org/wiki/File:Cenotaph_%2816804995822%29.jpg), Matt Buck from London, United Kingdom, CC BY-SA 2.0
+  - [London , Westminster - The Cenotaph - geograph.org.uk - 7930385](https://commons.wikimedia.org/wiki/File:London_,_Westminster_-_The_Cenotaph_-_geograph.org.uk_-_7930385.jpg), Lewis Clarke, CC BY-SA 2.0
+  - [On Whitehall (3) - geograph.org.uk - 7678418](https://commons.wikimedia.org/wiki/File:On_Whitehall_%283%29_-_geograph.org.uk_-_7678418.jpg), Anthony O'Neil, CC BY-SA 2.0
+  - [London, UK (August 2014) - 003](https://commons.wikimedia.org/wiki/File:London,_UK_%28August_2014%29_-_003.JPG), Another Believer, CC BY-SA 4.0
+  - [London , City of Westminster - Whitehall - geograph.org.uk - 4227674](https://commons.wikimedia.org/wiki/File:London_,_City_of_Westminster_-_Whitehall_-_geograph.org.uk_-_4227674.jpg), Lewis Clarke, CC BY-SA 2.0
 - National Gallery and St Martin-in-the-Fields: modelled in code, with proportions measured from these photographs on Wikimedia Commons and checked against open Environment Agency LiDAR. The royal arms on the church were carved over the first one. No part of a photograph is included.
   - [204 - St. Martins In The Fields](https://commons.wikimedia.org/wiki/File:204_-_St._Martins_In_The_Fields.jpg), Randomly London, CC BY-SA 2.0
   - [St Martin-in-the-Fields - panoramio (1)](https://commons.wikimedia.org/wiki/File:St_Martin-in-the-Fields_-_panoramio_(1).jpg), Александр Спиридонов, CC BY 3.0

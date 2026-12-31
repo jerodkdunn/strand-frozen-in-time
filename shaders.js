@@ -123,6 +123,7 @@ export const SOLID_V=`
 in vec4 aCol,aMat;in vec2 aUv,aLm;out vec3 vW,vN,vC;out vec2 vUv,vLm;out float vA;flat out ivec4 vM;
 void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;vC=aCol.rgb*aCol.rgb;vA=aCol.a;vUv=aUv;vLm=aLm;vM=ivec4(aMat*255.+.5);gl_Position=projectionMatrix*viewMatrix*w;}`;
 export const SOLID_F=`
+float gpan(vec2 q,float W,float H){float a=W*.5-.042,yt=H-.07-1.6*a,x=abs(q.x);float d=q.y<yt?min(a-x,q.y-.05):min(2.*a-length(vec2(x+a,q.y-yt)),q.y-.05);return min(d,length(vec2(x-a,q.y-yt-a*.35))-a*.3);}
 uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM,tSign;uniform float uTile[14];
 in vec3 vW,vN,vC;in vec2 vUv,vLm;in float vA;flat in ivec4 vM;out vec4 o;
 void main(){
@@ -144,6 +145,10 @@ void main(){
     float st=texture(tNrm,vec3(vUv.x*.35,vUv.y*.018,1.)).z;float soot=smoothstep(.95,.35,ao)*.45+smoothstep(.62,.25,lm.r)*.16;
     alb*=mix(1.,.80+.34*st,.75);alb*=1.-soot*(L==0||L==3?1.:.6);}
   if(vM.w==3)roofD(vUv,float(vM.z),length(cameraPosition-vW),alb,rough);
+  if(vM.w==14){ // blind Gothic panelling: rows of narrow cusped recesses; cell size packed in the spare byte
+    float W=float(vM.z&15)*.06+.24,H=float(vM.z>>4)*.35+.7,fw=fwidth(vUv.x);vec2 q=vec2((fract(vUv.x/W)-.5)*W,fract(vUv.y/H)*H);float k=smoothstep(W*.34,W*.1,fw),d0=gpan(q,W,H);
+    if(k>0.){float e=.004;vec2 g=vec2(gpan(q+vec2(e,0),W,H)-d0,gpan(q+vec2(0,e),W,H)-d0)/e;float bw=.022+fw,bv=smoothstep(-fw,.0,d0)*smoothstep(bw+fw,bw,d0);N=normalize(N-(T*g.x+vec3(0,1,0)*g.y)*bv*.9*k);}
+    float in_=smoothstep(0.,.03+fw,d0);ao*=mix(.84,1.-in_*(.46-.3*smoothstep(.02,.16,d0)),k);}
   if(vM.w==2){float tx=texture(tSign,vUv).r;alb=mix(alb*0.+vec3(0.),vC,1.);if(tx<.38)discard;lm=max(lm,vec3(.35));}
   if(vM.w==8){vec2 q=vW.xz;vec2 r1=texture(tNrm,vec3(q*.13,1.)).xy-.5,r2=texture(tNrm,vec3(q.yx*.37+.2,1.)).xy-.5,r3=texture(tNrm,vec3(q*.9,11.)).xy-.5;vec3 W=normalize(vec3((r1.x+r2.x)*2.2+r3.x*.25,1.,(r1.y+r2.y)*2.2+r3.y*.25));lm=glm(vW);float Fw=.04+.96*pow(1.-max(dot(W,V),0.),5.);vec3 Rw=reflect(-V,W);Rw.y=abs(Rw.y)+.02;float sw=shadow(vW,vec3(0,1,0));
     float ca=pow(texture(tAlb,vec3(q*.22+r2*.1,9.)).r,2.);vec3 cw=vC*.55*(lm.r*uSkyU+uSunC*uSun.y*sw*(.5+1.3*ca)+lm.b*uLamp+uNight*vec3(.1,.5,.6)*.5);o=fin(mix(cw,skyS(normalize(Rw),2.),Fw)+specSun(W,V,.1,.03)*sw,vW,1.);return;}
@@ -264,8 +269,8 @@ void main(){
 export const SKY_F=`in vec3 vW;out vec4 o;void main(){vec3 d=normalize(vW-cameraPosition);vec3 c=skyS(d,0.);float m=dot(d,uSun);c+=uShOn*vec3(1.,.86,.62)*22.*smoothstep(.99985,.99993,m)+uShOn*vec3(1.,.8,.5)*.8*pow(max(m,0.),900.);
   c=mix(c,uFogC+uFogS*pow(max(m,0.),5.),smoothstep(.055,-.01,d.y)*.8);if(uInline>.5)c=agx(c);o=vec4(c,1.);}`;
 export const SKY_V=`out vec3 vW;void main(){vW=position*4000.+cameraPosition;vec4 p=projectionMatrix*viewMatrix*vec4(vW,1.);gl_Position=p.xyww;}`;
-export const FGROUND_F=`uniform sampler2D tCls;uniform sampler2DArray tAlb;uniform vec4 uReg;in vec3 vW;out vec4 o;
-void main(){vec2 u=vec2((vW.x+5000.)/10000.,(-vW.z+4000.)/8000.);float k=texture(tCls,u).r*255.;bool wt=abs(k-160.)<42.;if(wt)discard;if(vW.x>uReg.x&&vW.x<uReg.z&&-vW.z>uReg.y&&-vW.z<uReg.w)discard;
+export const FGROUND_F=`uniform sampler2D tCls;uniform sampler2DArray tAlb;uniform vec4 uReg[8];in vec3 vW;out vec4 o;
+void main(){vec2 u=vec2((vW.x+5000.)/10000.,(-vW.z+4000.)/8000.);float k=texture(tCls,u).r*255.;bool wt=abs(k-160.)<42.;if(wt)discard;for(int i=0;i<8;i++){vec4 g=uReg[i];if(vW.x>g.x&&vW.x<g.z&&-vW.z>g.y&&-vW.z<g.w)discard;}
   float n=texture(tAlb,vec3(vW.xz*.004,4.)).r,n2=texture(tAlb,vec3(vW.xz*.03,7.)).r;vec3 a=k>40.&&k<120.?mix(vec3(.055,.10,.028),vec3(.12,.15,.05),n)*(.6+.7*n2):k>200.?vec3(.13,.11,.10)*(.7+.5*n2):mix(vec3(.10,.10,.105),vec3(.17,.165,.155),n)*(.7+.5*n2);
   vec3 c=a*(amb(vec3(0,1,0))*(k>40.&&k<120.?.8:.5)+uSunC*uSun.y*(k>40.&&k<120.?.8:.45)*uShOn);c+=uNight*vec3(1.,.55,.22)*.05*(k<40.?1.:.1);o=fin(c,vW,1.);}`;
 export const WATER_F=`uniform sampler2DArray tNrm;in vec3 vW;out vec4 o;

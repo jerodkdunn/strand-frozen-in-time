@@ -69,7 +69,7 @@ export function brand(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=f3848026';
+import{SIGN}from'./signs.js?v=e4b4dfd6';
 export const SW=4096,SH=4096;
 export function lettering(){
   const L=[],M=new Map();let x=0,y=0;

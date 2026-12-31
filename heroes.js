@@ -1,16 +1,17 @@
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=f3848026';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=f3848026';
+import{standins}from'./landmarks.js?v=e4b4dfd6';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=e4b4dfd6';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=e4b4dfd6';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,TOP as NG_TOP}from'./gallery.js?v=f3848026';
-import{MAT,rng,Frame}from'./builder.js?v=f3848026';
-import{charingPlan,charingShed}from'./charing.js?v=f3848026';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=f3848026';
-import{market}from'./market.js?v=f3848026';
-import{roh}from'./roh.js?v=f3848026';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=f3848026';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=f3848026';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=e4b4dfd6';
+import{MAT,rng,Frame}from'./builder.js?v=e4b4dfd6';
+import{charingPlan,charingShed}from'./charing.js?v=e4b4dfd6';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=e4b4dfd6';
+import{market}from'./market.js?v=e4b4dfd6';
+import{roh}from'./roh.js?v=e4b4dfd6';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=e4b4dfd6';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=e4b4dfd6';
 
-import{inPoly}from'./core.js?v=f3848026';
+import{inPoly}from'./core.js?v=e4b4dfd6';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -131,9 +132,8 @@ function mass(ctx,p,h0,H,st,col,round){const{B,triF}=ctx;const[cx,cy]=cen(p);for
 // ================= skyline beyond the walkable area
 function skyline(ctx){const{B,raw}=ctx;B.flag=0;B.bake=false;
   const T=(x,y,rot,st)=>{B.sel(x,y,'hero');tower(B,x,y,rot,st)};
-  // Elizabeth Tower & Palace of Westminster
-  {const x=-141,y=-1010,g=4,C=[188,174,144];T(x,y,.12,[{r:6.1,h0:g-3,h1:g+54,cor:.8,c:C,pil:1.1},{r:6.9,h0:g+54.8,h1:g+65,cor:1,c:C,clock:3.5,cc:[236,232,214],ce:110},{r:6.0,h0:g+66,h1:g+71,cor:.7,c:C,op:{w:.6,y:.1,h:.8}}]);B.m=MAT.PLAIN;B.c=[70,76,78];B.lathe(x,y,[[8.8,g+71.7],[5.2,g+80],[5.2,g+83.5],[5.6,g+84],[1.2,g+94],[.15,g+99],[0,g+99]],4,{a0:.12+Math.PI/4,a1:.12+Math.PI/4+2*Math.PI});
-    T(-206,-1262,.12,[{r:11.5,h0:0,h1:92,cor:1.6,c:C,pil:1.8,urn:7}]);B.m=MAT.ASHLAR;B.c=C;for(const[u,v,w,l,h]of[[-150,-1135,34,250,27]]){B.sel(u,v,'hero');const a=.12,F=new Frame([[u+w/2+Math.sin(a)*l/2,v-l/2],[u+w/2-Math.sin(a)*l/2,v+l/2]]);F.R=null;B.box(F,0,F.L,0,h,-w,0,'flrt');for(let i=0;i<34;i++)B.box(F,i*F.L/34,i*F.L/34+1.4,0,h+4,0,.9,'flrt')}T(-168,-1128,.12,[{n:8,r:6,h0:25,h1:58,cor:.9,c:C,pil:.7}]);B.c=C;B.lathe(-168,-1128,[[6,58],[4,64],[.3,91],[0,91]],8)}
+  // the landmarks of the pieces that load later, in outline
+  standins(ctx);
   // London Eye
   {const x=208,y=-723,a=.16,ux=Math.sin(a),uy=Math.cos(a),cz=72,Rr=60;B.sel(x,y,'hero');B.m=MAT.PLAIN;B.c=[232,234,238];const bar=(p,q,w)=>{const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...d);let n=Math.abs(d[2])<.9*l?[0,0,1]:[1,0,0];let u=[d[1]*n[2]-d[2]*n[1],d[2]*n[0]-d[0]*n[2],d[0]*n[1]-d[1]*n[0]];let ul=Math.hypot(...u);u=u.map(v=>v/ul);const v=[(d[1]*u[2]-d[2]*u[1])/l,(d[2]*u[0]-d[0]*u[2])/l,(d[0]*u[1]-d[1]*u[0])/l];const C=[[1,1],[-1,1],[-1,-1],[1,-1]];for(let i=0;i<4;i++){const[a0,b0]=C[i],[a1,b1]=C[(i+1)%4];const n2=[(a0+a1)/2,(b0+b1)/2],N=[0,1,2].map(k=>u[k]*n2[0]+v[k]*n2[1]),P=(o,s,t)=>B.v(o[0]+(u[0]*s+v[0]*t)*w,o[1]+(u[1]*s+v[1]*t)*w,o[2]+(u[2]*s+v[2]*t)*w,...N,0,0,1/2048,1/2048,1);const i0=P(p,a0,b0),i1=P(p,a1,b1),i2=P(q,a1,b1),i3=P(q,a0,b0);B.tri(i0,i1,i2);B.tri(i0,i2,i3)}};
     const pt=(t,r,o)=>[x+ux*Math.cos(t)*r+uy*o,y+uy*Math.cos(t)*r-ux*o,cz+Math.sin(t)*r];for(let i=0;i<64;i++){const t=i*Math.PI/32,u=(i+1)*Math.PI/32;for(const[r,o]of[[Rr,3],[Rr,-3],[Rr-5,0]])bar(pt(t,r,o),pt(u,r,o),.42);bar(pt(t,Rr,3),pt(t,Rr-5,0),.2);bar(pt(t,Rr,-3),pt(t,Rr-5,0),.2);bar(pt(t,Rr-5,0),pt(t,1,i%2?2:-2),.07)}

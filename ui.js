@@ -1,17 +1,19 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=f3848026';
-import{archOpen}from'./arch.js?v=f3848026';
-import{marketOpen,marketIn}from'./market.js?v=f3848026';
-import{savoyOpen}from'./savoy.js?v=f3848026';
-import{courtOpen}from'./somerset.js?v=f3848026';
-import{PATH}from'./props.js?v=f3848026';
-import{handsUI}from'./hands.js?v=f3848026';
+import{inPoly}from'./core.js?v=e4b4dfd6';
+import{archOpen}from'./arch.js?v=e4b4dfd6';
+import{marketOpen,marketIn}from'./market.js?v=e4b4dfd6';
+import{savoyOpen}from'./savoy.js?v=e4b4dfd6';
+import{courtOpen}from'./somerset.js?v=e4b4dfd6';
+import{PATH as PATH1}from'./props.js?v=e4b4dfd6';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=e4b4dfd6';
+const PATH=[...PATH1,...PATH2];
+import{handsUI}from'./hands.js?v=e4b4dfd6';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=f3848026';
-import{embankOpen}from'./embank.js?v=f3848026';
-import{pane}from'./window.js?v=f3848026';
+import{deck}from'./bridge.js?v=e4b4dfd6';
+import{embankOpen}from'./embank.js?v=e4b4dfd6';
+import{pane}from'./window.js?v=e4b4dfd6';
 const st={h:20};
-const BOX=[-465,-332,500,336],EYE=1.68;
+const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
 export const STOPS=[
   {n:'St Mary le Strand',at:[446,281],look:[401,266,27],t:'James Gibbs’s first church, finished in 1717. Traffic ran either side of it until this end of the Strand became a square for people on foot.'},
@@ -30,8 +32,9 @@ export const STOPS=[
   {n:'National Gallery',at:[-379,-192],look:[-400,-118,19],t:'William Wilkins’s long, low front opened in 1838, and looks down over the square from its terrace.'},
   {n:'Nelson’s Column',at:[-393,-221],look:[-370,-227,30],t:'About fifty-two metres to the top of his hat, with Landseer’s four bronze lions at the foot.'},
   {n:'Whitehall',at:[-352,-262],look:[-262,-700,36],r:12,t:'Charles I on his horse, in the middle of the roundabout. Distances to London are measured from here. Big Ben is at the far end of the road.'},
-  {n:'Above the square',at:[-344,-272],look:[-376,-160,12],t:'The whole of it from the air. Switch to Fly to go where you like from here.'}];
-const NAMES=[['STRAND','WC2',[[470,285],[232,163],[-4,22],[-200,-122],[-306,-212]]],['SOUTHAMPTON STREET','WC2',[[60,102],[22,160]]],['COVENT GARDEN','WC2',[[-45,205],[-60,235],[-10,290],[45,265],[25,205],[-5,190]]],['COVENT GARDEN MARKET','WC2',[[-28,212],[25,248]]],['ALDWYCH','WC2',[[251,205],[258,275]]],['LANCASTER PLACE','WC2',[[254,172],[244,140]]],['DUNCANNON STREET','WC2',[[-225,-131],[-305,-131]]],['ADELAIDE STREET','WC2',[[-230,-50],[-228,-118]]],['WILLIAM IV STREET','WC2',[[-135,-35],[-285,-37]]],['ST MARTIN’S PLACE','WC2',[[-335,-28],[-322,-112]]],['TRAFALGAR SQUARE','WC2',[[-440,-155],[-345,-140],[-352,-190],[-400,-205],[-372,-240]]],['CHARING CROSS','SW1',[[-350,-268]]],['WHITEHALL','SW1',[[-338,-300],[-330,-330]]],['NORTHUMBERLAND AVENUE','WC2',[[-305,-278]]],['COCKSPUR STREET','SW1',[[-440,-250]]],['CRAVEN STREET','WC2',[[-230,-225]]]];
+  {n:'Above the square',at:[-344,-272],look:[-376,-160,12],t:'The whole of it from the air. The road ahead runs down Whitehall to Parliament.'},
+  ...STOPS2];
+const NAMES=[['STRAND','WC2',[[470,285],[232,163],[-4,22],[-200,-122],[-306,-212]]],['SOUTHAMPTON STREET','WC2',[[60,102],[22,160]]],['COVENT GARDEN','WC2',[[-45,205],[-60,235],[-10,290],[45,265],[25,205],[-5,190]]],['COVENT GARDEN MARKET','WC2',[[-28,212],[25,248]]],['ALDWYCH','WC2',[[251,205],[258,275]]],['LANCASTER PLACE','WC2',[[254,172],[244,140]]],['DUNCANNON STREET','WC2',[[-225,-131],[-305,-131]]],['ADELAIDE STREET','WC2',[[-230,-50],[-228,-118]]],['WILLIAM IV STREET','WC2',[[-135,-35],[-285,-37]]],['ST MARTIN’S PLACE','WC2',[[-335,-28],[-322,-112]]],['TRAFALGAR SQUARE','WC2',[[-440,-155],[-345,-140],[-352,-190],[-400,-205],[-372,-240]]],['CHARING CROSS','SW1',[[-350,-268]]],['NORTHUMBERLAND AVENUE','WC2',[[-305,-278]]],['COCKSPUR STREET','SW1',[[-440,-250]]],['CRAVEN STREET','WC2',[[-230,-225]]],...NAMES2];
 const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
 export function ui(app){
   const{D,G,cam,rig,THREE,R}=app,raw=G.raw,onDeck=(x,y)=>deck(x,y,raw),GH=(x,y,h=st.h)=>onDeck(x,y)&&h<7?raw(x,y):app.GH(x,y),$=id=>document.getElementById(id),V3=THREE.Vector3;
@@ -41,20 +44,23 @@ export function ui(app){
   const circ=G.colliders.filter(c=>c[0]!=='w'),segs=G.colliders.filter(c=>c[0]==='w').map(c=>[[c[1],c[2]],[c[3],c[4]]]);
   // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
   const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
-  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
-  const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
-  const near=(x,y,R=420)=>{if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
+  const an=(x,y)=>{const a=app.areaAt?.(x,y);return a?a.nav??=areaNav(a):null};
+  const open=(x,y)=>{const A=an(x,y);if(A)return A.open(x,y);if(y<-400)return false;const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;const A=an(x,y);for(const c of A?A.circ(x,y):circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of A?A.segs(x,y):segs)if(segD(x,y,...s)<.32)return false;return true};
+  // a piece of the city that is still on its way: hold the spot, and settle once it has come
+  const wait=(x,y)=>app.areas?.find(a=>a.state>=0&&a.state<3&&x>a.box[0]&&x<a.box[2]&&y>a.box[1]&&y<a.box[3]);
+  const near=(x,y,R=420)=>{if(wait(x,y))return[x,y];if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
   // buildings as height blocks for free flight
   const cell=new Map(),CS=40;for(const b of D.b){const p=un(b.p);let a=1e9,c=1e9,d=-1e9,e=-1e9,X=0,Y=0;for(const q of p){a=Math.min(a,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);X+=q[0]/p.length;Y+=q[1]/p.length}const o={p,top:GH(X,Y)+(b.h||14)+(b.hero||b.rf?1.2:3.4),mk:b.hero==='market'||b.hero==='nelson'};for(let i=Math.floor(a/CS);i<=Math.floor(d/CS);i++)for(let j=Math.floor(c/CS);j<=Math.floor(e/CS);j++){const k=i+','+j;(cell.get(k)||cell.set(k,[]).get(k)).push(o,...(b.up||[]).map(([h,q])=>({p:un(q),top:GH(X,Y)+h+1.2})))}}
-  const roofAt=(x,y)=>{let h=-1;for(const o of cell.get(Math.floor(x/CS)+','+Math.floor(y/CS))||[])if(!o.mk&&o.top>h&&inPoly(o.p,x,y))h=o.top;return h};
+  const roofAt=(x,y)=>{const A=an(x,y);if(A)return A.roofAt(x,y);let h=-1;for(const o of cell.get(Math.floor(x/CS)+','+Math.floor(y/CS))||[])if(!o.mk&&o.top>h&&inPoly(o.p,x,y))h=o.top;return h};
   // ================= tour spline, resampled every metre with a speed profile
   const PG=PATH.map(p=>{const g=p[3]?0:GH(p[0],p[1]);return[p[0],p[1],p[3]?0:p[2],g+p[2],p[3]||0]});
   const P=[],hs=[],AB=[];for(let i=0;i<PG.length-1;i++){const a=PG[Math.max(0,i-1)],b=PG[i],c=PG[i+1],d=PG[Math.min(PG.length-1,i+2)],K4=[0,1,2,3],L=Math.hypot(c[0]-b[0],c[1]-b[1],c[3]-b[3]),n=Math.max(2,Math.round(L)),fl=b[4]||c[4];const tn=(p,q,r)=>{const u=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-3,v=Math.hypot(r[0]-q[0],r[1]-q[1])||1e-3;return K4.map(k=>((q[k]-p[k])/u*v+(r[k]-q[k])/v*u)/(u+v)*L)},m0=i?tn(a,b,c):K4.map(k=>c[k]-b[k]),m1=i<PG.length-2?tn(b,c,d):K4.map(k=>c[k]-b[k]);
-    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,q=K4.map(k=>(2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0[k]+(-2*t3+3*t2)*c[k]+(t3-t2)*m1[k]);for(const k of[2,3])q[k]=clamp(q[k],Math.min(b[k],c[k]),Math.max(b[k],c[k]));P.push([q[0],q[1],q[2]]);hs.push(fl?q[3]:GH(q[0],q[1])+q[2]);AB.push(fl)}}{const e=PG[PG.length-1];P.push([e[0],e[1],e[2]]);hs.push(e[3]);AB.push(0)}
+    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,q=K4.map(k=>(2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0[k]+(-2*t3+3*t2)*c[k]+(t3-t2)*m1[k]);for(const k of[2,3])q[k]=clamp(q[k],Math.min(b[k],c[k]),Math.max(b[k],c[k]));P.push([q[0],q[1],q[2],q[3]]);hs.push(fl?q[3]:GH(q[0],q[1])+q[2]);AB.push(fl)}}{const e=PG[PG.length-1];P.push([e[0],e[1],e[2]]);hs.push(e[3]);AB.push(0)}
   const n=P.length;for(let k=0;k<3;k++){const c=hs.slice();for(let i=1;i<n-1;i++)hs[i]=(c[i-1]+c[i]*2+c[i+1])/4}
   const S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],hs[i]-hs[i-1]));
   for(const s of STOPS){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-s.at[0],p[1]-s.at[1]);if(d<bd-.01){bd=d;b=i}});s.i=b;s.s=S[b]}STOPS[STOPS.length-1].i=n-1;STOPS[STOPS.length-1].s=S[n-1];
-  const T=[0];for(let i=1;i<n;i++){let v=AB[i]?8.5:P[i][2]>8?7.5:P[i][0]>247&&P[i][1]<160?7.5:5;for(const s of STOPS){const d=Math.abs(S[i]-s.s);v=Math.min(v,.45+d*.45)}T.push(T[i-1]+(S[i]-S[i-1])/v)}const TT=T[n-1];STOPS.forEach(s=>s.t0=T[s.i]);
+  const T=[0];for(let i=1;i<n;i++){let v=AB[i]===2?P[i][3]>30?11:5.5:AB[i]?8.5:P[i][2]>8?7.5:P[i][0]>247&&P[i][1]<160?7.5:5;for(const s of STOPS){const d=Math.abs(S[i]-s.s);v=Math.min(v,.45+d*.45)}T.push(T[i-1]+(S[i]-S[i-1])/v)}const TT=T[n-1];STOPS.forEach(s=>s.t0=T[s.i]);
   const ease=x=>x*x*(3-2*x);
   function pose0(t){let a=0,b=n-1;t=clamp(t,0,TT);while(b-a>1){const m=(a+b)>>1;T[m]<=t?a=m:b=m}const f=(t-T[a])/(T[b]-T[a]||1),mix=(u,v)=>u+(v-u)*f,x=mix(P[a][0],P[b][0]),y=mix(P[a][1],P[b][1]),h=mix(hs[a],hs[b]),s=mix(S[a],S[b]);
     // look ahead, easing onto each stop's subject and off again
@@ -75,8 +81,8 @@ export function ui(app){
   const curStop=()=>{let b=0,bd=1e9;STOPS.forEach((s,i)=>{const d=st.mode==='tour'?Math.abs(st.t-s.t0)*2.5:Math.hypot(st.x-s.at[0],st.y-s.at[1]);if(d<bd){bd=d;b=i}});return[b,bd]};
   function setMode(m){if(m===st.mode)return;if(st.mode==='tour'){st.yaw+=st.ox;st.pitch+=st.op;st.ox=st.op=0;st.play=false}st.mode=m;st.vx=st.vy=st.vh=0;
     if(m==='walk'){[st.x,st.y]=near(st.x,st.y)}if(m==='fly'){const r=roofAt(st.x,st.y);st.h=Math.max(st.h,GH(st.x,st.y)+2,r+1)}if(m==='tour'){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-st.x,p[1]-st.y);if(d<bd){bd=d;b=i}});st.t=T[b]>=TT-1?0:T[b];st.play=true}sync()}
-  function go(i){const s=STOPS[i];if(st.mode==='tour'){st.t=s.t0;st.play=true;if(vr)st.vrYaw+=wrap(pose(st.t).yaw-headYaw())}else{const p=pose(s.t0);st.x=p.x;st.y=p.y;st.h=p.h;st.yaw=p.yaw;st.pitch=p.pitch;if(vr){st.vrYaw+=wrap(p.yaw-headYaw());st.h-=EYE}if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);st.vx=st.vy=0}sync()}
-  function jump(x,y){if(st.mode==='tour')setMode('walk');st.x=clamp(x,BOX[0],BOX[2]);st.y=clamp(y,BOX[1],BOX[3]);if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)}
+  function go(i){const s=STOPS[i];if(wait(...s.at))note('Building this part of the city. One moment.');if(st.mode==='tour'){st.t=s.t0;st.play=true;if(vr)st.vrYaw+=wrap(pose(st.t).yaw-headYaw())}else{const p=pose(s.t0);st.x=p.x;st.y=p.y;st.h=p.h;st.yaw=p.yaw;st.pitch=p.pitch;if(vr){st.vrYaw+=wrap(p.yaw-headYaw());st.h-=EYE}if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);st.vx=st.vy=0}sync()}
+  function jump(x,y){if(wait(x,y))note('Building this part of the city. One moment.');if(st.mode==='tour')setMode('walk');st.x=clamp(x,BOX[0],BOX[2]);st.y=clamp(y,BOX[1],BOX[3]);if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)}
   const expo=()=>{const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],hall=(1-up)*(marketIn(st.x,st.y,8)?1.4:1),dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*Math.max(1,hall)*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));return t};
   app.view=(x,y,e,yaw,pitch,fov=66)=>{st.mode='fly';st.x=x;st.y=y;st.h=GH(x,y)+e;st.yaw=yaw*DEG;st.pitch=pitch*DEG;st.ox=st.op=0;cam.fov=fov;put();cam.updateProjectionMatrix();cam.updateMatrixWorld(true);if(app.vis)app.U.uExp.value=expo()};
   app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.roofAt=roofAt;app.move=move;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
@@ -126,12 +132,17 @@ export function ui(app){
   let nt;function note(t){const e=$('note');e.textContent=t;e.classList.add('on');clearTimeout(nt);nt=setTimeout(()=>e.classList.remove('on'),5200)}app.note=note;
   function sync(){ms.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));document.body.dataset.mode=st.mode;const p=$('play');p.setAttribute('aria-label',st.play?'Pause tour':'Play tour');p.classList.toggle('pause',st.play)}
   // ---- map
-  const mc=$('map'),MW=248,MH=168,dpr=Math.min(2,devicePixelRatio||1),B=[-486,-336,506,336];mc.width=MW*dpr;mc.height=MH*dpr;const mx=x=>(x-B[0])/(B[2]-B[0])*MW,my=y=>(B[3]-y)/(B[3]-B[1])*MH,base=document.createElement('canvas');base.width=mc.width;base.height=mc.height;
+  const mc=$('map'),MW=248,MH=168,dpr=Math.min(2,devicePixelRatio||1),B0=[-486,-336,506,336],B=[...B0];mc.width=MW*dpr;mc.height=MH*dpr;const mx=x=>(x-B[0])/(B[2]-B[0])*MW,my=y=>(B[3]-y)/(B[3]-B[1])*MH,base=document.createElement('canvas');base.width=mc.width;base.height=mc.height;
   {const c=base.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#23262b';c.fillRect(0,0,MW,MH);const poly=p=>{p.forEach((q,i)=>i?c.lineTo(mx(q[0]),my(q[1])):c.moveTo(mx(q[0]),my(q[1])));c.closePath()};c.fillStyle='#3b3f45';for(const p of D.road){c.beginPath();for(const q of p)poly(un(q));c.fill('evenodd')}
     c.fillStyle='rgba(243,238,222,.30)';c.beginPath();walk.forEach(poly);c.fill('evenodd');for(const b of D.b){c.fillStyle=b.hero?'#e9dfc4':'#6a6d70';c.beginPath();poly(un(b.p));c.fill()}c.strokeStyle='#e2262d';c.lineWidth=1.3;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(mx(p[0]),my(p[1])):c.moveTo(mx(p[0]),my(p[1])));c.stroke()}
+  // south of the square the map follows you, over a plan drawn when that piece arrives
+  const MS=.62,plan=a=>{const D=a.D,[x0,y0,x1,y1]=a.box,k=MS*dpr,cv=document.createElement('canvas');cv.width=Math.ceil((x1-x0)*k);cv.height=Math.ceil((y1-y0)*k);const c=cv.getContext('2d'),X=v=>(v-x0)*k,Y=v=>(y1-v)*k,ring=p=>{p.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.closePath()};c.fillStyle='#3b3f45';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='rgba(243,238,222,.30)';c.beginPath();for(const w of D.walk)ring(un(w));c.fill('evenodd');c.fillStyle='#2b2f35';for(const r of D.road)for(const q of(Array.isArray(r[0])?[r]:[[r]])){c.beginPath();for(const z of q)ring(un(z));c.fill('evenodd')}for(const b of D.b){c.fillStyle='#a19c8e';c.beginPath();ring(un(b.p));c.fill()}a.plan=cv};
+  app.onArea=a=>{plan(a);const inA=st.x>a.box[0]&&st.x<a.box[2]&&st.y>a.box[1]&&st.y<a.box[3];if(!inA||st.mode==='tour')return;if(st.mode==='walk'){[st.x,st.y]=near(st.x,st.y);st.h=GH(st.x,st.y)+(vr?0:EYE)}else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)};
+  function back(){const far=st.y<-318;if(!far){B.splice(0,4,...B0);c2.drawImage(base,0,0);return}const w=MW/MS,h=MH/MS,cx=clamp(st.x,-620+w/2,200-w/2),cy=clamp(st.y,-1400+h/2,1e3);B.splice(0,4,cx-w/2,cy-h/2,cx+w/2,cy+h/2);c2.fillStyle='#23262b';c2.fillRect(0,0,mc.width,mc.height);const s0=MW*dpr/w;for(const a of app.areas||[])if(a.plan)c2.drawImage(a.plan,(a.box[0]-B[0])*s0,(B[3]-a.box[3])*s0);const sx=(B0[2]-B0[0])/base.width;c2.drawImage(base,(B0[0]-B[0])*s0,(B[3]-B0[3])*s0,base.width*sx*s0,base.height*(B0[3]-B0[1])/base.height*s0);
+    c2.save();c2.scale(dpr,dpr);c2.strokeStyle='#e2262d';c2.lineWidth=1.3;c2.lineJoin='round';c2.beginPath();let on=0;for(let i=0;i<P.length;i+=4){const p=P[i];if(p[1]>-260){on=0;continue}on++?c2.lineTo(mx(p[0]),my(p[1])):c2.moveTo(mx(p[0]),my(p[1]))}c2.stroke();c2.restore()}
   mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect(),x=B[0]+(e.clientX-r.left)/r.width*(B[2]-B[0]),y=B[3]-(e.clientY-r.top)/r.height*(B[3]-B[1]);jump(x,y)});
   const c2=mc.getContext('2d');let lastN='',lastS=-2;
-  function hud(){c2.setTransform(1,0,0,1,0,0);c2.drawImage(base,0,0);c2.scale(dpr,dpr);STOPS.forEach((s,i)=>{c2.fillStyle=i===lastS?'#fff':'#e2262d';c2.beginPath();c2.arc(mx(s.at[0]),my(s.at[1]),i===lastS?3:2,0,7);c2.fill()});
+  function hud(){c2.setTransform(1,0,0,1,0,0);back();c2.scale(dpr,dpr);STOPS.forEach((s,i)=>{c2.fillStyle=i===lastS?'#fff':'#e2262d';c2.beginPath();c2.arc(mx(s.at[0]),my(s.at[1]),i===lastS?3:2,0,7);c2.fill()});
     const yaw=vr?headYaw():st.yaw+st.ox;c2.save();c2.translate(mx(st.x),my(st.y));c2.rotate(yaw);c2.fillStyle='rgba(255,255,255,.26)';c2.beginPath();c2.moveTo(0,0);c2.arc(0,0,26,-Math.PI/2-.55,-Math.PI/2+.55);c2.fill();c2.fillStyle='#fff';c2.strokeStyle='#14161a';c2.lineWidth=1.4;c2.beginPath();c2.moveTo(0,-7);c2.lineTo(5,5.5);c2.lineTo(0,2.6);c2.lineTo(-5,5.5);c2.closePath();c2.stroke();c2.fill();c2.restore();
     let bn=NAMES[0],bd=1e9;for(const m of NAMES){const l=m[2];for(let i=0;i<Math.max(1,l.length-1);i++){const d=segD(st.x,st.y,l[i],l[Math.min(i+1,l.length-1)]);if(d<bd){bd=d;bn=m}}}const N=bn[0]+'|'+bn[1];if(N!==lastN){lastN=N;$('nm').textContent=bn[0];$('pc').textContent=bn[1];wrist()}
     const alt=Math.max(0,st.h-GH(st.x,st.y));$('alt').textContent=alt>4?Math.round(alt)+' m up':'';
