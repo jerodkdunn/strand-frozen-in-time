@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=da1458eb';
-import{PATH}from'./props.js?v=da1458eb';
-import{handsUI}from'./hands.js?v=da1458eb';
+import{inPoly}from'./core.js?v=ac34c4a8';
+import{PATH}from'./props.js?v=ac34c4a8';
+import{handsUI}from'./hands.js?v=ac34c4a8';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=da1458eb';
-import{pane}from'./window.js?v=da1458eb';
+import{deck}from'./bridge.js?v=ac34c4a8';
+import{pane}from'./window.js?v=ac34c4a8';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -170,7 +170,7 @@ export function ui(app){
     if(mx_||my_||ty)st.auto=false;if(st.mode==='tour'&&(mx_||my_||ty))vMode(ty?'fly':'walk');if(st.mode==='walk'&&ty<-.5)vMode('fly');
     // on the tour, snap round to follow the route; smooth turning is what makes people queasy. A soft blink covers each step so it never jolts
     if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&!blink&&Math.abs(d)>42*DEG){blink=1e-3;cool=1.6}if(blink){const b0=blink;blink+=dt;if(b0<.2&&blink>=.2){const e=wrap(pose(st.t+.6).yaw-st.vrYaw);turn(clamp(Math.round(e/(30*DEG)),-3,3)*30*DEG)}if(blink>.52)blink=0}}
-    else blink=0;if(st.mode!=='tour'){const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run,headYaw(),q.pitch,mx_||my_||ty?0:q.top);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
+    else blink=0;if(st.mode!=='tour'){const fly=st.mode==='fly',pad_=mx_||my_||ty;if(fly&&pad_){const c=v=>v?hz.curve(clamp((v-.12)/.86,0,1))/v:0,k=c(Math.hypot(mx_,my_));mx_*=k;my_*=k;ty*=c(Math.abs(ty))}const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run,headYaw(),q.pitch,pad_?(fly?Math.min(110,hz.topFly()*(run?1.7:1)):0):q.top);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
   // turn about the head, not the play-space origin
   function turn(a){const b=hoff();st.vrYaw+=a;const e=hoff();st.x+=b[0]-e[0];st.y+=b[1]-e[1];st.rx+=b[0]-e[0];st.ry+=b[1]-e[1]}
   let ok=null,okw=false;const vb=$('vr'),wb=$('win');navigator.xr?.isSessionSupported('immersive-ar').then(v=>{okw=v;wb.hidden=!v}).catch(()=>{});if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(v=>{ok=v;vb.classList.toggle('no',!v);vb.classList.toggle('yes',v);if(v)vb.textContent='Enter VR'}).catch(()=>{ok=false;vb.classList.add('no')});else{ok=false;vb.classList.add('no')}

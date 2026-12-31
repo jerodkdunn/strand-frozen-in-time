@@ -1,10 +1,10 @@
 // Headset interface. With hands: one hand holds a pinch to open the menu, slides to a button and lets go; the other pinches
 // to go to a spot or to travel. With controllers or no hands, a panel by the hip takes the trigger or a long look. All in rig space.
-import{joysticks}from'./sticks.js?v=da1458eb';
+import{joysticks}from'./sticks.js?v=ac34c4a8';
 export function handsUI(c){
   const{THREE,R,rig,cam,scene,st,GH}=c,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),DEG=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-  const CW=1040,CH=580,W=.52,H=W*CH/CW,G=12,bw=(CW-40-4*G)/5;
-  const cell=(i,row)=>[20+i*(bw+G),row?368:260,bw,96],BT={prev:cell(0,0),mid:cell(1,0),next:cell(2,0),left:cell(3,0),right:cell(4,0),tour:cell(0,1),walk:cell(1,1),fly:cell(2,1),light:cell(3,1),exit:cell(4,1),map:0,side:0,ease:0},win=c.win;
+  const CW=1040,CH=640,W=.52,H=W*CH/CW,G=12,bw=(CW-40-4*G)/5;
+  const cell=(i,row)=>[20+i*(bw+G),row?368:260,bw,96],BT={prev:cell(0,0),mid:cell(1,0),next:cell(2,0),left:cell(3,0),right:cell(4,0),tour:cell(0,1),walk:cell(1,1),fly:cell(2,1),light:cell(3,1),exit:cell(4,1),sp0:[20+2*(bw+G),478,bw,54],sp1:[20+3*(bw+G),478,bw,54],sp2:[20+4*(bw+G),478,bw,54],map:0,side:0,ease:0},win=c.win;
   // the text sits where the menu opens under the hand, and the map on the far side
   let TX=364;const lay=l=>{TX=l?26:364;BT.map=[l?CW-340:20,20,320,217];BT.side=[TX+256,76,190,44];BT.ease=[TX+458,76,198,44];return[l?.13*CW:.87*CW,196]};let home=lay(true);
   const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');
@@ -31,23 +31,23 @@ export function handsUI(c){
   rig.add(root);const stk=joysticks({THREE,parent:root,cam,win});
   // ---- state
   const h=[0,1].map(i=>({i,ray:R.xr.getController(i),grip:R.xr.getControllerGrip(i),hand:R.xr.getHand(i),src:null,ges:null,o:V(),d:V(),hit:null}));
-  const keep=(k,d)=>{try{return localStorage.getItem('strand.'+k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('strand.'+k,v)}catch{}};let side=+keep('side',-1),ease=+keep('ease',1),mn=null,armed=true,gone=99,lhy=0,turnV=0,still=0,seen=null,vk=0,clock=0;
+  const keep=(k,d)=>{try{return localStorage.getItem('strand.'+k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('strand.'+k,v)}catch{}};let side=+keep('side',-1),ease=+keep('ease',1),spd=clamp(+keep('speed',1)||0,0,2),mn=null,armed=true,gone=99,lhy=0,turnV=0,still=0,seen=null,vk=0,clock=0;
   let aimN=0,aim0=null,on=false,yaw=0,moving=true,aim=null,active=0,fade=null,dwell={k:null,t:0,done:null},flash=0,mapAt=[1e9,0],anyHand=false,anyPad=false,looking=false,glance=false;const po=V(),gz=V(),m4=new THREE.Matrix4(),inv=new THREE.Matrix4(),q4=new THREE.Quaternion(),UP=V(0,1,0),ZN=V(0,0,-1),a=V(),b=V(),s3=V();
   home=lay(side<0);
   // which way the head faces in the room; looking straight down says nothing, so the last answer stands
   const facing=()=>{a.copy(ZN).applyQuaternion(cam.quaternion);return Math.abs(a.y)>.94?lhy:Math.atan2(a.x,-a.z)};
   const blink=f=>{if(fade&&fade.f)fade.f();fade={t:0,f}};
   const stopIx=k=>{const S=c.STOPS,n=S.length;if(st.mode==='tour'){if(k>0){const i=S.findIndex(s=>s.t0>st.t+1);return i<0?0:i}let i=n-1;while(i>0&&S[i].t0>st.t-4)i--;return i}return(c.curStop()[0]+k+n)%n};
-  const ACT={prev:()=>{const i=stopIx(-1);blink(()=>c.go(i))},next:()=>{const i=stopIx(1);blink(()=>c.go(i))},mid:()=>{if(st.mode==='tour')c.toggle();else st.auto=!st.auto},left:()=>c.turn(-30*DEG),right:()=>c.turn(30*DEG),tour:()=>{if(st.mode==='tour')c.toggle();else blink(()=>c.setMode('tour'))},walk:()=>blink(()=>c.setMode('walk')),fly:()=>c.setMode('fly'),light:c.nextLook,side:()=>{side=-side;save('side',side);home=lay(side<0);armed=false},ease:()=>{if(win.ar)blink(()=>c.toPage());else{ease=1-ease;save('ease',ease)}},exit:()=>R.xr.getSession()?.end(),
+  const ACT={prev:()=>{const i=stopIx(-1);blink(()=>c.go(i))},next:()=>{const i=stopIx(1);blink(()=>c.go(i))},mid:()=>{if(st.mode==='tour')c.toggle();else st.auto=!st.auto},left:()=>c.turn(-30*DEG),right:()=>c.turn(30*DEG),tour:()=>{if(st.mode==='tour')c.toggle();else blink(()=>c.setMode('tour'))},walk:()=>blink(()=>c.setMode('walk')),fly:()=>c.setMode('fly'),light:c.nextLook,...Object.fromEntries([0,1,2].map(i=>['sp'+i,()=>{spd=i;save('speed',i)}])),side:()=>{side=-side;save('side',side);home=lay(side<0);armed=false},ease:()=>{if(win.ar)blink(()=>c.toPage());else{ease=1-ease;save('ease',ease)}},exit:()=>R.xr.getSession()?.end(),
     map:(u,v)=>blink(()=>c.jump(...c.mapXY(u,v)))};
-  function press(k,p){if(k!=='mid')st.auto=false;const r=BT[k];ACT[k]((p[0]-r[0])/r[2],(p[1]-r[1])/r[3]);flash=.22;dwell={k,t:0,done:k};draw()}
+  function press(k,p){if(k!=='mid'&&k[1]!=='p')st.auto=false;const r=BT[k];ACT[k]((p[0]-r[0])/r[2],(p[1]-r[1])/r[3]);flash=.22;dwell={k,t:0,done:k};draw()}
   function draw(){const L=c.label(),name=st.mode==='tour'?(st.play?'Tour playing':'Tour paused'):st.auto?(st.mode==='walk'?'Walking where you look':'Flying where you look'):st.mode==='walk'?'Walking':'Flying';
     x.clearRect(0,0,CW,CH);x.fillStyle='#17191d';x.beginPath();x.roundRect(0,0,CW,CH,26);x.fill();x.drawImage(c.map,...BT.map);mapAt=[st.x,st.y];
     x.textAlign='left';x.textBaseline='alphabetic';let fs=46;do{x.font=`700 ${fs}px "Arial Narrow","Roboto Condensed",Arial,sans-serif`;fs-=2}while(x.measureText(L.name).width>560);x.fillStyle='#f7f5ee';x.fillText(L.name,TX,62);const w=x.measureText(L.name).width;x.fillStyle='#ff5a5f';x.font='700 28px Arial,sans-serif';x.fillText(L.pc,TX+w+14,62);x.fillStyle='#c9c7be';x.font='26px Arial,sans-serif';x.fillText(name,TX,104);
     x.fillStyle='#f4f1e8';let y=149,l='';for(const t of(L.cap||'').split(' ')){if(x.measureText(l+t).width>650){x.fillText(l,TX,y);y+=31;l=''}l+=t+' '}x.fillText(l,TX,y);
-    const tour=st.mode==='tour',T={prev:'Previous stop',next:'Next stop',mid:tour?(st.play?'Pause':'Play'):st.auto?'Stop':st.mode==='walk'?'Walk ahead':'Fly ahead',left:'Turn left',right:'Turn right',tour:'Tour',walk:'Walk',fly:'Fly',light:'Light: '+c.lookName(),exit:'Leave VR',side:anyHand?(side<0?'Menu: left hand':'Menu: right hand'):side<0?'To right hip':'To left hip',ease:win.ar?'Back to the page':ease?'Comfort on':'Comfort off'};
-    x.textAlign='center';x.textBaseline='middle';for(const k in T){const[X,Y,w,H]=BT[k],lit=k===st.mode||k==='ease'&&(win.ar||ease)||k==='mid'&&(tour?st.play:st.auto);x.fillStyle=lit?'#f7f5ee':'#34383f';x.beginPath();x.roundRect(X,Y,w,H,12);x.fill();x.fillStyle=lit?'#14161a':'#f7f5ee';let f=H<60?23:28;do{x.font=`700 ${f}px Arial,sans-serif`;f--}while(x.measureText(T[k]).width>w-16);x.fillText(T[k],X+w/2,Y+H/2+1)}
-    x.fillStyle='#c9c7be';x.font='25px Arial,sans-serif';const tips=anyHand?['Slide to a button and let go. Let go anywhere else to close.',(side<0?'Right':'Left')+(tour?' hand: pinch to pause or play. Pinch, hold and push to travel.':st.mode==='walk'?' hand: pinch at the ground to go there. Pinch, hold and push to travel.':' hand: pinch, hold and push to fly. Raise it to climb.')]:anyPad?['Trigger presses a button. Left stick moves, right stick turns and climbs.','Put the controllers down to use your hands.']:['No hands needed: keep looking at a button to press it.','Hold up your hands to pinch instead.'];tips.forEach((t,i)=>x.fillText(t,CW/2,500+i*36));tx.needsUpdate=true}
+    const tour=st.mode==='tour',T={prev:'Previous stop',next:'Next stop',mid:tour?(st.play?'Pause':'Play'):st.auto?'Stop':st.mode==='walk'?'Walk ahead':'Fly ahead',left:'Turn left',right:'Turn right',tour:'Tour',walk:'Walk',fly:'Fly',light:'Light: '+c.lookName(),exit:'Leave VR',sp0:'Slow',sp1:'Medium',sp2:'Fast',side:anyHand?(side<0?'Menu: left hand':'Menu: right hand'):side<0?'To right hip':'To left hip',ease:win.ar?'Back to the page':ease?'Comfort on':'Comfort off'};
+    x.textAlign='center';x.textBaseline='middle';for(const k in T){const[X,Y,w,H]=BT[k],lit=k===st.mode||k==='sp'+spd||k==='ease'&&(win.ar||ease)||k==='mid'&&(tour?st.play:st.auto);x.fillStyle=lit?'#f7f5ee':'#34383f';x.beginPath();x.roundRect(X,Y,w,H,12);x.fill();x.fillStyle=lit?'#14161a':'#f7f5ee';let f=H<60?23:28;do{x.font=`700 ${f}px Arial,sans-serif`;f--}while(x.measureText(T[k]).width>w-16);x.fillText(T[k],X+w/2,Y+H/2+1)}
+    x.fillStyle='#f7f5ee';x.font='700 26px Arial,sans-serif';x.textAlign='left';x.fillText('Flying speed',28,506);x.textAlign='center';x.fillStyle='#c9c7be';x.font='25px Arial,sans-serif';const tips=anyHand?['Slide to a button and let go. Let go anywhere else to close.',(side<0?'Right':'Left')+(tour?' hand: pinch to pause or play. Pinch, hold and push to travel.':st.mode==='walk'?' hand: pinch at the ground to go there. Pinch, hold and push to travel.':' hand: pinch, hold and push to fly. Push further to go faster, raise it to climb.')]:anyPad?['Trigger presses a button. Left stick moves, right stick turns and climbs.','Put the controllers down to use your hands.']:['No hands needed: keep looking at a button to press it.','Hold up your hands to pinch instead.'];tips.forEach((t,i)=>x.fillText(t,CW/2,564+i*36));tx.needsUpdate=true}
   // ---- hits
   const over=(o,d,m=.02)=>{a.copy(o).applyMatrix4(inv);b.copy(d).transformDirection(inv);if(a.z<=0||b.z>=-.02)return null;const t=-a.z/b.z,X=a.x+b.x*t,Y=a.y+b.y*t;if(Math.abs(X)>W/2+m||Math.abs(Y)>H/2+m)return null;return{t,p:[(X/W+.5)*CW,(.5-Y/H)*CH],X,Y}};
   const at=p=>{for(const k in BT){const r=BT[k];if(p[0]>r[0]-5&&p[0]<r[0]+r[2]+5&&p[1]>r[1]-5&&p[1]<r[1]+r[3]+5)return k}return null};
@@ -57,11 +57,15 @@ export function handsUI(c){
   const open=e=>{const j=e.hand.joints,t=j?.['thumb-tip'],i=j?.['index-finger-tip'];return!e.src?.hand||!t?.visible||!i?.visible?null:t.position.distanceTo(i.position)};
   // where thumb and finger meet
   const pinchAt=e=>{const j=e.hand.joints,t=j?.['thumb-tip'],i=j?.['index-finger-tip'];return t?.visible&&i?.visible?V().addVectors(t.position,i.position).multiplyScalar(.5):null},menuHand=e=>!!e.src?.hand&&e.src.handedness===(side<0?'left':'right');
-  const REACH=.16,DEAD=.014,LEASH=.22;
+  const REACH=.16,FLY=.21,DEAD=.014,LEASH=.27;
+  // Flying takes the joysticks' curve over a longer push: slow and exact for the first half, then it opens right up. Top speed rises with height.
+  const curve=q=>q*(.14+.16*q+.70*q*q),SPEED=[.3,1,1.7],topFly=()=>(26+34*clamp((st.h-GH(st.x,st.y)-6)/40,0,1))*SPEED[spd];
+  // where the hand closed: the still point you push away from and come back to
+  const zero=mesh(new THREE.SphereGeometry(.007,14,10),basic({color:0xffffff,opacity:.8,depthWrite:false}),55);zero.visible=false;root.add(zero);
   for(const e of h){e.ray.addEventListener('connected',v=>{e.src=v.data;kinds()});e.ray.addEventListener('disconnected',()=>{e.src=null;win.release(e.i,true);e.touch=null;if(e.stick)stk.let(e);if(e.ges?.grab)win.drop();if(e.ges?.go)e.ges.loose=1e-3;else e.ges=null;e.hit=null;kinds()});
     e.ray.addEventListener('selectstart',()=>{if(!on)return;if(win.on){if(stk.grab(e)||e.touch)return;cast(e);const z=win.zone(e.o,e.d);if(z?.k==='page')win.press(e.i,z.h);else if(z)e.ges={grab:win.grab(z,e.o,e.d)};return}if(menuHand(e)){if(!mn)openMenu(e);return}if(mn)return;if(e.ges?.loose){e.ges.loose=0;return}active=e.i;cast(e);if(e.hit){const k=at(e.hit.p);if(k)press(k,e.hit.p);return}const w=place(e);if(!w)return;
       // an arm that is already stretched has less room to push, so it counts for more
-      const ext=Math.hypot(w.x-cam.position.x,w.z-cam.position.z);e.ges={p:w.clone(),v:V(),t:0,go:false,loose:0,room:clamp(.60-ext,.07,REACH),aim:st.mode==='walk'?ground(e.o,e.d):null}});
+      const ext=Math.hypot(w.x-cam.position.x,w.z-cam.position.z);e.ges={p:w.clone(),v:V(),t:0,go:false,loose:0,room:clamp(.60-ext,.07,FLY),off:(e.src?.hand&&pinchAt(e)||w.clone()).sub(w),aim:st.mode==='walk'?ground(e.o,e.d):null}});
     e.ray.addEventListener('selectend',()=>{if(win.on){stk.let(e);if(e.ges?.grab)win.drop();e.ges=null;if(!e.touch)win.release(e.i);return}if(mn?.e===e){mn.up=true;return}const g=e.ges;if(!g)return;if(g.go){const o=open(e);if(o===null?!!e.src?.hand:o<.032){g.loose=1e-3;return}e.ges=null;return}e.ges=null;if(g.t>.7)return;if(st.auto){st.auto=false;draw()}else if(st.mode==='tour'){c.toggle();draw()}else if(g.aim)blink(()=>c.stand(g.aim[0],g.aim[1]))})}
   function kinds(){const n=h.some(e=>e.src?.hand),p=h.some(e=>e.src&&!e.src.hand&&e.src.targetRayMode==='tracked-pointer');if(n!==anyHand||p!==anyPad){anyHand=n;anyPad=p;if(on)draw()}}
   // turn something square to the wearer's eyes, upright, about its own middle
@@ -111,28 +115,29 @@ export function handsUI(c){
     // The start point is on a short leash, so coming back always slows you at once
     for(const e of h){const g=e.ges;if(!g)continue;g.t+=dt;const w=place(e);
       if(g.loose){g.loose+=dt;const o=open(e);if(o!==null&&o>.04||g.loose>(w&&o!==null?1.5:.35)){e.ges=null;continue}if(o!==null&&o<.02)g.loose=1e-3}
-      if(w){b.copy(w).sub(g.p);const l=b.length();if(l>LEASH){g.p.addScaledVector(b,1-LEASH/l);b.multiplyScalar(LEASH/l)}g.v.lerp(b,1-Math.exp(-dt*22))}
+      if(w){b.copy(w).sub(g.p);const l=b.length();if(l>LEASH){g.p.addScaledVector(b,1-LEASH/l);b.multiplyScalar(LEASH/l)}g.v.lerp(b,1-Math.exp(-dt*(st.mode==='fly'?9+13*clamp(b.length()/.12,0,1):22)))}
       if(!g.go&&g.v.length()>.035){g.go=true;st.auto=false;if(st.mode==='tour')c.setMode('walk');draw()}
-      if(g.go){const cs=Math.cos(hy),sn=Math.sin(hy),fly=st.mode==='fly';let F=g.v.x*sn-g.v.z*cs,S=g.v.x*cs+g.v.z*sn,U=fly?g.v.y:0;if(F>0)F*=REACH/g.room;const m=Math.hypot(F,S,U),q=clamp((m-DEAD)/(REACH-DEAD),0,1),k=m>1e-4?(q*q*.88+q*.12)/m:0;
-        out.f=F*k;out.s=S*k;out.u=U*k*.6;out.top=fly?24+20*clamp((st.h-GH(st.x,st.y)-6)/40,0,1):6;break}}
-    if(st.auto){if(st.mode==='tour')st.auto=false;else if(!looking){out.f=st.mode==='walk'?.55:.6;out.pitch=st.mode==='fly'?Math.asin(clamp(gz.y,-1,1)):0}}
+      if(g.go){const cs=Math.cos(hy),sn=Math.sin(hy),fly=st.mode==='fly';let F=g.v.x*sn-g.v.z*cs,S=g.v.x*cs+g.v.z*sn,U=fly?g.v.y:0;const L=fly?FLY:REACH;if(F>0)F*=L/Math.min(L,g.room);const m=Math.hypot(F,S,U),q=clamp((m-DEAD)/(L-DEAD),0,1),k=m>1e-4?(fly?curve(q):q*q*.88+q*.12)/m:0;
+        out.f=F*k;out.s=S*k;out.u=U*k*.6;out.top=fly?topFly():6;break}}
+    if(st.auto){if(st.mode==='tour')st.auto=false;else if(!looking){out.f=st.mode==='walk'?.55:[.2,.6,1][spd];out.pitch=st.mode==='fly'?Math.asin(clamp(gz.y,-1,1)):0}}
     // where a pinch would take you
     const e=[h[active],h[1-active]].find(q=>q.src&&!menuHand(q))||h[active];aim=null;if(st.mode==='walk'&&!mn&&!menuHand(e)&&e.src&&e.ray.visible&&!e.hit&&!e.ges&&!glance){if((aimN=(aimN+1)%3)===0||!aim0)aim0=ground(e.o,e.d);aim=aim0}else aim0=null;ring.visible=!!aim;if(aim)ring.position.set(aim[0],GH(aim[0],aim[1])+.04,-aim[1]);
     for(const q of h){const m=beams[q.i],l=q.hit?q.hit.t:q===e&&aim?aim[2]:0;m.visible=l>0&&!q.ges;if(m.visible){m.position.copy(q.o);m.quaternion.copy(q.ray.quaternion);m.scale.set(1,1,l)}}
+    zero.visible=false;for(const q of h)if(q.ges?.go&&st.mode==='fly'){const g=q.ges,m=beams[q.i],l=g.v.length();zero.visible=true;zero.position.copy(g.p).add(g.off);if(l>.02){m.visible=true;m.position.copy(zero.position);m.quaternion.setFromUnitVectors(ZN,b.copy(g.v).multiplyScalar(1/l));m.scale.set(1.6,1.6,l)}break}
     drawHands();lid.position.copy(cam.position);if(fade){fade.t+=dt;if(fade.f&&fade.t>.12){const f=fade.f;fade.f=null;f();po.copy(cam.position);draw()}lid.material.opacity=fade.t<.12?fade.t/.12:clamp(1-(fade.t-.14)/.2,0,1);if(!fade.f&&fade.t>.36)fade=null}lid.visible=!!fade;
     // comfort edge: how fast the nearest things are going by
     {const X=st.x,Y=st.y,Z=st.h;let v=0;if(seen){const d=Math.hypot(X-seen[0],Y-seen[1],Z-seen[2]);if(d<6)v=d/Math.max(dt,.004)}seen=[X,Y,Z];const al=Math.max(0,Z-GH(X,Y)),want=ease?clamp((v/(2.6+al)-.12)/.9,0,st.mode==='tour'?.45:1):0;vk+=(want-vk)*(1-Math.exp(-dt*(want>vk?5:3)));veil.visible=vk>.03;if(veil.visible){veil.material.uniforms.k.value=vk;veil.position.copy(cam.position);veil.quaternion.copy(cam.quaternion)}}
     // redraw the panel only when it is being looked at: uploading it mid-flight costs a frame
     if(glance&&clock>.5&&Math.hypot(st.x-mapAt[0],st.y-mapAt[1])>4){clock=0;draw()}return out}
   // ---- over the page: a pinch, a trigger or a fingertip on the glass works it like a mouse
-  function page(dt){stk.root.visible=true;stk.step(h,dt);for(const m of[panel,badge,veil,lid,ring,...beams])m.visible=false;fade=null;mn=null;glance=false;
+  function page(dt){stk.root.visible=true;stk.step(h,dt);for(const m of[zero,panel,badge,veil,lid,ring,...beams])m.visible=false;fade=null;mn=null;glance=false;
     const hs=h.map(e=>{e.o.copy(e.ray.position);e.d.copy(ZN).applyQuaternion(e.ray.quaternion);e.hit=null;if(!e.src)return null;if(e.stick){if(e.touch||win.pressed(e.i)){win.release(e.i,true);e.touch=null}return null}if(e.ges?.grab){win.drag(e.ges.grab,e.o,e.d,dt);return{k:e.ges.grab.k,h:[0,0]}}
       const t=e.src.hand&&e.hand.joints?.['index-finger-tip'],n=t?.visible?win.near(t.position):null,was=e.touch;
       if(n&&n[2]<.10&&n[2]>-.12&&(was||n[2]>.004&&!win.pressed(e.i))){e.touch=n;if(win.pressed(e.i)){if(n[2]>.014)win.release(e.i);else win.move(e.i,n,dt)}else if(n[2]<.004&&was&&was[2]>=.004)win.press(e.i,n);return{k:'page',h:n}}
       if(was){win.release(e.i,true);e.touch=null}if(!e.ray.visible&&!win.pressed(e.i))return null;if(win.pressed(e.i)){const r=win.ray(e.o,e.d);if(r)win.move(e.i,r,dt);return r?{k:'page',h:r}:null}return win.zone(e.o,e.d)});
     win.tick(dt,hs);drawHands()}
   c.app.hzRay=i=>h[i];
-  return{frame,page,sticks:stk,blink,busy:()=>glance,recentre:()=>{yaw=lhy=facing();po.copy(cam.position);moving=false;still=0;seen=null},draw:()=>{if(on&&!win.on)draw()},enter(){on=true;st.auto=false;root.visible=true;po.set(0,-9,0);moving=false;still=0;seen=null;vk=0;mn=null;gone=99;yaw=lhy=facing();kinds();draw()},leave(){on=false;stk.show(false);st.auto=false;root.visible=ring.visible=false;fade=null;mn=null;for(const e of h)e.ges=null},tip:H=>pinchAt(h.find(e=>e.src?.handedness===H)),
+  return{frame,page,curve,topFly,sticks:stk,blink,busy:()=>glance,recentre:()=>{yaw=lhy=facing();po.copy(cam.position);moving=false;still=0;seen=null},draw:()=>{if(on&&!win.on)draw()},enter(){on=true;st.auto=false;root.visible=true;po.set(0,-9,0);moving=false;still=0;seen=null;vk=0;mn=null;gone=99;yaw=lhy=facing();kinds();draw()},leave(){on=false;stk.show(false);st.auto=false;root.visible=ring.visible=false;fade=null;mn=null;for(const e of h)e.ges=null},tip:H=>pinchAt(h.find(e=>e.src?.handedness===H)),
     // for the tests: where a button is, in rig space
-    spot(k){const r=BT[k];return V(((r[0]+r[2]/2)/CW-.5)*W,(.5-(r[1]+r[3]/2)/CH)*H,0).applyMatrix4(panel.matrix)},normal:()=>V(0,0,1).transformDirection(panel.matrix),middle:()=>panel.position.clone(),across:()=>V(1,0,0).transformDirection(panel.matrix),home:()=>V((home[0]/CW-.5)*W,(.5-home[1]/CH)*H,0).applyMatrix4(panel.matrix),get info(){return{menu:!!mn?.open,menuHot:mn?.open?mn.hist.at(-1)?.[1]:null,panel:panel.visible,veil:vk,side,glance,top:clock,hot:dwell.k,anyHand,anyPad,aim,yaw,looking}}}
+    spot(k){const r=BT[k];return V(((r[0]+r[2]/2)/CW-.5)*W,(.5-(r[1]+r[3]/2)/CH)*H,0).applyMatrix4(panel.matrix)},normal:()=>V(0,0,1).transformDirection(panel.matrix),middle:()=>panel.position.clone(),across:()=>V(1,0,0).transformDirection(panel.matrix),home:()=>V((home[0]/CW-.5)*W,(.5-home[1]/CH)*H,0).applyMatrix4(panel.matrix),get info(){return{spd,menu:!!mn?.open,menuHot:mn?.open?mn.hist.at(-1)?.[1]:null,panel:panel.visible,veil:vk,side,glance,top:clock,hot:dwell.k,anyHand,anyPad,aim,yaw,looking}}}
 }

@@ -1,10 +1,10 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=da1458eb';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=da1458eb';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=da1458eb';
-import{heroes,preHero}from'./heroes.js?v=da1458eb';
-import{props}from'./props.js?v=da1458eb';
-import{places}from'./places.js?v=da1458eb';
-import{lettering}from'./brands.js?v=da1458eb';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=ac34c4a8';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=ac34c4a8';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=ac34c4a8';
+import{heroes,preHero}from'./heroes.js?v=ac34c4a8';
+import{props}from'./props.js?v=ac34c4a8';
+import{places}from'./places.js?v=ac34c4a8';
+import{lettering}from'./brands.js?v=ac34c4a8';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
