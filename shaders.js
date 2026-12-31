@@ -139,7 +139,7 @@ void main(){
     float g=texture(tAlb,vec3(vW.xz*.031,0.)).r;float g2=texture(tAlb,vec3(vW.xz*.0071+.3,7.)).r;alb*=.72+.32*g+.24*g2;
     if(L==7){alb*=.9+.2*texture(tAlb,vec3(vW.xz*.05,4.)).r;}
   }else if(vM.w==5){lm=glm(vW);lm.r=mix(lm.r,1.,clamp((vW.y-14.)*.02,0.,.5));}
-  else{vec3 t=texture(tLM,vLm).rgb;lm=t*t*2.;lm.b/=1.+.7*lm.b;
+  else{vec3 t=texture(tLM,vLm).rgb;lm=t*t*2.;lm.b/=1.+.7*lm.b;lm.r=sqrt(lm.r*lm.r+.01);
     float st=texture(tNrm,vec3(vUv.x*.35,vUv.y*.018,1.)).z;float soot=smoothstep(.95,.35,ao)*.45+smoothstep(.62,.25,lm.r)*.16;
     alb*=mix(1.,.80+.34*st,.75);alb*=1.-soot*(L==0||L==3?1.:.6);}
   if(vM.w==3)roofD(vUv,float(vM.z),length(cameraPosition-vW),alb,rough);
@@ -193,7 +193,7 @@ void main(){
   ic*=shop?mix(1.,.45,dz*(1.-uNight*.4))*(.42+.58*clamp(hp.y/h,0.,1.)):1.;vec3 inn=ic*(day*uSkyH*1.6+lit*warm*(shop?.62:.75)*(.6+.5*(1.-dz)));
   if(shop&&D.z>.05){ // display plane near the glass
     float z=.62,tp=z/D.z;vec3 dp=ro+D*tp;float kd=sk==7?.9:sk==8?.6:sk==9?.1:h11(sd*4.1+2.);
-    if(dp.x>0.&&dp.x<w){vec3 dc=vec3(0);float da=0.;
+    if(ty!=5&&dp.x>0.&&dp.x<w){vec3 dc=vec3(0);float da=0.;
       if(kd<.45){float W=w/max(1.,floor(w/.95));float k=floor(dp.x/W);vec2 q=vec2(dp.x-(k+.5)*W+(h21(vec2(k,sd))-.5)*.12,dp.y-.06);float e=.012;
         float hd=smoothstep(e,-e,length((q-vec2(0,1.60))/vec2(.082,.115))*.1-.1);float tw=.085+.10*smoothstep(.95,1.40,q.y)*smoothstep(1.52,1.42,q.y)+.05*smoothstep(1.05,.80,q.y);
         float to=smoothstep(e,-e,abs(q.x)-tw)*step(.62,q.y)*step(q.y,1.50);float ar=smoothstep(e,-e,abs(abs(q.x)-.205-.03*(1.4-q.y))-.036)*step(.86,q.y)*step(q.y,1.42);float lg=smoothstep(e,-e,abs(abs(q.x)-.075)-.055)*step(0.,q.y)*step(q.y,.66);
@@ -229,7 +229,7 @@ void main(){
 #ifdef CITY
   float hg=clamp(vUv.y/22.,0.,1.);lm=vec3(.30+.62*hg,.28,.35*exp(-vUv.y*.22));
 #else
-  vec3 t=texture(tLM,vLm).rgb;lm=t*t*2.;lm.b/=1.+.7*lm.b;
+  vec3 t=texture(tLM,vLm).rgb;lm=t*t*2.;lm.b/=1.+.7*lm.b;lm.r=sqrt(lm.r*lm.r+.01);
 #endif
   float d=length(cameraPosition-vW);
   if(abs(N.y)>.5){ // roof

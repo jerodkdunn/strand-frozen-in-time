@@ -1,3 +1,4 @@
+import{deck,bridge,bridgeProps}from'./bridge.js';
 import{MAT,rng,Builder,Frame}from'./builder.js';
 import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js';
 import{heroes,preHero}from'./heroes.js';
@@ -17,19 +18,19 @@ export function heights(D){
   const GH=(x,y,e=0)=>{if(x>-440&&x<-318&&y<-150&&y>-248){
       if(inPoly(st,x,y)){const t=Math.min(1,Math.max(0,((x-A[0])*dx+(y-A[1])*dy)/l2));return raw(A[0]-1,A[1]+3)*(1-t)+BASIN*t}
       if(inPoly(bs,x,y))return floor(x,y)}
-    return raw(x,y)};
+    const q=deck(x,y,raw);return q?q.h:raw(x,y)};
   return{GH,raw,far,floor}
 }
 export function generate(D,triF,opt={}){
   const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
-  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,glyph:LT.glyph,fr:[],front:[]};
+  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
-  heroes(ctx);
+  heroes(ctx);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
-  ctx.inst=props(ctx);
+  ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,inst:ctx.inst,ms:Date.now()-T0}
 }
 function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){

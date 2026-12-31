@@ -3,53 +3,66 @@ import{inPoly}from'./core.js';
 import{PATH}from'./props.js';
 import{handsUI}from'./hands.js';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
+import{deck}from'./bridge.js';
+const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
 export const STOPS=[
   {n:'St Mary le Strand',at:[446,281],look:[401,266,27],t:'James Gibbs’s first church, finished in 1717. Traffic ran either side of it until this end of the Strand became a square for people on foot.'},
-  {n:'Waterloo Bridge',at:[252,184],look:[330,-12,17],r:16,t:'The turning to the river. Waterloo Bridge is concrete faced in Portland stone, and the South Bank is on the far side.'},
-  {n:'Cellar Door',at:[236,169.33],look:[226,182,16.7],r:10,t:'A bar in what used to be a public lavatory under the pavement. The glass box is only the top of the stairs.'},
+  {n:'Waterloo Bridge',at:[376.8, -19.6],look:[402.2,-149.7,8],r:46,t:'Five shallow spans of concrete faced in Portland stone, opened during the Second World War, with many women among its builders. The Eye and Westminster are upriver.'},
+  {n:'Cellar Door',at:[241.6,164.4],look:[226.3,182,16.6],r:13,t:'A bar in what used to be a public lavatory under the pavement. The glass box is only the top of the stairs.'},
   {n:'Strand Palace',at:[150,116.25],look:[131,118,20.5],r:9,t:'Open since 1909. The glittering Art Deco entrance it was given around 1930 is now in the collection of the V&A.'},
   {n:'The Strand',at:[126,102],look:[20,36,19],r:8,t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
   {n:'Savoy Court',at:[110,92.4],look:[125.5,60,20.3],r:8,t:'The Savoy keeps to the end of its own short street, where cars drive on the right. Count Peter of Savoy stands over the canopy in gilt.'},
   {n:'Market hall',at:[2,233.5],look:[-40,207,22],t:'Charles Fowler’s market opened in 1830. The iron and glass roofs over the two halls were added later in the century.'},
   {n:'St Paul’s, Covent Garden',at:[-38,213],look:[-60,208,20],t:'Inigo Jones’s barn-like church, known as the actors’ church. This grand portico is a false front. You go in from the other side.'},
-  {n:'Over the rooftops',at:[-10,95],look:[-160,-420,-10],t:'The river, the Eye and Westminster. The city runs on for about four kilometres, each building on its mapped footprint. Only small ones far off are left out.'},
-  {n:'Charing Cross',at:[-172,-122],look:[-181,-158,23],t:'The cross in the forecourt is Victorian, a stand-in for the medieval one put up for Queen Eleanor.'},
+  {n:'Over the rooftops',at:[24,146],look:[-130,-420,-10],t:'The river, the Eye and Westminster. The city runs on for about four kilometres, each building on its mapped footprint. Only small ones far off are left out.'},
+  {n:'Nell Gwynne',at:[-27.2,66.2],look:[-20.6,55.8,20.2],r:10,t:'A small pub down Bull Inn Court, an alley you could easily walk past. It is named after the Drury Lane orange seller who became an actress and Charles II’s mistress.'},
+  {n:'The Adelphi',at:[-6,19.6],look:[-27,17,21],r:9,t:'A theatre has stood here since 1806. Its star William Terriss was murdered at the stage door behind it in 1897, and his ghost is said to haunt the place.'},
+  {n:'Charing Cross',at:[-186,-127.5],look:[-181,-158,23],r:13,t:'The cross in the forecourt is Victorian, a stand-in for the medieval one put up for Queen Eleanor.'},
   {n:'St Martin-in-the-Fields',at:[-326,-139],look:[-300,-106,40],t:'James Gibbs again, a few years on. The steeple rising straight out of the roof was copied all over America.'},
   {n:'National Gallery',at:[-379,-192],look:[-400,-118,19],t:'William Wilkins’s long, low front opened in 1838, and looks down over the square from its terrace.'},
   {n:'Nelson’s Column',at:[-393,-221],look:[-370,-227,30],t:'About fifty-two metres to the top of his hat, with Landseer’s four bronze lions at the foot.'},
-  {n:'Whitehall',at:[-363,-262],look:[-300,-430,24],t:'Charles I on his horse, in the middle of the roundabout. Distances to London are measured from here. Big Ben is at the far end of the road.'},
+  {n:'Whitehall',at:[-352,-262],look:[-262,-700,36],r:12,t:'Charles I on his horse, in the middle of the roundabout. Distances to London are measured from here. Big Ben is at the far end of the road.'},
   {n:'Above the square',at:[-344,-272],look:[-376,-160,12],t:'The whole of it from the air. Switch to Fly to go where you like from here.'}];
 const NAMES=[['STRAND','WC2',[[470,285],[232,163],[-4,22],[-200,-122],[-306,-212]]],['SOUTHAMPTON STREET','WC2',[[60,102],[22,160]]],['COVENT GARDEN','WC2',[[-45,205],[-60,235],[-10,290],[45,265],[25,205],[-5,190]]],['COVENT GARDEN MARKET','WC2',[[-28,212],[25,248]]],['ALDWYCH','WC2',[[251,205],[258,275]]],['LANCASTER PLACE','WC2',[[254,172],[244,140]]],['DUNCANNON STREET','WC2',[[-225,-131],[-305,-131]]],['ADELAIDE STREET','WC2',[[-230,-50],[-228,-118]]],['WILLIAM IV STREET','WC2',[[-135,-35],[-285,-37]]],['ST MARTIN’S PLACE','WC2',[[-335,-28],[-322,-112]]],['TRAFALGAR SQUARE','WC2',[[-440,-155],[-345,-140],[-352,-190],[-400,-205],[-372,-240]]],['CHARING CROSS','SW1',[[-350,-268]]],['WHITEHALL','SW1',[[-338,-300],[-330,-330]]],['NORTHUMBERLAND AVENUE','WC2',[[-305,-278]]],['COCKSPUR STREET','SW1',[[-440,-250]]],['CRAVEN STREET','WC2',[[-230,-225]]]];
 const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
 export function ui(app){
-  const{D,GH,G,cam,rig,THREE,R}=app,$=id=>document.getElementById(id),V3=THREE.Vector3;
+  const{D,G,cam,rig,THREE,R}=app,raw=G.raw,onDeck=(x,y)=>deck(x,y,raw),GH=(x,y,h=st.h)=>onDeck(x,y)&&h<7?raw(x,y):app.GH(x,y),$=id=>document.getElementById(id),V3=THREE.Vector3;
   // ================= where you can stand
   const walk=D.walk.map(q=>un(q)),solid=D.hp.mk.map(q=>({q,p:un(q.p)})).filter(o=>!o.q.m&&ar(o.p)>14).map(o=>o.p),hall=walk.slice(1).find(h=>inPoly(h,-5,231));
   function ar(p){let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});return Math.abs(A/2)}
   const circ=G.colliders.filter(c=>c[0]!=='w'),segs=G.colliders.filter(c=>c[0]==='w').map(c=>[[c[1],c[2]],[c[3],c[4]]]);
-  const open=(x,y)=>{if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
+  const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
+  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
   const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
   const near=(x,y)=>{if(free(x,y))return[x,y];for(let r=.5;r<420;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return[300,214]};
   // buildings as height blocks for free flight
   const cell=new Map(),CS=40;for(const b of D.b){const p=un(b.p);let a=1e9,c=1e9,d=-1e9,e=-1e9,X=0,Y=0;for(const q of p){a=Math.min(a,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);X+=q[0]/p.length;Y+=q[1]/p.length}const o={p,top:GH(X,Y)+(b.h||14)+1.2,mk:b.hero==='market'||b.hero==='nelson'};for(let i=Math.floor(a/CS);i<=Math.floor(d/CS);i++)for(let j=Math.floor(c/CS);j<=Math.floor(e/CS);j++){const k=i+','+j;(cell.get(k)||cell.set(k,[]).get(k)).push(o)}}
   const roofAt=(x,y)=>{let h=-1;for(const o of cell.get(Math.floor(x/CS)+','+Math.floor(y/CS))||[])if(!o.mk&&o.top>h&&inPoly(o.p,x,y))h=o.top;return h};
   // ================= tour spline, resampled every metre with a speed profile
-  const P=[];for(let i=0;i<PATH.length-1;i++){const a=PATH[Math.max(0,i-1)],b=PATH[i],c=PATH[i+1],d=PATH[Math.min(PATH.length-1,i+2)],L=Math.hypot(c[0]-b[0],c[1]-b[1],c[2]-b[2]),n=Math.max(2,Math.round(L));const tn=(p,q,r)=>{const u=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-3,v=Math.hypot(r[0]-q[0],r[1]-q[1])||1e-3;return[0,1,2].map(k=>((q[k]-p[k])/u*v+(r[k]-q[k])/v*u)/(u+v)*L)},m0=i?tn(a,b,c):[0,1,2].map(k=>c[k]-b[k]),m1=i<PATH.length-2?tn(b,c,d):[0,1,2].map(k=>c[k]-b[k]);
-    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;P.push([0,1,2].map(k=>(2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0[k]+(-2*t3+3*t2)*c[k]+(t3-t2)*m1[k]))}}P.push(PATH[PATH.length-1].slice());
-  const n=P.length,hs=P.map(p=>GH(p[0],p[1])+p[2]);for(let k=0;k<3;k++){const c=hs.slice();for(let i=1;i<n-1;i++)hs[i]=(c[i-1]+c[i]*2+c[i+1])/4}
+  const PG=PATH.map(p=>{const g=p[3]?0:GH(p[0],p[1]);return[p[0],p[1],p[3]?0:p[2],g+p[2],p[3]||0]});
+  const P=[],hs=[],AB=[];for(let i=0;i<PG.length-1;i++){const a=PG[Math.max(0,i-1)],b=PG[i],c=PG[i+1],d=PG[Math.min(PG.length-1,i+2)],K4=[0,1,2,3],L=Math.hypot(c[0]-b[0],c[1]-b[1],c[3]-b[3]),n=Math.max(2,Math.round(L)),fl=b[4]||c[4];const tn=(p,q,r)=>{const u=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-3,v=Math.hypot(r[0]-q[0],r[1]-q[1])||1e-3;return K4.map(k=>((q[k]-p[k])/u*v+(r[k]-q[k])/v*u)/(u+v)*L)},m0=i?tn(a,b,c):K4.map(k=>c[k]-b[k]),m1=i<PG.length-2?tn(b,c,d):K4.map(k=>c[k]-b[k]);
+    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,q=K4.map(k=>(2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0[k]+(-2*t3+3*t2)*c[k]+(t3-t2)*m1[k]);for(const k of[2,3])q[k]=clamp(q[k],Math.min(b[k],c[k]),Math.max(b[k],c[k]));P.push([q[0],q[1],q[2]]);hs.push(fl?q[3]:GH(q[0],q[1])+q[2]);AB.push(fl)}}{const e=PG[PG.length-1];P.push([e[0],e[1],e[2]]);hs.push(e[3]);AB.push(0)}
+  const n=P.length;for(let k=0;k<3;k++){const c=hs.slice();for(let i=1;i<n-1;i++)hs[i]=(c[i-1]+c[i]*2+c[i+1])/4}
   const S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],hs[i]-hs[i-1]));
   for(const s of STOPS){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-s.at[0],p[1]-s.at[1]);if(d<bd-.01){bd=d;b=i}});s.i=b;s.s=S[b]}STOPS[STOPS.length-1].i=n-1;STOPS[STOPS.length-1].s=S[n-1];
-  const T=[0];for(let i=1;i<n;i++){let v=P[i][2]>8?7.5:5;for(const s of STOPS){const d=Math.abs(S[i]-s.s);v=Math.min(v,.45+d*.45)}T.push(T[i-1]+(S[i]-S[i-1])/v)}const TT=T[n-1];STOPS.forEach(s=>s.t0=T[s.i]);
+  const T=[0];for(let i=1;i<n;i++){let v=AB[i]?8.5:P[i][2]>8?7.5:P[i][0]>247&&P[i][1]<160?7.5:5;for(const s of STOPS){const d=Math.abs(S[i]-s.s);v=Math.min(v,.45+d*.45)}T.push(T[i-1]+(S[i]-S[i-1])/v)}const TT=T[n-1];STOPS.forEach(s=>s.t0=T[s.i]);
   const ease=x=>x*x*(3-2*x);
-  function pose(t){let a=0,b=n-1;t=clamp(t,0,TT);while(b-a>1){const m=(a+b)>>1;T[m]<=t?a=m:b=m}const f=(t-T[a])/(T[b]-T[a]||1),mix=(u,v)=>u+(v-u)*f,x=mix(P[a][0],P[b][0]),y=mix(P[a][1],P[b][1]),h=mix(hs[a],hs[b]),s=mix(S[a],S[b]);
+  function pose0(t){let a=0,b=n-1;t=clamp(t,0,TT);while(b-a>1){const m=(a+b)>>1;T[m]<=t?a=m:b=m}const f=(t-T[a])/(T[b]-T[a]||1),mix=(u,v)=>u+(v-u)*f,x=mix(P[a][0],P[b][0]),y=mix(P[a][1],P[b][1]),h=mix(hs[a],hs[b]),s=mix(S[a],S[b]);
     // look ahead, easing onto each stop's subject and off again
-    let k=a;while(k<n-1&&S[k]<s+13)k++;const q=k===n-1?[P[k][0]+(P[k][0]-P[k-8][0]),P[k][1]+(P[k][1]-P[k-8][1])]:P[k];let dx=q[0]-x,dy=q[1]-y,dh=(k===n-1?h:hs[k])-h;let l=Math.hypot(dx,dy,dh)||1;dx/=l;dy/=l;dh=dh/l*.5+.045;
+    let k=a;while(k<n-1&&S[k]<s+11)k++;const kf=k===n-1?1:clamp((s+11-S[k-1])/(S[k]-S[k-1]||1),0,1),q=k===n-1?[P[k][0]+(P[k][0]-P[k-8][0]),P[k][1]+(P[k][1]-P[k-8][1])]:[mix2(P[k-1][0],P[k][0],kf),mix2(P[k-1][1],P[k][1],kf)];let dx=q[0]-x,dy=q[1]-y,dh=(k===n-1?h:mix2(hs[k-1],hs[k],kf))-h;let l=Math.hypot(dx,dy,dh)||1;dx/=l;dy/=l;dh=dh/l*.5+.045;
     for(const o of STOPS){const w=ease(clamp(1-Math.abs(s-o.s)/(o.r||17),0,1));if(w<=0)continue;let ux=o.look[0]-x,uy=o.look[1]-y,uh=o.look[2]-h;const m=Math.hypot(ux,uy,uh);const back=dx*ux+dy*uy<-.6*m;dx=dx*(1-w)+ux/m*w+(back?-uy/m*w*(1-w):0);dy=dy*(1-w)+uy/m*w+(back?ux/m*w*(1-w):0);dh=dh*(1-w)+uh/m*w}
     return{x,y,h,yaw:Math.atan2(dx,dy),pitch:Math.atan2(dh,Math.hypot(dx,dy)),s,i:a}}
+  const mix2=(u,v,f)=>u+(v-u)*f;
+  // The ride is sampled ten times a second and low-passed, then read back through a cubic, so the camera has no corners in position or heading.
+  const CD=.1,CN=Math.ceil(TT/CD)+1,CV=[0,1,2,3,4,5].map(()=>new Float64Array(CN));{let y0=0;for(let i=0;i<CN;i++){const p=pose0(i*CD);y0=i?y0+Math.atan2(Math.sin(p.yaw-y0),Math.cos(p.yaw-y0)):p.yaw;[p.x,p.y,p.h,y0,p.pitch,p.s].forEach((v,k)=>CV[k][i]=v)}
+    const box=(A,r)=>{const o=new Float64Array(CN);let s=0;const g=i=>A[clamp(i,0,CN-1)];for(let i=-r;i<=r;i++)s+=g(i);for(let i=0;i<CN;i++){o[i]=s/(2*r+1);s+=g(i+r+1)-g(i-r)}return o};
+    for(const[k,r]of[[0,3],[1,3],[2,5],[3,11],[4,11]])for(let j=0;j<3;j++)CV[k]=box(CV[k],r)}
+  function pose(t){const f=clamp(t/CD,0,CN-1.0001),i=f|0,u=f-i,c=k=>{const A=CV[k],a=A[Math.max(0,i-1)],b=A[i],d=A[i+1],e=A[Math.min(CN-1,i+2)];return b+.5*u*(d-a+u*(2*a-5*b+4*d-e+u*(3*(b-d)+e-a)))};const s=CV[5][i]+(CV[5][i+1]-CV[5][i])*u;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;S[m]<=s?a=m:b=m}return{x:c(0),y:c(1),h:c(2),yaw:c(3),pitch:c(4),s,i:a}}
   // ================= state
-  const st={mode:'tour',play:false,t:0,x:0,y:0,h:0,yaw:0,pitch:0,vx:0,vy:0,vh:0,ox:0,op:0,rate:1,vrYaw:0,idle:0,rx:0,ry:0,auto:false};app.nav=st;
+  Object.assign(st,{mode:'tour',play:false,t:0,x:0,y:0,h:0,yaw:0,pitch:0,vx:0,vy:0,vh:0,ox:0,op:0,rate:1,vrYaw:0,idle:0,rx:0,ry:0,auto:false});app.nav=st;
   const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,drag=null;
   function put(){if(vr){rig.position.set(st.x,st.h,-st.y);rig.rotation.y=-st.vrYaw;return}cam.position.set(st.x,st.h,-st.y);cam.rotation.order='YXZ';cam.rotation.set(clamp(st.pitch+st.op,-1.45,1.45),-(st.yaw+st.ox),0)}
   const curStop=()=>{let b=0,bd=1e9;STOPS.forEach((s,i)=>{const d=st.mode==='tour'?Math.abs(st.t-s.t0)*2.5:Math.hypot(st.x-s.at[0],st.y-s.at[1]);if(d<bd){bd=d;b=i}});return[b,bd]};
@@ -67,7 +80,7 @@ export function ui(app){
         // slide: try headings either side of the blocked one
         let ok=false;for(const a of[.35,-.35,.7,-.7,1.05,-1.05,1.35,-1.35]){const c=Math.cos(a),q=Math.sin(a),X=dx*c-dy*q,Y=dx*q+dy*c;if(free(st.x+X*c,st.y+Y*c)){st.x+=X*c;st.y+=Y*c;ok=true;break}}if(!ok){st.vx=st.vy=0;break}}
       const g=GH(st.x,st.y)+(vr?0:EYE);st.h+=(g-st.h)*(1-Math.exp(-dt*12))}
-    else{const x=clamp(st.x+st.vx*dt,BOX[0],BOX[2]),y=clamp(st.y+st.vy*dt,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*dt,0,170);const hit=(X,Y,H)=>H<Math.max(GH(X,Y)+.6,roofAt(X,Y));
+    else{const x=clamp(st.x+st.vx*dt,BOX[0],BOX[2]),y=clamp(st.y+st.vy*dt,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*dt,0,170);const hit=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>6.4&&H<13.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y));
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}
   const K=(...a)=>a.some(k=>keys.has(k))?1:0;let mapT=0,slow=0,warm=0;
   app.step=(dt,fr)=>{
@@ -75,7 +88,7 @@ export function ui(app){
       if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch)}
     put();mapT-=dt;if(mapT<0){mapT=vr?.5:.08;hud()}
     // eyes adapt: open up in shaded streets
-    if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],t=L.exp*(1+g*(L.night===1?.15:.85));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad}
+    if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
     // hold a smooth frame rate by trading internal resolution
     if(!app.LOW&&!vr&&document.visibilityState==='visible'){warm+=dt;if(warm>4){if(app.fps<42)slow+=dt;else slow=Math.max(0,slow-dt*.5);if(slow>2.5&&(app.scale||1.5)>.7){app.scale=(app.scale||Math.min(1.5,devicePixelRatio||1))*.8;slow=0;warm=2;app.post()}}}};
   let wv=0;function wheel(){wv*=.88;return Math.abs(wv)<.02?0:wv}
@@ -115,7 +128,7 @@ export function ui(app){
     if(document.activeElement!==sc||st.play)sc.value=st.t/TT*1000;sc.style.setProperty('--p',st.t/TT*100+'%');const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');$('tm').textContent=f(st.t)+' / '+f(TT)}
   // ================= WebXR
   const head=new V3(),hq=new THREE.Quaternion();const headYaw=()=>{cam.getWorldQuaternion(hq);head.set(0,0,-1).applyQuaternion(hq);return Math.atan2(head.x,-head.z)};
-  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));let cool=0,snap=0,hz=null;const was={};
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));let cool=0,snap=0,blink=0,hz=null;const was={};
   // where the head stands relative to the play space, on the map. People walk about their rooms, so collisions and arrivals go by the head
   const hoff=()=>{const k=Math.cos(st.vrYaw),s=Math.sin(st.vrYaw),x=cam.position.x,z=cam.position.z;return[x*k-z*s,-(x*s+z*k)]};
   const asHead=f=>{if(!vr)return f();let a=hoff();st.x+=a[0];st.y+=a[1];f();a=hoff();st.x-=a[0];st.y-=a[1];st.rx=-a[0];st.ry=-a[1]};
@@ -128,9 +141,9 @@ export function ui(app){
     const dz=v=>Math.abs(v)<.18?0:v,q=hz.frame(dt);mx_=dz(mx_);my_=dz(my_);ty=dz(ty);
     if(Math.abs(tx)>.65){if(!snap){snap=1;turn(Math.sign(tx)*30*DEG)}}else if(Math.abs(tx)<.4)snap=0;
     if(mx_||my_||ty)st.auto=false;if(st.mode==='tour'&&(mx_||my_||ty))vMode(ty?'fly':'walk');if(st.mode==='walk'&&ty<-.5)vMode('fly');
-    // on the tour, snap round to follow the route; smooth turning is what makes people queasy
-    if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&Math.abs(d)>42*DEG){turn(clamp(Math.round(d/(30*DEG)),-3,3)*30*DEG);cool=1.1}}
-    else{const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run||q.run,headYaw(),q.pitch);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
+    // on the tour, snap round to follow the route; smooth turning is what makes people queasy. A soft blink covers each step so it never jolts
+    if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&!blink&&Math.abs(d)>42*DEG){blink=1e-3;cool=1.6}if(blink){const b0=blink;blink+=dt;if(b0<.2&&blink>=.2){const e=wrap(pose(st.t+.6).yaw-st.vrYaw);turn(clamp(Math.round(e/(30*DEG)),-3,3)*30*DEG)}if(blink>.52)blink=0}}
+    else blink=0;if(st.mode!=='tour'){const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run||q.run,headYaw(),q.pitch);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
   // turn about the head, not the play-space origin
   function turn(a){const b=hoff();st.vrYaw+=a;const e=hoff();st.x+=b[0]-e[0];st.y+=b[1]-e[1];st.rx+=b[0]-e[0];st.ry+=b[1]-e[1]}
   let ok=null;const vb=$('vr');if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(v=>{ok=v;vb.classList.toggle('no',!v);vb.classList.toggle('yes',v);if(v)vb.textContent='Enter VR'}).catch(()=>{ok=false;vb.classList.add('no')});else{ok=false;vb.classList.add('no')}

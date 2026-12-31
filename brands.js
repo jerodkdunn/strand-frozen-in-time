@@ -39,22 +39,24 @@ const T=[
 [/^Apple/,{b:[190,188,184],f:W,t:'●',y:'round',w:3,g:'●'}],[/^Burberry/,{b:[186,160,122],f:K,t:'BURBERRY',y:'serif',w:2,g:'B'}],[/^The Body/,{b:[16,70,52],f:W,t:'THE BODY SHOP',y:'sans',g:'B'}],
 [/^Simpson/,{b:[24,26,30],f:GO,t:'SIMPSON’S IN THE STRAND',y:'serif',w:3,g:'♞',a:[60,18,22]}],[/^Savoy Grill/,{b:[26,28,30],f:GO,t:'SAVOY GRILL',y:'serif',w:2,g:'G'}],
 [/^Notes/,{b:[40,42,44],f:W,t:'NOTES',y:'sans',g:'♪',cafe:1}],[/^Costa|Soho Coffee|WatchHouse|Blank Street|Double Shot|Milk Train|Arabica|Nutshell|Le Pain/,{b:[50,62,56],f:CRM,y:'sans',g:'☕',cafe:1}],
+[/^Nell Gw/,{pub:1,b:[34,88,64],f:GO,t:'NELL GWYNNE TAVERN',y:'pub',w:3,g:'♛'}],
 [/Coal Hole|Harp|Chandos|Arms\b|Tavern|Wellington|Marquis|Sherlock|Halfway|Admiralty|Horse and|Chequers|Nell Gw|Savoy Tap|Old Shades|Retro Bar|Curmudgeon|Porterhouse|Beaufort/,{pub:1,f:GO,y:'pub',w:2,g:'♛'}],
 ];
 const PC=[[22,46,36],[24,24,28],[92,22,26],[26,34,66],[62,30,20]];
 const hash=n=>[...n].reduce((a,b)=>a*31+b.charCodeAt(0)|0,7)>>>0;
 export function brand(n){
-  for(const[r,b]of T)if(r.test(n)){const q={n,t:n,...b};if(q.pub){q.b=PC[hash(n)%PC.length];q.t=n.toUpperCase()}return q}
+  for(const[r,b]of T)if(r.test(n)){const q={n,t:n,...b};if(q.pub){q.b=b.b||PC[hash(n)%PC.length];q.t=n.toUpperCase()}return q}
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-export const SW=2048,SH=4096;
+export const SW=3072,SH=4096;
 export function lettering(){
   const L=[],M=new Map();let x=0,y=0;
   const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){console.warn('lettering atlas full',k);return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
-  return{list:L,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),glyph:(g,w=128)=>put('#'+g,w,{g})}
+  const AW={I:278,' ':278,'’':278,'.':278,J:556,M:833,W:944,L:611,T:611,F:611,Z:611,E:667,P:667,S:667,V:667,X:667,Y:667,G:778,O:778,Q:778},plate=t=>{const k='plate|'+t;let w=0;for(const c of t)w+=AW[c]??722;w=Math.ceil(w*.0535*.8);return put(k,w+8,{t,f:'plate',pw:w})};
+  return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),glyph:(g,w=128)=>put('#'+g,w,{g})}
 }
-const FONT={sans:'700 44px "Helvetica Neue",Arial,sans-serif',heavy:'900 50px "Arial Black","Helvetica Neue",Arial,sans-serif',serif:'600 46px Georgia,"Times New Roman",serif',times:'700 44px "Times New Roman",serif',script:'italic 700 50px Georgia,serif',hum:'500 46px "Gill Sans","Trebuchet MS",sans-serif',round:'700 46px "Avenir Next Rounded","Nunito","Trebuchet MS",Arial,sans-serif',pub:'700 46px "Copperplate","Palatino Linotype",Palatino,Georgia,serif',deco:'600 50px Futura,"Century Gothic","Avenir Next",Arial,sans-serif'};
+const FONT={plate:'700 56px "Helvetica Neue",Arial,"Liberation Sans",sans-serif',sans:'700 44px "Helvetica Neue",Arial,sans-serif',heavy:'900 50px "Arial Black","Helvetica Neue",Arial,sans-serif',serif:'600 46px Georgia,"Times New Roman",serif',times:'700 44px "Times New Roman",serif',script:'italic 700 50px Georgia,serif',hum:'500 46px "Gill Sans","Trebuchet MS",sans-serif',round:'700 46px "Avenir Next Rounded","Nunito","Trebuchet MS",Arial,sans-serif',pub:'700 46px "Copperplate","Palatino Linotype",Palatino,Georgia,serif',deco:'600 50px Futura,"Century Gothic","Avenir Next",Arial,sans-serif'};
 const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
   uw(c,w){c.lineWidth=13;c.beginPath();c.moveTo(0,0);c.lineTo(w,64);c.moveTo(w,0);c.lineTo(0,64);c.stroke();c.fillRect(w/2-11,0,22,64);c.fillRect(0,21,w,22)},
   ur(c,w){c.lineWidth=4.5;c.beginPath();c.moveTo(0,-3);c.lineTo(w/2,29);c.moveTo(w/2,29);c.lineTo(w,-3);c.moveTo(0,67);c.lineTo(w/2,35);c.lineTo(w,67);c.stroke();c.fillRect(w/2-6.5,0,13,64);c.fillRect(0,25.5,w,13)},
@@ -70,6 +72,6 @@ const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
 };
 export function drawLettering(list){
   const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,SH);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
-  const d=x.getImageData(0,0,SW,SH).data,o=new Uint8Array(SW*SH);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o
+  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
+  const o=new Uint8Array(SW*SH);for(let y=0;y<SH;y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=y*SW;i<SW*256;i++)o[k+i]=d[i*4]}c.width=c.height=1;return o
 }
