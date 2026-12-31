@@ -69,5 +69,10 @@ python3 -m http.server 8000
   - [Exterior of Somerset House, City of Westminster, Londres 03](https://commons.wikimedia.org/wiki/File:Exterior_of_Somerset_House,_City_of_Westminster,_Londres_03.jpg), GualdimG, CC BY-SA 4.0
   - [City of Westminster , courtyard, Somerset House - geograph.org.uk - 7747768](https://commons.wikimedia.org/wiki/File:City_of_Westminster_,_courtyard,_Somerset_House_-_geograph.org.uk_-_7747768.jpg), Jim Osley, CC BY-SA 2.0
   - [Somerset House, South Frontage - geograph.org.uk - 2701062](https://commons.wikimedia.org/wiki/File:Somerset_House,_South_Frontage_-_geograph.org.uk_-_2701062.jpg), Colin Smith, CC BY-SA 2.0
+  - [Entrance to the Savoy Hotel, London - geograph.org.uk - 2281522](https://commons.wikimedia.org/wiki/File:Entrance_to_the_Savoy_Hotel,_London_-_geograph.org.uk_-_2281522.jpg), Anthony O'Neil, CC BY-SA 2.0
+  - [Taxis at the Savoy Hotel - geograph.org.uk - 3764759](https://commons.wikimedia.org/wiki/File:Taxis_at_the_Savoy_Hotel_-_geograph.org.uk_-_3764759.jpg), Anthony O'Neil, CC BY-SA 2.0
+  - [London - Savoy Hotel - geograph.org.uk - 5280283](https://commons.wikimedia.org/wiki/File:London_-_Savoy_Hotel_-_geograph.org.uk_-_5280283.jpg), Colin Smith, CC BY-SA 2.0
+  - [Hôtel Savoy The Strand Londres](https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Savoy_The_Strand_Londres.jpg), CVB, CC BY-SA 4.0
+  - [Savoy Place, WC2 - geograph.org.uk - 3286599](https://commons.wikimedia.org/wiki/File:Savoy_Place,_WC2_-_geograph.org.uk_-_3286599.jpg), David Hallam-Jones, CC BY-SA 2.0
 - The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

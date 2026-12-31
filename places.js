@@ -1,12 +1,12 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=f840cbd0';
-import{sign,glass,column,pediment}from'./facade.js?v=f840cbd0';
-import{human,stamp}from'./sdf.js?v=f840cbd0';
-import{PATH}from'./props.js?v=f840cbd0';
-import{SW,SH}from'./brands.js?v=f840cbd0';
+import{MAT,Frame,rng}from'./builder.js?v=08a59ecd';
+import{sign,glass,column,pediment}from'./facade.js?v=08a59ecd';
+import{human,stamp}from'./sdf.js?v=08a59ecd';
+import{PATH}from'./props.js?v=08a59ecd';
+import{SW,SH}from'./brands.js?v=08a59ecd';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
-const FLAG={uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
+const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
 export function places(ctx){
   const{B,D,GH,txt,glyph,triF,colliders}=ctx,set=(m,c,f=0,e=0)=>{B.m=m;B.c=c;B.flag=f;B.emis=e};B.ao=1;
@@ -66,23 +66,14 @@ export function places(ctx){
       const F2=new Frame([p,q]);railing([p[0],p[1]],[q[0],q[1]],1.35)}
     for(const u of[-w/2-e,w/2+e]){const p=P(u,-.05);post(p[0],p[1],2.6,.06,[26,28,60],g)}const A=P(-w/2-e,-.05),Z=P(w/2+e,-.05);set(MAT.PLAIN,[0,25,120]);for(const f of[new Frame([A,Z]),new Frame([Z,A])]){set(MAT.PLAIN,[0,25,120],0,40);B.box(f,-.1,f.L+.1,g+2.45,g+2.95,-.05,.05,'flrtb');say(f,f.L/2,g+2.7,.36,.056,k===1?'CHARING CROSS STATION':'PUBLIC SUBWAY','sans',W,{max:f.L*.94})}
     const m=[(A[0]+Z[0])/2,(A[1]+Z[1])/2];set(MAT.PLAIN,K);roundel(m[0],m[1],g+3.62,.55,Math.atan2(ry,rx))}
-  // ================= the Savoy: stainless canopy across the end of Savoy Court
-  {const R=at(127.5,54.7,563),F0=new Frame(R.F.p),mid=F0.L/2,wd=Math.min(9.4,F0.L-.5),R2={...R,s:mid},F=fl(R2,mid,wd),g=GH(...F.at(wd/2,3).slice(0,2)),dep=6.4,h=g+4.3,th=1.75,cr=1.1;
-    const lo=(s,d)=>{const p=F.at(s,d);return[p[0],p[1]]},pts=[lo(0,0),lo(0,dep-cr)];for(let i=1;i<=5;i++){const t=i/5*Math.PI/2;pts.push(lo(cr-Math.cos(t)*cr,dep-cr+Math.sin(t)*cr))}for(let i=0;i<=5;i++){const t=i/5*Math.PI/2;pts.push(lo(wd-cr+Math.sin(t)*cr,dep-cr+Math.cos(t)*cr))}pts.push(lo(wd,0));
-    const C=new Frame(pts);// reeded stainless fascia
-    const pr=[[0,h]];for(let i=0;i<7;i++){const y=h+.05+i*(th-.1)/7;pr.push([.06,y+.02],[.06,y+.17],[0,y+.2])}pr.push([.1,h+th-.04],[.1,h+th],[-.05,h+th]);set(MAT.PLAIN,STEEL,12);B.mould(C,0,C.L,pr,{m0:0,m1:0});B.poly(pts.slice(),[],h+th,1,triF);set(MAT.PLAIN,[236,232,220],0,60);B.poly(pts.slice(),[],h,-1,triF,{ao:1.6});
-    set(MAT.PLAIN,[255,232,186],6,150);for(const s of[.18,.5,.82])B.box(F,wd*s-.5,wd*s+.5,h-.05,h-.01,.6,dep-.7,'b',2.2);
-    // SAVOY in tall letters along the front, green behind steel
-    const e=txt('SAVOY','deco'),HH=1.75,ww=Math.min(wd*.8,e.w/64*HH*1.25);for(const[d,k,c,m]of[[dep-.1,1.07,[70,200,130],170],[dep+.06,1,[232,236,234],60]]){B.emis=m;sign(B,F,wd/2-ww*k/2,wd/2+ww*k/2,h+th+.05,h+th+.05+HH*k,d,e,c)}B.emis=0;{const G=new Frame([F.p[1],F.p[0]]);sign(B,G,wd/2-ww/2,wd/2+ww/2,h+th+.05,h+th+.05+HH,-dep+.12,e,[150,154,156])}
-    // Count Peter of Savoy, gilded, with lance and shield
-    {const p=lo(wd/2,dep-2),b=h+th+.75;set(MAT.PLAIN,STEEL,12);B.lathe(p[0],p[1],[[.85,b-1],[.85,b+.3],[.62,b+.36],[.62,b+1.5],[.8,b+1.55],[.8,b+1.65],[0,b+1.65]],16);B.flag=12;const hdg=Math.atan2(F.nx,F.ny)*180/Math.PI;stamp(B,human({cell:.05,coat:1,cols:()=>GOLD}),p[0],p[1],b+1.65,hdg,1.45,GOLD);set(MAT.PLAIN,GOLD,12);const q=lo(wd/2+.72,dep-1.75);rod([q[0],q[1],b+1.65],[q[0],q[1],b+5.9],.045);B.lathe(q[0],q[1],[[0,b+5.9],[.1,b+6.05],[0,b+6.45]],5);const z=lo(wd/2-.6,dep-1.55);const Z=new Frame([[z[0]-F.tx*.36,z[1]-F.ty*.36],[z[0]+F.tx*.36,z[1]+F.ty*.36]]);B.box(Z,0,.72,b+2.3,b+3.5,-.05,.06,'flrtb');set(MAT.PLAIN,[190,24,34],0,30);B.panel(Z,.06,.66,b+2.36,b+3.44,.07);set(MAT.PLAIN,W,0,30);B.panel(Z,.3,.42,b+2.36,b+3.44,.08);B.panel(Z,.06,.66,b+2.92,b+3.04,.08);
-      cloth([q[0],q[1],b+5.8],[-F.tx*1.1,-F.ty*1.1,-.1],[0,0,-.55],'uk',.08)}
-    for(const s of[.35,wd-.35]){const p=lo(s,dep-.5);set(MAT.PLAIN,STEEL,12);B.lathe(p[0],p[1],[[.34,g-.1],[.34,g+.25],[.22,g+.32],[.22,h-.25],[.32,h-.12],[.32,h]],14);colliders.push([p[0],p[1],.45])}
-    R2.g=g;doors(R2,mid,5.6,3.5,4,[70,60,44],{surround:[30,30,32],mat:[24,74,58],md:4.4});for(const s of[mid-3.7,mid+3.7]){const p=R.F.at(s,1.1);topiary(p[0],p[1],g,1.15)}
-    say(F,wd/2,g+4.05,.34,.24,'THE SAVOY','deco',GILT);
-    // Savoy Theatre on the west side of the court
-    const T=at(120.3,55.2,564);{const L=T.F.L,s=Math.min(L-3,Math.max(3,L*.5));canopy(T,s,Math.min(6.4,L-.8),2.3,T.g+3.9,.75,{c:[206,210,212],f:12,trim:STEEL,t:'SAVOY THEATRE',y:'deco',tc:[28,60,56]});doors(T,s,4.6,3.1,4,[80,84,86]);blade(T,.7,T.g+6,T.g+12.5,'SAVOY THEATRE','deco',[24,60,56],[240,240,232]);}
-    const N=at(121,86,563);for(const s of[4.5,11.5,18.5])wallFlag(N,Math.min(N.F.L-2,s),N.h0+N.gf+2.4,s>8&&s<15?'uk':'uk');say(N.F,3.2,N.h0+N.gf-.02,.62,.5,'SAVOY COURT','deco',GILT,{back:[26,28,30]});roofFlag(121,86,563,'uk',9,1.3)}
+  // ================= the Savoy: lettering, flags and lights on the court built in savoy.js
+  if(ctx.savoySign){const F=ctx.savoySign,m=F.L/2;[...'SAVOY'].forEach((t,i)=>{const e=ctx.fit(t,'thin',34),c=m+(i-2)*1.72,w=.54;if(!e)return;for(const[k,d,q,E]of[[1.05,.015,[30,44,36],0],[1,.03,[72,178,108],70]]){set(MAT.PLAIN,q);B.emis=E;sign(B,F,c-w*k/2*1.25,c+w*k/2*1.25,20.22-.8*k,20.22+.8*k,d,e,q)}});B.emis=0;
+    const q=F.at(m+.62,.1),z=F.at(m-.5,.34),T=[F.tx,F.ty];B.flag=0;set(MAT.PLAIN,GOLD,12);rod([q[0],q[1],21.95],[q[0],q[1],25.7],.035);B.lathe(q[0],q[1],[[0,25.65],[.09,25.85],[0,26.2]],5);const Z=new Frame([[z[0]-T[0]*.34,z[1]-T[1]*.34],[z[0]+T[0]*.34,z[1]+T[1]*.34]]);B.poly;{const s=[[0,1.1],[.68,1.1],[.68,.55],[.34,0],[0,.55]],o=B.fv(Z,.34,22.6,.12,0,0,1,0,0,1),I=s.map(p=>B.fv(Z,p[0],22+p[1],.02,(p[0]-.34)*.8,(p[1]-.6)*.4,.8,0,0,1));for(let i=0;i<5;i++){const a=I[i],b=I[(i+1)%5];B.tri(o,b,a);B.tri(o,a,b)}}cloth([q[0],q[1],25.5],[-T[0]*.8,-T[1]*.8,-.1],[0,0,-.42],'uk',.05);
+    ['uk','us','uk','ca','uk','fr'].forEach((f,i)=>{const s=m+[-4.4,-3.4,-2.4,2.4,3.4,4.4][i],p=F.at(s,-1.2),h=21,u=(i<3?-1:1)*.12;set(MAT.PLAIN,W);rod([p[0],p[1],h],[p[0]+T[0]*u,p[1]+T[1]*u,h+4.2],.03);cloth([p[0]+T[0]*u,p[1]+T[1]*u,h+4.1],[T[0]*.35,T[1]*.35,-1.35],[-T[0]*u*.2,-T[1]*u*.2,-.75],FLAG[f]?f:'uk',.1)});
+    const G=ctx.savoyTheatre;say(G,G.L*.42,17.95,1.05,.12,'SAVOY THEATRE','hum',[255,54,44],{e:190,max:9});say(G,G.L*.45,17.18,.2,.37,'BOX OFFICE  ·  TONIGHT 7.30  ·  ONE NIGHT ONLY','sans',[255,236,190],{e:150,max:9});
+    say(ctx.savoyDoor,11.3,18.1,.5,.16,'THE SAVOY','deco',GILT,{e:60});
+    {const F=ctx.savoyBill,g=F.L;B.sel(...F.at(1,0).slice(0,2),'hero');set(MAT.PLAIN,[24,20,18]);B.box(F,0,g,21.7,24.5,-.12,0,'flrtb');set(MAT.PLAIN,[156,84,22],0,60);B.panel(F,.12,g-.12,21.84,24.36,.012);say(F,g/2,23.5,.7,.03,'TONIGHT','times',[255,232,180],{max:g*.84,e:110});say(F,g/2,22.6,.8,.03,'AT THE SAVOY','times',[255,220,150],{max:g*.84,e:110});set(MAT.PLAIN,[255,226,160],6,150);for(let i=0;i<=14;i++)for(const h of[21.75,24.45])B.box(F,.05+i*(g-.16)/14,.11+i*(g-.16)/14,h-.03,h+.03,0,.05,'flrtb');for(let i=1;i<11;i++)for(const s of[.05,g-.11])B.box(F,s,s+.06,21.75+i*.245,21.81+i*.245,0,.05,'flrtb');B.emis=0;B.flag=0;say(F,g/2,24.9,.62,.02,'SAVOY THEATRE','hum',[236,240,232],{max:g*1.05,e:120})}
+    B.emis=0;B.flag=0}
   // ================= Strand Palace Hotel
   {const R=at(133,117,566),F=R.F,g=R.g,s=R.s;const o={mat:[96,20,30],md:3};doors(R,s,6.4,3.7,4,[96,76,40],{...o,surround:[28,28,30]});const h=g+4.15,C=canopy(R,s,12.5,3.1,h,1.0,{c:[24,24,26],trim:GOLD,t:'STRAND PALACE',y:'deco',tc:GOLD,rods:1});
     // side letters, standing roof letters and tall blades at both ends of the front
