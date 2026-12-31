@@ -1,10 +1,10 @@
-import{drawLettering,SW,SH}from'./brands.js?v=95eb6a3b';
+import{drawLettering,SW,SH}from'./brands.js?v=8496fa55';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=95eb6a3b';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=95eb6a3b';
-import*as S from'./shaders.js?v=95eb6a3b';
-import{buildInstances}from'./instances.js?v=95eb6a3b';
-import{ui}from'./ui.js?v=95eb6a3b';
+import{generate,heights,inPoly}from'./core.js?v=8496fa55';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=8496fa55';
+import*as S from'./shaders.js?v=8496fa55';
+import{buildInstances}from'./instances.js?v=8496fa55';
+import{ui}from'./ui.js?v=8496fa55';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
