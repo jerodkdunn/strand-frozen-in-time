@@ -176,6 +176,7 @@ void main(){
   #define BAH(Y_,c,k) smoothstep(k+fw.y,k-fw.y,abs(Y_-(c)))
   if(ty==0){fm=max(fm,BAH(p.y,h*.5,.035));float nx=w>1.35?3.:2.;if(w>.7)for(float i=1.;i<nx;i++)fm=max(fm,BAR(p.x,w*i/nx,.013));fm=max(fm,BAH(p.y,h*.75,.013));fm=max(fm,BAH(p.y,h*.25,.013));}
   else if(ty==1){float nx=max(2.,floor(w/.55+.5)),ny=max(3.,floor(h/.5+.5));for(float i=1.;i<nx;i++)fm=max(fm,BAR(p.x,w*i/nx,.022));for(float i=1.;i<ny;i++)fm=max(fm,BAH(p.y,h*i/ny,.016));}
+  else if(ty==10){float nx=max(2.,floor(w/.2+.5)),ny=max(3.,floor(h/.27+.5));vec2 g=abs(fract(p/vec2(w/nx,h/ny)+.5)-.5)*vec2(w/nx,h/ny);fm=max(fm,.75*max(smoothstep(.012+fw.x,.012-fw.x,g.x),smoothstep(.012+fw.y,.012-fw.y,g.y))*clamp(.06/fw.x,.25,1.));}
   else if(ty==3){fm=max(fm,BAH(p.y,h*.72,.03));if(w>1.6)fm=max(fm,BAR(p.x,w*.5,.03));}
   else if(ty==5){fm=1.-bx(p,vec2(.12,.25),vec2(w-.12,h-.12),fw);fm=max(fm,BAH(p.y,2.15,.05));}
   else if(ty==6){fm=step(p.y,h*.74);float pn=0.;vec2 g=fract(vec2(p.x/w*2.,p.y/(h*.74)*3.));pn=bx(g,vec2(.14,.1),vec2(.86,.9),vec2(.03));fm=max(fm,1.-bx(p,vec2(fo),vec2(w-fo,h-fo),fw));if(p.y<h*.74)fm=.86+.14*pn;}

@@ -1,19 +1,19 @@
 // St Martin-in-the-Fields, measured from one photograph (camera solved on the six columns, both pediment corners, the vane and the laser survey's ridge and tip).
-import{MAT,Frame}from'./builder.js?v=93bc7035';
-import{cornice,balustrade,glass,urn}from'./facade.js?v=93bc7035';
-import{corinthian,corPilaster}from'./orders.js?v=93bc7035';
-import{gablet,recess,hood}from'./gallery.js?v=93bc7035';
+import{MAT,Frame}from'./builder.js?v=152a4b15';
+import{cornice,balustrade,glass,urn}from'./facade.js?v=152a4b15';
+import{corinthian,corPilaster}from'./orders.js?v=152a4b15';
+import{gablet,recess,hood}from'./gallery.js?v=152a4b15';
 export const FOOT=15.55,CAP=26.16,TOP=28.1;
 const PORT=[214,207,190],LEAD=[128,132,134],GOLD=[222,170,72],DK=[34,34,33],BLUE=[44,92,138];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT);
 // James Gibbs's own window: big blocks breaking the frame, three-part keystone
-function gibbs(B,F,a,z,y0,y1,arch,x=.13){const c=(a+z)/2,w=(z-a)/2,sp=arch?y1-w:y1,n=Math.max(2,Math.round((sp-y0)/.44)),h=(sp-y0)/n;
+export function gibbs(B,F,a,z,y0,y1,arch,x=.13){const c=(a+z)/2,w=(z-a)/2,sp=arch?y1-w:y1,n=Math.max(2,Math.round((sp-y0)/.44)),h=(sp-y0)/n;
   for(let i=0;i<n;i++){const big=(i&1)===(n&1),t=big?.46:.26,d=big?x:x*.55;for(const e of[-1,1])B.box(F,e<0?a-t:z,e<0?a:z+t,y0+i*h+.015,y0+(i+1)*h-.015,0,d,'flrtb')}
   if(arch){const N=9;for(let i=0;i<N;i++){const t=Math.PI*i/N,u=Math.PI*(i+1)/N,big=i%2===0&&i!==0&&i!==8,key=i===4,R=w+(key?.62:big?.48:.27),d=key?x*1.7:big?x:x*.55,P=(v,r,q)=>[c+Math.cos(v)*r,sp+Math.sin(v)*r,q],g=.012,A=t+g,Z=u-g,m=(t+u)/2;
       B.q(F,P(A,w,d),P(Z,w,d),P(Z,R,d),P(A,R,d),[0,0,1]);B.q(F,P(A,R,0),P(Z,R,0),P(Z,R,d),P(A,R,d),[Math.cos(m),Math.sin(m),0],'s');for(const[v,e]of[[A,-1],[Z,1]])B.q(F,P(v,w,0),P(v,R,0),P(v,R,d),P(v,w,d),[-Math.sin(v)*e,Math.cos(v)*e,0],'s',[.7,.7,.9,.9])}}
   else for(const[o,q,k]of[[-.62,.36,.46],[-.2,.4,.62],[.26,.36,.46]])B.box(F,c+o*w*1.1,c+o*w*1.1+q*w*1.35,y1,y1+k,0,k>.5?x*1.7:x,'flrtb');
   B.box(F,a-.42,z+.42,y0-.24,y0,0,.24,'flrtb')}
-function archHole(B,F,a,z,y0,y1,r0,r1,s0,s1){const c=(a+z)/2,w=(z-a)/2,sp=y1-w;B.panel(F,a,z,r0,y0);B.panel(F,a,z,y1,r1);const n=10;for(let i=0;i<n;i++){const t=Math.PI*(n-i)/n,u=Math.PI*(n-i-1)/n,p=[c+Math.cos(t)*w,sp+Math.sin(t)*w],q=[c+Math.cos(u)*w,sp+Math.sin(u)*w];B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],y1,0],[p[0],y1,0],[0,0,1]);B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],-.34],[p[0],p[1],-.34],[-Math.cos((t+u)/2),-Math.sin((t+u)/2),0],'s',[.75,.75,.4,.4])}
+export function archHole(B,F,a,z,y0,y1,r0,r1,s0,s1){const c=(a+z)/2,w=(z-a)/2,sp=y1-w;B.panel(F,a,z,r0,y0);B.panel(F,a,z,y1,r1);const n=10;for(let i=0;i<n;i++){const t=Math.PI*(n-i)/n,u=Math.PI*(n-i-1)/n,p=[c+Math.cos(t)*w,sp+Math.sin(t)*w],q=[c+Math.cos(u)*w,sp+Math.sin(u)*w];B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],y1,0],[p[0],y1,0],[0,0,1]);B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],-.34],[p[0],p[1],-.34],[-Math.cos((t+u)/2),-Math.sin((t+u)/2),0],'s',[.75,.75,.4,.4])}
   const w4=[.75,.45,.45,.8];B.q(F,[a,y0,0],[a,y0,-.34],[a,sp,-.34],[a,sp,0],[1,0,0],'s',w4);B.q(F,[z,y0,0],[z,y0,-.34],[z,sp,-.34],[z,sp,0],[-1,0,0],'s',w4);B.q(F,[a,y0,0],[z,y0,0],[z,y0,-.34],[a,y0,-.34],[0,1,0],'t',[1,1,.6,.6])}
 function win(B,F,c,w,y0,y1,arch,r0,r1,seed,lod){const a=c-w,z=c+w;cw(B);if(arch)archHole(B,F,a,z,y0,y1,r0,r1);else{B.panel(F,a,z,r0,y0);B.panel(F,a,z,y1,r1);recess(B,F,a,z,y0,y1,.34)}glass(B,F,a,z,y0,y1,-.34,1,seed,[58,60,60],arch?{arch:w}:{});cw(B);if(!lod)gibbs(B,F,a,z,y0,y1,arch)}
 const ent=(B,F,a,z,x,lod)=>{B.mould(F,a,z,[[0,CAP-.02],[x,CAP],[x,CAP+.26],[x+.04,CAP+.27],[x+.04,CAP+.52],[x+.11,CAP+.57],[x+.11,CAP+.64],[x,CAP+.67],[x,CAP+1.18],[0,CAP+1.19]]);cornice(B,F,a,z,CAP+1.16,.78,x,{dent:false});
@@ -56,8 +56,8 @@ export function smHero(B,ctx,GH){
   tower(B,ctx,-295.85,ym)
 }
 const FACES=(B,x,y,r,n,fn)=>{const k=Math.tan(Math.PI/n);for(let i=0;i<n;i++){const a=i*2*Math.PI/n+(n===8?0:0),nx=Math.cos(a),ny=Math.sin(a),h=r*k,S=new Frame([[x+nx*r+ny*h,y+ny*r-nx*h],[x+nx*r-ny*h,y+ny*r+nx*h]],k,k);S.R=null;fn(S,S.L,i)}};
-function ring(B,S,c,h,R0,R1,d0,d1,n=20,a0=0,a1=2*Math.PI){for(let i=0;i<n;i++){const t=a0+(a1-a0)*i/n,u=a0+(a1-a0)*(i+1)/n,m=(t+u)/2,P=(v,r,d)=>[c+Math.cos(v)*r,h+Math.sin(v)*r,d];B.q(S,P(t,R0,d1),P(u,R0,d1),P(u,R1,d1),P(t,R1,d1),[0,0,1]);B.q(S,P(t,R1,d0),P(u,R1,d0),P(u,R1,d1),P(t,R1,d1),[Math.cos(m),Math.sin(m),0],'s');B.q(S,P(t,R0,d0),P(u,R0,d0),P(u,R0,d1),P(t,R0,d1),[-Math.cos(m),-Math.sin(m),0],'s',[.6,.6,.9,.9])}}
-function disc(B,S,c,h,R,d,n=20,ao=1){const z=B.fv(S,c,h,d,0,0,1,0,0,ao),I=[];for(let i=0;i<=n;i++){const t=i*2*Math.PI/n;I.push(B.fv(S,c+Math.cos(t)*R,h+Math.sin(t)*R,d,0,0,1,0,0,ao))}for(let i=0;i<n;i++)B.tri(z,I[i],I[i+1])}
+export function ring(B,S,c,h,R0,R1,d0,d1,n=20,a0=0,a1=2*Math.PI){for(let i=0;i<n;i++){const t=a0+(a1-a0)*i/n,u=a0+(a1-a0)*(i+1)/n,m=(t+u)/2,P=(v,r,d)=>[c+Math.cos(v)*r,h+Math.sin(v)*r,d];B.q(S,P(t,R0,d1),P(u,R0,d1),P(u,R1,d1),P(t,R1,d1),[0,0,1]);B.q(S,P(t,R1,d0),P(u,R1,d0),P(u,R1,d1),P(t,R1,d1),[Math.cos(m),Math.sin(m),0],'s');B.q(S,P(t,R0,d0),P(u,R0,d0),P(u,R0,d1),P(t,R0,d1),[-Math.cos(m),-Math.sin(m),0],'s',[.6,.6,.9,.9])}}
+export function disc(B,S,c,h,R,d,n=20,ao=1){const z=B.fv(S,c,h,d,0,0,1,0,0,ao),I=[];for(let i=0;i<=n;i++){const t=i*2*Math.PI/n;I.push(B.fv(S,c+Math.cos(t)*R,h+Math.sin(t)*R,d,0,0,1,0,0,ao))}for(let i=0;i<n;i++)B.tri(z,I[i],I[i+1])}
 const cap=(B,x,y,r,n,h,triF)=>{const R=r/Math.cos(Math.PI/n),P=[];for(let i=0;i<n;i++){const a=(i+.5)*2*Math.PI/n;P.push([x+Math.cos(a)*R,y+Math.sin(a)*R])}B.m=MAT.LEAD;B.c=LEAD;B.poly(P,[],h,1,triF);cw(B)};
 function tower(B,ctx,x,y){
   const{triF}=ctx;B.sel(x,y,'hero');cw(B);

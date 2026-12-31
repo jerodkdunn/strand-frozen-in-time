@@ -54,5 +54,10 @@ python3 -m http.server 8000
   - [212 Trafalgar Square (49077283793)](https://commons.wikimedia.org/wiki/File:212_Trafalgar_Square_%2849077283793%29.jpg), Jeff & Brian, CC BY-SA 2.0
   - [Hahn Cock 2013 (14178877430)](https://commons.wikimedia.org/wiki/File:Hahn_Cock_2013_%2814178877430%29.jpg), Paul Wilkinson from London, United Kingdom, CC BY 2.0
   - [209 Trafalgar Square (49077815281)](https://commons.wikimedia.org/wiki/File:209_Trafalgar_Square_%2849077815281%29.jpg), Jeff & Brian, CC BY-SA 2.0
+  - [1236753-St Mary le Strand](https://commons.wikimedia.org/wiki/File:1236753-St_Mary_le_Strand.JPG), GVR, CC BY-SA 3.0
+  - [Church of St Mary le Strand 20130414 133](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_20130414_133.JPG), Elisa.rolle, CC BY-SA 3.0
+  - [Church of St Mary le Strand - geograph.org.uk - 5980198](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980198.jpg), N Chadwick, CC BY-SA 2.0
+  - [Church of St Mary le Strand - geograph.org.uk - 5980205](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980205.jpg), N Chadwick, CC BY-SA 2.0
+  - [Church of St Mary le Strand - geograph.org.uk - 5980514](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980514.jpg), N Chadwick, CC BY-SA 2.0
 - The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

@@ -1,10 +1,10 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=93bc7035';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=93bc7035';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=93bc7035';
-import{heroes,preHero}from'./heroes.js?v=93bc7035';
-import{props}from'./props.js?v=93bc7035';
-import{places}from'./places.js?v=93bc7035';
-import{lettering}from'./brands.js?v=93bc7035';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=152a4b15';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=152a4b15';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=152a4b15';
+import{heroes,preHero}from'./heroes.js?v=152a4b15';
+import{props}from'./props.js?v=152a4b15';
+import{places}from'./places.js?v=152a4b15';
+import{lettering}from'./brands.js?v=152a4b15';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -155,7 +155,7 @@ function ground(ctx){
           const P=[[x0+dy*w/2,y0-dx*w/2],[x1+dy*w/2,y1-dx*w/2],[x1-dy*w/2,y1+dx*w/2],[x0-dy*w/2,y0+dx*w/2]].map(p=>B.v(p[0],p[1],ctx.raw(p[0],p[1])-.095,0,0,1,p[0],p[1],0,0,1));B.tri(P[0],P[1],P[2]);B.tri(P[0],P[2],P[3])}
         s+=run;acc+=run}}}
   // railings and garden walls along the surveyed fence lines
-  const mb=D.b.find(b=>b.hero==='market'),mkp=mb&&un(mb.p);for(const[t,l]of D.fence)if(!t||l.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-l[i][0],p[1]-l[i][1]),0)>5)for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const m=Math.ceil(L/8);for(let s=0;s<m;s++){const p=u=>[a[0]+(b[0]-a[0])*u/m,a[1]+(b[1]-a[1])*u/m],q=p(s),w=p(s+1);const c0=(q[0]+w[0])/2,c1=(q[1]+w[1])/2;if(inPoly(D.basin,c0,c1)||mkp&&inPoly(mkp,c0,c1))continue;
+  const mb=D.b.find(b=>b.hero==='market'),mkp=mb&&un(mb.p);for(const[t,l]of D.fence)if(Math.hypot(l[0][0]-392,l[0][1]-262)>34)if(!t||l.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-l[i][0],p[1]-l[i][1]),0)>5)for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const m=Math.ceil(L/8);for(let s=0;s<m;s++){const p=u=>[a[0]+(b[0]-a[0])*u/m,a[1]+(b[1]-a[1])*u/m],q=p(s),w=p(s+1);const c0=(q[0]+w[0])/2,c1=(q[1]+w[1])/2;if(inPoly(D.basin,c0,c1)||mkp&&inPoly(mkp,c0,c1))continue;
       const F=new Frame([q,w]),h0=Math.min(ctx.raw(...q),ctx.raw(...w)),H=t?1.0:1.35;if(t){B.sel(q[0],q[1],'base');B.flag=5;B.m=MAT.ASHLAR;B.c=[178,170,154];B.box(F,0,F.L,h0-.2,h0+H,-.18,.18,'flrt');B.q(F,[0,h0-.2,-.18],[F.L,h0-.2,-.18],[F.L,h0+H,-.18],[0,h0+H,-.18],[0,0,-1])}
       else{B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'marks');B.flag=10;B.m=MAT.PLAIN;B.c=[34,36,38];for(const g of[1,-1]){const id=[[q,0],[w,0],[w,H],[q,H]].map(([r,h],k)=>B.v(r[0],r[1],h0-.05+h,F.nx*g,F.ny*g,0,(k===1||k===2?F.L:0)+s*7.7,h,0,0,1));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}}}}
   B.flag=0

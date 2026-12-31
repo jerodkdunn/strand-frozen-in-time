@@ -1,7 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=93bc7035';
-import{MAT,rng,Frame}from'./builder.js?v=93bc7035';
-import{ngWall}from'./gallery.js?v=93bc7035';
-import{smWall}from'./stmartin.js?v=93bc7035';
+import{brand,SW,SH}from'./brands.js?v=152a4b15';
+import{MAT,rng,Frame}from'./builder.js?v=152a4b15';
+import{ngWall}from'./gallery.js?v=152a4b15';
+import{smWall}from'./stmartin.js?v=152a4b15';
+import{myWall}from'./stmary.js?v=152a4b15';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -101,7 +102,7 @@ export function column(B,F,s,d,r,h0,h1,o={}){
 const fr=(s,a)=>[s[0]*a,s[1]*a,s[2]*a];
 // ---------------------------------------------------------------- one street facade
 export function facade(B,F,b,st,o){
-  if(st.chapel&&F.L>15)return chapel(B,F,st,o);if(st.ng)return ngWall(B,F,b,st,o);if(b.hero==='stmartin')return smWall(B,F,b,st,o);
+  if(st.chapel&&F.L>15)return chapel(B,F,st,o);if(st.ng)return ngWall(B,F,b,st,o);if(b.hero==='stmartin')return smWall(B,F,b,st,o);if(b.hero==='stmary')return myWall(B,F,b,st,{...o,west:F.nx<0});
   const r=o.r,{L}=F,H=o.H,h0=o.h0,hb=o.hb;let trim=st.trim||fr(st.col,1.04);const top=h0+H;
   const set=(m,c)=>{B.m=m;B.c=c};
   const f=o.f,gf=f===1?H:Math.min(st.gf,H*.42),nf=f===1?0:Math.max(1,f-1);let fh=(H-gf-(st.cor>.6?.6:.2))/Math.max(1,nf);

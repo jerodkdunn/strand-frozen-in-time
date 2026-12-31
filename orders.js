@@ -1,5 +1,5 @@
 // Corinthian columns and pilasters: fluted shafts, acanthus capitals, concave abacus. Sizes are in terms of the lower shaft radius r.
-import{MAT}from'./builder.js?v=93bc7035';
+import{MAT}from'./builder.js?v=152a4b15';
 const LM0=[1/2048,1/2048];
 // one vertex at plan point (x,y), lit from the wall frame's lightmap when there is one
 const vt=(B,F,x,y,h,nx,ny,nh,ao)=>{let l=LM0;if(F?.R)l=B.lmuv(F.R,(x-F.ax)*F.tx+(y-F.ay)*F.ty,h);return B.v(x,y,h,nx,ny,nh,x*.7+y*.7,h,l[0],l[1],ao)};
@@ -63,3 +63,23 @@ export function corPilaster(B,F,c,w,h0,h1,x){
   L(c,x+.02,y+.62*cap,w*.16,cap*.3,w*.12,n,m);
   const R=w*.70;B.mould(F,c-R,c+R,[[0,y+cap*.87],[x+w*.10,y+cap*.87],[x+w*.13,y+cap*.93],[x+w*.13,y+cap],[0,y+cap]],{m0:0,m1:0});B.c=C;B.bake=bk
 }
+
+// Ionic with four angle volutes, the kind Gibbs drew: fluteless shaft, egg band, scrolls to the corners. half: only the outward half shows
+export function ionic(B,F,s,d,r,h0,h1,o={}){
+  const q=F.at(s,d),x=q[0],y=q[1],rt=r*.84,cap=o.cap??r*1.15,bk=B.bake,low=B.low,nx=q[4],ny=q[5],G={R:F.R,nx,ny,tx:q[2],ty:q[3]};B.bake=true;
+  B.lathe(x,y,[[r*1.34,h0],[r*1.38,h0+r*.14],[r*1.34,h0+r*.28],[r*1.14,h0+r*.34],[r*1.10,h0+r*.44],[r*1.20,h0+r*.52],[r*1.18,h0+r*.62],[r*1.03,h0+r*.68],[r,h0+r*.8],...[.35,.7,1].map(t=>[r-(r-rt)*t**1.7,h0+r*.8+(h1-cap-h0-r*.8)*t])],low?12:20,{F:G.R?{...G}:null,s,ur:r});
+  B.box(F,s-r*1.42,s+r*1.42,h0-(o.pl??r*.3),h0,d-r*1.42,d+r*1.42,'flrt');B.bake=false;const y0=h1-cap;
+  B.lathe(x,y,[[rt,y0-.02],[rt*1.08,y0],[rt*1.08,y0+cap*.07],[rt*.98,y0+cap*.1],[rt*1.02,y0+cap*.4],[rt*1.24,y0+cap*.62],[rt*1.1,y0+cap*.84]],14,{F:G.R?{...G}:null,s,ur:r});
+  for(let i=0;i<4;i++){const a=(i+.5)*Math.PI/2,c=Math.cos(a),n=Math.sin(a),vx=nx*c-ny*n,vy=nx*n+ny*c;if(o.half&&vx*nx+vy*ny<0)continue;const C=B.c;B.c=C.map(v=>v*.93);volute(B,F,x+vx*rt*1.0,y+vy*rt*1.0,y0+cap*.16,vx,vy,rt*.20,cap*.72,rt*.78);B.c=C}
+  abacus(B,F,x,y,y0+cap*.84,h1,rt*1.5,nx,ny);B.bake=bk
+}
+export function ionPilaster(B,F,c,w,h0,h1,x){
+  const cap=w*.55,y=h1-cap,bk=B.bake;B.bake=true;B.box(F,c-w/2-.09,c+w/2+.09,h0-.1,h0+w*.2,0,x+.09,'flrt');B.mould(F,c-w/2,c+w/2,[[x+.07,h0+w*.2],[x+.09,h0+w*.28],[x+.03,h0+w*.36],[x+.05,h0+w*.44],[x,h0+w*.5]],{m0:1,m1:1});B.box(F,c-w/2,c+w/2,h0+w*.45,h1,0,x,'flr');B.bake=false;
+  B.box(F,c-w/2-.03,c+w/2+.03,y-.04,y,0,x+.03,'flrtb');B.box(F,c-w*.36,c+w*.36,y+cap*.3,y+cap*.8,0,x+.07,'fb',.85);const k=Math.SQRT1_2,n=F.at(c,0);
+  for(const e of[-1,1]){const p=F.at(c+e*w*.36,x-.04);volute(B,F,p[0],p[1],y+.02,(n[4]+n[2]*e)*k,(n[5]+n[3]*e)*k,w*.09,cap*.8,w*.32)}
+  B.mould(F,c-w*.62,c+w*.62,[[0,y+cap*.82],[x+w*.1,y+cap*.82],[x+w*.14,y+cap],[0,y+cap]],{m0:0,m1:0});B.bake=bk
+}
+// a carved lump: the unit of swags, leaves and wreaths where they are too small or too high to model leaf by leaf
+export function lump(B,F,s,h,rs,rh,d,x=0,t=0){const N=6,c=Math.cos(t),n=Math.sin(t),R=[1,.72,0].map((k,i)=>{const z=[0,.7,1][i]*d+x,row=[];for(let j=0;j<=(k?N:0);j++){const a=j*2*Math.PI/N,u=Math.cos(a)*rs*k,v=Math.sin(a)*rh*k,nu=Math.cos(a)*(1-i*.5),nv=Math.sin(a)*(1-i*.5),l=Math.hypot(nu,nv,.2+i*.6);row.push(B.fv(F,s+u*c-v*n,h+u*n+v*c,z,(nu*c-nv*n)/l,(nu*n+nv*c)/l,(.2+i*.6)/l,u,v,[.45,.85,1][i]))}return row});
+  for(let j=0;j<N;j++){B.tri(R[0][j],R[0][j+1],R[1][j+1]);B.tri(R[0][j],R[1][j+1],R[1][j]);B.tri(R[1][j],R[1][j+1],R[2][0])}}
+export function swag(B,F,c,h,w,drop,r=.09,n=7){for(let i=0;i<n;i++){const u=i/(n-1)*2-1,y=h-drop*(1-u*u),k=1-.35*Math.abs(u);lump(B,F,c+u*w,y,r*1.15*k,r*k,r*1.1,0,u*1.2)}}
