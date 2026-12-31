@@ -1,6 +1,6 @@
 // Headset interface. With hands: one hand holds a pinch to open the menu, slides to a button and lets go; the other pinches
 // to go to a spot or to travel. With controllers or no hands, a panel by the hip takes the trigger or a long look. All in rig space.
-import{joysticks}from'./sticks.js?v=426cac25';
+import{joysticks}from'./sticks.js?v=28c4bf86';
 export function handsUI(c){
   const{THREE,R,rig,cam,scene,st,GH}=c,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),DEG=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
   const CW=1040,CH=640,W=.52,H=W*CH/CW,G=12,bw=(CW-40-4*G)/5;

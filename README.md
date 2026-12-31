@@ -28,6 +28,7 @@ python3 -m http.server 8000
 - Landmarks are modelled by hand. Other façades are generated in a fitting style, so their detail is a likeness, not a record.
 - Lions: from [Nelson's Column Lion (Quick and Dirty)](https://zenodo.org/records/10346362) by JackMGlauser, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: sealed, cleaned, the unphotographed crown of the head resculpted, scaled and lightened.
 - Havelock: from [Sir Henry Havelock - Statue Scan](https://zenodo.org/records/10271817) by JackMGlauser, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified in the same way, and separated from the plinth.
+- Eleanor Cross: from [Charing Cross Eleanor Cross](https://zenodo.org/records/10346859) by artfletch, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: surroundings removed, one hidden corner of the base rebuilt, sealed, cleaned, scaled and lightened.
 - Other statues: sculpted in code and checked against these photographs from Wikimedia Commons. No part of a photograph is included.
   - [2024--17 September--London Trafalgar Square lion 02](https://commons.wikimedia.org/wiki/File:2024--17_September--London_Trafalgar_Square_lion_02.jpg), Phil Venditti, CC BY 2.0
   - [Beware of lions! (21188775755)](https://commons.wikimedia.org/wiki/File:Beware_of_lions!_%2821188775755%29.jpg), Markus Trienke, CC BY-SA 2.0
