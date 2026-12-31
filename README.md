@@ -4,7 +4,11 @@ A 3D piece of London you can walk, fly or tour, from St Mary le Strand to Trafal
 
 **Open it:** https://jerodkdunn.github.io/strand-frozen-in-time/
 
-On a Quest, open that address in the headset's browser and choose **VR**. Left stick moves, right stick turns and climbs, A or X plays the tour, B or Y goes to the next stop, and the trigger changes the light.
+On a Quest, open that address in the headset's browser and choose **Enter VR**. No controllers are needed:
+
+- The tour starts by itself. Pinch anywhere to pause or play it.
+- Glance down for the panel. Touch a button, pinch it, or just keep looking at it.
+- When walking, point at the ground and pinch to go there. Or pinch, hold and move your hand to travel.
 
 The page is plain files with no build step. Any static host with https works. To run it locally:
 
