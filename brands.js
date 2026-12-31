@@ -73,7 +73,7 @@ export function lettering(){
   const L=[],M=new Map();let x=0,y=0;
   const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){console.warn('lettering atlas full',k);return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
   const AW={I:278,' ':278,'’':278,'.':278,J:556,M:833,W:944,L:611,T:611,F:611,Z:611,E:667,P:667,S:667,V:667,X:667,Y:667,G:778,O:778,Q:778},plate=t=>{const k='plate|'+t;let w=0;for(const c of t)w+=AW[c]??722;w=Math.ceil(w*.0535*.8);return put(k,w+8,{t,f:'plate',pw:w})};
-  return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),glyph:(g,w=128)=>put('#'+g,w,{g})}
+  return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),fit:(t,f,w)=>put(f+'!'+t,Math.min(1024,w),{t,f,pw:Math.min(1024,w)-6}),glyph:(g,w=128)=>put('#'+g,w,{g})}
 }
 const FONT={plate:'700 56px "Helvetica Neue",Arial,"Liberation Sans",sans-serif',sans:'700 44px "Helvetica Neue",Arial,sans-serif',heavy:'900 50px "Arial Black","Helvetica Neue",Arial,sans-serif',serif:'600 46px Georgia,"Times New Roman",serif',times:'700 44px "Times New Roman",serif',script:'italic 700 50px Georgia,serif',hum:'500 46px "Gill Sans","Trebuchet MS",sans-serif',round:'700 46px "Avenir Next Rounded","Nunito","Trebuchet MS",Arial,sans-serif',pub:'700 46px "Copperplate","Palatino Linotype",Palatino,Georgia,serif',deco:'600 50px Futura,"Century Gothic","Avenir Next",Arial,sans-serif'};
 const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell

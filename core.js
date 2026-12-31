@@ -1,10 +1,11 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=152a4b15';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=152a4b15';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=152a4b15';
-import{heroes,preHero}from'./heroes.js?v=152a4b15';
-import{props}from'./props.js?v=152a4b15';
-import{places}from'./places.js?v=152a4b15';
-import{lettering}from'./brands.js?v=152a4b15';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=10361006';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=10361006';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=10361006';
+import{heroes,preHero}from'./heroes.js?v=10361006';
+import{props}from'./props.js?v=10361006';
+import{arch,archPlan}from'./arch.js?v=10361006';
+import{places}from'./places.js?v=10361006';
+import{lettering}from'./brands.js?v=10361006';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -23,12 +24,13 @@ export function heights(D){
 }
 export function generate(D,triF,opt={}){
   const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
-  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
+  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
+  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}}
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
-  heroes(ctx);bridge(ctx);
+  heroes(ctx);arch(B,ctx,GH);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],inst:ctx.inst,ms:Date.now()-T0}

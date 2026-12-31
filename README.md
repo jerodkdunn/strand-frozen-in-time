@@ -59,5 +59,10 @@ python3 -m http.server 8000
   - [Church of St Mary le Strand - geograph.org.uk - 5980198](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980198.jpg), N Chadwick, CC BY-SA 2.0
   - [Church of St Mary le Strand - geograph.org.uk - 5980205](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980205.jpg), N Chadwick, CC BY-SA 2.0
   - [Church of St Mary le Strand - geograph.org.uk - 5980514](https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_le_Strand_-_geograph.org.uk_-_5980514.jpg), N Chadwick, CC BY-SA 2.0
+  - [Admiralty Arch, London, England - June 2009](https://commons.wikimedia.org/wiki/File:Admiralty_Arch,_London,_England_-_June_2009.jpg), Diliff, CC BY-SA 3.0
+  - [Photography by Victor Albert Grigas (1919-2017) London Picadilly 1970 00190 (33616142808)](https://commons.wikimedia.org/wiki/File:Photography_by_Victor_Albert_Grigas_%281919-2017%29_London_Picadilly_1970_00190_%2833616142808%29.jpg), Victor Grigas, CC BY-SA 2.0
+  - [Personification of Navigation Admiralty Arch](https://commons.wikimedia.org/wiki/File:Personification_of_Navigation_Admiralty_Arch.jpg), Matt Brown, CC BY 2.0
+  - [Admiralty Arch, London (2014)](https://commons.wikimedia.org/wiki/File:Admiralty_Arch,_London_%282014%29.JPG), Another Believer, CC BY-SA 4.0
+  - [Admiralty Arch, The Mall London - geograph.org.uk - 2372643](https://commons.wikimedia.org/wiki/File:Admiralty_Arch,_The_Mall_London_-_geograph.org.uk_-_2372643.jpg), PAUL FARMER, CC BY-SA 2.0
 - The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

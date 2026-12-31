@@ -1,11 +1,11 @@
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=152a4b15';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=152a4b15';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=10361006';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=10361006';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,TOP as NG_TOP}from'./gallery.js?v=152a4b15';
-import{MAT,rng,Frame}from'./builder.js?v=152a4b15';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=152a4b15';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=10361006';
+import{MAT,rng,Frame}from'./builder.js?v=10361006';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=10361006';
 
-import{inPoly}from'./core.js?v=152a4b15';
+import{inPoly}from'./core.js?v=10361006';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
