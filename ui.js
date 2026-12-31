@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=01256ef0';
-import{PATH}from'./props.js?v=01256ef0';
-import{handsUI}from'./hands.js?v=01256ef0';
+import{inPoly}from'./core.js?v=0cdf7b78';
+import{PATH}from'./props.js?v=0cdf7b78';
+import{handsUI}from'./hands.js?v=0cdf7b78';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=01256ef0';
-import{pane}from'./window.js?v=01256ef0';
+import{deck}from'./bridge.js?v=0cdf7b78';
+import{pane}from'./window.js?v=0cdf7b78';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -64,8 +64,9 @@ export function ui(app){
   function pose(t){const f=clamp(t/CD,0,CN-1.0001),i=f|0,u=f-i,c=k=>{const A=CV[k],a=A[Math.max(0,i-1)],b=A[i],d=A[i+1],e=A[Math.min(CN-1,i+2)];return b+.5*u*(d-a+u*(2*a-5*b+4*d-e+u*(3*(b-d)+e-a)))};const s=CV[5][i]+(CV[5][i+1]-CV[5][i])*u;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;S[m]<=s?a=m:b=m}return{x:c(0),y:c(1),h:c(2),yaw:c(3),pitch:c(4),s,i:a}}
   // ================= state
   Object.assign(st,{mode:'tour',play:false,t:0,x:0,y:0,h:0,yaw:0,pitch:0,vx:0,vy:0,vh:0,ox:0,op:0,rate:1,vrYaw:0,idle:0,rx:0,ry:0,auto:false});app.nav=st;
-  const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,drag=null,lift=0;
-  function put(){if(vr){st.fl=st.h+lift;rig.position.set(st.x,st.fl,-st.y);rig.rotation.y=-st.vrYaw;return}cam.position.set(st.x,st.h,-st.y);cam.rotation.order='YXZ';cam.rotation.set(clamp(st.pitch+st.op,-1.45,1.45),-(st.yaw+st.ox),0)}
+  const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,pg=false,drag=null,lift=0;const pad={x:0,y:0,t:0,u:0};
+  // vr: standing in it. pg: the page itself in stereo, where everything but the drawing runs as it does on a desktop
+  function put(){if(pg){win.look(st.x,st.h,-st.y,clamp(st.pitch+st.op,-1.45,1.45),st.yaw+st.ox);return}if(vr){st.fl=st.h+lift;rig.position.set(st.x,st.fl,-st.y);rig.rotation.y=-st.vrYaw;return}cam.position.set(st.x,st.h,-st.y);cam.rotation.order='YXZ';cam.rotation.set(clamp(st.pitch+st.op,-1.45,1.45),-(st.yaw+st.ox),0)}
   const curStop=()=>{let b=0,bd=1e9;STOPS.forEach((s,i)=>{const d=st.mode==='tour'?Math.abs(st.t-s.t0)*2.5:Math.hypot(st.x-s.at[0],st.y-s.at[1]);if(d<bd){bd=d;b=i}});return[b,bd]};
   function setMode(m){if(m===st.mode)return;if(st.mode==='tour'){st.yaw+=st.ox;st.pitch+=st.op;st.ox=st.op=0;st.play=false}st.mode=m;st.vx=st.vy=st.vh=0;
     if(m==='walk'){[st.x,st.y]=near(st.x,st.y)}if(m==='fly'){const r=roofAt(st.x,st.y);st.h=Math.max(st.h,GH(st.x,st.y)+2,r+1)}if(m==='tour'){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-st.x,p[1]-st.y);if(d<bd){bd=d;b=i}});st.t=T[b]>=TT-1?0:T[b];st.play=true}sync()}
@@ -87,25 +88,26 @@ export function ui(app){
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}
   const K=(...a)=>a.some(k=>keys.has(k))?1:0;let mapT=0,slow=0,warm=0;
   app.step=(dt,fr)=>{let grounded=null;
-    if(vr){grounded=settle(dt);xr(dt)}else{const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x,u=K('KeyE','Space')-K('KeyQ','KeyC'),t=K('ArrowRight')-K('ArrowLeft');if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}
+    if(vr){grounded=settle(dt);xr(dt)}else{if(pg)paged(dt);const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y-pad.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x+pad.x,u=K('KeyE','Space')-K('KeyQ','KeyC')+pad.u,t=K('ArrowRight')-K('ArrowLeft')+pad.t;if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}
       if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch)}
-    put();grounded?.();mapT-=dt;if(mapT<0){mapT=vr?.5:.08;if(!vr||hz.busy())hud()}
+    put();grounded?.();mapT-=dt;if(mapT<0){mapT=vr?.5:pg?.2:.08;if(!vr||hz.busy())hud();if(pg&&win.on)win.draw()}if(pg&&win.on)win.nubs();
     // eyes adapt: open up in shaded streets
     if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
     // hold a smooth frame rate by trading internal resolution
-    if(!app.LOW&&!vr&&document.visibilityState==='visible'){warm+=dt;if(warm>4){if(app.fps<42)slow+=dt;else slow=Math.max(0,slow-dt*.5);if(slow>2.5&&(app.scale||1.5)>.7){app.scale=(app.scale||Math.min(1.5,devicePixelRatio||1))*.8;slow=0;warm=2;app.post()}}}};
+    if(!app.LOW&&!vr&&!pg&&document.visibilityState==='visible'){warm+=dt;if(warm>4){if(app.fps<42)slow+=dt;else slow=Math.max(0,slow-dt*.5);if(slow>2.5&&(app.scale||1.5)>.7){app.scale=(app.scale||Math.min(1.5,devicePixelRatio||1))*.8;slow=0;warm=2;app.post()}}}};
   let wv=0;function wheel(){wv*=.88;return Math.abs(wv)<.02?0:wv}
   // ================= pointer: drag grabs the world
-  const cv=$('c');const sens=()=>cam.fov*DEG/innerHeight*1.15;
+  const cv=$('c');const sens=()=>pg?win.rad():cam.fov*DEG/innerHeight*1.15;
   const look=(dx,dy)=>{const k=sens();if(st.mode==='tour'){st.ox-=dx*k;st.op=clamp(st.op+dy*k,-1.2,1.2);st.idle=0}else{st.yaw-=dx*k;st.pitch=clamp(st.pitch+dy*k,-1.45,1.45)}};
+  const hold=(el,e)=>{if(e.isTrusted)el.setPointerCapture(e.pointerId)};
   const jz=$('joy'),jn=$('nub');let jid=null,jo=null,pts=new Map(),pd=0;
-  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);$('hint').classList.add('off');pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}drag=true;document.body.classList.add('drag')});
+  cv.addEventListener('pointerdown',e=>{hold(cv,e);$('hint').classList.add('off');pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}drag=true;document.body.classList.add('drag')});
   cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(pts.size===1)look(dx,dy);else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);wv=clamp(wv+(d-pd)*.03,-2,2);pd=d;look(dx/2,dy/2)}});
   const up=e=>{pts.delete(e.pointerId);if(!pts.size){drag=null;document.body.classList.remove('drag')}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{e.preventDefault();if(st.mode==='tour'){st.t=clamp(st.t+e.deltaY*.02,0,TT)}else wv=clamp(wv-e.deltaY*.004,-2.2,2.2)},{passive:false});
   const js=e=>{const r=44,dx=e.clientX-jo[0],dy=e.clientY-jo[1],l=Math.max(1,Math.hypot(dx,dy)/r);stick.x=dx/l/r;stick.y=dy/l/r;jn.style.transform=`translate(${dx/l}px,${dy/l}px)`};
-  jz.addEventListener('pointerdown',e=>{e.preventDefault();jz.setPointerCapture(e.pointerId);jid=e.pointerId;const b=jz.getBoundingClientRect();jo=[b.left+b.width/2,b.top+b.height/2];js(e)});jz.addEventListener('pointermove',e=>{if(e.pointerId===jid)js(e)});const ju=()=>{jid=null;stick.x=stick.y=0;jn.style.transform=''};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
-  if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
+  jz.addEventListener('pointerdown',e=>{e.preventDefault();hold(jz,e);jid=e.pointerId;const b=jz.getBoundingClientRect();jo=[b.left+b.width/2,b.top+b.height/2];js(e)});jz.addEventListener('pointermove',e=>{if(e.pointerId===jid)js(e)});const ju=()=>{jid=null;stick.x=stick.y=0;jn.style.transform=''};jz.addEventListener('pointerup',ju);jz.addEventListener('pointercancel',ju);
+  const coarse=matchMedia('(pointer:coarse)').matches;if(coarse)document.body.classList.add('touch');
   addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code;if(/^(Arrow|Space)/.test(c)&&e.target.tagName!=='BUTTON'||c==='Space'&&e.target.tagName==='BUTTON'&&st.mode!=='tour'){e.preventDefault()}if(e.target.tagName==='INPUT'&&/^Arrow/.test(c))return;if(!e.repeat){if(c==='Space'&&st.mode==='tour'&&e.target.tagName!=='BUTTON')toggle();if(c==='KeyH')document.body.classList.toggle('bare');if(c==='Digit1')setMode('tour');if(c==='Digit2')setMode('walk');if(c==='Digit3')setMode('fly');if(c==='KeyL')nextLook();if(c==='Slash'||c==='Escape')$('help').hidden=c==='Escape'||!$('help').hidden}keys.add(c)});
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
   const toggle=()=>{if(st.t>=TT-.05)st.t=0;st.play=!st.play;sync()};
@@ -127,28 +129,32 @@ export function ui(app){
     const yaw=vr?headYaw():st.yaw+st.ox;c2.save();c2.translate(mx(st.x),my(st.y));c2.rotate(yaw);c2.fillStyle='rgba(255,255,255,.26)';c2.beginPath();c2.moveTo(0,0);c2.arc(0,0,26,-Math.PI/2-.55,-Math.PI/2+.55);c2.fill();c2.fillStyle='#fff';c2.strokeStyle='#14161a';c2.lineWidth=1.4;c2.beginPath();c2.moveTo(0,-7);c2.lineTo(5,5.5);c2.lineTo(0,2.6);c2.lineTo(-5,5.5);c2.closePath();c2.stroke();c2.fill();c2.restore();
     let bn=NAMES[0],bd=1e9;for(const m of NAMES){const l=m[2];for(let i=0;i<Math.max(1,l.length-1);i++){const d=segD(st.x,st.y,l[i],l[Math.min(i+1,l.length-1)]);if(d<bd){bd=d;bn=m}}}const N=bn[0]+'|'+bn[1];if(N!==lastN){lastN=N;$('nm').textContent=bn[0];$('pc').textContent=bn[1];wrist()}
     const alt=Math.max(0,st.h-GH(st.x,st.y));$('alt').textContent=alt>4?Math.round(alt)+' m up':'';
-    const[i,d]=curStop(),k=d<(st.mode==='tour'?22:26)?i:-1;if(k!==lastS){lastS=k;STOPS.forEach((s,j)=>s.el.setAttribute('aria-current',j===k));const c=$('cap');if(k>=0){$('ct').textContent=STOPS[k].n;$('cp').textContent=STOPS[k].t;const e=STOPS[k].el;chips.scrollTo({left:e.offsetLeft-chips.clientWidth/2+e.clientWidth/2,behavior:'smooth'})}c.classList.toggle('on',k>=0);wrist()}
+    const[i,d]=curStop(),k=d<(st.mode==='tour'?22:26)?i:-1;if(k!==lastS){lastS=k;STOPS.forEach((s,j)=>s.el.setAttribute('aria-current',j===k));const c=$('cap');if(k>=0){$('ct').textContent=STOPS[k].n;$('cp').textContent=STOPS[k].t;const e=STOPS[k].el;chips.scrollTo({left:e.offsetLeft-chips.clientWidth/2+e.clientWidth/2,behavior:pg?'instant':'smooth'})}c.classList.toggle('on',k>=0);wrist()}
     if(document.activeElement!==sc||st.play)sc.value=st.t/TT*1000;sc.style.setProperty('--p',st.t/TT*100+'%');const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');$('tm').textContent=f(st.t)+' / '+f(TT)}
   // ================= WebXR
   const head=new V3(),hq=new THREE.Quaternion();
-  // moving the window about the room takes its view along: the same place, seen the same way
-  const win=pane({THREE,rig,cam,anchor:f=>{const a=hoff(),x=st.x+a[0],y=st.y+a[1],v=st.vrYaw+win.yaw;f();st.vrYaw=v-win.yaw;const b=hoff();st.x=x-b[0];st.y=y-b[1];if(st.mode==='tour'){st.rx=-b[0];st.ry=-b[1]}lift=EYE-win.home.y}});app.win=win;
-  const headYaw=()=>{if(win.on)return st.vrYaw+win.yaw;cam.getWorldQuaternion(hq);head.set(0,0,-1).applyQuaternion(hq);return Math.atan2(head.x,-head.z)};
+  const win=pane({THREE,rig,cam,R});app.win=win;
+  const headYaw=()=>{cam.getWorldQuaternion(hq);head.set(0,0,-1).applyQuaternion(hq);return Math.atan2(head.x,-head.z)};
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));let cool=0,snap=0,blink=0,hz=null;const was={};
   // where the head stands relative to the play space, on the map. People walk about their rooms, so collisions and arrivals go by the head
-  const hoff=()=>{const k=Math.cos(st.vrYaw),s=Math.sin(st.vrYaw),p=win.on?win.home:cam.position,x=p.x,z=p.z;return[x*k-z*s,-(x*s+z*k)]};
+  const hoff=()=>{const k=Math.cos(st.vrYaw),s=Math.sin(st.vrYaw),p=cam.position,x=p.x,z=p.z;return[x*k-z*s,-(x*s+z*k)]};
   const asHead=f=>{if(!vr)return f();let a=hoff();st.x+=a[0];st.y+=a[1];f();a=hoff();st.x-=a[0];st.y-=a[1];st.rx=-a[0];st.ry=-a[1]};
   const vMode=m=>{level(true);if(m===st.mode)return;st.auto=false;asHead(()=>setMode(m));if(m==='tour'){st.play=true;st.vrYaw+=wrap(pose(st.t).yaw-headYaw());asHead(()=>{})}if(m==='walk')st.h=GH(st.x,st.y);wrist()};
   const wrist=()=>hz?.draw();
   // The headset's floor can't be trusted: it shifts when someone recentres, sits down or hands it to a child. Whoever wears it, keep their
   // eyes at standing height. Small differences stay as they are; a big one is corrected under a blink once it has lasted, or when a mode is chosen
-  let off=0,floorT=0,lh=null,rs=null,moved=false,hang=0,pend=0,toff=0;
-  // hang the window where you are looking, showing what was ahead of you
-  function hangUp(){const v=headYaw(),a=hoff(),x=st.x+a[0],y=st.y+a[1];hq.copy(cam.quaternion);head.set(0,0,-1).applyQuaternion(hq);win.place(Math.atan2(head.x,-head.z));win.show(true);st.vrYaw=v-win.yaw;const b=hoff();st.x=x-b[0];st.y=y-b[1];if(st.mode==='tour'){st.rx=-b[0];st.ry=-b[1]}level();pend=toff=0;wrist()}
-  function inside(v){if(v===!win.on)return;if(!v){hangUp();return}const y=headYaw(),a=hoff(),X=st.x+a[0],Y=st.y+a[1];win.show(false);rig.rotation.y=-st.vrYaw;rig.updateMatrixWorld(true);st.vrYaw+=wrap(y-headYaw());const b=hoff();st.x=X-b[0];st.y=Y-b[1];if(st.mode==='tour'){st.rx=-b[0];st.ry=-b[1]}lift=0;lh=null;level(true);hz.recentre();wrist()}
-  function level(now){if(win.on){lift=EYE-win.home.y;return}const d=cam.position.y+lift-EYE;if(!vr||Math.abs(d)<(now?.27:.42))return;lift=EYE-cam.position.y;if(Math.abs(lift)<.12)lift=0;floorT=0}
-  function settle(dt){const p=cam.position,r=R.xr.getReferenceSpace();if(r&&r!==rs){rs=r;r.addEventListener?.('reset',()=>{moved=true})}
-    if(hang>0&&--hang===0||win.on&&moved){moved=false;lh=null;hangUp()}if(win.on||hang)return null;
+  let off=0,floorT=0,lh=null,rs=null,moved=false,hang=0;
+  // ---- the page in stereo
+  function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on)hz.page(dt)}
+  const buttons=()=>{document.body.classList.toggle('touch',pg||coarse);wb.textContent=pg?'Leave 3D':'View in 3D';vb.textContent=pg?'Step inside':ok?'Enter VR':'VR';$('fs').hidden=pg};
+  // from the page to standing in it, and back, at the same spot and facing the same way
+  function goIn(){const y=st.yaw+st.ox;pg=false;win.show(false);vr=true;st.ox=st.op=0;st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;if(st.mode==='tour')st.play=true;
+    st.vrYaw=y;rig.rotation.set(0,-y,0);rig.updateMatrixWorld(true);st.vrYaw+=wrap(y-headYaw());const a=hoff();if(st.mode==='tour'){st.rx=-a[0];st.ry=-a[1]}else{st.x-=a[0];st.y-=a[1]}level(true);R.xr.setFoveation(1);hz.recentre();buttons();wrist()}
+  function goOut(){st.yaw=headYaw();st.pitch=st.ox=st.op=0;const a=hoff();if(st.mode!=='tour'){st.x+=a[0];st.y+=a[1];if(st.mode==='walk'){[st.x,st.y]=near(st.x,st.y);st.h=GH(st.x,st.y)+EYE}else st.h+=EYE}st.vx=st.vy=st.vh=0;st.auto=false;lift=0;vr=false}
+  function toPage(){goOut();pg=true;moved=false;win.place();win.show(true);R.xr.setFoveation(.2);buttons()}
+  function level(now){const d=cam.position.y+lift-EYE;if(!vr||Math.abs(d)<(now?.27:.42))return;lift=EYE-cam.position.y;if(Math.abs(lift)<.12)lift=0;floorT=0}
+  const watch=()=>{const r=R.xr.getReferenceSpace();if(r&&r!==rs){rs=r;r.addEventListener?.('reset',()=>{moved=true})}};
+  function settle(dt){const p=cam.position;watch();
     // the play space jumped (recentred, or worn by someone else): stay where you were and look the same way
     const hw=()=>{const a=hoff();return[st.x+a[0],st.y+a[1],headYaw()]};if(lh&&(moved||Math.hypot(p.x-lh[3],p.z-lh[4])>.4)){moved=false;rig.rotation.y=-st.vrYaw;cam.updateMatrixWorld(true);st.vrYaw+=wrap(lh[2]-headYaw());rig.rotation.y=-st.vrYaw;rig.updateMatrixWorld(true);const a=hoff();if(st.mode==='tour'){st.rx=-a[0];st.ry=-a[1]}else{st.x=lh[0]-a[0];st.y=lh[1]-a[1]}hz.recentre();level(true)}
     const d=Math.abs(p.y+lift-EYE);floorT=d>.42?floorT+dt:0;if(floorT>1.4&&!off){off=1;hz.blink(()=>{level();off=0})}
@@ -163,22 +169,17 @@ export function ui(app){
     if(Math.abs(tx)>.65){if(!snap){snap=1;turn(Math.sign(tx)*30*DEG)}}else if(Math.abs(tx)<.4)snap=0;
     if(mx_||my_||ty)st.auto=false;if(st.mode==='tour'&&(mx_||my_||ty))vMode(ty?'fly':'walk');if(st.mode==='walk'&&ty<-.5)vMode('fly');
     // on the tour, snap round to follow the route; smooth turning is what makes people queasy. A soft blink covers each step so it never jolts
-    if(win.on){blink=0;const e=1-Math.exp(-dt*7);if(pend){const p=pend*e;turn(p);pend=Math.abs(pend)<.002?0:pend-p}
-      // the room stays still round the window, so its view can swing smoothly with the route
-      if(st.mode==='tour'){tour(dt);if(st.play)turn(wrap(pose(st.t).yaw+toff-st.vrYaw-win.yaw)*(1-Math.exp(-dt*4)))}}
-    else if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&!blink&&Math.abs(d)>42*DEG){blink=1e-3;cool=1.6}if(blink){const b0=blink;blink+=dt;if(b0<.2&&blink>=.2){const e=wrap(pose(st.t+.6).yaw-st.vrYaw);turn(clamp(Math.round(e/(30*DEG)),-3,3)*30*DEG)}if(blink>.52)blink=0}}
-    else blink=0;if(st.mode!=='tour'){toff=0;const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run,headYaw(),q.pitch,mx_||my_||ty?0:q.top);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
+    if(st.mode==='tour'){tour(dt);cool-=dt;const d=wrap(pose(st.t).yaw-st.vrYaw);if(st.play&&cool<0&&!blink&&Math.abs(d)>42*DEG){blink=1e-3;cool=1.6}if(blink){const b0=blink;blink+=dt;if(b0<.2&&blink>=.2){const e=wrap(pose(st.t+.6).yaw-st.vrYaw);turn(clamp(Math.round(e/(30*DEG)),-3,3)*30*DEG)}if(blink>.52)blink=0}}
+    else blink=0;if(st.mode!=='tour'){const f=q.f-my_,sd=q.s+mx_,a=hoff();st.x+=a[0];st.y+=a[1];if(st.mode==='walk'&&(f||sd)&&!free(st.x,st.y))[st.x,st.y]=near(st.x,st.y);move(dt,f,sd,q.u-ty,run,headYaw(),q.pitch,mx_||my_||ty?0:q.top);st.x-=a[0];st.y-=a[1];if(st.mode==='fly'&&st.h-GH(st.x,st.y)<.75&&ty>.5)vMode('walk')}}
   // turn about the head, not the play-space origin
   function turn(a){const b=hoff();st.vrYaw+=a;const e=hoff();st.x+=b[0]-e[0];st.y+=b[1]-e[1];st.rx+=b[0]-e[0];st.ry+=b[1]-e[1]}
   let ok=null,okw=false;const vb=$('vr'),wb=$('win');navigator.xr?.isSessionSupported('immersive-ar').then(v=>{okw=v;wb.hidden=!v}).catch(()=>{});if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(v=>{ok=v;vb.classList.toggle('no',!v);vb.classList.toggle('yes',v);if(v)vb.textContent='Enter VR'}).catch(()=>{ok=false;vb.classList.add('no')});else{ok=false;vb.classList.add('no')}
-  wb.onclick=()=>enter(true);vb.onclick=()=>enter(false);
+  wb.onclick=()=>pg?R.xr.getSession()?.end():enter(true);vb.onclick=()=>pg?goIn():enter(false);
   async function enter(ar){if(!(ar?okw:ok)){note(isSecureContext&&navigator.xr?'No headset found here. Open this page directly in the Quest browser, not inside another site.':'VR needs a headset browser and an https:// address. Open this page directly in the Quest browser.');return}
-    try{hz??=handsUI({app,THREE,R,rig,cam,scene:app.scene,st,GH,free,near,roofAt,STOPS,curStop,headYaw,turn:a=>{if(!win.on)turn(a);else if(st.mode==='tour')toff=wrap(toff+a);else pend+=a},toggle:()=>{level(true);toggle()},nextLook,map:mc,go:i=>{toff=pend=0;asHead(()=>go(i))},setMode:vMode,jump:(x,y)=>{asHead(()=>jump(x,y));if(st.mode==='walk')st.h=GH(st.x,st.y)},inside,win,stand:(x,y)=>{asHead(()=>{st.x=x;st.y=y;st.vx=st.vy=0});st.h=GH(st.x,st.y)},
+    try{hz??=handsUI({app,THREE,R,rig,cam,scene:app.scene,st,GH,free,near,roofAt,STOPS,curStop,headYaw,turn,toggle:()=>{level(true);toggle()},nextLook,map:mc,go:i=>asHead(()=>go(i)),setMode:vMode,jump:(x,y)=>{asHead(()=>jump(x,y));if(st.mode==='walk')st.h=GH(st.x,st.y)},toPage,win,stand:(x,y)=>{asHead(()=>{st.x=x;st.y=y;st.vx=st.vy=0});st.h=GH(st.x,st.y)},
       mapXY:(u,v)=>[B[0]+u*(B[2]-B[0]),B[3]-v*(B[3]-B[1])],lookName:()=>({sun:'sun',grey:'overcast',dusk:'dusk'})[app.look],label:()=>({name:$('nm').textContent,pc:$('pc').textContent,cap:lastS>=0?STOPS[lastS].t:''})});
-      const s=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['hand-tracking','bounded-floor','layers']});await R.xr.setSession(s);R.xr.setFoveation(1);
-      vr=true;st.vrYaw=st.yaw+st.ox;st.ox=st.op=0;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;cam.position.set(0,0,0);cam.rotation.set(0,0,0);if(st.mode==='tour')st.play=true;
-      cam.position.set(0,EYE,0);st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;cam.updateMatrixWorld(true);win.ar=ar;hang=ar?4:0;if(ar)win.blank();pend=toff=0;hz.enter();app.hz=hz;
-      s.addEventListener('end',()=>{vr=false;lift=0;st.yaw=headYaw();win.show(false);win.ar=false;hang=0;hz.leave();st.pitch=0;rig.position.set(0,0,0);rig.rotation.set(0,0,0);if(st.mode==='walk')st.h=GH(st.x,st.y)+EYE;else if(st.mode==='fly')st.h+=EYE;app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}}
+      const s=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['hand-tracking','bounded-floor','layers']});await R.xr.setSession(s);win.ar=ar;cam.position.set(0,EYE,0);cam.rotation.set(0,0,0);cam.updateMatrixWorld(true);hz.enter();app.hz=hz;if(ar){pg=true;hang=4;moved=false;R.xr.setFoveation(.2);win.blank();buttons()}else goIn();
+      s.addEventListener('end',()=>{if(vr)goOut();pg=vr=false;pad.x=pad.y=pad.t=pad.u=0;stick.x=stick.y=0;hang=0;win.show(false);win.ar=false;hz.leave();drag=null;pts.clear();rig.position.set(0,0,0);rig.rotation.set(0,0,0);buttons();app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}}
   // ================= begin on the tour, holding on the first view until told to go
   st.t=0;st.play=!new URLSearchParams(location.search).has('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;tour(0);put();sync();hud();
 }
