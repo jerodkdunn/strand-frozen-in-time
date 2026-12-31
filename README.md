@@ -6,9 +6,11 @@ A 3D piece of London you can walk, fly or tour, from St Mary le Strand to Trafal
 
 On a Quest, open that address in the headset's browser and choose **Enter VR**. No controllers are needed:
 
-- The tour starts by itself. Pinch anywhere to pause or play it.
-- Glance down for the panel. Touch a button, pinch it, or just keep looking at it.
-- When walking, point at the ground and pinch to go there. Or pinch, hold and move your hand to travel.
+- The tour starts by itself. Pinch with your right hand to pause or play it.
+- **Menu:** hold a pinch with your left hand, slide to a button and let go. Let go anywhere else to close it.
+- **Move:** pinch with your right hand, hold and push. A nudge creeps, a full push flies. When walking, pinch at the ground to go there.
+- The menu can swap hands, and has a comfort setting that darkens the edges of your view while you move.
+- With no hands in view, or with controllers, a panel sits by your left hip instead. Look at a button to press it, or use the trigger.
 
 The page is plain files with no build step. Any static host with https works. To run it locally:
 

@@ -57,7 +57,7 @@ function shadowPass(i,c,hw,hh,dep){rig.visible=false;const d=LOOK.sun.dir;shCam.
   R.setRenderTarget(shRT[i]);R.clear();R.render(scene,shCam);R.setRenderTarget(null);R.xr.enabled=xe;rig.visible=true;for(const[o,m]of swap)o.material=m;for(const[o,v]of vis)o.visible=v;if(app.inst)app.inst.shadowMode(false);
   U[i?'uShM1':'uShM0'].value.multiplyMatrices(shCam.projectionMatrix,shCam.matrixWorldInverse)}
 const wp=new V3();
-let shI=0;function shadows(force){if(!LOOK[app.look].on&&shI)return;shI=1;cam.getWorldPosition(wp);if(force)shadowPass(0,new V3(-30,14,30),560,330,900);const g=new V3(wp.x,app.GH?app.GH(wp.x,-wp.z):12,wp.z);if(force||g.distanceTo(nearC)>14){nearC.copy(g);shadowPass(1,g,62,62,220)}}
+let shI=0,shV=0,shT=0;const shP=new V3();function shadows(force){if(!LOOK[app.look].on&&shI)return;shI=1;cam.getWorldPosition(wp);if(force)shadowPass(0,new V3(-30,14,30),560,330,900);const g=new V3(wp.x,app.GH?app.GH(wp.x,-wp.z):12,wp.z);const T=performance.now(),sp=Math.hypot(wp.x-shP.x,wp.y-shP.y,wp.z-shP.z)/Math.max(.004,(T-shT)/1000);shP.copy(wp);shT=T;shV+=(sp-shV)*.1;const xp=R.xr.isPresenting;if(force||g.distanceTo(nearC)>(xp?24:14)&&!(xp&&(shV>8||wp.y-g.y>45))){nearC.copy(g);shadowPass(1,g,62,62,220)}}
 // ---- look
 app.setLook=k=>{const L=LOOK[k];app.look=k;makeSky(k);U.uSun.value.copy(L.dir);for(const[u,v]of[['uSunC','sunC'],['uSkyU','skyU'],['uSkyH','skyH'],['uSkyD','skyD'],['uBnc','bnc'],['uLamp','lamp'],['uFogC','fogC'],['uFogS','fogS']])U[u].value.set(...L[v]);U.uFog.value=L.fog;U.uExp.value=L.exp;U.uNight.value=L.night;U.uWet.value=L.wet;U.uShOn.value=L.on;if(app.built)shadows(true);app.onLook?.(k)};
 // ---- post
@@ -76,7 +76,9 @@ function draw(){
   let s=rt;dn.forEach((d,i)=>{PM.dn.uniforms.tI.value=s.texture;PM.dn.uniforms.uR.value.set(s.width,s.height);PM.dn.uniforms.uT.value=i===0?(1.1/U.uExp.value):0;pass(PM.dn,d);s=d});
   const c=PM.cp.uniforms;c.tI.value=rt.texture;c.tAO.value=ao.texture;c.tB0.value=dn[1].texture;c.tB1.value=dn[2].texture;c.tB2.value=dn[3].texture;c.uBloom.value=LOOK[app.look].bloom*4;pass(PM.cp,null)
 }
-const lodD=LOW?95:230;function lod(){cam.getWorldPosition(wp);for(const m of groups.hi){const c=m.geometry.boundingSphere,d=Math.max(0,wp.distanceTo(c.center)-c.radius*.7),n=d<lodD;m.visible=n;if(m.userData.g)m.userData.g.visible=n;if(m.userData.l)m.userData.l.visible=!n}app.inst?.lod(wp,LOW);if(LOW){const g=app.GH?wp.y-app.GH(wp.x,-wp.z):0;for(const o of app.lows)o.visible=g>9||wp.distanceTo(o.geometry.boundingSphere.center)<o.geometry.boundingSphere.radius*.8&&!o.isInstancedMesh}}
+// in the headset, detail draws in when frames run late and comes back when there is room
+app.q=1;let late=0;const pace=raw=>{if(!R.xr.isPresenting){app.q=1;return}if(raw>.2)return;late+=(raw-late)*.05;if(late>.0165)app.q=Math.max(.5,app.q-raw*.35);else if(late<.0146)app.q=Math.min(1,app.q+raw*.03)};
+const lodD=LOW?95:230;function lod(){cam.getWorldPosition(wp);for(const m of groups.hi){const c=m.geometry.boundingSphere,d=Math.max(0,wp.distanceTo(c.center)-c.radius*.7),n=d<lodD*app.q;m.visible=n;if(m.userData.g)m.userData.g.visible=n;if(m.userData.l)m.userData.l.visible=!n}app.inst?.lod(wp,app.q);if(LOW){const g=app.GH?wp.y-app.GH(wp.x,-wp.z):0;for(const o of app.lows)o.visible=g>9||wp.distanceTo(o.geometry.boundingSphere.center)<o.geometry.boundingSphere.radius*.8&&!o.isInstancedMesh}}
 // ---- boot
 async function boot(){
   app.look=Q.get('look')||'sun';if(!LOOK[app.look])app.look='sun';prog(.04,'Reading the map');
@@ -95,6 +97,6 @@ async function boot(){
   app.R=R;app.scene=scene;app.cam=cam;app.rig=rig;app.draw=draw;app.U=U;app.M=M;app.post=post;app.LOW=LOW;app.groups=groups;app.inPoly=inPoly;app.THREE=THREE;app.shadows=shadows;
   ui(app);addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();post()});cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
   draw();prog(1,'Ready');app.ready=true;document.body.classList.add('on');
-  let last=performance.now();if(!Q.has('still'))R.setAnimationLoop((t,fr)=>{const n=performance.now(),raw=(n-last)/1000,dt=Math.min(.05,raw);last=n;app.xrt=R.getRenderTarget();app.step(dt,fr);draw();app.fps=(app.fps||60)*.95+.05/Math.max(raw,1e-3)});
+  let last=performance.now();if(!Q.has('still'))R.setAnimationLoop((t,fr)=>{const n=performance.now(),raw=(n-last)/1000,dt=Math.min(R.xr.isPresenting?.1:.05,raw);last=n;pace(raw);app.xrt=R.getRenderTarget();app.step(dt,fr);draw();app.fps=(app.fps||60)*.95+.05/Math.max(raw,1e-3)});
 }
 boot().catch(e=>{console.error(e);document.getElementById('lt').textContent='Could not start: '+e.message});

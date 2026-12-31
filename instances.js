@@ -69,6 +69,6 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
       else{const a=r()*6.283,R=2.9+r()*.3;px=x+Math.cos(a)*R;py=y+Math.sin(a)*R;pz=h+.5+r()*2.9;s=.4+r()*.6}P.push(px,pz,-py,s)}
     const gg=new THREE.BufferGeometry(),a=new THREE.InterleavedBuffer(new Float32Array(P),4);gg.setAttribute('position',new THREE.InterleavedBufferAttribute(a,3,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(a,1,3));const m=mk(S.DROP_V,S.DROP_F,{p:{transparent:true,depthWrite:false}});U.uPx={value:innerHeight};const pt=new THREE.Points(gg,m);pt.frustumCulled=false;pt.renderOrder=5;scene.add(pt)}
   const c=new THREE.Vector3();
-  return{all,lod(w){for(const m of all){if(!m.userData.far&&!m.userData.near)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=m.userData.far?d<m.userData.far:d>=m.userData.near}U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
+  return{all,lod(w,q=1){for(const m of all){if(!m.userData.far&&!m.userData.near)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=m.userData.far?d<m.userData.far*q:d>=m.userData.near*q}U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
 }
 const ctxF=GG=>GG.fount||[];
