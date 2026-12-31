@@ -1,10 +1,10 @@
-import{drawLettering,SW,SH}from'./brands.js';
+import{drawLettering,SW,SH}from'./brands.js?v=95eb6a3b';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js';
-import*as S from'./shaders.js';
-import{buildInstances}from'./instances.js';
-import{ui}from'./ui.js';
+import{generate,heights,inPoly}from'./core.js?v=95eb6a3b';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=95eb6a3b';
+import*as S from'./shaders.js?v=95eb6a3b';
+import{buildInstances}from'./instances.js?v=95eb6a3b';
+import{ui}from'./ui.js?v=95eb6a3b';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -41,7 +41,7 @@ function makeSky(k){if(!skyRT[k]){const w=Number(Q.get('sky'))||(LOW?1536:3072);
 function signAtlas(list){const t=new THREE.DataTexture(drawLettering(list),SW,SH,THREE.RedFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=8;t.needsUpdate=true;return t}
 const flat=(r,g,b)=>{const t=new THREE.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t};
 async function tex(u,o={}){try{const b=await getBlob(u);const im=await createImageBitmap(b,{imageOrientation:o.flip===false?'none':'flipY',colorSpaceConversion:'none',premultiplyAlpha:'none'});if(o.cpu)o.cpu(im);const t=new THREE.Texture(im);t.flipY=false;t.generateMipmaps=!!o.mip;t.minFilter=o.mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t}catch(e){console.warn('missing',u,e.message);return null}}
-const EMB=window.EMBED;async function getBlob(u){if(EMB&&EMB[u])return EMB[u];const r=await fetch('./'+u);if(!r.ok)throw new Error(r.status+' '+u);return r.blob()}
+const EMB=window.EMBED;async function getBlob(u){if(EMB&&EMB[u])return EMB[u];const r=await fetch('./'+u+(window.BUILD?'?v='+BUILD:''));if(!r.ok)throw new Error(r.status+' '+u);return r.blob()}
 // ---- geometry upload
 const groups={hglass:[],ground:[],marks:[],base:[],mid:[],hi:[],glass:[],lo:[],hero:[]};
 function upload(m){if(Array.isArray(m)){if(m.length===1)m=m[0];else{const cat=f=>{const p=m.map(q=>q[f].done()),r=new p[0].constructor(p.reduce((s,a)=>s+a.length,0));let o=0,v=0;p.forEach((a,i)=>{r.set(a,o);if(f==='idx'&&v)for(let j=o;j<o+a.length;j++)r[j]+=v;o+=a.length;v+=m[i].nv});return{done:()=>r}};m=Object.fromEntries(['pos','nrm','col','uv','lm','mat','idx'].map(f=>[f,cat(f)]))}}
