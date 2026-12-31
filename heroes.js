@@ -1,8 +1,8 @@
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{MAT,rng,Frame}from'./builder.js?v=ac34c4a8';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=ac34c4a8';
-import{sculpt,stamp,lion,horse,nelson,dolphin,human,cap,ell}from'./sdf.js?v=ac34c4a8';
-import{inPoly}from'./core.js?v=ac34c4a8';
+import{MAT,rng,Frame}from'./builder.js?v=5d8300da';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=5d8300da';
+
+import{inPoly}from'./core.js?v=5d8300da';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -61,6 +61,7 @@ const plinth=(B,x,y,h0,w,l,H,head,c=GRAN)=>{const a=head*Math.PI/180,tx=Math.cos
   const g=P.map((p,i)=>{const d=.24;return q([-1,1,1,-1][i]*(1+d*2/w),[-1,-1,1,1][i]*(1+d*2/l))});B.poly(g,[],h0+H,1,TRI)};
 export function heroes(ctx){
   const{B,D,GH,raw,un,triF}=ctx;TRI=triF;const H=Object.fromEntries(D.b.filter(b=>b.hero).map(b=>[b.hero,b])),hp=D.hp;B.flag=0;B.ao=1;
+  const set=(k,x,y,h,hd,s=1)=>(ctx.statues??=[]).push({k,x,y,h,hd,s});
   const plane=(F,hb,H,res=.5)=>{F.R=B.rect(F.L,H,res);F.R.y0=hb;F.R.pts=F.p;return F};
   // ================= National Gallery
   {const g=GH(-394,-145),col=hp.ng.filter(q=>q.h===13).map(q=>cen(un(q.p)));B.sel(-394,-130,'hero');
@@ -94,19 +95,19 @@ export function heroes(ctx){
     tower(B,cx,cy,rot,[{r:3.0,h0:t-1,h1:t+3.6,cor:.5,urn:.9,clock:.95},{r:2.5,h0:t+4.1,h1:t+11,op:{w:.4,y:.1,h:.76},cols:.26,cor:.6,urn:.8},{r:1.9,h0:t+12,h1:t+18,op:{w:.4,y:.1,h:.76},cols:.2,cor:.5,urn:.7},{r:1.4,h0:t+18.9,h1:t+22.6,op:{w:.42,y:.1,h:.76},pil:.26,cor:.4,urn:.5}]);
     B.m=MAT.LEAD;B.c=LEADC;B.bake=true;const s=t+23;B.lathe(cx,cy,[[1.35,s],[1.3,s+.6],[.9,s+1.5],[.5,s+2.1],[.4,s+3.4],[.62,s+3.6],[.3,s+4.4],[.08,s+5],[.05,s+7.2],[0,s+7.2]],12);B.c=GOLD;B.m=MAT.PLAIN;B.lathe(cx,cy,[[0,s+5],[.3,s+5.3],[0,s+5.6]],10);B.bake=false}
   // ================= Nelson's Column
-  {const x=-369.5,y=-227.4,g=GH(x,y)-.1,rot=.258;B.sel(x,y,'hero');B.bake=true;const sq=(hw,h0,h1,c=GRAN,m=MAT.GRANITE,mo)=>{B.m=m;B.c=c;for(let i=0;i<4;i++){const a=rot+i*Math.PI/2,nx=Math.cos(a),ny=Math.sin(a);const F=new Frame([[x+nx*hw+ny*hw,y+ny*hw-nx*hw],[x+nx*hw-ny*hw,y+ny*hw+nx*hw]],1,1);F.R=null;B.panel(F,0,2*hw,h0,h1);if(mo)mo(F)}const P=[0,1,2,3].map(i=>{const a=rot+Math.PI/4+i*Math.PI/2;return[x+Math.cos(a)*hw*1.4142,y+Math.sin(a)*hw*1.4142]});B.poly(P,[],h1,1,triF)};
+  {const x=-369.5,y=-227.4,g=GH(x,y)-.1,rot=.258;B.sel(x,y,'hero');B.bake=true;let rel=0;const sq=(hw,h0,h1,c=GRAN,m=MAT.GRANITE,mo)=>{B.m=m;B.c=c;for(let i=0;i<4;i++){const a=rot+i*Math.PI/2,nx=Math.cos(a),ny=Math.sin(a);const F=new Frame([[x+nx*hw+ny*hw,y+ny*hw-nx*hw],[x+nx*hw-ny*hw,y+ny*hw+nx*hw]],1,1);F.R=null;B.panel(F,0,2*hw,h0,h1);if(mo)mo(F)}const P=[0,1,2,3].map(i=>{const a=rot+Math.PI/4+i*Math.PI/2;return[x+Math.cos(a)*hw*1.4142,y+Math.sin(a)*hw*1.4142]});B.poly(P,[],h1,1,triF)};
     sq(8.6,g-.5,g+1.7);sq(5.15,g+1.7,g+2.7);sq(4.36,g+2.7,g+3.7);sq(3.58,g+3.7,g+4.7);
-    sq(2.58,g+4.7,g+13,[172,166,156],MAT.GRANITE,F=>{const L=F.L;B.mould(F,0,L,[[.35,g+4.7],[.35,g+5.1],[.1,g+5.4],[0,g+5.5]]);B.mould(F,0,L,[[0,g+11.8],[.2,g+12],[.55,g+12.4],[.55,g+12.8],[0,g+13]]);B.c=BRONZE;B.m=MAT.PLAIN;B.box(F,.45,L-.45,g+6.0,g+10.6,0,.1,'flrt');
-      // bronze relief: a crowd of figures suggested with sculpted lumps
-      const r=rng(9);for(let k=0;k<26;k++){const s=.8+r()*(L-1.6),h=g+6.4+r()*2.6;B.box(F,s-.13,s+.13,h,h+.9,.1,.16+r()*.1,'flrt');B.box(F,s-.08,s+.08,h+.92,h+1.12,.1,.2+r()*.06,'flrt')}B.m=MAT.GRANITE;B.c=[172,166,156]});
+    sq(2.58,g+4.7,g+13,[172,166,156],MAT.GRANITE,F=>{const L=F.L;B.mould(F,0,L,[[.35,g+4.7],[.35,g+5.1],[.1,g+5.4],[0,g+5.5]]);B.mould(F,0,L,[[0,g+11.8],[.2,g+12],[.55,g+12.4],[.55,g+12.8],[0,g+13]]);const mid=F.at(L/2,.02);set('relief'+(rel++),mid[0],mid[1],g+8.25,Math.atan2(F.nx,F.ny)*180/Math.PI,1);B.c=[178,172,160];for(let k=0;k<15;k++){const s0=.05+k*(L-.1)/15;B.box(F,s0,s0+.2,g+11.72,g+11.98,0,.17,'flrb')}B.m=MAT.GRANITE;B.c=[172,166,156]});
     B.m=MAT.PLAIN;B.c=[178,170,156];const nfl=20;{ // fluted shaft
       const rows=[];const z=[[2.0,14],[2.0,14.3],[1.85,14.5],[1.78,14.9],[1.62,15.1]];B.lathe(x,y,[[2.1,g+13],...z.map(q=>[q[0],g+q[1]])],24);
       const seg=nfl*4,hs=[15.1,22,29,36,42.3];for(const h of hs){const r=1.62*(1-.14*((h-15.1)/27.2)**1.6),row=[];for(let i=0;i<=seg;i++){const t=i*2*Math.PI/seg,f=Math.cos(t*nfl),R=r-.075*(f*.5+.5),dn=-.62*Math.sin(t*nfl);const nx=Math.cos(t)-Math.sin(t)*-dn*-1,ny=Math.sin(t)+Math.cos(t)*-dn*-1,l=Math.hypot(nx,ny);row.push(B.v(x+Math.cos(t)*R,y+Math.sin(t)*R,g+h,nx/l,ny/l,0,t*r,h,1/2048,1/2048,1-.35*(f*.5+.5)))}rows.push(row)}
       for(let j=0;j<4;j++)for(let i=0;i<seg;i++){B.tri(rows[j][i],rows[j][i+1],rows[j+1][i+1]);B.tri(rows[j][i],rows[j+1][i+1],rows[j+1][i])}
-      B.c=BRONZE;B.lathe(x,y,[[1.5,g+42.3],[1.62,g+42.5],[1.4,g+42.7],[1.62,g+43.6],[1.55,g+43.7],[1.95,g+44.7],[1.8,g+44.8],[2.3,g+45.5]],16);for(let i=0;i<16;i++){const a=i*Math.PI/8;B.lathe(x+Math.cos(a)*1.72,y+Math.sin(a)*1.72,[[0,g+42.9+(i%2)*.8],[.2,g+43.5+(i%2)*.8],[.22,g+43.7+(i%2)*.8],[0,g+43.95+(i%2)*.8]],6)}
-      sq(2.15,g+45.5,g+46,[172,166,156]);B.m=MAT.PLAIN;B.c=[172,166,156];B.lathe(x,y,[[1.2,g+46],[1.2,g+47],[1.05,g+47.2],[1.05,g+48],[1.2,g+48.1],[0,g+48.1]],20)}
-    stamp(B,nelson(),x,y,g+48.1,194,2.85,[126,122,112]);
-    const L=lion(),b=un(D.b.find(q=>q.hero==='nelson').p);for(const[ax,ay]of[[-383.6,-219.2],[-377.3,-241.3],[-355.3,-235.6],[-361.3,-213]]){const dx=ax-x,dy=ay-y,l=Math.hypot(dx,dy),hd=Math.atan2(dx,dy)*180/Math.PI,px=x+dx/l*12.6,py=y+dy/l*12.6;plinth(B,px,py,g-.1,2.9,7.2,3.1,hd,[164,158,150]);B.m=MAT.PLAIN;B.bake=true;stamp(B,L,px,py,g+3.0,hd,1.28,[74,80,74]);B.bake=false}
+      B.c=[62,62,56];B.lathe(x,y,[[1.36,g+42.3],[1.28,g+43.6],[1.36,g+44.8],[1.75,g+45.45]],24);for(let i=0;i<4;i++)set('capital',x,y,g+42.3,90-(rot+i*Math.PI/2)*180/Math.PI,1);
+      // abacus with hollowed sides and clipped corners
+      {const slab=(R,d,h0,h1)=>{const P=[];for(let i=0;i<4;i++){const a=rot+i*Math.PI/2,nx=Math.cos(a),ny=Math.sin(a),w=R-.24;for(let k=0;k<=8;k++){const t=k/4-1,q=R-d*(1-t*t);P.push([x+nx*q-ny*w*t,y+ny*q+nx*w*t])}}const F=new Frame([...P,P[0]],0,0);F.R=null;B.panel(F,0,F.L,h0,h1);B.poly(P,[],h1,1,triF);B.poly(P,[],h0,-1,triF)};B.m=MAT.GRANITE;B.c=[150,145,136];slab(2.16,.52,g+45.42,g+45.62);B.c=[172,166,156];slab(2.30,.52,g+45.62,g+46)}
+      B.m=MAT.PLAIN;B.c=[172,166,156];B.lathe(x,y,[[1.2,g+46],[1.2,g+47],[1.05,g+47.2],[1.05,g+48],[1.2,g+48.08],[1.17,g+48.12]],24);B.poly([...Array(24)].map((_,i)=>[x+Math.cos(i*Math.PI/12)*1.175,y+Math.sin(i*Math.PI/12)*1.175]),[],g+48.12,1,triF)}
+    set('nelson',x,y,g+47.94,194,2.8);
+    for(const[ax,ay]of[[-383.6,-219.2],[-377.3,-241.3],[-355.3,-235.6],[-361.3,-213]]){const dx=ax-x,dy=ay-y,l=Math.hypot(dx,dy),hd=Math.atan2(dx,dy)*180/Math.PI,px=x+dx/l*12.6,py=y+dy/l*12.6;plinth(B,px,py,g-.1,2.9,7.2,3.1,hd,[164,158,150]);set('lion',px,py,g+2.98,hd,1)}
     ctx.colliders.push([x,y,9.4])}
   // ================= Trafalgar Square: fountains, retaining walls, stairs, plinths
   {const W=[D.fo[1],D.fo[3]];for(const w of W){const p=w.slice(0,-1);let A=0;p.forEach((q,i)=>{const n=p[(i+1)%p.length];A+=q[0]*n[1]-n[0]*q[1]});if(A<0)p.reverse();const[cx,cy]=cen(p),g=GH(cx,cy);B.sel(cx,cy,'hero');B.m=MAT.GRANITE;B.c=[170,166,160];B.bake=true;
@@ -114,10 +115,13 @@ export function heroes(ctx){
       const sk=(P,Q,h0,h1,ao)=>{for(let i=0;i<P.length;i++){const j=(i+1)%P.length,F=new Frame([P[i],P[j]]);F.R=null;const ex=F.tx,ey=F.ty;const run=(P[i][0]-Q[i][0])*F.nx+(P[i][1]-Q[i][1])*F.ny,l=Math.hypot(run,h1-h0)||1,nh=run/l,no=(h1-h0)/l;const v=(q,h)=>B.v(q[0],q[1],h,F.nx*no,F.ny*no,nh,q[0]*ex+q[1]*ey,h+q[0]*F.nx+q[1]*F.ny,1/2048,1/2048,ao);const a=v(P[i],h0),b=v(P[j],h0),c=v(Q[j],h1),d=v(Q[i],h1);B.tri(a,b,c);B.tri(a,c,d)}};
       sk(p,p,g-.2,g+.5,.9);sk(Ot,Ot,g+.5,g+.68,1);sk(Ot,In,g+.68,g+.681,1);{const r=[...In].reverse();sk(r,r,g-.1,g+.68,.7)}B.bake=false;
       B.flag=8;B.m=MAT.PLAIN;B.c=[56,104,112];B.poly(In,[],g+.44,1,triF);B.flag=0;
-      // central tazza
-      B.m=MAT.GRANITE;B.c=[176,170,160];B.bake=true;B.lathe(cx,cy,[[2.6,g],[2.6,g+.75],[2.2,g+.9],[1.2,g+1.1],[.75,g+1.6],[.62,g+2.3],[.9,g+2.6],[2.0,g+2.95],[2.9,g+3.35],[3.0,g+3.5],[2.85,g+3.52],[2.6,g+3.36],[.8,g+3.2]],28);B.lathe(cx,cy,[[.6,g+3.2],[.42,g+3.6],[.34,g+4.3],[.5,g+4.5],[1.1,g+4.72],[1.35,g+4.95],[1.25,g+4.97],[.3,g+4.85],[.18,g+5.3],[0,g+5.35]],20);B.bake=false;
-      B.flag=8;B.c=[90,140,144];const ring=(R,h)=>B.poly([...Array(20)].map((_,i)=>[cx+Math.cos(i*Math.PI/10)*R,cy+Math.sin(i*Math.PI/10)*R]),[],h,1,triF);ring(2.75,g+3.42);ring(1.2,g+4.92);B.flag=0;
-      const dl=dolphin();for(let i=0;i<4;i++){const a=.26+i*Math.PI/2+Math.PI/4;B.m=MAT.PLAIN;stamp(B,dl,cx+Math.cos(a)*6.1,cy+Math.sin(a)*6.1,g+.3,90-a*180/Math.PI,1.3,[52,70,64])}
+      // Lutyens' centrepiece: moulded drum on an eight-sided foot, a small bowl under a great one, stained by the water
+      B.m=MAT.PLAIN;B.bake=true;B.c=[168,146,114];for(let i=0;i<8;i++)B.lathe(cx,cy,[[4.75,g+.2],[4.75,g+.62],[4.56,g+.70]],1,{a0:.26+(i+.5)*Math.PI/4,a1:.26+(i+1.5)*Math.PI/4});{const P=[...Array(8)].map((_,i)=>{const a=.26+Math.PI/8+i*Math.PI/4;return[cx+Math.cos(a)*4.56,cy+Math.sin(a)*4.56]});B.poly(P,[],g+.7,1,triF)}
+      const rr=rng(cx>-380?5:8),stain=(c,P,n)=>{let w=0;for(let i=0;i<n;i++){w=w*.45+(rr()-.42)*.9;const k=1-.42*Math.max(-.4,Math.min(1,w)),o=Math.min(1,Math.max(0,w+.5));B.c=c.map((q,j)=>Math.max(20,Math.min(255,q*k*[1,1-.07*o,1-.22*o][j])));B.lathe(cx,cy,P,2,{a0:i*2*Math.PI/n,a1:(i+1)*2*Math.PI/n})}};
+      stain([164,138,104],[[4.22,g+.68],[4.24,g+.86],[4.10,g+.98],[3.98,g+1.04],[3.92,g+1.30],[3.92,g+1.58],[4.02,g+1.62],[4.06,g+1.72],[3.98,g+1.78],[3.96,g+1.98],[4.08,g+2.06],[4.18,g+2.18],[4.18,g+2.34],[4.08,g+2.42],[3.72,g+2.42],[3.62,g+2.30]],26);
+      stain([138,102,68],[[1.05,g+2.2],[1.0,g+2.5],[.62,g+2.72],[.52,g+2.95],[.60,g+3.10],[1.15,g+3.24],[1.52,g+3.42],[1.60,g+3.54],[1.54,g+3.58],[1.35,g+3.47],[.6,g+3.42],[.50,g+3.62],[.46,g+3.90],[.58,g+4.06],[1.30,g+4.22],[2.05,g+4.48],[2.34,g+4.72],[2.40,g+4.86],[2.33,g+4.92],[2.10,g+4.80],[.5,g+4.72],[.22,g+4.85],[.16,g+5.02],[0,g+5.04]],22);B.bake=false;
+      B.flag=8;B.c=[90,140,144];const ring=(R,h)=>B.poly([...Array(28)].map((_,i)=>[cx+Math.cos(i*Math.PI/14)*R,cy+Math.sin(i*Math.PI/14)*R]),[],h,1,triF);ring(3.72,g+2.36);ring(1.45,g+3.53);ring(2.24,g+4.87);B.flag=0;
+      for(let i=0;i<2;i++){const a=.26+i*Math.PI;set(i?'mermaid':'triton',cx+Math.cos(a)*9.4,cy+Math.sin(a)*9.4,g+.45,-90-a*180/Math.PI,1.12)}
       ctx.colliders.push([cx,cy,14.1]);(ctx.fount??=[]).push([cx,cy,g])}
     const S=D.basin,wall=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.3)return;const F0=plane(new Frame([a,b]),8.5,6,.5);/* faces into the square */const n=Math.max(1,Math.round(L/6));for(let i=0;i<n;i++){const s0=F0.L*i/n,s1=F0.L*(i+1)/n,m=F0.at((s0+s1)/2,-1.2),h=raw(m[0],m[1]),fl=GH(...F0.at((s0+s1)/2,.6));if(h-fl<.35)continue;B.sel(m[0],m[1],'hero');B.m=MAT.ASHLAR;B.c=[186,178,164];B.bake=true;B.panel(F0,s0,s1,fl-.3,h+.05);B.bake=false;B.box(F0,s0,s1,fl-.2,fl+.35,0,.12,'ft');B.box(F0,s0,s1,h-.05,h+.2,-.5,.14,'ftb');
         balustrade(B,F0,s0,s1,h+.18,.95,-.42,-.02,{pier:6});B.c=[170,164,152];B.box(F0,s0,s1,fl,fl+.46,.12,.62,'ftlr');
@@ -126,13 +130,13 @@ export function heroes(ctx){
     {const A=D.steps[1],Bt=D.steps[0],C=D.steps[2],hi=raw(A[0]-1,A[1]+3),n=20;B.sel(-386,-163,'hero');const wx=C[0]-A[0],wy=C[1]-A[1],dx=Bt[0]-A[0],dy=Bt[1]-A[1];B.m=MAT.ASHLAR;B.c=[182,176,164];B.bake=true;for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,h=hi-(hi-9.4)*(i+1)/n+ (hi-9.4)/n;const p=t=>[A[0]+dx*t,A[1]+dy*t],a=p(t1),F=new Frame([a,[a[0]+wx,a[1]+wy]]);F.R=null;const run=Math.hypot(dx,dy)/n;B.q(F,[0,h-(hi-9.4)/n,0],[F.L,h-(hi-9.4)/n,0],[F.L,h,0],[0,h,0],[0,0,1],'f',[.6,.6,1,1]);B.q(F,[0,h,0],[F.L,h,0],[F.L,h,-run],[0,h,-run],[0,1,0],'t',[1,1,.75,.75])}
       for(const e of[A,C]){const q=[e[0]+dx,e[1]+dy],F=new Frame(e===A?[e,q]:[q,e]);F.R=null;const G=new Frame([F.p[1],F.p[0]]);G.R=null;for(const f of[F,G])B.panel(f,0,f.L,9,hi+1.05,.25);B.box(F,0,F.L,hi+.9,hi+1.1,-.3,.3,'flrtb')}B.bake=false;ctx.stepsTop=hi}
     // plinths: George IV (NE), empty plinth (NW), Havelock & Napier to the south
-    const hs=horse(),pl=(x,y,w,l,H,hd)=>{const g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,w,l,H,hd);ctx.colliders.push([x,y,Math.max(w,l)/2+.4]);return g+H};
-    let h=pl(-341.5,-152.6,2.6,4.8,4.6,194);B.m=MAT.PLAIN;B.bake=true;stamp(B,hs,-341.5,-152.6,h,194,1.45,[70,84,74]);B.bake=false;pl(-429,-174.6,2.6,4.8,4.6,194);
-    const hu=human({cell:.04,coat:1,cols:()=>[70,84,74]});for(const[x,y,hd]of[[-411.5,-236.5,165],[-341,-227.5,205]]){h=pl(x,y,2.2,2.2,4.2,hd);B.m=MAT.PLAIN;stamp(B,hu,x,y,h,hd,1.75)}
+    const pl=(x,y,w,l,H,hd)=>{const g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,w,l,H,hd);ctx.colliders.push([x,y,Math.max(w,l)/2+.4]);return g+H};
+    let h=pl(-341.5,-152.6,2.6,4.8,4.6,194);set('george',-341.5,-152.6,h,194,1.4);pl(-429,-174.6,2.6,4.8,4.6,194);
+    for(const[k,x,y,hd]of[['havelock',-411.5,-236.5,165],['napier',-341,-227.5,205]]){h=pl(x,y,2.2,2.2,4.2,hd);set(k,x,y,h-.02,hd,1.75)}
     // Charles I on the roundabout — the point all distances from London are measured to
-    h=pl(-350,-276,2.4,4.2,4.2,176);B.m=MAT.PLAIN;B.bake=true;stamp(B,hs,-350,-276,h,176,1.25,[58,68,60]);B.bake=false}
+    h=pl(-350,-276,2.2,3.9,4.1,176);{const a=176*Math.PI/180,g=h-4.1,O=[];for(let i=0;i<24;i++){const t=i*Math.PI/12,u=Math.cos(t)*.72,v=Math.sin(t)*1.5;O.push([-350+u*Math.cos(a)+v*Math.sin(a),-276-u*Math.sin(a)+v*Math.cos(a)])}O.reverse();const F=new Frame([...O,O[0]],0,0);F.R=null;let ar=0;for(let i=0;i<O.length;i++){const p=O[i],q=O[(i+1)%O.length];ar+=p[0]*q[1]-q[0]*p[1]}if(ar<0){O.reverse()}const F2=new Frame([...O,O[0]],0,0);F2.R=null;B.m=MAT.GRANITE;B.c=[132,126,122];B.panel(F2,0,F2.L,h-.02,h+.2);B.poly(O,[],h+.2,1,triF);set('charles',-350,-276,h+.2,176,1);for(const s of[0,1]){const hd=176+s*180,b=hd*Math.PI/180;set('arms'+s,-350+Math.sin(b)*1.93,-276+Math.cos(b)*1.93,g+2.1,hd,1.02)}}}
   // Edith Cavell memorial
-  {const x=-316,y=-47,g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,3.4,3.4,2.4,184);plinth(B,x,y,g+2.4,2.4,2.4,8.6,184,[186,180,170]);B.m=MAT.PLAIN;stamp(B,human({cell:.04,coat:1,skirt:1,f:1,cols:()=>[214,210,202]}),x-.1,y-1.9,g+2.4,184,1.7);ctx.colliders.push([x,y,2.4])}
+  {const x=-316,y=-47,g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,3.4,3.4,2.4,184);plinth(B,x,y,g+2.4,2.4,2.4,8.6,184,[186,180,170]);set('cavell',x-.1,y-1.75,g+2.38,184,1.75);ctx.colliders.push([x,y,2.4])}
   // ================= Charing Cross: Eleanor Cross + the station behind the hotel
   {const x=-181,y=-158,g=GH(x,y);B.sel(x,y,'hero');B.c=[196,178,150];const C=[196,178,150];tower(B,x,y,.3,[{n:8,r:2.7,h0:g-.2,h1:g+.5,cor:.15,c:C},{n:8,r:2.2,h0:g+.5,h1:g+1.0,cor:.12,c:C},{n:8,r:1.75,h0:g+1,h1:g+6,op:{w:.55,y:.35,h:.5,c:[120,106,86]},cor:.4,urn:.7,c:C,pil:.16},{n:8,r:1.3,h0:g+6.3,h1:g+11,op:{w:.6,y:.12,h:.72,c:[90,80,66]},cor:.35,urn:.6,c:C,pil:.12},{n:8,r:.85,h0:g+11.3,h1:g+15,op:{w:.55,y:.1,h:.75,c:[90,80,66]},cor:.25,urn:.4,c:C}]);B.m=MAT.ASHLAR;B.c=C;B.bake=true;B.lathe(x,y,[[.95,g+15.2],[.6,g+16.6],[.2,g+20],[.32,g+20.1],[.05,g+20.6],[.04,g+21.4],[0,g+21.4]],8);B.bake=false;for(let i=0;i<8;i++){const a=.3+(i+.5)*Math.PI/4;for(const[r,h,s]of[[1.95,6.4,1.5],[1.45,11.4,1.1]])B.lathe(x+Math.cos(a)*r,y+Math.sin(a)*r,[[.16*s,g+h-1],[.16*s,g+h+.6],[.2*s,g+h+.62],[0,g+h+2*s]],4)}ctx.colliders.push([x,y,3.2]);
     for(const q of hp.ns)if(q.m===7&&q.h>20||(q.h===30)){const p=un(q.p),[cx,cy]=cen(p);let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});if(Math.abs(A)<200)continue;mass(ctx,p,GH(cx,cy)-1,q.h,3,[168,170,170],q.rs==='round')}}

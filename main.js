@@ -1,10 +1,11 @@
-import{drawLettering,SW,SH}from'./brands.js?v=ac34c4a8';
+import{drawLettering,SW,SH}from'./brands.js?v=5d8300da';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=ac34c4a8';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=ac34c4a8';
-import*as S from'./shaders.js?v=ac34c4a8';
-import{buildInstances}from'./instances.js?v=ac34c4a8';
-import{ui}from'./ui.js?v=ac34c4a8';
+import{generate,heights,inPoly}from'./core.js?v=5d8300da';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=5d8300da';
+import*as S from'./shaders.js?v=5d8300da';
+import{buildInstances}from'./instances.js?v=5d8300da';
+import{statues}from'./statues.js?v=5d8300da';
+import{ui}from'./ui.js?v=5d8300da';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -82,6 +83,7 @@ const lodD=LOW?95:230;function lod(){cam.getWorldPosition(wp);for(const m of gro
 // ---- boot
 async function boot(){
   app.look=Q.get('look')||'sun';if(!LOOK[app.look])app.look='sun';prog(.04,'Reading the map');
+  const sn='sculpt'+(LOW||EMB?'-lo':''),stq=Promise.all([getBlob(sn+'.txt').then(b=>b.text()).catch(()=>null),tex(sn+'.webp',{flip:false})]);
   const[cj,cb,lm,gl,cl]=await Promise.all([getBlob('core.json').then(b=>b.text()),(EMB?getBlob('city.bin').then(b=>b.arrayBuffer()):getBlob('city.json').then(b=>b.text()).then(t=>Uint8Array.from(atob(JSON.parse(t).join('')),c=>c.charCodeAt(0)).buffer)),tex('lm.webp',{flip:false}),tex('glm.webp',{flip:false,cpu:im=>{const w=265,h=185,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;app.vis=(X,Y)=>{let s=0,n=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=Math.round((X+560)/4)+i,b=Math.round((340-Y)/4)+j;if(a<0||b<0||a>=w||b>=h){s+=.9;n++;continue}const v=d[(b*w+a)*4]/255;s+=v*v*2;n++}return s/n}}}),tex('ground.png')]);
   const D=JSON.parse(cj);app.D=D;prog(.2,'Raising the Strand');await tick();
   const G=generate(D,tri,{low:LOW});app.GH=G.GH;app.G=G;prog(.5,'Laying brick and Portland stone');await tick();
@@ -92,6 +94,7 @@ async function boot(){
   const H=heights(D);for(const g of decodeCity(cb,H.far,tri,LOW?2500:1000)){const o=new THREE.Mesh(g,M.city);o.matrixAutoUpdate=false;scene.add(o);if(LOW&&!g.userData.tall)app.lows.push(o)}
   const ftm=mk(S.FTREE_V,S.FTREE_F);for(const o of farTrees(cb,H.far,LOW)){o.material=ftm;scene.add(o);if(LOW)app.lows.push(o)}const fg=new THREE.Mesh(farGround(D.hf),M.fground);fg.frustumCulled=false;scene.add(fg);const wt=new THREE.Mesh(new THREE.PlaneGeometry(10000,8000,1,1).rotateX(-Math.PI/2),M.water);wt.position.y=.9;scene.add(wt);
   const sk=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),M.sky);sk.frustumCulled=false;sk.renderOrder=10;scene.add(sk);
+  const sc=await stq;if(sc[0]&&sc[1])await statues({text:sc[0],pic:sc[1],list:G.statues,scene,U,mk,LOW}).catch(e=>console.warn('statues',e));
   app.inst=buildInstances({blob:blobGeo(0),blobM:ftm,THREE,scene,G,D,U,mk,S,LOW,tri,H});prog(.85,'Shadows and sky');await tick();
   shadowInit();app.built=true;post();app.setLook(app.look);
   app.R=R;app.scene=scene;app.cam=cam;app.rig=rig;app.draw=draw;app.U=U;app.M=M;app.post=post;app.LOW=LOW;app.groups=groups;app.inPoly=inPoly;app.THREE=THREE;app.shadows=shadows;

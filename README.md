@@ -26,4 +26,23 @@ python3 -m http.server 8000
 - Street photographs by Panoramax contributors (CC BY-SA 4.0) were used only as reference for some fronts. None are included here.
 - Rendering: three.js (MIT).
 - Landmarks are modelled by hand. Other façades are generated in a fitting style, so their detail is a likeness, not a record.
+- Statues: sculpted in code and checked against these photographs from Wikimedia Commons. No part of a photograph is included.
+  - [2024--17 September--London Trafalgar Square lion 02](https://commons.wikimedia.org/wiki/File:2024--17_September--London_Trafalgar_Square_lion_02.jpg), Phil Venditti, CC BY 2.0
+  - [Beware of lions! (21188775755)](https://commons.wikimedia.org/wiki/File:Beware_of_lions!_%2821188775755%29.jpg), Markus Trienke, CC BY-SA 2.0
+  - [Landseer lion with rainbow 2024-09-26](https://commons.wikimedia.org/wiki/File:Landseer_lion_with_rainbow_2024-09-26.jpg), Matt Brown, CC BY 2.0
+  - [Lion, Trafalgar Square, 2026-04-27](https://commons.wikimedia.org/wiki/File:Lion,_Trafalgar_Square,_2026-04-27.jpg), Cory Doctorow, CC BY-SA 4.0
+  - [Benkid77 Lion statue, Trafalgar Square 100809](https://commons.wikimedia.org/wiki/File:Benkid77_Lion_statue,_Trafalgar_Square_100809.JPG), Rept0n1x, CC BY-SA 3.0
+  - [GOC London Public Art 100 Four Lions, Nelson's Column (30546169603)](https://commons.wikimedia.org/wiki/File:GOC_London_Public_Art_100_Four_Lions,_Nelson%27s_Column_%2830546169603%29.jpg), Peter O'Connor aka anemoneprojectors, CC BY-SA 2.0
+  - [Landseer's lion and the clock tower seen from Trafalgar Square](https://commons.wikimedia.org/wiki/File:Landseer%27s_lion_and_the_clock_tower_seen_from_Trafalgar_Square.jpg), maggie jones., Public domain
+  - [Lion-nelson-column-trafalgar-london-uk](https://commons.wikimedia.org/wiki/File:Lion-nelson-column-trafalgar-london-uk.jpg), Jose L. Marin, CC BY 2.5
+  - [Charles I Statue (15927437775)](https://commons.wikimedia.org/wiki/File:Charles_I_Statue_%2815927437775%29.jpg), Tony Webster from Portland, Oregon, United States, CC BY 2.0
+  - [Charles I with traffic cone hat 02](https://commons.wikimedia.org/wiki/File:Charles_I_with_traffic_cone_hat_02.jpg), Matt Brown, CC BY 2.0
+  - [Charles I with traffic cone hat 03](https://commons.wikimedia.org/wiki/File:Charles_I_with_traffic_cone_hat_03.jpg), Matt Brown, CC BY 2.0
+  - [Charles I statue by Le Sueur](https://commons.wikimedia.org/wiki/File:Charles_I_statue_by_Le_Sueur.jpg), Jim Ebdon, CC BY-SA 2.0
+  - [At London 2025 201](https://commons.wikimedia.org/wiki/File:At_London_2025_201.jpg), Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0
+  - [London - Lord Horatio Nelson - geograph.org.uk - 7765081](https://commons.wikimedia.org/wiki/File:London_-_Lord_Horatio_Nelson_-_geograph.org.uk_-_7765081.jpg), Colin Smith, CC BY-SA 2.0
+  - [212 Trafalgar Square (49077283793)](https://commons.wikimedia.org/wiki/File:212_Trafalgar_Square_%2849077283793%29.jpg), Jeff & Brian, CC BY-SA 2.0
+  - [Hahn Cock 2013 (14178877430)](https://commons.wikimedia.org/wiki/File:Hahn_Cock_2013_%2814178877430%29.jpg), Paul Wilkinson from London, United Kingdom, CC BY 2.0
+  - [209 Trafalgar Square (49077815281)](https://commons.wikimedia.org/wiki/File:209_Trafalgar_Square_%2849077815281%29.jpg), Jeff & Brian, CC BY-SA 2.0
+- The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

@@ -1,10 +1,10 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=ac34c4a8';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=ac34c4a8';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=ac34c4a8';
-import{heroes,preHero}from'./heroes.js?v=ac34c4a8';
-import{props}from'./props.js?v=ac34c4a8';
-import{places}from'./places.js?v=ac34c4a8';
-import{lettering}from'./brands.js?v=ac34c4a8';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=5d8300da';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=5d8300da';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=5d8300da';
+import{heroes,preHero}from'./heroes.js?v=5d8300da';
+import{props}from'./props.js?v=5d8300da';
+import{places}from'./places.js?v=5d8300da';
+import{lettering}from'./brands.js?v=5d8300da';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -31,7 +31,7 @@ export function generate(D,triF,opt={}){
   heroes(ctx);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
-  return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,inst:ctx.inst,ms:Date.now()-T0}
+  return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],inst:ctx.inst,ms:Date.now()-T0}
 }
 function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){
   B.sel(cx,cy,kind);const m=B.m,e=B.emis,p=B.p2,f=B.flag,c=B.c;B.m=Math.min(255,Math.round(fh*40));B.emis=Math.min(255,Math.round(bw*40));B.p2=seed&255;B.flag=(Math.min(15,floors)|(style<<4));B.c=col;B.bake=true;
