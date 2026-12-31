@@ -21,3 +21,4 @@ python3 -m http.server 8000
 - Buildings and streets: © OpenStreetMap contributors, through Overture Maps (ODbL).
 - Rendering: three.js (MIT).
 - Landmarks are modelled by hand. Other façades are generated in a fitting style, so their detail is a likeness, not a record.
+- Shop names and positions come from Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

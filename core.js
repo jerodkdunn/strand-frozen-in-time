@@ -2,6 +2,8 @@ import{MAT,rng,Builder,Frame}from'./builder.js';
 import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js';
 import{heroes,preHero}from'./heroes.js';
 import{props}from'./props.js';
+import{places}from'./places.js';
+import{lettering}from'./brands.js';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -19,13 +21,14 @@ export function heights(D){
   return{GH,raw,far,floor}
 }
 export function generate(D,triF,opt={}){
-  const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const signs=[],colliders=[],shopEm=[];
-  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt};
+  const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
+  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
   heroes(ctx);
+  const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,inst:ctx.inst,ms:Date.now()-T0}
 }
@@ -67,7 +70,7 @@ function building(ctx,b){
   let start=0;for(let i=0;i<n;i++)if(!mer(i)){start=i;break}
   const runs=[];for(let k=0;k<n;k++){const i=(start+k)%n;if(k&&mer(i))runs[runs.length-1].push(i);else runs.push([i])}
   let cx=0,cy=0;for(const q of p){cx+=q[0]/n;cy+=q[1]/n}
-  const route=rt.length>0,names=(b.sg||[]).slice();let ds=[];
+  const route=rt.length>0,sg=(b.sg||[]).map(q=>{const x=q[1]/10,y=q[2]/10;let k=-1,bd=1e9;E.forEach((e,i)=>{if(e.e!==2)return;const t=Math.max(0,Math.min(1,((x-e.a[0])*(e.c[0]-e.a[0])+(y-e.a[1])*(e.c[1]-e.a[1]))/(e.l*e.l))),d=Math.hypot(x-e.a[0]-(e.c[0]-e.a[0])*t,y-e.a[1]-(e.c[1]-e.a[1])*t);if(d<bd){bd=d;k=i;q.t=t*e.l}});return{n:q[0],k,t:q.t,c:q[3]}});let ds=[];
   const mans=st.roof==='mansard'||st.roof==='gable';
   for(const R of runs){
     const e0=E[R[0]],e1=E[R[R.length-1]],kind=e0.e;
@@ -80,8 +83,8 @@ function building(ctx,b){
     F.R=B.rect(F.L,top+1.4-F.hb,kind===2?.62:1.3);F.R.y0=F.hb;F.R.pts=pts;
     const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
     farQuad(B,F,kind===2?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
-    if(kind===2){B.sel(mid[0],mid[1],'hi');const shop=!st.noShop&&F.L>3&&(names.length>0||r()<.5);
-      let q=names;facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,names:k=>{if(!q.length)return null;const nm=q.shift();if(ctx.signs.length>=128)return null;ctx.signs.push(nm);return ctx.signs.length-1}});
+    if(kind===2){B.sel(mid[0],mid[1],'hi');let run=0;const mine=[];for(const i of R){for(const q of sg)if(q.k===i)mine.push({n:q.n,s:run+q.t,c:q.c});run+=E[i].l}const shop=F.L>3&&!st.noShop&&(mine.length>0||(!b.fm&&(sg.length>0?F.L<30:r()<.5)));
+      facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:b.fm,txt:ctx.txt,front:ctx.front});ctx.fr.push({F,h0,top,b:b.i,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
       if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
     ds.push([R,F,kind])
   }

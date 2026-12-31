@@ -7,8 +7,11 @@ const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
 export const STOPS=[
   {n:'St Mary le Strand',at:[446,281],look:[401,266,27],t:'James Gibbs’s first church, finished in 1717. Traffic ran either side of it until this end of the Strand became a square for people on foot.'},
-  {n:'Waterloo Bridge',at:[252,184],look:[330,-12,17],t:'The turning to the river. Waterloo Bridge is concrete faced in Portland stone, and the South Bank is on the far side.'},
-  {n:'The Strand',at:[126,102],look:[20,36,19],t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
+  {n:'Waterloo Bridge',at:[252,184],look:[330,-12,17],r:16,t:'The turning to the river. Waterloo Bridge is concrete faced in Portland stone, and the South Bank is on the far side.'},
+  {n:'Cellar Door',at:[236,169.33],look:[226,182,16.7],r:10,t:'A bar in what used to be a public lavatory under the pavement. The glass box is only the top of the stairs.'},
+  {n:'Strand Palace',at:[150,116.25],look:[131,118,20.5],r:9,t:'Open since 1909. The glittering Art Deco entrance it was given around 1930 is now in the collection of the V&A.'},
+  {n:'The Strand',at:[126,102],look:[20,36,19],r:8,t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
+  {n:'Savoy Court',at:[110,92.4],look:[125.5,60,20.3],r:8,t:'The Savoy keeps to the end of its own short street, where cars drive on the right. Count Peter of Savoy stands over the canopy in gilt.'},
   {n:'Market hall',at:[2,233.5],look:[-40,207,22],t:'Charles Fowler’s market opened in 1830. The iron and glass roofs over the two halls were added later in the century.'},
   {n:'St Paul’s, Covent Garden',at:[-38,213],look:[-60,208,20],t:'Inigo Jones’s barn-like church, known as the actors’ church. This grand portico is a false front. You go in from the other side.'},
   {n:'Over the rooftops',at:[-10,95],look:[-160,-420,-10],t:'The river, the Eye and Westminster. The city runs on for about four kilometres, each building on its mapped footprint. Only small ones far off are left out.'},

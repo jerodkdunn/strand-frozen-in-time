@@ -1,3 +1,4 @@
+import{brand,SW,SH}from'./brands.js';
 import{MAT,rng,Frame}from'./builder.js';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
@@ -189,7 +190,7 @@ function ground(B,F,b,st,o){
   const{L}=F,{h0,hb,gf,r,set,trim,jog}=o,y1=h0+gf,gc=st.gmat===2&&st.trim?st.trim:st.col;
   set(st.gmat===2?MAT.STUCCO:st.gmat,gc);
   if(jog){B.panel(F,0,L,hb,y1);if(!o.lod)band(B,F,0,L,y1-.3,.3,.12);return}
-  const shop=!st.noShop&&o.shop;
+  const shop=o.shop;
   if(!shop){
     // formal ground storey: round-headed or square openings in rusticated stone, one entrance
     const{nb,w,X}=o,ww=w*.42,ys=h0+1.05,yT=y1-1.0,ar=st.mat===2||st.vert||st.modern?0:ww*.5,door=st.noDoor?-1:nb>>1;
@@ -208,16 +209,23 @@ function ground(B,F,b,st,o){
   // ---- shopfronts
   const n=Math.max(1,Math.round(L/(5.2+r()*2.2))),sw=L/n,py=y1-.42,fy=py-.72; // fascia fy..py
   set(MAT.STUCCO,gc);B.panel(F,0,L,py,y1);
+  // every named shop takes the bay it stands in on the map; the big ones spread into free neighbours
+  const slot=Array(n).fill(null);for(const q of o.shops||[]){const k0=Math.max(0,Math.min(n-1,Math.floor(q.s/sw)));for(const d of[0,1,-1,2,-2]){const k=k0+d;if(k>=0&&k<n&&!slot[k]){slot[k]={q,br:brand(q.n),main:1};break}}}
+  for(let w=2;w<5;w++)for(let k=0;k<n;k++){const S=slot[k];if(!S||!S.main||(S.br.w||1)<w)continue;for(const d of[w>>1,-(w>>1),1,-1,2,-2]){const j=k+d,m=k+Math.sign(d);if(j>=0&&j<n&&!slot[j]&&(slot[m]===null||slot[m].br===S.br)){slot[j]={q:S.q,br:S.br};break}}}
   for(let k=0;k<n;k++){
-    const a=k*sw,z=a+sw,pw=.26,col=pickc(o.seed+k*5),lt=col[0]>150,name=o.names?.(k);
+    const a=k*sw,z=a+sw,pw=.26,S=slot[k],br=S?.br,col=br?.b||(o.fm&&!S?[34,33,31]:pickc(o.seed+k*5)),lt=col[0]+col[1]>330;
     set(MAT.STUCCO,gc);for(const e of[a,z-pw]){B.box(F,e,e+pw,hb,py,-.12,.13,'flr');if(!o.lod){B.box(F,e-.03,e+pw+.03,hb,h0+.38,0,.18,'flrt');B.mould(F,e-.02,e+pw+.02,[[.13,py-.75],[.2,py-.55],[.3,py-.2],[.3,py],[0,py]],{m0:0,m1:0})}}
     const a1=a+pw,z1=z-pw,W=z1-a1;
     set(MAT.PLAIN,col);B.box(F,a1,z1,fy,py,-.1,.1,'ftb');
-    if(name!=null){const c=(a1+z1)/2,hh=.46,ww=Math.min(W*.92,hh*8);sign(B,F,c-ww/2,c+ww/2,(fy+py)/2-ww/16,(fy+py)/2+ww/16,.112,name,lt?[24,26,30]:pickS(o.seed+k))}
+    if(S&&o.txt){B.emis=70;const c=(a1+z1)/2,fc=br.f||(lt?[24,26,30]:pickS(o.seed+k)),my=(fy+py)/2;
+      if(br.stripe){B.emis=0;set(MAT.PLAIN,br.stripe);for(let q=a1+.1;q<z1-.3;q+=.62)B.box(F,q,Math.min(z1-.05,q+.44),fy+.05,fy+.11,.1,.112,'f');B.emis=70}
+      if(S.main||(k&1)&&br.w>2){if(br.parts){const cs=br.parts.map(p=>[o.txt(p[0],p[2]),p]);let tw=cs.reduce((s,[e,p])=>s+(e?e.w/64*p[3]:0),0),q=Math.min(1,W*.94/tw),x=c-tw*q/2;for(const[e,p]of cs)if(e){const h=p[3]*q,ww=e.w/64*h;sign(B,F,x,x+ww,my+.03-h/2,my+.03+h/2,.114,e,p[1]);x+=ww}}
+        else{const e=o.txt(br.t,br.y);if(e){const h=Math.min(.66,W*.94/(e.w/64)),ww=e.w/64*h;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,.114,e,fc)}}}
+      B.emis=0;if(S.main&&(br.cafe||br.pub))(o.front||[]).push({F,s0:a1,s1:z1,h0,br})}
     if(!o.lod){set(MAT.PLAIN,fr(col,.92));B.mould(F,a1,z1,[[.1,py-.06],[.2,py],[.24,py+.07],[0,py+.12]],{m0:0,m1:0})}
     // glazing with recessed doorway
     const dw=Math.min(1.25,W*.3),side=(o.seed+k)%3,da=side===0?a1:side===1?(a1+z1)/2-dw/2:z1-dw,dz=da+dw,rec=.85,sr=h0+.48,seed=(o.seed*11+k*29)&255;
-    const win=(p,q)=>{if(q-p<.15)return;set(MAT.PLAIN,col);B.box(F,p,q,hb,sr,-.3,-.02,'ft',.85);glass(B,F,p,q,sr,fy,-.08,2,seed,col);
+    const win=(p,q)=>{if(q-p<.15)return;set(MAT.PLAIN,col);B.box(F,p,q,hb,sr,-.3,-.02,'ft',.85);glass(B,F,p,q,sr,fy,-.08,S?S.q.c||2:2,seed,col);
       const m=Math.max(1,Math.round((q-p)/1.7));for(let i=0;i<=m;i++){const c=p+(q-p)*i/m;B.box(F,Math.max(p,c-.035),Math.min(q,c+.035),sr,fy,-.1,-.01,'flr')}
       B.box(F,p,q,fy-.72,fy-.66,-.1,-.02,'ftb')};
     win(a1,da);win(dz,z1);
@@ -225,18 +233,19 @@ function ground(B,F,b,st,o){
     set(MAT.PLAIN,fr(col,.8));B.q(F,[da,hb,-rec],[da,hb,-.05],[da,fy,-.05],[da,fy,-rec],[1,0,0],'s',[.4,.7,.6,.35]);B.q(F,[dz,hb,-.05],[dz,hb,-rec],[dz,fy,-rec],[dz,fy,-.05],[-1,0,0],'s',[.7,.4,.35,.6]);
     B.q(F,[da,fy,-rec],[dz,fy,-rec],[dz,fy,-.05],[da,fy,-.05],[0,-1,0],'t',[.3,.3,.5,.5]);set(MAT.GRANITE,[150,146,140]);B.q(F,[da,h0+.03,-rec],[dz,h0+.03,-rec],[dz,h0+.03,.05],[da,h0+.03,.05],[0,1,0],'t',[.4,.4,.8,.8]);
     glass(B,F,da,dz,h0+.03,fy,-rec,5,seed+3,col);
-    if(!o.lod&&(o.seed+k*3)%4===0){ // awning
-      const c=AWN[(o.seed+k)%AWN.length];set(MAT.PLAIN,c);const y=fy+.02,D=1.25,e=.55;B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,.91,.42],'t');B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,-.91,-.42],'t',[.5,.5,.8,.8]);
+    if(!o.lod&&(br?br.a!==undefined?br.a:br.b?0:(o.seed+k*3)%4===0:(o.seed+k*3)%4===0)){ // awning
+      const c=br?.a||AWN[(o.seed+k)%AWN.length];set(MAT.PLAIN,c);const y=fy+.02,D=1.25,e=.55;B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,.91,.42],'t');B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,-.91,-.42],'t',[.5,.5,.8,.8]);
       B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,1]);B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,-1],'f',[.6,.6,.6,.6])}
-    else if(!o.lod&&(o.seed+k)%3===1&&name!=null){ // hanging sign
-      const s=a+.13,y=py+.1;set(MAT.PLAIN,[30,30,32]);B.box(F,s-.02,s+.02,y+.78,y+.82,0,.95,'flrtb');set(MAT.PLAIN,col);B.box(F,s-.03,s+.03,y,y+.74,.2,.92,'flrtb')}
+    if(S?.main&&!o.lod){ // projecting sign with the shop's initial or emblem, readable from along the street
+      const s=side===0?z1-.12:a1+.12,R=br.pub?.42:.3,y=br.pub?py+.35:fy+.05,bc=br.gb||col,g=o.txt?.(br.g,br.pub?'pub':'heavy');set(MAT.PLAIN,[26,26,28]);B.box(F,s-.015,s+.015,y+R*2+.03,y+R*2+.06,0,.18+R*2,'flrtb');if(br.pub)B.box(F,s-.045,s+.045,y-.05,y+R*2+.05,.12,.2+R*2,'flrtb');set(MAT.PLAIN,bc);B.box(F,s-.055,s+.055,y,y+R*2,.16,.16+R*2,'flrtb');
+      if(g){const p=F.at(s,.16),q=F.at(s,.16+R*2),tx=p[2],ty=p[3];B.emis=70;for(const e of[1,-1]){const G=new Frame(e>0?[[p[0]+tx*.058,p[1]+ty*.058],[q[0]+tx*.058,q[1]+ty*.058]]:[[q[0]-tx*.058,q[1]-ty*.058],[p[0]-tx*.058,p[1]-ty*.058]]);const w=Math.min(1.9,g.w/64);sign(B,G,R-R*w*.8/1,R+R*w*.8/1,y+R*.2,y+R*1.8,0,g,br.gb?[244,243,238]:br.f||(lt?[24,26,30]:[236,226,196]))}B.emis=0}}
   }
   set(st.mat===2?MAT.STUCCO:st.mat,trim);if(!o.lod)B.mould(F,0,L,[[0,y1-.3],[.1,y1-.26],[.16,y1-.1],[.34,y1-.05],[.34,y1+.05],[0,y1+.1]])
 }
 const AWN=[[70,20,24],[20,44,36],[30,34,60],[196,186,164],[34,34,36]];
 const pickc=s=>SHOP[((s*37)>>>0)%SHOP.length],pickS=s=>[[236,226,196],[240,240,236],[214,178,96],[232,232,228]][((s*13)>>>0)%4];
-// text sign: flag 2, uv addresses the sign atlas (cells 512x64 in 2048^2)
-export function sign(B,F,s0,s1,h0,h1,d,cell,col){
-  const m=B.m,c=B.c,f=B.flag;B.m=MAT.PLAIN;B.c=col;B.flag=2;const u=(cell%4)*.25,v=1-(Math.floor(cell/4)+1)/32,U=(x,y,s,h)=>B.fv(F,s,h,d,0,0,1,x,y,1);
-  const a=U(u+.002,v+.001,s0,h0),b=U(u+.248,v+.001,s1,h0),q=U(u+.248,v+.03025,s1,h1),r=U(u+.002,v+.03025,s0,h1);B.tri(a,b,q);B.tri(a,q,r);B.m=m;B.c=c;B.flag=f
+// text sign: flag 2 cuts the letters out of the lettering atlas; o.v turns the text to read downwards
+export function sign(B,F,s0,s1,h0,h1,d,e,col,o={}){if(!e)return;
+  const m=B.m,c=B.c,f=B.flag;B.m=MAT.PLAIN;B.c=col;B.flag=2;const u0=(e.x+1.5)/SW,u1=(e.x+e.w-1.5)/SW,v1=(e.y+1.5)/SH,v0=(e.y+62.5)/SH,U=(x,y,s,h)=>B.fv(F,s,h,d,0,0,1,x,y,1);
+  const q=o.v?[[u1,v0],[u1,v1],[u0,v1],[u0,v0]]:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],i=[[s0,h0],[s1,h0],[s1,h1],[s0,h1]].map((p,k)=>U(q[k][0],q[k][1],p[0],p[1]));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3]);B.m=m;B.c=c;B.flag=f
 }

@@ -1,3 +1,4 @@
+import{drawLettering,SW,SH}from'./brands.js';
 import*as THREE from'three';
 import{generate,heights,inPoly}from'./core.js';
 import{decodeCity,farGround,farTrees,blobGeo}from'./city.js';
@@ -22,7 +23,7 @@ const U={uSun:{value:new V3()},uSunC:{value:new V3()},uSkyU:{value:new V3()},uSk
   tSky:{value:null},tGLM:{value:null},uGB:{value:new THREE.Vector4(-560,-400,1/1060,1/740)},tSh0:{value:null},tSh1:{value:null},uShM0:{value:new THREE.Matrix4()},uShM1:{value:new THREE.Matrix4()},uShT:{value:new THREE.Vector2()},uShOn:{value:1},
   tAlb:{value:null},tNrm:{value:null},uTile:{value:S.TILE},tLM:{value:null},tSign:{value:null},tCls:{value:null},uReg:{value:new THREE.Vector4(-560,-400,500,340)}};
 const mk=(vs,fs,o={})=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:vs,fragmentShader:(LOW?'#define LOWQ\n':'')+(o.def||'')+S.LIGHT+fs,uniforms:U,side:o.side??THREE.FrontSide,...o.p});
-const M={solid:mk(S.SOLID_V,S.SOLID_F),marks:mk(S.SOLID_V,S.SOLID_F,{p:{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6}}),glass:mk(S.SOLID_V,S.GLASS_F),far:mk(S.SOLID_V,S.FAR_F),city:mk(S.SOLID_V,S.FAR_F,{def:'#define CITY\n'}),sky:mk(S.SKY_V,S.SKY_F,{side:THREE.BackSide,p:{depthWrite:false,depthFunc:THREE.LessEqualDepth}}),fground:mk(S.WV,S.FGROUND_F),water:mk(S.WV,S.WATER_F)};
+const M={solid:mk(S.SOLID_V,S.SOLID_F),marks:mk(S.SOLID_V,S.SOLID_F,{p:{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6}}),clear:mk(S.SOLID_V,S.SOLID_F,{side:THREE.DoubleSide,p:{transparent:true,depthWrite:false}}),glass:mk(S.SOLID_V,S.GLASS_F),far:mk(S.SOLID_V,S.FAR_F),city:mk(S.SOLID_V,S.FAR_F,{def:'#define CITY\n'}),sky:mk(S.SKY_V,S.SKY_F,{side:THREE.BackSide,p:{depthWrite:false,depthFunc:THREE.LessEqualDepth}}),fground:mk(S.WV,S.FGROUND_F),water:mk(S.WV,S.WATER_F)};
 // ---- fullscreen helper
 const fsS=new THREE.Scene(),fsC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fsM=new THREE.Mesh(new THREE.PlaneGeometry(2,2));fsM.frustumCulled=false;fsS.add(fsM);
 function pass(mat,rt,layer=0){const x=R.xr.enabled;R.xr.enabled=false;fsM.material=mat;R.setRenderTarget(rt,layer);R.render(fsS,fsC);R.setRenderTarget(null);R.xr.enabled=x}
@@ -37,10 +38,7 @@ async function makeTextures(){
 }
 const skyRT={};
 function makeSky(k){if(!skyRT[k]){const w=Number(Q.get('sky'))||(LOW?1536:3072);const rt=new THREE.WebGLRenderTarget(w,w/2,{type:THREE.HalfFloatType,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.RepeatWrapping,generateMipmaps:true,depthBuffer:false});pass(raw(S.SKYGEN,{uSun:{value:LOOK[k].dir},uMode:{value:LOOK[k].mode}}),rt);skyRT[k]=rt}U.tSky.value=skyRT[k].texture}
-function signAtlas(names){const c=document.createElement('canvas');c.width=c.height=2048;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,2048,2048);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  const F=['600 46px Georgia,serif','700 44px "Helvetica Neue",Arial,sans-serif','italic 600 48px Georgia,serif','500 44px "Gill Sans","Trebuchet MS",sans-serif','700 42px "Times New Roman",serif','800 42px Futura,"Century Gothic",Arial,sans-serif'];
-  names.forEach((n,i)=>{const h=[...n].reduce((a,b)=>a*31+b.charCodeAt(0)|0,7)>>>0;x.font=F[h%F.length];let t=h%3?n:n.toUpperCase();const w=x.measureText(t).width,s=Math.min(1,480/w);x.save();x.translate((i%4)*512+256,(i>>2)*64+34);x.scale(s,1);x.fillText(t,0,0);x.restore()});
-  const t=new THREE.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=8;return t}
+function signAtlas(list){const t=new THREE.DataTexture(drawLettering(list),SW,SH,THREE.RedFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=8;t.needsUpdate=true;return t}
 const flat=(r,g,b)=>{const t=new THREE.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t};
 async function tex(u,o={}){try{const b=await getBlob(u);const im=await createImageBitmap(b,{imageOrientation:o.flip===false?'none':'flipY',colorSpaceConversion:'none',premultiplyAlpha:'none'});if(o.cpu)o.cpu(im);const t=new THREE.Texture(im);t.flipY=false;t.generateMipmaps=!!o.mip;t.minFilter=o.mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t}catch(e){console.warn('missing',u,e.message);return null}}
 const EMB=window.EMBED;async function getBlob(u){if(EMB&&EMB[u])return EMB[u];const r=await fetch('./'+u);if(!r.ok)throw new Error(r.status+' '+u);return r.blob()}
@@ -86,7 +84,7 @@ async function boot(){
   const D=JSON.parse(cj);app.D=D;prog(.2,'Raising the Strand');await tick();
   const G=generate(D,tri,{low:LOW});app.GH=G.GH;app.G=G;prog(.5,'Laying brick and Portland stone');await tick();
   U.tLM.value=lm||flat(150,120,20);U.tGLM.value=gl||flat(170,120,20);U.tCls.value=cl||flat(0,0,0);if(cl){cl.minFilter=cl.magFilter=THREE.NearestFilter}
-  const by={},mg=new Map(),qz=LOW?4:2;for(const[k,m]of G.B.chunks){if(!m.idx.n)continue;const[a,x,y]=k.split('|'),K=a==='hi'||a==='glass'||a==='lo'?k:a+'|'+Math.floor(x/qz)+'|'+Math.floor(y/qz);(mg.get(K)||mg.set(K,[]).get(K)).push(m)}for(const[k,m]of mg){const[kind,cx,cy]=k.split('|'),g=upload(m),mat={hi:M.solid,base:M.solid,hero:M.solid,ground:M.solid,marks:M.marks,glass:M.glass,lo:M.far,mid:M.far,hglass:M.glass}[kind];const o=new THREE.Mesh(g,mat);o.matrixAutoUpdate=false;o.userData.cast=!['ground','marks','lo'].includes(kind);scene.add(o);(groups[kind]??=[]).push(o);by[k]=o}
+  const by={},mg=new Map(),qz=LOW?4:2;for(const[k,m]of G.B.chunks){if(!m.idx.n)continue;const[a,x,y]=k.split('|'),K=a==='hi'||a==='glass'||a==='lo'?k:a+'|'+Math.floor(x/qz)+'|'+Math.floor(y/qz);(mg.get(K)||mg.set(K,[]).get(K)).push(m)}for(const[k,m]of mg){const[kind,cx,cy]=k.split('|'),g=upload(m),mat={hi:M.solid,base:M.solid,hero:M.solid,ground:M.solid,marks:M.marks,glass:M.glass,clear:M.clear,lo:M.far,mid:M.far,hglass:M.glass}[kind];const o=new THREE.Mesh(g,mat);o.matrixAutoUpdate=false;o.userData.cast=!['ground','marks','lo','clear'].includes(kind);scene.add(o);(groups[kind]??=[]).push(o);by[k]=o}
   for(const k in by)if(k.startsWith('hi|')){const s=k.slice(3);by[k].userData.g=by['glass|'+s];by[k].userData.l=by['lo|'+s]}
   G.B.chunks.clear();await makeTextures();U.tSign.value=signAtlas(G.signs);prog(.72,'The rest of London');await tick();
   const H=heights(D);for(const g of decodeCity(cb,H.far,tri,LOW?2500:1000)){const o=new THREE.Mesh(g,M.city);o.matrixAutoUpdate=false;scene.add(o);if(LOW&&!g.userData.tall)app.lows.push(o)}

@@ -1,0 +1,75 @@
+// How each real shop dresses its front: b fascia, f lettering, t text, y typeface, w bays wide, g projecting-sign glyph.
+const W=[244,243,238],K=[20,20,22],GO=[214,176,92],CRM=[238,228,200];
+const T=[
+[/^Pret/,{b:[122,24,40],f:W,t:'★ PRET A MANGER ★',y:'sans',w:2,g:'★',cafe:1,a:[122,24,40]}],
+[/^Tesco Express/,{b:[240,241,243],f:[0,72,150],parts:[['TESCO',[206,18,34],'heavy',.62],['express',[0,72,150],'sans',.62]],stripe:[0,72,150],w:3,g:'T',gb:[0,72,150]}],
+[/^Caff. Nero/,{b:K,f:[120,176,226],t:'CAFFÈ NERO',y:'sans',w:2,g:'N',cafe:1}],
+[/^Waterstones/,{b:K,f:W,t:'Waterstones',y:'serif',w:3,g:'W'}],
+[/^Sainsbury/,{b:[238,112,24],f:W,t:"Sainsbury's Local",y:'heavy',w:2,g:'S'}],
+[/^Co-op/,{b:[0,150,190],f:W,t:'co·op  food',y:'round',w:2,g:'co'}],
+[/^Boots/,{b:[240,242,246],f:[16,44,120],t:'Boots',y:'script',w:2,g:'B',gb:[16,44,120]}],
+[/^Costa/,{b:[108,20,50],f:W,t:'COSTA COFFEE',y:'sans',g:'C',cafe:1}],
+[/^Starbucks/,{b:[16,88,62],f:W,t:'STARBUCKS',y:'sans',w:2,g:'★',cafe:1}],
+[/^McDonald/,{b:[28,58,42],f:[250,190,24],t:"M  McDonald's",y:'heavy',w:2,g:'M'}],
+[/^Greggs/,{b:[0,72,132],f:W,t:'GREGGS',y:'heavy',g:'G'}],
+[/^itsu/,{b:[238,236,232],f:[214,30,110],t:'itsu',y:'round',w:2,g:'i',gb:[214,30,110]}],
+[/^Wasabi/,{b:[40,44,40],f:[150,196,60],t:'wasabi',y:'round',g:'w'}],
+[/^Leon/,{b:[238,234,220],f:[196,30,40],t:'LEON',y:'heavy',g:'L',gb:[196,30,40]}],
+[/^Five Guys/,{b:[206,26,38],f:W,t:'FIVE GUYS',y:'heavy',w:2,g:'5'}],
+[/^Black Sheep/,{b:K,f:W,t:'BLACK SHEEP COFFEE',y:'sans',g:'✶',cafe:1}],
+[/^GAIL/,{b:[176,32,30],f:W,t:"GAIL's",y:'serif',g:'G',cafe:1}],
+[/^PizzaExpress/,{b:K,f:W,t:'PizzaExpress',y:'serif',w:2,g:'P'}],
+[/^Prezzo/,{b:[40,52,58],f:CRM,y:'round',w:2,g:'P'}],
+[/^Bella Italia/,{b:[150,34,30],f:CRM,y:'script',g:'B'}],
+[/^Nando/,{b:K,f:[220,40,40],t:"Nando's",y:'script',w:2,g:'N'}],
+[/^Franco Manca/,{b:[34,60,92],f:W,y:'serif',g:'F'}],
+[/^TGI/,{b:[190,24,34],f:W,t:'TGI FRIDAYS',y:'heavy',w:2,g:'F'}],
+[/^wagamama/,{b:[24,24,26],f:[226,52,40],y:'round',w:2,g:'✶'}],
+[/^Subway/,{b:[0,120,60],f:[250,200,30],t:'SUBWAY',y:'heavy',g:'S'}],
+[/^Honest/,{b:[24,40,36],f:W,t:'HONEST BURGERS',y:'sans',g:'H'}],
+[/^Three/,{b:K,f:W,t:'Three',y:'round',g:'3'}],[/^Vodafone/,{b:[222,0,0],f:W,t:'vodafone',y:'round',g:'●'}],[/^O2/,{b:[8,24,110],f:W,t:'O₂',y:'round',g:'O'}],
+[/^H&M/,{b:[238,236,232],f:[206,10,30],t:'H&M',y:'script',w:4,g:'H'}],
+[/^M&S/,{b:K,f:W,t:'M&S FOODHALL',y:'sans',w:3,g:'M'}],
+[/^Superdrug/,{b:K,f:W,t:'Superdrug★',y:'round',w:2,g:'★'}],
+[/^Ryman/,{b:[196,20,36],f:W,t:'Ryman',y:'heavy',g:'R'}],[/^Robert Dyas/,{b:[20,70,52],f:W,t:'ROBERT DYAS',y:'sans',w:2,g:'D'}],
+[/^Specsavers/,{b:[0,122,64],f:W,t:'Specsavers',y:'round',w:2,g:'∞'}],
+[/^Nationwide/,{b:[16,28,100],f:W,t:'Nationwide',y:'sans',w:2,g:'N'}],[/^NatWest/,{b:[70,24,110],f:W,t:'NatWest',y:'sans',w:2,g:'N'}],[/^Halifax/,{b:[0,82,164],f:W,t:'HALIFAX',y:'heavy',w:2,g:'X'}],[/^Lloyds/,{b:[0,92,66],f:W,t:'LLOYDS BANK',y:'sans',w:2,g:'L'}],[/^Barclays/,{b:[0,150,214],f:W,t:'BARCLAYS',y:'sans',w:2,g:'B'}],[/^Coutts/,{b:[60,54,46],f:GO,t:'COUTTS',y:'serif',w:3,g:'C'}],[/^Drummonds/,{b:[52,46,40],f:GO,t:'DRUMMONDS',y:'serif',w:2,g:'D'}],[/^Santander/,{b:[222,0,0],f:W,y:'sans',g:'S'}],
+[/^Hotel Choc/,{b:K,f:W,t:'HOTEL CHOCOLAT',y:'sans',g:'H'}],[/^Twinings/,{b:[30,26,22],f:GO,t:'TWININGS',y:'serif',g:'T',a:0}],
+[/^The Ivy/,{b:[26,58,42],f:GO,t:'THE IVY MARKET GRILL',y:'serif',w:3,g:'I',a:[26,58,42]}],[/^Balthazar/,{b:[150,26,26],f:GO,t:'BALTHAZAR',y:'serif',w:4,g:'B',a:[150,26,26]}],
+[/^Apple/,{b:[190,188,184],f:W,t:'●',y:'round',w:3,g:'●'}],[/^Burberry/,{b:[186,160,122],f:K,t:'BURBERRY',y:'serif',w:2,g:'B'}],[/^The Body/,{b:[16,70,52],f:W,t:'THE BODY SHOP',y:'sans',g:'B'}],
+[/^Simpson/,{b:[24,26,30],f:GO,t:'SIMPSON’S IN THE STRAND',y:'serif',w:3,g:'♞',a:[60,18,22]}],[/^Savoy Grill/,{b:[26,28,30],f:GO,t:'SAVOY GRILL',y:'serif',w:2,g:'G'}],
+[/^Notes/,{b:[40,42,44],f:W,t:'NOTES',y:'sans',g:'♪',cafe:1}],[/^Costa|Soho Coffee|WatchHouse|Blank Street|Double Shot|Milk Train|Arabica|Nutshell|Le Pain/,{b:[50,62,56],f:CRM,y:'sans',g:'☕',cafe:1}],
+[/Coal Hole|Harp|Chandos|Arms\b|Tavern|Wellington|Marquis|Sherlock|Halfway|Admiralty|Horse and|Chequers|Nell Gw|Savoy Tap|Old Shades|Retro Bar|Curmudgeon|Porterhouse|Beaufort/,{pub:1,f:GO,y:'pub',w:2,g:'♛'}],
+];
+const PC=[[22,46,36],[24,24,28],[92,22,26],[26,34,66],[62,30,20]];
+const hash=n=>[...n].reduce((a,b)=>a*31+b.charCodeAt(0)|0,7)>>>0;
+export function brand(n){
+  for(const[r,b]of T)if(r.test(n)){const q={n,t:n,...b};if(q.pub){q.b=PC[hash(n)%PC.length];q.t=n.toUpperCase()}return q}
+  const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
+}
+// ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
+export const SW=2048,SH=4096;
+export function lettering(){
+  const L=[],M=new Map();let x=0,y=0;
+  const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){console.warn('lettering atlas full',k);return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
+  return{list:L,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),glyph:(g,w=128)=>put('#'+g,w,{g})}
+}
+const FONT={sans:'700 44px "Helvetica Neue",Arial,sans-serif',heavy:'900 50px "Arial Black","Helvetica Neue",Arial,sans-serif',serif:'600 46px Georgia,"Times New Roman",serif',times:'700 44px "Times New Roman",serif',script:'italic 700 50px Georgia,serif',hum:'500 46px "Gill Sans","Trebuchet MS",sans-serif',round:'700 46px "Avenir Next Rounded","Nunito","Trebuchet MS",Arial,sans-serif',pub:'700 46px "Copperplate","Palatino Linotype",Palatino,Georgia,serif',deco:'600 50px Futura,"Century Gothic","Avenir Next",Arial,sans-serif'};
+const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
+  uw(c,w){c.lineWidth=13;c.beginPath();c.moveTo(0,0);c.lineTo(w,64);c.moveTo(w,0);c.lineTo(0,64);c.stroke();c.fillRect(w/2-11,0,22,64);c.fillRect(0,21,w,22)},
+  ur(c,w){c.lineWidth=4.5;c.beginPath();c.moveTo(0,-3);c.lineTo(w/2,29);c.moveTo(w/2,29);c.lineTo(w,-3);c.moveTo(0,67);c.lineTo(w/2,35);c.lineTo(w,67);c.stroke();c.fillRect(w/2-6.5,0,13,64);c.fillRect(0,25.5,w,13)},
+  ca(c,w){c.fillRect(0,0,w/4,64);c.fillRect(w*3/4,0,w/4,64);const L=[[0,-25],[5,-15],[11,-18],[8,-3],[17,-12],[19,-7],[27,-9],[24,-1],[28,2],[14,13],[16,18],[2,16],[2,27],[-2,27],[-2,16],[-16,18],[-14,13],[-28,2],[-24,-1],[-27,-9],[-19,-7],[-17,-12],[-8,-3],[-11,-18],[-5,-15]];c.beginPath();L.forEach((p,i)=>c[i?'lineTo':'moveTo'](w/2+p[0],32+p[1]));c.fill()},
+  zr(c,w){c.fillRect(0,0,w,21)},zb(c,w){c.fillRect(0,43,w,21)},zg(c,w){c.lineWidth=13;c.beginPath();c.moveTo(-6,-6);c.lineTo(42,32);c.lineTo(w,32);c.moveTo(-6,70);c.lineTo(42,32);c.stroke()},
+  zy(c){c.beginPath();c.moveTo(0,12);c.lineTo(27,32);c.lineTo(0,52);c.fill()},zk(c){c.beginPath();c.moveTo(0,17);c.lineTo(20,32);c.lineTo(0,47);c.fill()},
+  gk(c,w){c.fillRect(0,0,w,10.7);c.fillRect(0,32,w,10.7)},gy(c,w){c.fillRect(0,10.7,w,10.7);c.fillRect(0,42.7,w,10.7)},gw(c,w){c.beginPath();c.arc(w/2,32,11,0,7);c.fill()},
+  is(c,w){c.fillRect(0,0,w,21)},ig(c,w){c.fillRect(0,43,w,21)},ib(c,w){c.lineWidth=2;c.beginPath();c.arc(w/2,32,8,0,7);c.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.moveTo(w/2,32);c.lineTo(w/2+Math.cos(a)*8,32+Math.sin(a)*8);c.stroke()}},
+  ring(c){c.lineWidth=11;c.beginPath();c.arc(32,32,24,0,7);c.stroke()},disc(c){c.beginPath();c.arc(32,32,30,0,7);c.fill()},
+  left(c){c.beginPath();for(const[i,p]of[[10,42],[14,20],[22,27],[44,8],[54,18],[32,38],[40,46]].entries())c[i?'lineTo':'moveTo'](p[0],64-p[1]);c.fill()},
+  swag(c,w){for(let i=0;i<9;i++){c.beginPath();c.arc(w/2+(i-4)*12,34+Math.cos((i-4)*.5)*10,7-Math.abs(i-4)*.7,0,7);c.fill()}},
+  rail(c){c.lineWidth=7;c.beginPath();c.moveTo(4,24);c.lineTo(60,24);c.moveTo(4,40);c.lineTo(60,40);c.moveTo(20,8);c.lineTo(44,24);c.lineTo(20,40);c.lineTo(44,56);c.stroke()},
+};
+export function drawLettering(list){
+  const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,SH);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
+  const d=x.getImageData(0,0,SW,SH).data,o=new Uint8Array(SW*SH);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o
+}

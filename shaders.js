@@ -143,9 +143,11 @@ void main(){
     float st=texture(tNrm,vec3(vUv.x*.35,vUv.y*.018,1.)).z;float soot=smoothstep(.95,.35,ao)*.45+smoothstep(.62,.25,lm.r)*.16;
     alb*=mix(1.,.80+.34*st,.75);alb*=1.-soot*(L==0||L==3?1.:.6);}
   if(vM.w==3)roofD(vUv,float(vM.z),length(cameraPosition-vW),alb,rough);
-  if(vM.w==2){float tx=texture(tSign,vUv).r;alb=mix(alb*0.+vec3(0.),vC,1.);if(tx<.35)discard;lm=max(lm,vec3(.35));}
+  if(vM.w==2){float tx=texture(tSign,vUv).r;alb=mix(alb*0.+vec3(0.),vC,1.);if(tx<.38)discard;lm=max(lm,vec3(.35));}
   if(vM.w==8){vec2 q=vW.xz;vec2 r1=texture(tNrm,vec3(q*.13,1.)).xy-.5,r2=texture(tNrm,vec3(q.yx*.37+.2,1.)).xy-.5,r3=texture(tNrm,vec3(q*.9,11.)).xy-.5;vec3 W=normalize(vec3((r1.x+r2.x)*2.2+r3.x*.25,1.,(r1.y+r2.y)*2.2+r3.y*.25));lm=glm(vW);float Fw=.04+.96*pow(1.-max(dot(W,V),0.),5.);vec3 Rw=reflect(-V,W);Rw.y=abs(Rw.y)+.02;float sw=shadow(vW,vec3(0,1,0));
     float ca=pow(texture(tAlb,vec3(q*.22+r2*.1,9.)).r,2.);vec3 cw=vC*.55*(lm.r*uSkyU+uSunC*uSun.y*sw*(.5+1.3*ca)+lm.b*uLamp+uNight*vec3(.1,.5,.6)*.5);o=fin(mix(cw,skyS(normalize(Rw),2.),Fw)+specSun(W,V,.1,.03)*sw,vW,1.);return;}
+  if(vM.w==13){vec3 Nn=dot(Ng,V)<0.?-Ng:Ng,Rg=reflect(-V,Nn);Rg.y=abs(Rg.y);float F=.05+.9*pow(1.-max(dot(Nn,V),0.),4.);vec3 sp=specSun(Nn,V,.06,.05)*shadow(vW,Nn);o=fin(env(vW,Rg,.05)*F/(F+.12)+sp+vC*.05*uSkyH,vW,min(1.,F+.12));return;}
+  if(vM.w==12){vec3 Rm=reflect(-V,normalize(mix(Ng,N,.25)));Rm.y=abs(Rm.y);vec3 er=env(vW,Rm,.22);float sm=shadow(vW,Ng)*max(dot(Ng,uSun),0.);o=fin(vC*(er*.95+amb(Ng)*.18*ao+uSunC*sm*.22+specSun(Ng,V,.3,.6)*sm+uLamp*.12)*mix(.45,1.,ao),vW,1.);return;}
   float em=float(vM.y)/255.;
   vec3 E=(lm.r*amb(N)+lm.g*uBnc+lm.b*uLamp*(.7+.3*max(0.,-N.y+.4)))*ao;
   float nl=max(dot(N,uSun),0.);float s=nl>0.?shadow(vW,Ng)*mix(1.,ao,.5):0.;
@@ -165,7 +167,7 @@ vec3 gpal(float t){int i=int(t*9.);if(i==0)return vec3(.52,.48,.41);if(i==1)retu
 float bx(vec2 u,vec2 a,vec2 b,vec2 e){vec2 q=smoothstep(a-e,a+e,u)*smoothstep(b+e,b-e,u);return q.x*q.y;}
 void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vW);vec3 T=normalize(cross(vec3(0,1,0),N));
-  float w=float(vM.x)/12.,h=float(vM.y)/12.,sd=float(vM.z);int ty=vM.w;vec2 p=vUv*vec2(w,h),fw=fwidth(p)*.7+.002;
+  float w=float(vM.x)/12.,h=float(vM.y)/12.,sd=float(vM.z);int ty=vM.w,sk=ty;if(ty>=7&&ty<=9)ty=2;vec2 p=vUv*vec2(w,h),fw=fwidth(p)*.7+.002;
   vec3 t=texture(tLM,vLm).rgb;vec3 lm=t*t*2.;
   // ---- frame pattern
   float fm=0.;float fo=.065;vec2 q=p;fm=1.-bx(p,vec2(fo),vec2(w-fo,h-fo),fw);
@@ -190,7 +192,7 @@ void main(){
   else ic=wc*.8;
   ic*=shop?mix(1.,.45,dz*(1.-uNight*.4))*(.42+.58*clamp(hp.y/h,0.,1.)):1.;vec3 inn=ic*(day*uSkyH*1.6+lit*warm*(shop?.62:.75)*(.6+.5*(1.-dz)));
   if(shop&&D.z>.05){ // display plane near the glass
-    float z=.62,tp=z/D.z;vec3 dp=ro+D*tp;float kd=h11(sd*4.1+2.);
+    float z=.62,tp=z/D.z;vec3 dp=ro+D*tp;float kd=sk==7?.9:sk==8?.6:sk==9?.1:h11(sd*4.1+2.);
     if(dp.x>0.&&dp.x<w){vec3 dc=vec3(0);float da=0.;
       if(kd<.45){float W=w/max(1.,floor(w/.95));float k=floor(dp.x/W);vec2 q=vec2(dp.x-(k+.5)*W+(h21(vec2(k,sd))-.5)*.12,dp.y-.06);float e=.012;
         float hd=smoothstep(e,-e,length((q-vec2(0,1.60))/vec2(.082,.115))*.1-.1);float tw=.085+.10*smoothstep(.95,1.40,q.y)*smoothstep(1.52,1.42,q.y)+.05*smoothstep(1.05,.80,q.y);
