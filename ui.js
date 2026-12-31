@@ -1,15 +1,15 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=a504e575';
-import{archOpen}from'./arch.js?v=a504e575';
-import{marketOpen,marketIn}from'./market.js?v=a504e575';
-import{savoyOpen}from'./savoy.js?v=a504e575';
-import{courtOpen}from'./somerset.js?v=a504e575';
-import{PATH}from'./props.js?v=a504e575';
-import{handsUI}from'./hands.js?v=a504e575';
+import{inPoly}from'./core.js?v=dfb6d790';
+import{archOpen}from'./arch.js?v=dfb6d790';
+import{marketOpen,marketIn}from'./market.js?v=dfb6d790';
+import{savoyOpen}from'./savoy.js?v=dfb6d790';
+import{courtOpen}from'./somerset.js?v=dfb6d790';
+import{PATH}from'./props.js?v=dfb6d790';
+import{handsUI}from'./hands.js?v=dfb6d790';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=a504e575';
-import{embankOpen}from'./embank.js?v=a504e575';
-import{pane}from'./window.js?v=a504e575';
+import{deck}from'./bridge.js?v=dfb6d790';
+import{embankOpen}from'./embank.js?v=dfb6d790';
+import{pane}from'./window.js?v=dfb6d790';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -154,8 +154,8 @@ export function ui(app){
   function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on){hz.page(dt);const m=hz.sticks.get(0),l=hz.sticks.get(1);if(m[2]){pad.x=m[0];pad.y=m[1];pad.q=m[2]}if(l[2]){pad.t=l[0]*1.2;pad.p=l[1]*1.2}}}
   const buttons=()=>{document.body.classList.toggle('touch',pg||coarse);wb.textContent=pg?'Leave 3D':'View in 3D';vb.textContent=pg?'Step inside':ok?'Enter VR':'VR';$('fs').hidden=pg};
   // from the page to standing in it, and back, at the same spot and facing the same way
-  function goIn(){const y=st.yaw+st.ox;pg=false;win.show(false);vr=true;st.ox=st.op=0;st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;if(st.mode==='tour')st.play=true;
-    st.vrYaw=y;rig.rotation.set(0,-y,0);rig.updateMatrixWorld(true);st.vrYaw+=wrap(y-headYaw());const a=hoff();if(st.mode==='tour'){st.rx=-a[0];st.ry=-a[1]}else{st.x-=a[0];st.y-=a[1]}level(true);R.xr.setFoveation(1);hz.recentre();buttons();wrist()}
+  function goIn(){/* always arrive hovering and still, whatever was running on the page */if(st.mode!=='fly')setMode('fly');st.play=st.auto=false;st.vx=st.vy=st.vh=0;const y=st.yaw+st.ox;pg=false;win.show(false);vr=true;st.ox=st.op=0;st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;st.h-=EYE;
+    st.vrYaw=y;rig.rotation.set(0,-y,0);rig.updateMatrixWorld(true);st.vrYaw+=wrap(y-headYaw());const a=hoff();st.x-=a[0];st.y-=a[1];level(true);R.xr.setFoveation(1);hz.recentre();buttons();wrist()}
   function goOut(){st.yaw=headYaw();st.pitch=st.ox=st.op=0;const a=hoff();if(st.mode!=='tour'){st.x+=a[0];st.y+=a[1];if(st.mode==='walk'){[st.x,st.y]=near(st.x,st.y);st.h=GH(st.x,st.y)+EYE}else st.h+=EYE}st.vx=st.vy=st.vh=0;st.auto=false;lift=0;vr=false}
   function toPage(){goOut();pg=true;moved=false;win.place();win.show(true);R.xr.setFoveation(.2);buttons()}
   function level(now){const d=cam.position.y+lift-EYE;if(!vr||Math.abs(d)<(now?.27:.42))return;lift=EYE-cam.position.y;if(Math.abs(lift)<.12)lift=0;floorT=0}

@@ -1,6 +1,6 @@
 // Victoria Embankment: the quay at the height the laser survey gives it, the granite river wall with its dolphin lamps, and Cleopatra's Needle.
-import{MAT,Frame}from'./builder.js?v=a504e575';
-import{lump}from'./orders.js?v=a504e575';
+import{MAT,Frame}from'./builder.js?v=dfb6d790';
+import{lump}from'./orders.js?v=dfb6d790';
 const O=[156,-151],T=[.62524,.78043],N=[.78043,-.62524]; // u runs downstream along the quay, d towards the river
 const Q=4.55,P0=-9.5,P1=24.2,PD=6.4,NU=7.7,ND=-3.2,LOWF=3.75;
 const W=(u,d)=>[O[0]+T[0]*u+N[0]*d,O[1]+T[1]*u+N[1]*d],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*N[0]+b*N[1]]};
@@ -73,5 +73,6 @@ export function embank(ctx){const{B,GH,triF}=ctx,low=B.low;B.flag=0;B.emis=0;B.b
   for(const e of[-1,1]){const U=NU+e*10.2,S=(hl,hw,a,b)=>{const f=[[W(U-hl,ND+hw),W(U+hl,ND+hw)],[W(U+hl,ND+hw),W(U+hl,ND-hw)],[W(U+hl,ND-hw),W(U-hl,ND-hw)],[W(U-hl,ND-hw),W(U-hl,ND+hw)]];set(B,MAT.GRANITE,GRAN);B.bake=true;for(const p of f){const f0=new Frame(p,1,1);f0.R=null;B.mould(f0,0,f0.L,b)}B.bake=false};
     // mouldings turn the corner by setting out from a common line
     S(3.05,1.45,0,[[.22,Q-.9],[.22,Q+.32],[.12,Q+.36],[.1,Q+.5],[0,Q+.6],[0,Q+1.55],[.05,Q+1.6],[.14,Q+1.7],[.16,Q+1.86],[0,Q+1.92]]);set(B,MAT.GRANITE,GRAN);B.poly([W(U-3.06,ND-1.46),W(U-3.06,ND+1.46),W(U+3.06,ND+1.46),W(U+3.06,ND-1.46)],[],Q+1.92,1,triF);
+    (ctx.statues??=[]).push({k:'sphinx',x:W(U,ND)[0],y:W(U,ND)[1],h:Q+1.91,hd:e<0?38.7:218.7,s:1});
     for(const o of[-1.8,0,1.8])ctx.colliders.push([...W(U+o,ND),1.75])}
   B.flag=0;B.emis=0;B.bake=false}
