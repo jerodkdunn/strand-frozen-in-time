@@ -1,15 +1,15 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=85ecb715';
-import{archOpen}from'./arch.js?v=85ecb715';
-import{marketOpen,marketIn}from'./market.js?v=85ecb715';
-import{savoyOpen}from'./savoy.js?v=85ecb715';
-import{courtOpen}from'./somerset.js?v=85ecb715';
-import{PATH}from'./props.js?v=85ecb715';
-import{handsUI}from'./hands.js?v=85ecb715';
+import{inPoly}from'./core.js?v=09a0424d';
+import{archOpen}from'./arch.js?v=09a0424d';
+import{marketOpen,marketIn}from'./market.js?v=09a0424d';
+import{savoyOpen}from'./savoy.js?v=09a0424d';
+import{courtOpen}from'./somerset.js?v=09a0424d';
+import{PATH}from'./props.js?v=09a0424d';
+import{handsUI}from'./hands.js?v=09a0424d';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=85ecb715';
-import{embankOpen}from'./embank.js?v=85ecb715';
-import{pane}from'./window.js?v=85ecb715';
+import{deck}from'./bridge.js?v=09a0424d';
+import{embankOpen}from'./embank.js?v=09a0424d';
+import{pane}from'./window.js?v=09a0424d';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -20,7 +20,7 @@ export const STOPS=[
   {n:'Strand Palace',at:[150,116.25],look:[131,118,20.5],r:9,t:'Open since 1909. The glittering Art Deco entrance it was given around 1930 is now in the collection of the V&A.'},
   {n:'The Strand',at:[126,102],look:[20,36,19],r:8,t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
   {n:'Savoy Court',at:[110,92.4],look:[125.5,60,20.3],r:8,t:'The Savoy keeps to the end of its own short street, where cars drive on the right. Count Peter of Savoy stands over the canopy in gilt.'},
-  {n:'Market hall',at:[2,233.5],look:[-40,207,22],t:'Charles Fowler’s market opened in 1830. The iron and glass roofs over the two halls were added later in the century.'},
+  {n:'Market hall',at:[2,238],look:[-40,206,22],t:'Charles Fowler’s market opened in 1830. The iron and glass roofs over the two halls were added later in the century.'},
   {n:'St Paul’s, Covent Garden',at:[-38,213],look:[-60,208,20],t:'Inigo Jones’s barn-like church, known as the actors’ church. This grand portico is a false front. You go in from the other side.'},
   {n:'Over the rooftops',at:[24,146],look:[-130,-420,-10],t:'The river, the Eye and Westminster. The city runs on for about four kilometres, each building on its mapped footprint. Only small ones far off are left out.'},
   {n:'Nell Gwynne',at:[-27.2,66.2],look:[-20.6,55.8,20.2],r:10,t:'A small pub down Bull Inn Court, an alley you could easily walk past. It is named after the Drury Lane orange seller who became an actress and Charles II’s mistress.'},
