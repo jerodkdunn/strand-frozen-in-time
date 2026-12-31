@@ -1,5 +1,5 @@
-import{brand,SW,SH}from'./brands.js?v=44295387';
-import{MAT,rng,Frame}from'./builder.js?v=44295387';
+import{brand,SW,SH}from'./brands.js?v=da1458eb';
+import{MAT,rng,Frame}from'./builder.js?v=da1458eb';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -16,6 +16,8 @@ export function styleOf(s,r){
     case'G':return{bw:2.5+r()*.5,gf:3.9,mat:MAT.BRICK,gmat:MAT.BRICK,col:pick(r,[YB,YB2,BR,[134,114,92],[124,102,84]]),trim:pick(r,[[214,206,190],[200,190,170]]),win:'gauged',order:false,bal:false,roof:pick(r,['mansard','flat','mansard']),dorm:true,frame:[240,238,232],ww:.4,cor:.32,bars:0};
     case'D':return{bw:3.1,gf:5.0,mat:MAT.ASHLAR,gmat:MAT.ASHLAR,col:pick(r,[[216,209,194],[208,202,190]]),win:'plain',order:false,vert:true,bal:false,roof:'step',frame:pick(r,[[58,62,58],[70,80,74],[40,42,44]]),ww:.52,cor:.35,bars:1};
     case'M':return{bw:3.0,gf:4.6,mat:pick(r,[MAT.CONCRETE,MAT.PLAIN]),gmat:MAT.PLAIN,col:pick(r,[GR,[168,164,156],[120,118,114]]),win:'plain',order:false,bal:false,roof:'plant',frame:[44,46,50],ww:.8,cor:.12,bars:3,modern:true};
+    case'K':return{bw:3.12,gf:5.75,mat:MAT.BRICK,gmat:MAT.PLAIN,col:[150,86,70],trim:null,win:'flush',ratio:.52,order:false,bal:false,roof:'plant',frame:[214,216,216],ww:.5,cor:.14,bars:1,steel:true};
+    case'W':return{bw:4,gf:6.2,mat:MAT.ASHLAR,gmat:MAT.ASHLAR,col:[178,160,126],trim:null,win:'arch',order:false,bal:false,roof:'gable',frame:[70,74,78],ww:.4,cor:.4,bars:1,noShop:true,chapel:true};
     case'B':return{bw:3.0,gf:5.0,mat:MAT.CONCRETE,gmat:MAT.CONCRETE,col:[176,170,158],win:'brut',order:false,bal:false,roof:'plant',frame:[52,50,48],ww:.66,cor:.2,bars:3,noShop:true};
   }
 }
@@ -97,6 +99,7 @@ export function column(B,F,s,d,r,h0,h1,o={}){
 const fr=(s,a)=>[s[0]*a,s[1]*a,s[2]*a];
 // ---------------------------------------------------------------- one street facade
 export function facade(B,F,b,st,o){
+  if(st.chapel&&F.L>15)return chapel(B,F,st,o);
   const r=o.r,{L}=F,H=o.H,h0=o.h0,hb=o.hb;let trim=st.trim||fr(st.col,1.04);const top=h0+H;
   const set=(m,c)=>{B.m=m;B.c=c};
   const f=o.f,gf=f===1?H:Math.min(st.gf,H*.42),nf=f===1?0:Math.max(1,f-1);let fh=(H-gf-(st.cor>.6?.6:.2))/Math.max(1,nf);
@@ -129,6 +132,7 @@ export function facade(B,F,b,st,o){
       if(st.vert){B.box(F,a-.02,z+.02,yT,Math.min(y1+(y1-y0)*.2,yT+(y1-y0)*.34),0,.03,'f',.9);continue}
       B.box(F,a-.14,z+.14,ys-.16,ys,-.02,.16,'flrtb');// sill
       if(st.win==='brut'){B.box(F,a-.3,a-.05,y0,y1,0,.45,'flr');continue}
+      if(st.steel){set(MAT.STUCCO,fr(st.col,.93));B.box(F,a-.14,a,ys-.16,yT+.1,0,.09,'flr');B.box(F,z,z+.14,ys-.16,yT+.1,0,.09,'flr');B.box(F,a,z,yT,yT+.1,0,.09,'fb');continue}
       if(st.win==='gauged'){ // rubbed brick lintel
         set(MAT.STUCCO,fr(st.col,1.12));B.panel(F,a-.12,z+.12,yT,yT+.26,.012);continue}
       const t=.17,x=.075;
@@ -147,7 +151,7 @@ export function facade(B,F,b,st,o){
     if(!jog&&!o.lod){
       set(st.trim?MAT.STUCCO:st.mat,trim);
       if(st.bands&&i>0)band(B,F,0,L,y0-.02,.2,.06);
-      else if(!st.vert&&!st.modern&&!st.order&&i>0&&(i<2||st.mat!==2))band(B,F,0,L,y0,.18,.07);
+      else if(!st.vert&&!st.modern&&!st.steel&&!st.order&&i>0&&(i<2||st.mat!==2))band(B,F,0,L,y0,.18,.07);
       if(st.modern){set(st.mat,fr(st.col,.9));B.box(F,0,L,y0-.14,y0+.1,0,.1,'ftb');for(let j=0;j<=nb;j++)B.box(F,Math.max(0,X(j)-.06),Math.min(L,X(j)+.06),y0,y1,0,.13,'flr')}
       if(st.win==='brut'){B.box(F,0,L,y0-.3,y0+.35,0,.32,'ftb')}
     }
@@ -186,7 +190,68 @@ function oriel(B,F,c,hw,y0,y1,fh,st,seed){
   B.box(F,c-.25,c+.25,y0-.5,y0,0,.4,'flrb')
 }
 const SHOP=[[22,40,34],[26,30,44],[52,20,22],[24,24,26],[36,44,40],[236,230,216],[62,46,34],[18,52,60],[88,24,24],[240,238,232],[40,40,42],[30,54,40]];
+// the Charing Cross Road block, bay by bay from south to north: [name,kind,...] w window box, d door, h house door
+const CCR=[['Ole & Steen','d'],['Razer','w'],['Razer','d',1],["Sainsbury's Local",'d'],["Sainsbury's Local",'w'],["Sainsbury's Local",'d',1],['Seoul Plaza','w'],['Seoul Plaza','d',1],['House of Spells','w'],['House of Spells','d',1],['Oseyo','w'],['Oseyo','d',1],['Side Quest','w'],['Side Quest','d',1],['Vale Royal House','h']];
+const CCB={'Ole & Steen':[[40,40,42],[244,243,238],'OLE & STEEN','heavy',7],'Razer':[[14,15,16],[60,226,72],'RAZER','heavy',9],"Sainsbury's Local":[[34,36,44],[255,140,24],"Sainsbury's Local",'heavy',7,[240,120,20],[250,246,240]],'Seoul Plaza':[[40,150,74],[246,246,250],'SEOUL PLAZA','heavy',7,[112,84,196],[250,250,255]],'House of Spells':[[22,26,36],[226,184,70],'House of Spells','times',8],'Oseyo':[[232,232,230],[36,38,42],'oseyo','round',7],'Side Quest':[[250,216,10],[24,24,20],'SIDE QUEST','heavy',9],'Vale Royal House':[[40,38,37],[150,152,154],'VALE ROYAL HOUSE','sans',0]};
+function steelfront(B,F,b,st,o){
+  const{L}=F,{h0,hb,gf,set}=o,y1=h0+gf,n=CCR.length,w=L/n,DK=[50,49,48],BZ=[92,66,48],lod=o.lod;
+  set(MAT.PLAIN,DK);B.box(F,0,L,y1-.34,y1,-.2,.36,'ftb');B.box(F,0,L,y1-.62,y1-.44,-.1,.24,'ftb');B.panel(F,0,L,y1-1.5,y1-.3,-.1);
+  for(let k=0;k<n;k++){const q=CCR[k],br=CCB[q[0]],a=k*w,z=a+w,p=.44,A=a+p,Z=z-p,yb=y1-1.62,c=(A+Z)/2,seed=(o.seed*7+k*41)&255;
+    // paired steel piers with their flanges
+    set(MAT.PLAIN,DK);for(const[e,g]of[[a,A],[Z,z]]){B.box(F,e,g,hb,y1-.34,-.3,.12,'flr');}
+    for(const e of[A-.07,Z])B.box(F,e,e+.07,hb,y1-.62,-.1,.32,'flr');
+    // curved bronze panel, lit from above, over a second beam
+    set(MAT.PLAIN,BZ);const hi=y1-.66,P=[];for(let i=0;i<=4;i++){const t=i/4*Math.PI/2;P.push([.22-.26*Math.sin(t),yb+(hi-yb)*(1-Math.cos(t))])}
+    for(let i=0;i<4;i++){const u=P[i],v=P[i+1],e=[0,8,26,60][i];B.emis=e;B.c=[BZ,[112,78,52],[150,100,58],[214,146,74]][i];const dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy);B.q(F,[A,u[1],u[0]],[Z,u[1],u[0]],[Z,v[1],v[0]],[A,v[1],v[0]],[0,-dx/l,dy/l],'f')}
+    B.emis=0;set(MAT.PLAIN,DK);B.box(F,A,Z,yb-.16,yb+.02,-.3,.26,'ftb');
+    const yt=yb-.16,sill=h0+.42,tr=h0+3.05,fcol=[44,40,38];
+    if(k%2===0){B.emis=90;set(MAT.PLAIN,[255,206,140]);B.box(F,z-.05,z+.05,y1-1.35,y1-1.2,.12,.22,'flrb');B.emis=0}
+    if(q[1]==='h'){set(MAT.PLAIN,[40,38,37]);B.box(F,A,Z,hb,yt-.75,-.4,-.22,'f');glass(B,F,A,Z,yt-.72,yt,-.25,0,seed,fcol);B.box(F,A+.3,Z-.3,h0+2.5,h0+2.56,-.24,-.16,'ftb');for(let i=0;i<=4;i++){const s=A+.6+(Z-A-1.2)*i/4;B.box(F,s-.03,s+.03,h0+.1,h0+2.5,-.24,-.17,'flr')}
+      const e=o.txt?.(br[2],br[3]);if(e){const h=.26;sign(B,F,c-.1,c-.1+e.w/64*h,h0+2.7,h0+2.7+h,-.2,e,br[1])}continue}
+    glass(B,F,A,Z,tr+.08,yt,-.3,br[4],(seed+9)&255,fcol);
+    set(MAT.PLAIN,fcol);B.box(F,A,Z,tr,tr+.1,-.34,-.16,'ftb');
+    const face=(s0,s1,y0,yy,dd,g=1)=>{set(MAT.PLAIN,br[0]);B.emis=br[0][0]>200&&g?46:0;B.box(F,s0,s1,y0,yy,dd-.1,dd,'flrtb');const e=o.txt?.(br[2],br[3]);if(e){B.emis=90;const h=Math.min((yy-y0)*.72,(s1-s0)*.9/(e.w/64)),W=e.w/64*h,m=(s0+s1)/2,y=(y0+yy)/2;sign(B,F,m-W/2,m+W/2,y-h/2,y+h/2,dd+.012,e,br[1])}B.emis=0};
+    if(q[1]==='w'){ // a boxed display window standing proud of the piers
+      set(MAT.PLAIN,fcol);B.box(F,A+.1,Z-.1,hb,sill,-.3,.1,'flrt');B.box(F,A+.1,A+.2,sill,tr,-.3,.1,'flr');B.box(F,Z-.2,Z-.1,sill,tr,-.3,.1,'flr');B.box(F,A+.1,Z-.1,tr-.1,tr,-.3,.1,'ftb');glass(B,F,A+.2,Z-.2,sill,tr-.1,.05,br[4],seed,fcol);
+      if(q[0]==='Seoul Plaza'){set(MAT.PLAIN,br[0]);B.emis=20;B.box(F,A+.1,Z-.1,tr+.12,yt-.05,-.28,-.1,'ftb');B.emis=0;set(MAT.PLAIN,[24,84,44]);for(let i=1;i<14;i++){const s=A+.1+(Z-A-.2)*i/14;B.box(F,s-.03,s+.03,tr+.12,yt-.05,-.1,-.085,'f')}}
+      else if(q[0]==='Side Quest')face(Z-2.6,Z-.25,tr-.75,tr-.12,.2)}
+    else{ // doors in a deep bronze portal
+      const dw=2.1,d0=c-dw/2,d1=c+dw/2,dt=h0+2.95;set(MAT.PLAIN,BZ);B.box(F,d0-.12,d0,hb,dt,-.3,.42,'flr');B.box(F,d1,d1+.12,hb,dt,-.3,.42,'flr');B.box(F,d0-.12,d1+.12,dt,dt+.12,-.3,.42,'flrtb');set(MAT.GRANITE,[110,108,106]);B.box(F,d0,d1,hb,h0+.1,-.3,.36,'ft');
+      for(const[u,v]of[[d0+.04,c-.03],[c+.03,d1-.04]])glass(B,F,u,v,h0+.12,dt,-.16,5,(seed+v*3)&255,BZ);
+      set(MAT.PLAIN,[176,132,70]);if(!lod)for(const e of[-.12,.12])B.box(F,c+e-.018,c+e+.018,h0+.8,h0+1.9,-.1,-.06,'flr');
+      for(const[u,v]of[[A,d0-.12],[d1+.12,Z]]){set(MAT.PLAIN,fcol);B.box(F,u,v,hb,sill,-.3,-.12,'ft');glass(B,F,u,v,sill,tr,-.28,br[4],(seed+5)&255,fcol)}
+      face(d0-.35,d1+.35,tr+.12,Math.min(yt-.06,tr+.8),.02)}
+    if(q[2]&&!lod){ // flat rectangular sign high on the pier
+      const s=z,y=y1-2.55,bc=br[5]||br[0],fg=br[6]||br[1];set(MAT.PLAIN,[60,58,56]);B.box(F,s-.07,s+.07,y-.06,y+1.76,.3,1.32,'flrtb');set(MAT.PLAIN,bc);B.emis=bc[0]>200?46:0;B.box(F,s-.085,s+.085,y,y+1.7,.36,1.26,'lr');
+      const e=o.txt?.(br[2],br[3]);if(e){B.emis=90;const p=F.at(s,.36),q2=F.at(s,1.26),tx=p[2],ty=p[3];for(const g of[1,-1]){const G=new Frame(g>0?[[p[0]+tx*.09,p[1]+ty*.09],[q2[0]+tx*.09,q2[1]+ty*.09]]:[[q2[0]-tx*.09,q2[1]-ty*.09],[p[0]-tx*.09,p[1]-ty*.09]]);const h=Math.min(.5,1.6/(e.w/64)),W=e.w/64*h;sign(B,G,.45-h/2,.45+h/2,y+.85-W/2,y+.85+W/2,0,e,fg,{v:1})}}B.emis=0}
+  }
+}
+// the Welsh chapel at 83 Charing Cross Road: rubble stone, triple round-headed lights, a porch at one end and a gabled tower bay at the other
+function chapel(B,F,st,o){
+  const{L}=F,{h0,hb,H}=o,set=(m,c)=>{B.m=m;B.c=c},top=h0+H,C=st.col,TR=[196,178,146],A0=L*.2,A1=L*.77,TEAL=[52,92,100];
+  const hole=(list,s0,s1,y0,y1)=>{ // wall with round-headed or square openings, all on one row: [a,b,sill,head,arched,type,colour]
+    set(MAT.ASHLAR,C);let x=s0;for(const[a,z,c,d,ar,ty,fc]of list){const r=ar?(z-a)/2:0;B.panel(F,x,a,y0,y1);B.panel(F,a,z,y0,c);if(ar)archFill(B,F,a,z,d-r,r,d);B.panel(F,a,z,d,y1);reveal(B,F,a,z,c,d,.42,r);glass(B,F,a,z,c,d,-.42,ty,(a*37+c*11)&255,fc||[84,88,92],{arch:r});x=z;
+        if(!o.lod){set(MAT.STUCCO,TR);if(ar){const n=8,R=r,t=.2,sp=d-r,m=(a+z)/2;for(let k=0;k<n;k++){const t0=Math.PI*k/n,t1=Math.PI*(k+1)/n,p=(u,q)=>[m+Math.cos(u)*q,sp+Math.sin(u)*q,.09],i=p(t0,R),j=p(t0,R+t),l=p(t1,R+t),e=p(t1,R);B.q(F,i,j,l,e,[0,0,1])}B.box(F,a-t,a,c,sp,0,.09,'fl');B.box(F,z,z+t,c,sp,0,.09,'fr')}B.box(F,a-.2,z+.2,c-.2,c,-.02,.14,'flrtb');set(MAT.ASHLAR,C)}}
+    B.panel(F,x,s1,y0,y1)};
+  const y1=h0+2.6,y2=h0+7.2,y3=top-1.1,bay=(A1-A0)/2;
+  // nave: basement grilles, lower lights, tall upper lights
+  {const lo=[],md=[],hi=[];for(let k=0;k<4;k++){const c=A0+(k+.5)*bay/2;if(k===0)lo.push([c-.75,c+.75,h0+.05,h0+2.25,0,6,TEAL]);else lo.push([c-1.05,c+1.05,h0+.1,h0+2.1,0,0,[30,32,34]])}
+    for(let k=0;k<2;k++){const c=A0+(k+.5)*bay;md.push([c-1.55,c-.95,h0+3.7,h0+5.6,1,1],[c-.42,c+.42,h0+3.6,h0+6.2,1,1],[c+.95,c+1.55,h0+3.7,h0+5.6,1,1]);hi.push([c-1.75,c-.95,y2+.9,y3-1.5,1,1],[c-.6,c+.6,y2+.9,y3-.7,1,1],[c+.95,c+1.75,y2+.9,y3-1.5,1,1])}
+    hole(lo,A0,A1,hb,y1);hole(md,A0,A1,y1,y2);hole(hi,A0,A1,y2,top);
+    if(!o.lod){set(MAT.STUCCO,TR);for(const y of[y1,y2])B.mould(F,A0,A1,[[0,y-.12],[.12,y-.06],[.16,y+.06],[0,y+.14]],{m0:0,m1:0});for(let k=0;k<2;k++){const c=A0+(k+.5)*bay;for(const e of[-2.1,-1.93,-.77,.77,1.93,2.1])B.box(F,c+e-.06,c+e+.06,y2+.3,y3-1.75,0,.17,'flrt')}
+      set(MAT.ASHLAR,C);B.box(F,A0+bay-.35,A0+bay+.35,hb,top-.6,0,.34,'flrt');set(MAT.PLAIN,[30,32,34]);for(let k=1;k<4;k++){const c=A0+(k+.5)*bay/2;B.box(F,c-1.15,c+1.15,h0+.05,h0+1.25,.1,.5,'flrt')}}}
+  // south porch: steps up into a deep round arch
+  {const c=A0/2,w=Math.min(1.35,A0*.36);set(MAT.ASHLAR,C);const sp=h0+4.1,r=w,d=1.5;B.panel(F,0,c-w,hb,y2);B.panel(F,c+w,A0,hb,y2);archFill(B,F,c-w,c+w,sp,r,sp+r);B.panel(F,c-w,c+w,sp+r,y2);reveal(B,F,c-w,c+w,h0,sp+r,d,r);B.panel(F,c-w,c+w,h0+1.1,sp+r,-d);set(MAT.PLAIN,TEAL);B.box(F,c-.7,c+.7,h0+1.2,h0+3.5,-d,-d+.08,'flrt');
+    set(MAT.GRANITE,[170,162,146]);for(let i=0;i<6;i++)B.box(F,c-w,c+w,h0+i*.19-.1,h0+(i+1)*.19,-d,.05-i*.24,'ft');
+    hole([[c-.95,c-.25,y2+1.4,y2+4.2,1,1],[c+.25,c+.95,y2+1.4,y2+4.2,1,1]],0,A0,y2,top)}
+  // north bay: number 83, teal doors under a blind arch, paired lights above
+  {const c=(A1+L)/2;hole([[c-.95,c+.95,h0+.12,h0+2.9,0,6,TEAL]],A1,L,hb,h0+3.1);set(MAT.STUCCO,TR);B.box(F,c-1.5,c+1.5,h0+2.95,h0+3.25,0,.16,'flrtb');set(MAT.ASHLAR,C);B.panel(F,A1,L,h0+3.1,y2);
+    if(!o.lod){set(MAT.STUCCO,TR);for(const[R,x]of[[1.45,.2],[1.2,.13]]){const n=10,sp=h0+3.3;for(let k=0;k<n;k++){const t0=Math.PI*k/n,t1=Math.PI*(k+1)/n,p=(u,q)=>[c+Math.cos(u)*q,sp+Math.sin(u)*q,x];B.q(F,p(t0,R-.2),p(t0,R),p(t1,R),p(t1,R-.2),[0,0,1])}}B.mould(F,A1,L,[[0,y2-.7],[.2,y2-.6],[.2,y2-.4],[.3,y2-.3],[0,y2-.2]],{m0:0,m1:0})}
+    hole([[c-1.15,c-.35,y2+.8,y2+3.6,1,1],[c+.35,c+1.15,y2+.8,y2+3.6,1,1]],A1,L,y2,top);set(MAT.ASHLAR,C);if(!o.lod)for(const e of[A1,L-.5])B.box(F,e,e+.5,hb,top,0,.22,'flr')}
+  set(MAT.STUCCO,TR);cornice(B,F,0,L,top-.4,st.cor,0,{dent:false});set(MAT.ASHLAR,C);B.panel(F,0,L,top,top+.8);B.q(F,[0,top-.6,-.34],[L,top-.6,-.34],[L,top+.8,-.34],[0,top+.8,-.34],[0,0,-1]);set(MAT.STUCCO,TR);B.box(F,0,L,top+.8,top+.92,-.4,.07,'ftb')
+}
 function ground(B,F,b,st,o){
+  if(st.steel&&F.L>60)return steelfront(B,F,b,st,o);
   const{L}=F,{h0,hb,gf,r,set,trim,jog}=o,y1=h0+gf,gc=st.gmat===2&&st.trim?st.trim:st.col;
   set(st.gmat===2?MAT.STUCCO:st.gmat,gc);
   if(jog){B.panel(F,0,L,hb,y1);if(!o.lod)band(B,F,0,L,y1-.3,.3,.12);return}

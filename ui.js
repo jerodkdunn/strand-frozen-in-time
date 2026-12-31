@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=44295387';
-import{PATH}from'./props.js?v=44295387';
-import{handsUI}from'./hands.js?v=44295387';
+import{inPoly}from'./core.js?v=da1458eb';
+import{PATH}from'./props.js?v=da1458eb';
+import{handsUI}from'./hands.js?v=da1458eb';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=44295387';
-import{pane}from'./window.js?v=44295387';
+import{deck}from'./bridge.js?v=da1458eb';
+import{pane}from'./window.js?v=da1458eb';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -40,7 +40,7 @@ export function ui(app){
   const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
   const near=(x,y,R=420)=>{if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
   // buildings as height blocks for free flight
-  const cell=new Map(),CS=40;for(const b of D.b){const p=un(b.p);let a=1e9,c=1e9,d=-1e9,e=-1e9,X=0,Y=0;for(const q of p){a=Math.min(a,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);X+=q[0]/p.length;Y+=q[1]/p.length}const o={p,top:GH(X,Y)+(b.h||14)+1.2,mk:b.hero==='market'||b.hero==='nelson'};for(let i=Math.floor(a/CS);i<=Math.floor(d/CS);i++)for(let j=Math.floor(c/CS);j<=Math.floor(e/CS);j++){const k=i+','+j;(cell.get(k)||cell.set(k,[]).get(k)).push(o)}}
+  const cell=new Map(),CS=40;for(const b of D.b){const p=un(b.p);let a=1e9,c=1e9,d=-1e9,e=-1e9,X=0,Y=0;for(const q of p){a=Math.min(a,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);X+=q[0]/p.length;Y+=q[1]/p.length}const o={p,top:GH(X,Y)+(b.h||14)+(b.hero||b.rf?1.2:3.4),mk:b.hero==='market'||b.hero==='nelson'};for(let i=Math.floor(a/CS);i<=Math.floor(d/CS);i++)for(let j=Math.floor(c/CS);j<=Math.floor(e/CS);j++){const k=i+','+j;(cell.get(k)||cell.set(k,[]).get(k)).push(o,...(b.up||[]).map(([h,q])=>({p:un(q),top:GH(X,Y)+h+1.2})))}}
   const roofAt=(x,y)=>{let h=-1;for(const o of cell.get(Math.floor(x/CS)+','+Math.floor(y/CS))||[])if(!o.mk&&o.top>h&&inPoly(o.p,x,y))h=o.top;return h};
   // ================= tour spline, resampled every metre with a speed profile
   const PG=PATH.map(p=>{const g=p[3]?0:GH(p[0],p[1]);return[p[0],p[1],p[3]?0:p[2],g+p[2],p[3]||0]});

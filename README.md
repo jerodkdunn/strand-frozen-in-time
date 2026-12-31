@@ -21,7 +21,9 @@ python3 -m http.server 8000
 
 ## Credits
 
-- Buildings and streets: © OpenStreetMap contributors, through Overture Maps (ODbL).
+- Buildings and streets: © OpenStreetMap contributors, partly through Overture Maps (ODbL).
+- Wall heights, roof shapes, fly towers, tree heights and ground: National LiDAR Programme, © Environment Agency, Open Government Licence v3.0, flown 2020 to 2022. Anything built or demolished since then may differ.
+- Street photographs by Panoramax contributors (CC BY-SA 4.0) were used only as reference for some fronts. None are included here.
 - Rendering: three.js (MIT).
 - Landmarks are modelled by hand. Other façades are generated in a fitting style, so their detail is a likeness, not a record.
-- Shop names and positions come from Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.
+- Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

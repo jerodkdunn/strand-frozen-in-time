@@ -1,8 +1,8 @@
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{MAT,rng,Frame}from'./builder.js?v=44295387';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=44295387';
-import{sculpt,stamp,lion,horse,nelson,dolphin,human,cap,ell}from'./sdf.js?v=44295387';
-import{inPoly}from'./core.js?v=44295387';
+import{MAT,rng,Frame}from'./builder.js?v=da1458eb';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=da1458eb';
+import{sculpt,stamp,lion,horse,nelson,dolphin,human,cap,ell}from'./sdf.js?v=da1458eb';
+import{inPoly}from'./core.js?v=da1458eb';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -135,7 +135,7 @@ export function heroes(ctx){
   {const x=-316,y=-47,g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,3.4,3.4,2.4,184);plinth(B,x,y,g+2.4,2.4,2.4,8.6,184,[186,180,170]);B.m=MAT.PLAIN;stamp(B,human({cell:.04,coat:1,skirt:1,f:1,cols:()=>[214,210,202]}),x-.1,y-1.9,g+2.4,184,1.7);ctx.colliders.push([x,y,2.4])}
   // ================= Charing Cross: Eleanor Cross + the station behind the hotel
   {const x=-181,y=-158,g=GH(x,y);B.sel(x,y,'hero');B.c=[196,178,150];const C=[196,178,150];tower(B,x,y,.3,[{n:8,r:2.7,h0:g-.2,h1:g+.5,cor:.15,c:C},{n:8,r:2.2,h0:g+.5,h1:g+1.0,cor:.12,c:C},{n:8,r:1.75,h0:g+1,h1:g+6,op:{w:.55,y:.35,h:.5,c:[120,106,86]},cor:.4,urn:.7,c:C,pil:.16},{n:8,r:1.3,h0:g+6.3,h1:g+11,op:{w:.6,y:.12,h:.72,c:[90,80,66]},cor:.35,urn:.6,c:C,pil:.12},{n:8,r:.85,h0:g+11.3,h1:g+15,op:{w:.55,y:.1,h:.75,c:[90,80,66]},cor:.25,urn:.4,c:C}]);B.m=MAT.ASHLAR;B.c=C;B.bake=true;B.lathe(x,y,[[.95,g+15.2],[.6,g+16.6],[.2,g+20],[.32,g+20.1],[.05,g+20.6],[.04,g+21.4],[0,g+21.4]],8);B.bake=false;for(let i=0;i<8;i++){const a=.3+(i+.5)*Math.PI/4;for(const[r,h,s]of[[1.95,6.4,1.5],[1.45,11.4,1.1]])B.lathe(x+Math.cos(a)*r,y+Math.sin(a)*r,[[.16*s,g+h-1],[.16*s,g+h+.6],[.2*s,g+h+.62],[0,g+h+2*s]],4)}ctx.colliders.push([x,y,3.2]);
-    for(const q of hp.ns)if(q.m===7&&q.h>20||(q.h===30)){const p=un(q.p),[cx,cy]=cen(p);let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});if(Math.abs(A)<200)continue;mass(ctx,p,GH(cx,cy)-1,Math.min(q.h,44),3,[168,170,170],q.rs==='round')}}
+    for(const q of hp.ns)if(q.m===7&&q.h>20||(q.h===30)){const p=un(q.p),[cx,cy]=cen(p);let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});if(Math.abs(A)<200)continue;mass(ctx,p,GH(cx,cy)-1,q.h,3,[168,170,170],q.rs==='round')}}
   market(ctx,plane);stpaul(ctx,plane);skyline(ctx)
   // crypt entrance pavilion (glass drum)
   {const p=un(H.crypt.p),[x,y]=cen(p),g=GH(x,y);B.sel(x,y,'hero');for(let i=0;i<p.length;i++){const F=new Frame([p[i],p[(i+1)%p.length]]);F.R=null;glass(B,F,0,F.L,g,g+3.6,0,3,i,[60,62,64])}B.m=MAT.LEAD;B.c=[120,122,124];B.poly(p,[],g+3.6,1,triF);const F=new Frame([...p,p[0]]);F.R=null;B.mould(F,0,F.L,[[0,g+3.4],[.35,g+3.45],[.35,g+3.7],[0,g+3.75]]);ctx.colliders.push([x,y,5.6])}
