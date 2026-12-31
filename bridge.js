@@ -1,5 +1,6 @@
+import{bikes}from'./cycle.js?v=26b62776';
 // Waterloo Bridge, joined to Lancaster Place, and the boats and piers moored beside it.
-import{MAT,Frame,rng}from'./builder.js?v=e4b4dfd6';
+import{MAT,Frame,rng}from'./builder.js?v=26b62776';
 const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=12.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
 export const bridgePt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -33,7 +34,7 @@ export function bridge(ctx){
   for(let i=1;i<5;i++){cell(S[i]);set(MAT.ASHLAR,[176,172,164]);B.box(F,S[i]-1.7,S[i]+1.7,-1,crown-5.2,-12.9,12.9,'flrt');back(S[i]-1.7,S[i]+1.7,-1,crown-5.2,-12.9);set(MAT.PLAIN,[150,147,140]);B.box(F,S[i]-3,S[i]+3,-1,2.1,-15,15,'flrt');back(S[i]-3,S[i]+3,-1,2.1,-15)}
   // lane lines
   const line=(d,w,on,off,c)=>{for(let s=-14;s<S1-4;s+=on+off){const p=bridgePt(s,0);if(s>390)break;B.sel(p[0],p[1],'marks');set(MAT.PLAIN,c);B.q(F,[s,TOP+.012,d+w],[s+on,TOP+.012,d+w],[s+on,TOP+.012,d-w],[s,TOP+.012,d-w],[0,1,0],'t')}};
-  const w=[214,214,206];line(.16,.05,24,0,w);line(-.16,.05,24,0,w);line(4.5,.06,2,4,w);line(-4.5,.06,2,4,w);line(8.45,.05,24,0,[206,164,52]);line(-8.45,.05,24,0,[206,164,52]);
+  const w=[214,214,206];line(.16,.05,24,0,w);line(-.16,.05,24,0,w);line(3.35,.06,2,4,w);line(-3.35,.06,2,4,w);line(6.72,.12,24,0,w);line(-6.72,.12,24,0,w);{const L=[];for(let s=6;s<380;s+=30)for(const k of[-1,1]){const p=bridgePt(s,k*7.7);L.push([p[0],p[1],151+(k>0?180:0)])}bikes(ctx,L,()=>TOP+.014)}line(8.45,.05,24,0,[206,164,52]);line(-8.45,.05,24,0,[206,164,52]);
   boats(ctx,set)
 }
 const SHIPS=[
@@ -45,7 +46,7 @@ export function bridgeProps(ctx,O){
   const r=rng(1945);for(const k in O)O[k]=O[k].filter(v=>{const q=deck(v[0],v[1],ctx.raw);return!q||q.s<-10});
   ctx.colliders.splice(0,ctx.colliders.length,...ctx.colliders.filter(c=>{if(c[0]==='w')return true;const q=deck(c[0],c[1],ctx.raw);return!q||q.s<-10}));
   const S=151,put=(k,s,d,h)=>{const p=bridgePt(s,d);O[k].push([p[0],p[1],h,1]);ctx.colliders.push([p[0],p[1],k==='bus'?2.2:1.5])};
-  put('bus',150,-6.6,S);put('cab',122,-2.4,S);put('car',196,-2.4,S);put('bus',268,-6.6,S);put('bus',96,6.6,S+180);put('cab',64,2.4,S+180);put('car',178,2.4,S+180);put('cab',236,6.6,S+180);put('bus',318,6.6,S+180);
+  put('bus',150,-5.1,S);put('cab',122,-1.75,S);put('car',196,-1.75,S);put('bus',268,-5.1,S);put('bus',96,5.1,S+180);put('cab',64,1.75,S+180);put('car',178,1.75,S+180);put('cab',236,5.1,S+180);put('bus',318,5.1,S+180);
   for(let s=8;s<380;s+=36.5)for(const d of[-9.35,9.35]){const p=bridgePt(s,d);O.lamp.push([p[0],p[1],S+90,0]);ctx.colliders.push([p[0],p[1],.25])}
   for(let i=0;i<34;i++){const s=4+r()*330,d=(r()<.5?-1:1)*(10+r()*1.5),p=bridgePt(s,d);O.person.push([p[0],p[1],(r()<.5?S:S+180)+(r()-.5)*10,.93+r()*.12,Math.floor(r()*5)])}
 }

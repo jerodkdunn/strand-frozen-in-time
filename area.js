@@ -1,27 +1,32 @@
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{PATH2}from'./westminster.js?v=e4b4dfd6';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=e4b4dfd6';
-import{building,ground,inPoly}from'./core.js?v=e4b4dfd6';
-import{lettering}from'./brands.js?v=e4b4dfd6';
-import{LANDMARKS}from'./landmarks.js?v=e4b4dfd6';
+import{PATH2}from'./westminster.js?v=26b62776';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=26b62776';
+import{building,ground,inPoly}from'./core.js?v=26b62776';
+import{lettering}from'./brands.js?v=26b62776';
+import{LANDMARKS}from'./landmarks.js?v=26b62776';
+import{nameplates,nearestWall}from'./plates.js?v=26b62776';
+import{bikes}from'./cycle.js?v=26b62776';
+import{deckIndex,decks}from'./deck.js?v=26b62776';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export function areaHeights(D){
   const g=D.hc,raw=(x,y)=>{const u=Math.max(0,Math.min(g.nx-1.001,(x-g.x0)/g.d)),v=Math.max(0,Math.min(g.ny-1.001,(y-g.y0)/g.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*g.nx+i;return((g.v[o]*(1-a)+g.v[o+1]*a)*(1-b)+(g.v[o+g.nx]*(1-a)+g.v[o+g.nx+1]*a)*b)/100};
-  const L=LANDMARKS[D.name]||{},GH=(x,y)=>L.deck?.(x,y,raw)??raw(x,y);return{GH,raw}
+  const L=LANDMARKS[D.name]||{},dk=deckIndex(D.deck),base=(x,y)=>L.deck?.(x,y,raw)??raw(x,y),up=new Set((D.up||[]).map(q=>q[0]+','+q[1])),GH=dk?(x,y,h)=>dk(x,y,h)??base(x,y):base;return{GH,raw,deckAt:dk,iGH:dk?(x,y)=>up.has(x+','+y)?GH(x,y):base(x,y):base}
 }
 export function generateArea(D,triF,opt={}){
-  const B=new Builder(),{GH,raw}=areaHeights(D),T0=Date.now(),L=LANDMARKS[D.name]||{},LT=lettering();B.bakeCol=[];B.low=!!opt.low;
-  const O=structuredClone(D.inst);D.mk=D.mk.filter(m=>m[0]<4||m[0]<7);
+  const B=new Builder(),{GH:dGH,raw,iGH:GH}=areaHeights(D),T0=Date.now(),L=LANDMARKS[D.name]||{},LT=lettering();B.bakeCol=[];B.low=!!opt.low;
+  const O=structuredClone(D.inst);
   const ctx={B,D,GH,raw,raw0:raw,floor:raw,triF,signs:LT.list,colliders:[],shopEm:[],un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[],statues:[],glow:[],inst:O};
   // the tour's line stays clear of people and traffic wherever it runs low
   {const N=PATH2.map(q=>[q[0],q[1],q[2]-raw(q[0],q[1])]),near=(x,y)=>{let d=99;for(let i=1;i<N.length;i++){const a=N[i-1],b=N[i];if(Math.min(a[2],b[2])>7)continue;const u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v)));d=Math.min(d,Math.hypot(x-a[0]-u*t,y-a[1]-v*t))}return d};
     for(const k in O)if(Array.isArray(O[k])&&k!=='tree'){const v=k==='bus'||k==='cab'||k==='car';O[k]=O[k].filter(q=>{if(!v)return near(q[0],q[1])>(k==='lamp'?1.4:1.1);const a=q[2]*Math.PI/180,l=k==='bus'?4:1.6;return[-1,0,1].every(e=>near(q[0]+Math.sin(a)*l*e,q[1]+Math.cos(a)*l*e)>(k==='bus'?2.7:2.2))})}}
-  L.plan?.(ctx);
+  L.plan?.(ctx);for(const m of opt.marks||[])m.plan?.(ctx);
+  for(const[nm,,,pc]of D.pl||[]){for(const w of nm.toUpperCase().replace(/'/g,'’').split(' '))LT.plate(w);LT.plate(pc||'')}LT.plate('CITY OF WESTMINSTER');
   for(const b of D.b){if(b.hero)continue;building(ctx,b)}
+  if(D.pl?.length)nameplates(ctx,nearestWall(ctx));
   const hedge=D.fence.filter(f=>f[0]===2);ctx.D={...D,fence:D.fence.filter(f=>f[0]!==2)};ground(ctx);ctx.D=D;
-  bikes(ctx);quay(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
-  L.build?.(ctx);
+  bikes(ctx,D.bike);quay(ctx);decks(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
+  L.build?.(ctx);for(const m of opt.marks||[]){B.tag=127;m.build(ctx);B.tag=0;B.flag=0;B.emis=0;B.p2=0;B.bake=false;B.R=null;B.ao=1}
   // beside a wall the survey reads the wall's height, not the tree's
   const TB=D.b.map(b=>{const p=un(b.p),X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return{p,h:b.h,x0:Math.min(...X)-5,x1:Math.max(...X)+5,y0:Math.min(...Y)-5,y1:Math.max(...Y)+5}}),wall=(x,y,H)=>TB.some(b=>b.h>H*.8&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1&&b.p.some((a,i)=>{const c=b.p[(i+1)%b.p.length],u=c[0]-a[0],v=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v||1)));return Math.hypot(x-a[0]-u*t,y-a[1]-v*t)<5}));
   O.tree=D.pt.tree.map(([x,y],i)=>{const r=rng(i+11),H0=(D.th[i]||0)/10||9+r()*5,H=H0>11&&wall(x,y,H0)?9+r()*2:H0;return[x,y,r()*360,Math.max(.4,Math.min(1.9,H/12)),Math.floor(r()*3)]}).filter(t=>!ctx.colliders.some(c=>c[0]!=='w'&&Math.hypot(c[0]-t[0],c[1]-t[1])<c[2]+.4));
@@ -29,14 +34,6 @@ export function generateArea(D,triF,opt={}){
   if(opt.bake)occlude(ctx,O);
   return{B,signs:ctx.signs,colliders:ctx.colliders,shopEm:ctx.shopEm,GH,raw,statues:ctx.statues,glow:ctx.glow,inst:O,lake:D.lake,ms:Date.now()-T0}
 }
-// the painted bicycle that marks a cycle track: two wheels, frame, bars and saddle, about 1.7 m long, read by someone riding toward it
-const BK=(()=>{const L=(a,b)=>['l',...a,...b],w0=[-.42,-.52],w1=[.42,-.52],r=.27;return[['o',...w0,r],['o',...w1,r],L(w0,[-.16,-.02]),L([-.16,-.02],[.26,-.02]),L([.26,-.02],[-.02,-.5]),L([-.02,-.5],[-.16,-.02]),L([-.02,-.5],w0),L(w1,[.24,.16]),L([.24,.16],[.36,.2]),L([-.16,-.02],[-.2,.12]),L([-.3,.12],[-.1,.12])]})();
-function bikes(ctx){const{B,D,raw}=ctx;B.flag=1;B.ao=1;B.m=MAT.PLAIN;B.c=[216,216,208];const Z=.052;
-  for(const[x,y,hd]of D.bike){const a=hd*Math.PI/180,f=[Math.sin(a),Math.cos(a)],r=[Math.cos(a),-Math.sin(a)];B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'marks');
-    const P=(u,v)=>{const X=x+r[0]*u*.95+f[0]*v*1.9,Y=y+r[1]*u*.95+f[1]*v*1.9;return B.v(X,Y,raw(X,Y)-.093,0,0,1,X,Y,0,0,1)};
-    const ln=(a,b,c,d)=>{const l=Math.hypot(c-a,d-b)||1,nx=-(d-b)/l*Z/2,ny=(c-a)/l*Z/2,q=[P(a+nx,b+ny),P(c+nx,d+ny),P(c-nx,d-ny),P(a-nx,b-ny)];B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])};
-    for(const s of BK)if(s[0]==='l')ln(s[1],s[2],s[3],s[4]);else for(let i=0,n=B.low?8:14;i<n;i++){const t=i/n*6.2832,u=(i+1)/n*6.2832;ln(s[1]+Math.cos(t)*s[3],s[2]+Math.sin(t)*s[3],s[1]+Math.cos(u)*s[3],s[2]+Math.sin(u)*s[3])}}
-  B.flag=0}
 // the embankment wall: granite from the water to a roll-topped parapet
 function quay(ctx){const{B,D,raw,colliders}=ctx;B.flag=0;for(const c of D.quay){let p=un(c);if(p.length<2)continue;
     // keep the river on the outward side of the frame

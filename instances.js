@@ -1,15 +1,16 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=e4b4dfd6';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=e4b4dfd6';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=26b62776';
+import{fleet}from'./vehicles.js?v=26b62776';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=26b62776';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
-let LQ=false,VC=0,LEAF=null,GEO=null;const PG={},once=(k,f)=>{if(!PG[k]){const v=PG[k]=f();for(const q of Array.isArray(v)?v:[v])q.name=k}return PG[k]};
+let LQ=false,LEAF=null,GEO=null;const PG={},once=(k,f)=>{if(!PG[k]){const v=PG[k]=f();for(const q of Array.isArray(v)?v:[v])q.name=k}return PG[k]};
 function rounded(B,cx,cy,cz,w,l,h,r,seg=4,taper=null){if(LQ)seg=Math.min(seg,2); // rounded box centred, smooth normals
   const hw=[w/2,l/2,h/2],g=a=>{const o=[];for(let i=0;i<=seg;i++){const t=i/seg*Math.PI/4;o.push(-hw[a]+r-r*Math.tan(Math.PI/4-t))}const p=o.map(v=>-v).reverse();return o.concat(p)};
   for(let a=0;a<3;a++)for(const s of[-1,1]){const u=(a+1)%3,v=(a+2)%3,gu=g(u),gv=g(v),id=[];for(const q of gv)for(const p of gu){const P=[0,0,0];P[a]=s*hw[a];P[u]=p;P[v]=q;const c=P.map((x,i)=>Math.max(-hw[i]+r,Math.min(hw[i]-r,x))),n=P.map((x,i)=>x-c[i]),L=Math.hypot(...n)||1,N=n.map(x=>x/L),O=c.map((x,i)=>x+N[i]*r);if(taper)taper(O);id.push(B.v(cx+O[0],cy+O[1],cz+O[2],N[0],N[1],N[2],0,0,0,0,1))}
     const m=gu.length;for(let j=0;j<gv.length-1;j++)for(let i=0;i<m-1;i++){const A=id[j*m+i],b=id[j*m+i+1],C=id[(j+1)*m+i+1],D=id[(j+1)*m+i];s>0?(B.tri(A,b,C),B.tri(A,C,D)):(B.tri(A,C,b),B.tri(A,D,C))}}}
-function wheel(B,x,y,r,w){const n=VC?8:20,C=B.c,s=Math.sign(x);for(const[ra,rb,xa,xb,c,nx]of[[r,r,-w/2,w/2,[22,22,24],0],[r,r*.66,w/2,w/2+.01,[24,24,26],1],[r*.66,.05,w/2-.02,w/2-.05,[150,152,156],1]]){B.c=c;const P=[],Q=[];for(let i=0;i<=n;i++){const a=i*2*Math.PI/n,cs=Math.cos(a),sn=Math.sin(a),v=(rr,X)=>B.v(x+s*X,y+cs*rr,r+sn*rr,nx?s:0,nx?0:cs,nx?0:sn,0,0,0,0,nx?.9:.6);P.push(v(ra,xa));Q.push(v(rb,xb))}for(let i=0;i<n;i++){const f=(a,b,c)=>s>0?B.tri(a,b,c):B.tri(a,c,b);f(P[i],P[i+1],Q[i+1]);f(P[i],Q[i+1],Q[i])}}B.c=C}
+
 const G={
   lampStreet:()=>local(B=>{B.m=K.METAL;B.c=[34,44,40];B.lathe(0,0,[[.2,0],[.2,.25],[.14,.35],[.13,1.1],[.17,1.15],[.17,1.25],[.085,1.4],[.07,6.4],[.1,6.45],[.05,6.6],[.05,7.0]],10);for(const s of[-1,1]){const F=new Frame([[0,0],[s*1.0,0]]);const pts=[[0,6.5],[s*.3,6.95],[s*.65,7.12],[s*.95,7.1]];for(let i=0;i<3;i++){const a=pts[i],b=pts[i+1],d=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...d),n=[-d[1]/l*.03,d[0]/l*.03];for(const y of[-.03,.03]){const q=[[a[0]-n[0],a[1]-n[1]],[b[0]-n[0],b[1]-n[1]],[b[0]+n[0],b[1]+n[1]],[a[0]+n[0],a[1]+n[1]]].map(p=>B.v(p[0],y,p[1],0,Math.sign(y),0,0,0,0,0,1));B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])}}
       B.m=K.METAL;B.c=[34,44,40];B.lathe(s*.95,0,[[.03,7.25],[.24,7.12],[.3,7.0],[.29,6.95]],10);B.m=K.EM;B.c=[255,226,180];B.lathe(s*.95,0,[[.27,6.95],[.25,6.8],[.15,6.66],[0,6.62]].reverse(),10);B.m=K.METAL;B.c=[34,44,40]}}),
@@ -23,9 +24,7 @@ const G={
   shelter:()=>local(B=>{B.m=K.METAL;B.c=[40,42,44];for(const x of[-1.9,0,1.9])bx(B,x,-.6,0,.08,.08,2.5);rounded(B,0,0,2.56,4.2,1.5,.12,.05,2);B.c=[150,30,28];bx(B,0,-.45,.52,3.2,.3,.05);B.m=K.SHELTER;B.c=[190,205,205];const F=new Frame([[-1.9,-.6],[1.9,-.6]]);B.panel(F,0,3.8,.25,2.35);const F2=new Frame([[1.9,-.6],[-1.9,-.6]]);B.panel(F2,0,3.8,.25,2.35);B.m=K.EM;B.c=[196,206,216];bx(B,1.95,-.05,.5,.12,1.1,1.8);B.m=K.METAL;B.c=[200,30,28];B.lathe(-2.5,.4,[[.045,0],[.045,3.1]],8);bx(B,-2.5,.4,2.65,.5,.04,.5)}),
   planter:()=>local(B=>{B.m=K.PLAIN;B.c=[166,160,150];rounded(B,0,0,.28,2.6,5.4,.56,.12,2);B.c=[62,54,44];bx(B,0,0,.5,2.4,5.2,.08)}),
   shrub:()=>local(B=>{B.m=K.LEAF;const r=rng(4);for(let i=0;i<170;i++){const a=r()*6.283,x=(r()-.5)*2.3,y=(r()-.5)*5.1,hh=.62+.5*r()*(1-Math.abs(x)*.4)+.25*Math.sin(y*2.3+1),s=.24+r()*.16,ty=(r()-.2)*.9,c=Math.cos(a),q=Math.sin(a);B.c=[[92,112,58],[116,124,66],[76,102,60],[104,108,72]][Math.floor(r()*4)];const id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>B.v(x+c*u*s-q*v*s*ty,y+q*u*s+c*v*s*ty,hh+v*s*Math.sqrt(1-Math.min(.9,ty*ty)),x*.3-q*.4,y*.05+c*.4,.85,(u+1)/2,(v+1)/2,0,0,.55+.45*(v+1)/2));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}}),
-  bus:()=>local(B=>{B.m=K.BUS;B.c=[176,20,20];rounded(B,0,0,2.32,2.52,11.1,4.06,.34,4,O=>{if(O[1]>4.2){const t=(O[1]-4.2)/1.3;O[1]-=t*t*.35*Math.max(0,(O[2]+1.0)/3)}});B.m=K.PLAIN;for(const y of[3.7,-3.3])for(const x of[-1.12,1.12]){B.m=K.METAL;wheel(B,x,y,.5,.3)}B.m=K.METAL;B.c=[20,20,22];bx(B,0,0,.22,2.3,10.4,.2);for(const s of[-1,1]){rounded(B,s*1.46,5.1,2.5,.12,.2,.34,.04,2)}}),
-  cab:()=>local(B=>{const m=sculpt([rbox([0,.63,0],[.9,.36,2.33],.22),rbox([0,.80,-.35],[.88,.42,1.9],.2),{...rbox([0,1.32,-.42],[.76,.50,1.42],.3),k:.22},{...ell([.72,.74,2.0],[.2,.2,.3]),k:.12},{...ell([-.72,.74,2.0],[.2,.2,.3]),k:.12}],VC||(LQ?.15:.105),.1,[[14,14,16]],(x,y,z)=>{const c=(a)=>.40-Math.hypot(y-.36,z-a);return Math.max(Math.abs(x)>.62?Math.max(c(1.45),c(-1.5)):-1,-9)});B.m=K.CAB;stamp(B,m,0,0,0,0,1);B.m=K.METAL;for(const y of[1.45,-1.5])for(const x of[-.78,.78])wheel(B,x,y,.35,.22);B.m=K.EM;B.c=[255,160,40];rounded(B,0,.55,1.88,.62,.2,.16,.05,2);B.m=K.METAL;B.c=[14,14,16];for(const s of[-1,1])rounded(B,s*1.0,.85,1.08,.2,.1,.15,.04,2);B.c=[18,18,18];bx(B,0,0,.2,1.5,4,.2)}),
-  car:()=>local(B=>{const m=sculpt([rbox([0,.60,0],[.9,.33,2.2],.24),{...rbox([0,1.08,-.25],[.72,.38,1.25],.3),k:.4},{...rbox([0,.72,-.9],[.86,.32,1.2],.25),k:.2}],VC||(LQ?.15:.105),.1,[[120,124,130]],(x,y,z)=>{const c=(a)=>.39-Math.hypot(y-.34,z-a);return Math.abs(x)>.6?Math.max(c(1.4),c(-1.35)):-1});B.m=K.CAR;stamp(B,m,0,0,0,0,1);B.m=K.METAL;for(const y of[1.4,-1.35])for(const x of[-.78,.78])wheel(B,x,y,.33,.21);B.c=[18,18,18];bx(B,0,0,.2,1.5,3.8,.2)}),
+
   pigeon:()=>local(B=>{const m=sculpt([ell([0,.12,0],[.055,.06,.12]),cap([0,.16,.09],[0,.22,.12],.035,.028),ell([0,.235,.13],[.026,.028,.034]),cap([0,.12,-.1],[0,.10,-.22],.035,.02),cap([.025,.06,0],[.025,.0,.01],.008),cap([-.025,.06,0],[-.025,0,.01],.008)],.022,.03,(c,x,y,z)=>y>.17?[60,72,74]:z<-.12?[52,54,60]:[126,130,138]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1)}),
   flyer:()=>local(B=>{const m=sculpt([ell([0,0,0],[.05,.05,.13]),ell([0,.03,.14],[.027,.027,.035]),cap([0,0,-.1],[0,0,-.24],.03,.05)],.026,.03,()=>[120,124,132]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1);B.c=[132,136,144];B.raw=1;for(const s of[-1,1]){const q=[[0,.08,.02],[s*.2,.07,.14],[s*.36,-.03,.22],[s*.16,-.1,.09],[0,-.07,.01]].map(p=>B.v(p[0],p[1],p[2],-s*.4,0,.9,0,0,0,0,1));for(let i=1;i<4;i++){B.tri(q[0],q[i],q[i+1]);B.tri(q[0],q[i+1],q[i])}}})
 };
@@ -57,9 +56,8 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
   const far=LOW?90:260;
   {const o={far:LOW?300:1200};add(g.lampStreet,mat,O.lamp.filter(l=>!l[3]).map(l=>[l[0],l[1],l[2],1]),o);add(g.lampHeritage,mat,O.lamp.filter(l=>l[3]).map(l=>[l[0],l[1],l[2],1]),o)}
   for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,glassy,O.shelter,{cast:true});
-  add(g.bus,mat,O.bus.map(v=>[v[0],v[1],v[2],1,0,-.1]),{far:LOW?420:1400});
-  // cabs and cars further off use a coarser casting of the same form
-  for(const k of['cab','car']){const L=O[k].map(v=>[v[0],v[1],v[2],1,0,-.1]),D0=LOW?45:130,c=once('far'+k,()=>{VC=LQ?.34:.22;const q=geo(G[k]());VC=0;return q});add(g[k],mat,L,{far:D0,cell:LOW?45:90,own:1});add(c,mat,L,{near:D0,far:LOW?330:1100,cell:LOW?45:90,own:1,cast:!LOW})}
+  // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
+  const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});
   for(let i=0;i<8;i++)if(!LOW||i!==2&&i!==3&&i!==6)add(once('p'+i,()=>geo(person(i,LOW))),mat,O.person.filter(p=>(LOW?[0,1,0,1,4,5,7,7][p[4]]:p[4])===i).map(p=>[p[0],p[1],p[2],p[3]]),{far:LOW?62:240,cell:LOW?80:110,own:1});
   add(g.pigeon,mat,O.pigeon.filter(p=>!p[4]),{far:LOW?40:110});add(g.flyer,mat,O.pigeon.filter(p=>p[4]),{far:LOW?60:150});
   for(let v=0;v<3;v++){const L=O.tree.filter(t=>t[4]===v).map(t=>[t[0],t[1],t[2],t[3]*.98]);const[a,b]=once('t'+v,()=>tree(v+1,LOW).map(geo));const D0=LOW?0:120;
@@ -73,6 +71,6 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
       else{const a=r()*6.283,t=r(),lo=r()<.22,R=(lo?1.6:2.42)+.32*t+r()*.08;px=x+Math.cos(a)*R;py=y+Math.sin(a)*R;pz=h+(lo?3.55-1.15*t*t:4.9-2.5*t*t);s=.4+r()*.6}P.push(px,pz,-py,s)}
     const gg=new THREE.BufferGeometry(),a=new THREE.InterleavedBuffer(new Float32Array(P),4);gg.setAttribute('position',new THREE.InterleavedBufferAttribute(a,3,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(a,1,3));const m=mk(S.DROP_V,S.DROP_F,{p:{transparent:true,depthWrite:false}});U.uPx={value:innerHeight};const pt=new THREE.Points(gg,m);pt.frustumCulled=false;pt.renderOrder=5;scene.add(pt)}
   const c=new THREE.Vector3();
-  return{all,lod(w,q=1){for(const m of all){const F=m.userData.far,N=m.userData.near;if(!F&&!N)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=(!N||d>=N*q)&&(!F||d<F*(N?1:q))}if(U.uPx)U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
+  return{all,lod(w,q=1){veh.lod(w,q);for(const m of all){const F=m.userData.far,N=m.userData.near;if(!F&&!N)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=(!N||d>=N*q)&&(!F||d<F*(N?1:q))}if(U.uPx)U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
 }
 const ctxF=GG=>GG.fount||[];

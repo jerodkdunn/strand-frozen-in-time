@@ -1,0 +1,31 @@
+// Headset without controllers, under Meta's emulator: node tools/handtest.mjs hands|gaze|pads
+import{createRequire}from'module';const pw=createRequire('/usr/local/lib/node_modules/')('playwright');import http from'http';import fs from'fs';const kind='hands';
+const T={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',webp:'image/webp'};const s=http.createServer((q,r)=>{const u=q.url.split('?')[0],f='dist'+(u==='/'?'/index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:800}});p.on('console',m=>{const t=m.text();if(m.type()==='error'&&!/404/.test(t))console.log('[c]',t.slice(0,500))});p.on('pageerror',e=>console.log('[err]',e.stack?.slice(0,700)));
+await p.addInitScript({path:'/tmp/iw/package/build/iwer.min.js'});await p.addInitScript(k=>{window.__xr=new IWER.XRDevice(IWER.metaQuest3);__xr.installRuntime({forceInstall:true});__xr.stereoEnabled=true;__xr.position.set(.25,1.62,.2);__xr.primaryInputMode=k==='pads'?'controller':'hand';if(k==='gaze')for(const h of['left','right'])__xr.hands[h].connected=false},kind);
+await p.goto(`http://localhost:${s.address().port}/?still&low&aa=0&sky=512&tex=256&sh=1024&look=sun`);await p.waitForFunction(()=>window.STRAND?.ready,null,{timeout:90000});
+await p.evaluate(()=>{const A=STRAND;window.F=0;window.shot=null;A.R.setAnimationLoop((t,fr)=>{if(!A.R.xr.isPresenting)return;A.xrt=A.R.getRenderTarget();A.step(.03,fr);if(window.shot){A.draw();const c=document.getElementById('c').toDataURL('image/jpeg',.92);shot(c);window.shot=null}else A.R.xr.updateCamera(A.cam);F++});
+ window.wait=n=>new Promise(r=>{const e=F+n,k=()=>F>=e||!A.R.xr.isPresenting?r():setTimeout(k,1);k()});const T=A.THREE;
+ window.look=(yaw,pitch)=>{const q=new T.Quaternion().setFromEuler(new T.Euler(pitch*Math.PI/180,-yaw*Math.PI/180,0,'YXZ'));__xr.quaternion.set(q.x,q.y,q.z,q.w)};
+ window.lookAt=v=>{const d=v.clone().sub(A.cam.position).normalize();look(Math.atan2(d.x,-d.z)*57.2958,Math.asin(d.y)*57.2958)};
+ // aim by correcting the hand until its own pointing ray meets the target
+ window.aim=async(H,pos,to)=>{const h=(__xr.primaryInputMode==='hand'?__xr.hands:__xr.controllers)[H];h.position.set(...pos);const i=[0,1].find(i=>{return A.hzRay(i)?.src?.handedness===H});for(let k=0;k<4;k++){await wait(2);const r=A.hzRay(i).ray,cur=new T.Vector3(0,0,-1).applyQuaternion(r.quaternion),want=to.clone().sub(r.position).normalize(),q=new T.Quaternion().setFromUnitVectors(cur,want).multiply(new T.Quaternion(h.quaternion.x,h.quaternion.y,h.quaternion.z,h.quaternion.w));h.quaternion.set(q.x,q.y,q.z,q.w)}await wait(2)};
+ window.pinch=async(H,v)=>{if(__xr.primaryInputMode==='hand')__xr.hands[H].updatePinchValue(v);else __xr.controllers[H].updateButtonValue('trigger',v);await wait(3)};window.head=()=>{const v=new T.Vector3();A.cam.getWorldPosition(v);return[+v.x.toFixed(2),+(-v.z).toFixed(2),+v.y.toFixed(2)]};
+ window.V=(...a)=>new T.Vector3(...a)});
+let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n,x===''?'':JSON.stringify(x))};const ev=(f,...a)=>p.evaluate(f,...a);const snap=async n=>{if(process.env.NOSNAP)return;const d=await ev(()=>new Promise(r=>window.shot=r));fs.writeFileSync(`/tmp/s/${n}.jpg`,Buffer.from(d.split(',')[1],'base64'))};
+await ev(()=>document.getElementById('vr').click());await p.waitForFunction(()=>STRAND.R.xr.isPresenting&&STRAND.hz,null,{timeout:20000});await ev(async()=>{await wait(30)});
+const N=()=>ev(()=>({m:STRAND.nav.mode,play:STRAND.nav.play,t:STRAND.nav.t,h:STRAND.nav.h,auto:STRAND.nav.auto,look:STRAND.look,head:head(),...STRAND.hz.info}));
+// The headset changes hands: a child, someone sitting, a floor that has shifted, a recentre. The eyes must never end up in the ground.
+const eye=()=>ev(()=>{const A=STRAND,h=head();return+(h[2]-A.GH(h[0],h[1])).toFixed(2)});const off=()=>ev(()=>{const q=STRAND.pose(STRAND.nav.t),h=head();return+Math.hypot(h[0]-q.x,h[1]-q.y).toFixed(2)});
+await ev(()=>{window.menuTo=async(k,go=true,H='left')=>{const h=__xr.hands[H],A=STRAND,s=H==='left'?-1:1;look(0,-8);h.position.set(__xr.position.x-.25+s*.2,__xr.position.y-.32,__xr.position.z-.6);h.updatePinchValue(0);await wait(4);h.updatePinchValue(1);await wait(9);for(let n=0;n<5;n++){const d=A.hz.spot(k).sub(A.hz.tip(H));h.position.set(h.position.x+d.x*(n<4?.5:1),h.position.y+d.y*(n<4?.5:1),h.position.z+d.z*(n<4?.5:1));await wait(2)}await wait(4);const r=A.hz.info;if(go){h.updatePinchValue(0);await wait(3);h.position.set(__xr.position.x-.25+s*.25,__xr.position.y-.42,__xr.position.z-.6);await wait(15)}return r}});
+const press=k=>ev(k=>menuTo(k),k);
+await ev(()=>{STRAND.nav.t=25});
+for(const[nm,y]of[['child',1.0],['floor shifted up a metre',.62],['floor shifted right up',-.3],['sitting',1.15],['back to an adult',1.66]]){await ev(async y=>{look(0,0);__xr.position.set(.25,y,.2);await wait(110)},y);let e=await eye();ok(nm+': eyes above ground on the tour',e>1.2&&e<2.3,e);
+ for(const m of['walk','fly','tour']){await press(m);if(m==='fly')await ev(()=>wait(5));let n=await N();if(n.m!==m){await press(m);n=await N()}e=await eye();ok('  '+m,n.m===m&&(m==='fly'?e>1.2:e>1.2&&e<2.3),[n.m,e])}
+ await ev(()=>{STRAND.nav.t=25;STRAND.nav.play=true})}
+// recentre: the play space jumps under you
+await ev(async()=>{look(0,0);await wait(20);__xr.position.set(-1.9,1.1,2.4);await wait(120)});ok('recentre: still on the route (m off)',await off()<.7,await off());ok('recentre: eyes above ground',await eye()>1.2,await eye());
+// a child runs about the room during the tour
+await ev(async()=>{for(let i=0;i<60;i++){__xr.position.set(-1.9+i*.045,1.1,2.4-i*.03);await wait(1)}});ok('running about: still near the route (m off)',await off()<.8,await off());
+await ev(async()=>{__xr.position.y=.25;await wait(6)});ok('lying on the floor: not underground',await eye()>.3,await eye());
+console.log('floor',bad?bad+' FAILED':'all passed');await b.close();s.close();process.exit(0)

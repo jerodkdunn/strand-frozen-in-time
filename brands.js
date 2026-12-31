@@ -69,11 +69,11 @@ export function brand(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=e4b4dfd6';
+import{SIGN}from'./signs.js?v=26b62776';
 export const SW=4096,SH=4096;
 export function lettering(){
   const L=[],M=new Map();let x=0,y=0;
-  const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){console.warn('lettering atlas full',k);return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
+  const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){if(!L.full){L.full=1;console.warn('lettering atlas full',k)}return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
   const AW={I:278,' ':278,'’':278,'.':278,J:556,M:833,W:944,L:611,T:611,F:611,Z:611,E:667,P:667,S:667,V:667,X:667,Y:667,G:778,O:778,Q:778},plate=t=>{const k='plate|'+t;let w=0;for(const c of t)w+=AW[c]??722;w=Math.ceil(w*.0535*.8);return put(k,w+8,{t,f:'plate',pw:w})};
   return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),fit:(t,f,w)=>put(f+'!'+t,Math.min(1024,w),{t,f,pw:Math.min(1024,w)-6}),glyph:(g,w=128)=>put('#'+g,w,{g})}
 }
@@ -94,7 +94,7 @@ const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
   rail(c){c.lineWidth=7;c.beginPath();c.moveTo(4,24);c.lineTo(60,24);c.moveTo(4,40);c.lineTo(60,40);c.moveTo(20,8);c.lineTo(44,24);c.lineTo(20,40);c.lineTo(44,56);c.stroke()},
 };
 export function drawLettering(list){
-  const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,SH);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  const H=Math.min(SH,Math.ceil((list.reduce((m,q)=>Math.max(m,q.y),0)+64)/256)*256),c=document.createElement('canvas');c.width=SW;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,H);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
   for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g?.[0]==='@'){const g=SIGN[q.g.slice(1)],k=Math.min(60/g[1],(q.w-4)/g[0]);x.translate((q.w-g[0]*k)/2,(64-g[1]*k)/2);x.scale(k,k);x.fill(new Path2D(g[3]),'evenodd')}else if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
-  const o=new Uint8Array(SW*SH);for(let y=0;y<SH;y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=y*SW;i<SW*256;i++)o[k+i]=d[i*4]}c.width=c.height=1;return o
+  const o=new Uint8Array(SW*H);for(let y=0;y<H;y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=y*SW;i<SW*256;i++)o[k+i]=d[i*4]}c.width=c.height=1;return o
 }

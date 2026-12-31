@@ -34,7 +34,7 @@ export class Builder{
   v(x,y,h,nx,ny,nh,u,w,lu,lv,ao=1){
     const M=this.M,i=M.nv++;
     const p=M.pos;p.need(3);p.a[p.n++]=x;p.a[p.n++]=h;p.a[p.n++]=-y;
-    const n=M.nrm;n.need(4);n.a[n.n++]=nx*127;n.a[n.n++]=nh*127;n.a[n.n++]=-ny*127;n.a[n.n++]=0;
+    const n=M.nrm;n.need(4);n.a[n.n++]=nx*127;n.a[n.n++]=nh*127;n.a[n.n++]=-ny*127;n.a[n.n++]=this.tag||0;
     const c=M.col;c.need(4);c.a[c.n++]=this.c[0];c.a[c.n++]=this.c[1];c.a[c.n++]=this.c[2];c.a[c.n++]=Math.max(0,Math.min(255,ao*this.ao*255));
     const t=M.uv;t.need(2);t.a[t.n++]=u;t.a[t.n++]=w;
     const l=M.lm;l.need(2);l.a[l.n++]=lu*65535;l.a[l.n++]=lv*65535;

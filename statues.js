@@ -40,8 +40,10 @@ async function read(text){
   return out}
 // each place: k which, x y on the map, h height, hd degrees clockwise from north it faces, s size
 export function matrix(p){const a=p.hd*Math.PI/180,c=Math.cos(a)*p.s,q=Math.sin(a)*p.s;return new THREE.Matrix4().set(-c,0,q,p.x,0,p.s,0,p.h,-q,0,-c,-p.y,0,0,0,1)}
+// a figure is drawn only as far off as it can be told from its plinth
+export const FIGS=new Set();
 export async function statues({text,pic,list,scene,U,mk,LOW}){
   const M=await read(text);pic.generateMipmaps=true;pic.minFilter=THREE.LinearMipmapLinearFilter;pic.anisotropy=LOW?2:8;pic.format=THREE.RedFormat;pic.needsUpdate=true;const by={};for(const p of list)(by[p.k]??=[]).push(p);
-  for(const k in by){const m=M[k==='armsg'?'arms0':by[k][0].m||k];if(!m)continue;const L=LOOKS[k],mat=mk(VS,FS);mat.uniforms={...U,tCv:{value:pic},uRng:{value:m.r},uTint:{value:new THREE.Vector4(...L[0])},uRec:{value:new THREE.Vector4(...L[1])},uTone:{value:L[2]||0},uCav:{value:L[3]||440}};
-    const n=by[k].length,o=n>1?new THREE.InstancedMesh(m.g,mat,n):new THREE.Mesh(m.g,mat);if(n>1){by[k].forEach((p,i)=>o.setMatrixAt(i,matrix(p)));o.computeBoundingSphere()}else{o.matrixAutoUpdate=false;o.matrix.copy(matrix(by[k][0]))}o.userData.cast=true;scene.add(o)}
+  for(const k in by){const m=M[k==='armsg'?'arms0':by[k][0].m||k];if(!m)continue;const L=by[k][0].look||LOOKS[k]||LOOKS.napier,mat=mk(VS,FS);mat.uniforms={...U,tCv:{value:pic},uRng:{value:m.r},uTint:{value:new THREE.Vector4(...L[0])},uRec:{value:new THREE.Vector4(...L[1])},uTone:{value:L[2]||0},uCav:{value:L[3]||440}};
+    const n=by[k].length,o=n>1?new THREE.InstancedMesh(m.g,mat,n):new THREE.Mesh(m.g,mat);if(n>1){by[k].forEach((p,i)=>o.setMatrixAt(i,matrix(p)));o.computeBoundingSphere()}else{o.matrixAutoUpdate=false;o.matrix.copy(matrix(by[k][0]))}o.userData.cast=true;{if(!m.g.boundingSphere)m.g.computeBoundingSphere();const e=o.matrix.elements,s=n>1?o.boundingSphere.clone():m.g.boundingSphere.clone().applyMatrix4(o.matrix),r=m.g.boundingSphere.radius*(n>1?1:Math.hypot(e[0],e[1],e[2]));o.userData.view=[s,(LOW?80:260)+r*(LOW?55:150)];FIGS.add(o)}scene.add(o)}
 }

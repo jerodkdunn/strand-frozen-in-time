@@ -1,0 +1,12 @@
+// Packs dist/ into one self-contained page: strand.html. Everything is gzipped, base64ed, and unpacked in memory at load.
+import fs from'fs';import z from'zlib';
+let h=fs.readFileSync('dist/index.html','utf8');
+const im=h.match(/<script type="importmap">[\s\S]*?<\/script>/),mm=h.match(/<script type="module" src="(?:\.\/)?main\.js"><\/script>/);if(!im||!mm)throw new Error('page scripts changed');
+const js=fs.readdirSync('dist').filter(f=>f.endsWith('.js')),data=['core.json','city.bin','lm.webp','glm.webp','ground.png','sculpt-lo.txt','sculpt-lo.webp','areas.json',...fs.readdirSync('dist').filter(f=>/^area-whitehall.*\.(json|webp)$/.test(f)||/^(sculpt-\w+|fig_\w+)-lo\.(txt|webp)$/.test(f))];
+const name=f=>f==='three.module.min.js'?'three':'m/'+f.replace('.js','');
+const pack=(f,t)=>[f,t,z.gzipSync(typeof f==='string'&&f.endsWith('.js')?fs.readFileSync('dist/'+f,'utf8').replace(/(from\s*|import\s*\(?)(['"])\.\/([\w.]+\.js)\2/g,(_,a,q,x)=>a+q+name(x)+q):f==='areas.json'?JSON.stringify(JSON.parse(fs.readFileSync('dist/'+f)).map(a=>({...a,ready:+(a.name==='whitehall')}))):fs.readFileSync('dist/'+f),{level:9}).toString('base64')];
+const all=[...js.map(f=>pack(f,'text/javascript')),...data.map(f=>pack(f,{json:'application/json',txt:'text/plain',bin:'application/octet-stream',webp:'image/webp',png:'image/png'}[f.split('.').pop()]))];
+const store=all.map(([f,t,b])=>`<script type="text/plain" data-f="${f}" data-t="${t}">${b}</script>`).join('\n');
+const boot=`<script>(async()=>{const E=window.EMBED={},I={};await Promise.all([...document.querySelectorAll('script[data-f]')].map(async s=>{const r=new Response(Uint8Array.from(atob(s.textContent),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),b=new Blob([await new Response(r).arrayBuffer()],{type:s.dataset.t}),f=s.dataset.f;s.remove();if(f.endsWith('.js'))I[f==='three.module.min.js'?'three':'m/'+f.replace('.js','')]=URL.createObjectURL(b);else E[f]=b}));const m=document.createElement('script');m.type='importmap';m.textContent=JSON.stringify({imports:I});document.head.append(m);const g=document.createElement('script');g.type='module';g.textContent="import'm/main'";document.body.append(g)})()</script>`;
+h=h.replace(im[0],'').replace(mm[0],()=>store+'\n'+boot);fs.writeFileSync('strand.html',h);
+console.log('strand.html',(h.length/1e6).toFixed(2),'MB');for(const[f,,b]of all)if(b.length>6e4)console.log(' ',f,(b.length*.75/1024|0)+' KB gz');

@@ -1,0 +1,8 @@
+// Stamp a published copy with its version, so no browser can show a mix of old and new: node tools/stamp.mjs DIR
+import fs from'fs';import{createHash}from'crypto';const D=process.argv[2]+'/';
+const files=fs.readdirSync(D).filter(f=>/\.(js|json|webp|png|html)$/.test(f)&&f!=='version.json'),H=createHash('sha256');for(const f of files.sort())H.update(fs.readFileSync(D+f));const v=H.digest('hex').slice(0,8),when=new Date().toISOString().slice(0,16).replace('T',' ')+' UTC';
+for(const f of files)if(f.endsWith('.js')&&!f.startsWith('three.'))fs.writeFileSync(D+f,fs.readFileSync(D+f,'utf8').replace(/((?:from|import)\s*\(?)(['"])(\.\/[\w.]+\.js)\2/g,`$1$2$3?v=${v}$2`));
+// an old tab or a saved copy looks for a newer version when it opens and when you come back to it
+const boot=`<script>window.BUILD='${v}';(()=>{const ck=()=>{if(window.STRAND?.R?.xr.isPresenting)return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{const u=new URL(location.href);if(j.v&&j.v!==BUILD&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u)}}).catch(()=>{})};ck();addEventListener('pageshow',e=>{if(e.persisted)ck()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});addEventListener('DOMContentLoaded',()=>{document.getElementById('ver').textContent='Version ${v}, ${when}'})})()</script>`;
+let h=fs.readFileSync(D+'index.html','utf8');if(!h.includes('src="./main.js"'))throw new Error('entry script not found');h=h.replace('src="./main.js"',`src="./main.js?v=${v}"`).replace('<script type="importmap">',()=>boot+'<script type="importmap">');fs.writeFileSync(D+'index.html',h);
+fs.writeFileSync(D+'version.json',JSON.stringify({v,when})+'\n');console.log('version',v,when);

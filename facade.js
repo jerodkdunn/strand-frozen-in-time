@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=e4b4dfd6';
-import{MAT,rng,Frame}from'./builder.js?v=e4b4dfd6';
-import{ngWall}from'./gallery.js?v=e4b4dfd6';
-import{smWall}from'./stmartin.js?v=e4b4dfd6';
-import{myWall}from'./stmary.js?v=e4b4dfd6';
+import{brand,SW,SH}from'./brands.js?v=26b62776';
+import{MAT,rng,Frame}from'./builder.js?v=26b62776';
+import{ngWall}from'./gallery.js?v=26b62776';
+import{smWall}from'./stmartin.js?v=26b62776';
+import{myWall}from'./stmary.js?v=26b62776';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -287,7 +287,10 @@ export function ground(B,F,b,st,o){
   for(let w=2;w<5;w++)for(let k=0;k<n;k++){const S=slot[k];if(!S||!S.main||(S.br.w||1)<w)continue;for(const d of[w>>1,-(w>>1),1,-1,2,-2]){const j=k+d,m=k+Math.sign(d);if(j>=0&&j<n&&!slot[j]&&(slot[m]===null||slot[m].br===S.br)){slot[j]={q:S.q,br:S.br};break}}}
   for(let k=0;k<n;k++){
     const a=k*sw,z=a+sw,pw=.26,S=slot[k],br=S?.br,col=br?.b||(o.fm&&!S?[34,33,31]:pickc(o.seed+k*5)),lt=col[0]+col[1]>330;
-    set(MAT.STUCCO,gc);for(const e of[a,z-pw]){B.box(F,e,e+pw,hb,py,-.12,.13,'flr');if(!o.lod){B.box(F,e-.03,e+pw+.03,hb,h0+.38,0,.18,'flrt');B.mould(F,e-.02,e+pw+.02,[[.13,py-.75],[.2,py-.55],[.3,py-.2],[.3,py],[0,py]],{m0:0,m1:0})}}
+    if(!(o.fm===2&&!S)){set(MAT.STUCCO,gc);for(const e of[a,z-pw]){B.box(F,e,e+pw,hb,py,-.12,.13,'flr');if(!o.lod){B.box(F,e-.03,e+pw+.03,hb,h0+.38,0,.18,'flrt');B.mould(F,e-.02,e+pw+.02,[[.13,py-.75],[.2,py-.55],[.3,py-.2],[.3,py],[0,py]],{m0:0,m1:0})}}}
+    if(o.fm===2&&!S){ // no shop is recorded here: the ground floor of a house, with windows and now and then a door
+      const m=Math.max(1,Math.round(sw/2.7)),bw=sw/m,yT=py-.5;for(let j=0;j<m;j++){const p=a+j*bw,q=p+bw,c=(p+q)/2,ww=Math.min(1.3,bw*.44),dr=j===0&&(o.seed+k)%3===0,y=dr?h0+.12:h0+1.05,u=c-ww/2,v=c+ww/2;const bk=st.gmat===2&&o.seed%5>1;set(st.gmat===2&&!bk?MAT.STUCCO:st.gmat,bk?st.col:gc);B.panel(F,p,u,hb,yT);B.panel(F,v,q,hb,yT);B.panel(F,p,q,yT,py);B.panel(F,u,v,hb,y);reveal(B,F,u,v,y,yT,.24,0);glass(B,F,u,v,y,yT,-.24,dr?6:st.bars,(o.seed*3+k*7+j*17)&255,dr?pickc(o.seed+k):st.frame);if(!dr&&!o.lod){set(MAT.STUCCO,trim);B.box(F,u-.1,v+.1,y-.14,y,0,.12,'flrtb')}}
+      continue}
     const a1=a+pw,z1=z-pw,W=z1-a1;
     set(MAT.PLAIN,col);B.box(F,a1,z1,fy,py,-.1,.1,'ftb');
     if(S&&o.txt){B.emis=70;const c=(a1+z1)/2,fc=br.f||(lt?[24,26,30]:pickS(o.seed+k)),my=(fy+py)/2;

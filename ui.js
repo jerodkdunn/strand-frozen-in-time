@@ -1,17 +1,18 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=e4b4dfd6';
-import{archOpen}from'./arch.js?v=e4b4dfd6';
-import{marketOpen,marketIn}from'./market.js?v=e4b4dfd6';
-import{savoyOpen}from'./savoy.js?v=e4b4dfd6';
-import{courtOpen}from'./somerset.js?v=e4b4dfd6';
-import{PATH as PATH1}from'./props.js?v=e4b4dfd6';
-import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=e4b4dfd6';
+import{inPoly}from'./core.js?v=26b62776';
+import{archOpen}from'./arch.js?v=26b62776';
+import{marketOpen,marketIn}from'./market.js?v=26b62776';
+import{savoyOpen}from'./savoy.js?v=26b62776';
+import{courtOpen}from'./somerset.js?v=26b62776';
+import{PATH as PATH1}from'./props.js?v=26b62776';
+import{borough}from'./borough.js?v=26b62776';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=26b62776';
 const PATH=[...PATH1,...PATH2];
-import{handsUI}from'./hands.js?v=e4b4dfd6';
+import{handsUI}from'./hands.js?v=26b62776';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=e4b4dfd6';
-import{embankOpen}from'./embank.js?v=e4b4dfd6';
-import{pane}from'./window.js?v=e4b4dfd6';
+import{deck}from'./bridge.js?v=26b62776';
+import{embankOpen}from'./embank.js?v=26b62776';
+import{pane}from'./window.js?v=26b62776';
 const st={h:20};
 const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -37,7 +38,7 @@ export const STOPS=[
 const NAMES=[['STRAND','WC2',[[470,285],[232,163],[-4,22],[-200,-122],[-306,-212]]],['SOUTHAMPTON STREET','WC2',[[60,102],[22,160]]],['COVENT GARDEN','WC2',[[-45,205],[-60,235],[-10,290],[45,265],[25,205],[-5,190]]],['COVENT GARDEN MARKET','WC2',[[-28,212],[25,248]]],['ALDWYCH','WC2',[[251,205],[258,275]]],['LANCASTER PLACE','WC2',[[254,172],[244,140]]],['DUNCANNON STREET','WC2',[[-225,-131],[-305,-131]]],['ADELAIDE STREET','WC2',[[-230,-50],[-228,-118]]],['WILLIAM IV STREET','WC2',[[-135,-35],[-285,-37]]],['ST MARTIN’S PLACE','WC2',[[-335,-28],[-322,-112]]],['TRAFALGAR SQUARE','WC2',[[-440,-155],[-345,-140],[-352,-190],[-400,-205],[-372,-240]]],['CHARING CROSS','SW1',[[-350,-268]]],['NORTHUMBERLAND AVENUE','WC2',[[-305,-278]]],['COCKSPUR STREET','SW1',[[-440,-250]]],['CRAVEN STREET','WC2',[[-230,-225]]],...NAMES2];
 const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)};
 export function ui(app){
-  const{D,G,cam,rig,THREE,R}=app,raw=G.raw,onDeck=(x,y)=>deck(x,y,raw),GH=(x,y,h=st.h)=>onDeck(x,y)&&h<7?raw(x,y):app.GH(x,y),$=id=>document.getElementById(id),V3=THREE.Vector3;
+  const{D,G,cam,rig,THREE,R}=app,raw=G.raw,onDeck=(x,y)=>deck(x,y,raw),GH=(x,y,h=st.h)=>onDeck(x,y)&&h<7?raw(x,y):app.GH(x,y,h),$=id=>document.getElementById(id),V3=THREE.Vector3;
   // ================= where you can stand
   const walk=D.walk.map(q=>un(q)),solid=D.hp.mk.map(q=>({q,p:un(q.p)})).filter(o=>!o.q.m&&ar(o.p)>14).map(o=>o.p),hall=walk.slice(1).find(h=>inPoly(h,-5,231));
   function ar(p){let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});return Math.abs(A/2)}
@@ -45,8 +46,8 @@ export function ui(app){
   // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
   const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
   const an=(x,y)=>{const a=app.areaAt?.(x,y);return a?a.nav??=areaNav(a):null};
-  const open=(x,y)=>{const A=an(x,y);if(A)return A.open(x,y);if(y<-400)return false;const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
-  const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;const A=an(x,y);for(const c of A?A.circ(x,y):circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of A?A.segs(x,y):segs)if(segD(x,y,...s)<.32)return false;return true};
+  const open=(x,y)=>{const A=an(x,y);if(A)return A.open(x,y,st.h);if(y<-400)return false;const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;const A=an(x,y);for(const c of A?A.circ(x,y):circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of A?A.segs(x,y,st.h):segs)if(segD(x,y,...s)<.32)return false;return true};
   // a piece of the city that is still on its way: hold the spot, and settle once it has come
   const wait=(x,y)=>app.areas?.find(a=>a.state>=0&&a.state<3&&x>a.box[0]&&x<a.box[2]&&y>a.box[1]&&y<a.box[3]);
   const near=(x,y,R=420)=>{if(wait(x,y))return[x,y];if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
@@ -137,17 +138,19 @@ export function ui(app){
     c.fillStyle='rgba(243,238,222,.30)';c.beginPath();walk.forEach(poly);c.fill('evenodd');for(const b of D.b){c.fillStyle=b.hero?'#e9dfc4':'#6a6d70';c.beginPath();poly(un(b.p));c.fill()}c.strokeStyle='#e2262d';c.lineWidth=1.3;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(mx(p[0]),my(p[1])):c.moveTo(mx(p[0]),my(p[1])));c.stroke()}
   // south of the square the map follows you, over a plan drawn when that piece arrives
   const MS=.62,plan=a=>{const D=a.D,[x0,y0,x1,y1]=a.box,k=MS*dpr,cv=document.createElement('canvas');cv.width=Math.ceil((x1-x0)*k);cv.height=Math.ceil((y1-y0)*k);const c=cv.getContext('2d'),X=v=>(v-x0)*k,Y=v=>(y1-v)*k,ring=p=>{p.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.closePath()};c.fillStyle='#3b3f45';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='rgba(243,238,222,.30)';c.beginPath();for(const w of D.walk)ring(un(w));c.fill('evenodd');c.fillStyle='#2b2f35';for(const r of D.road)for(const q of(Array.isArray(r[0])?[r]:[[r]])){c.beginPath();for(const z of q)ring(un(z));c.fill('evenodd')}for(const b of D.b){c.fillStyle='#a19c8e';c.beginPath();ring(un(b.p));c.fill()}a.plan=cv};
-  app.onArea=a=>{plan(a);const inA=st.x>a.box[0]&&st.x<a.box[2]&&st.y>a.box[1]&&st.y<a.box[3];if(!inA||st.mode==='tour')return;if(st.mode==='walk'){[st.x,st.y]=near(st.x,st.y);st.h=GH(st.x,st.y)+(vr?0:EYE)}else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)};
-  function back(){const far=st.y<-318;if(!far){B.splice(0,4,...B0);c2.drawImage(base,0,0);return}const w=MW/MS,h=MH/MS,cx=clamp(st.x,-620+w/2,200-w/2),cy=clamp(st.y,-1400+h/2,1e3);B.splice(0,4,cx-w/2,cy-h/2,cx+w/2,cy+h/2);c2.fillStyle='#23262b';c2.fillRect(0,0,mc.width,mc.height);const s0=MW*dpr/w;for(const a of app.areas||[])if(a.plan)c2.drawImage(a.plan,(a.box[0]-B[0])*s0,(B[3]-a.box[3])*s0);const sx=(B0[2]-B0[0])/base.width;c2.drawImage(base,(B0[0]-B[0])*s0,(B[3]-B0[3])*s0,base.width*sx*s0,base.height*(B0[3]-B0[1])/base.height*s0);
+  app.onArea=a=>{plan(a);const inA=st.x>a.box[0]&&st.x<a.box[2]&&st.y>a.box[1]&&st.y<a.box[3];if(!inA||st.mode==='tour')return;if(st.mode==='walk'){[st.x,st.y]=near(st.x,st.y);st.h=GH(st.x,st.y)+(vr?0:EYE);if(st.face){st.yaw=Math.atan2(st.face[0]-st.x,st.face[1]-st.y);st.face=null}}else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)};
+  function back(){const far=st.y<-318||st.x<-560||st.y>345||st.x>520;if(!far){B.splice(0,4,...B0);c2.drawImage(base,0,0);return}const w=MW/MS,h=MH/MS,cx=st.x,cy=st.y;B.splice(0,4,cx-w/2,cy-h/2,cx+w/2,cy+h/2);c2.fillStyle='#23262b';c2.fillRect(0,0,mc.width,mc.height);const s0=MW*dpr/w;BO?.under(c2,B,s0);for(const a of app.areas||[])if(a.plan)c2.drawImage(a.plan,(a.box[0]-B[0])*s0,(B[3]-a.box[3])*s0);const sx=(B0[2]-B0[0])/base.width;c2.drawImage(base,(B0[0]-B[0])*s0,(B[3]-B0[3])*s0,base.width*sx*s0,base.height*(B0[3]-B0[1])/base.height*s0);
     c2.save();c2.scale(dpr,dpr);c2.strokeStyle='#e2262d';c2.lineWidth=1.3;c2.lineJoin='round';c2.beginPath();let on=0;for(let i=0;i<P.length;i+=4){const p=P[i];if(p[1]>-260){on=0;continue}on++?c2.lineTo(mx(p[0]),my(p[1])):c2.moveTo(mx(p[0]),my(p[1]))}c2.stroke();c2.restore()}
   mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect(),x=B[0]+(e.clientX-r.left)/r.width*(B[2]-B[0]),y=B[3]-(e.clientY-r.top)/r.height*(B[3]-B[1]);jump(x,y)});
   const c2=mc.getContext('2d');let lastN='',lastS=-2;
   function hud(){c2.setTransform(1,0,0,1,0,0);back();c2.scale(dpr,dpr);STOPS.forEach((s,i)=>{c2.fillStyle=i===lastS?'#fff':'#e2262d';c2.beginPath();c2.arc(mx(s.at[0]),my(s.at[1]),i===lastS?3:2,0,7);c2.fill()});
     const yaw=vr?headYaw():st.yaw+st.ox;c2.save();c2.translate(mx(st.x),my(st.y));c2.rotate(yaw);c2.fillStyle='rgba(255,255,255,.26)';c2.beginPath();c2.moveTo(0,0);c2.arc(0,0,26,-Math.PI/2-.55,-Math.PI/2+.55);c2.fill();c2.fillStyle='#fff';c2.strokeStyle='#14161a';c2.lineWidth=1.4;c2.beginPath();c2.moveTo(0,-7);c2.lineTo(5,5.5);c2.lineTo(0,2.6);c2.lineTo(-5,5.5);c2.closePath();c2.stroke();c2.fill();c2.restore();
-    let bn=NAMES[0],bd=1e9;for(const m of NAMES){const l=m[2];for(let i=0;i<Math.max(1,l.length-1);i++){const d=segD(st.x,st.y,l[i],l[Math.min(i+1,l.length-1)]);if(d<bd){bd=d;bn=m}}}const N=bn[0]+'|'+bn[1];if(N!==lastN){lastN=N;$('nm').textContent=bn[0];$('pc').textContent=bn[1];wrist()}
-    const alt=Math.max(0,st.h-GH(st.x,st.y));$('alt').textContent=alt>4?Math.round(alt)+' m up':'';
+    let bn=NAMES[0],bd=1e9;const wide=BO&&!(st.x>-560&&st.x<500&&st.y>-400&&st.y<345||st.x>-620&&st.x<130&&st.y>-1310&&st.y<-390);if(wide)bn=BO.nameAt(st.x,st.y)||['WESTMINSTER',''];else for(const m of NAMES){const l=m[2];for(let i=0;i<Math.max(1,l.length-1);i++){const d=segD(st.x,st.y,l[i],l[Math.min(i+1,l.length-1)]);if(d<bd){bd=d;bn=m}}}const N=bn[0]+'|'+bn[1];if(N!==lastN){lastN=N;$('nm').textContent=bn[0];$('pc').textContent=bn[1];wrist()}
+    BO?.draw();const alt=Math.max(0,st.h-GH(st.x,st.y));$('alt').textContent=alt>4?Math.round(alt)+' m up':'';
     const[i,d]=curStop(),k=d<(st.mode==='tour'?22:26)?i:-1;if(k!==lastS){lastS=k;STOPS.forEach((s,j)=>s.el.setAttribute('aria-current',j===k));const c=$('cap');if(k>=0){$('ct').textContent=STOPS[k].n;$('cp').textContent=STOPS[k].t;const e=STOPS[k].el;chips.scrollTo({left:e.offsetLeft-chips.clientWidth/2+e.clientWidth/2,behavior:pg?'instant':'smooth'})}c.classList.toggle('on',k>=0);wrist()}
     if(document.activeElement!==sc||st.play)sc.value=st.t/TT*1000;sc.style.setProperty('--p',st.t/TT*100+'%');const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');$('tm').textContent=f(st.t)+' / '+f(TT)}
+  // the rest of the borough, once the first piece is up
+  let BO=null;const built=(x,y)=>x>-560&&x<500&&y>-400&&y<345||app.areas?.some(a=>a.state>=0&&x>=a.box[0]&&x<a.box[2]&&y>=a.box[1]&&y<a.box[3]);const wide=()=>borough({app,st,$,fetchText:app.text,go:p=>{const[n,x,y,lx,ly,lh]=p;if(!built(x,y)){setMode('fly');jump(x,y);st.h=Math.max(st.h,GH(x,y)+60);st.pitch=-.25;return}if(st.mode==='tour'||n&&st.mode==='fly')setMode('walk');jump(x,y);if(lx!==undefined){const a=()=>{st.yaw=Math.atan2(lx-st.x,ly-st.y);const d=Math.hypot(lx-st.x,ly-st.y);st.pitch=clamp(Math.atan2(lh-EYE,d)*.6,-.2,.5);st.ox=st.op=0};a();st.face=[lx,ly,lh]}}}).then(b=>{if(!b)return;BO=app.borough=b;const r=b.ring;BOX[0]=Math.min(BOX[0],r[0]);BOX[1]=Math.min(BOX[1],r[1]);BOX[2]=Math.max(BOX[2],r[2]);BOX[3]=Math.max(BOX[3],r[3])});setTimeout(wide,400);
   // ================= WebXR
   const head=new V3(),hq=new THREE.Quaternion();
   const win=pane({THREE,rig,cam,R});app.win=win;
@@ -193,7 +196,7 @@ export function ui(app){
   let ok=null,okw=false;const vb=$('vr'),wb=$('win');navigator.xr?.isSessionSupported('immersive-ar').then(v=>{okw=v;wb.hidden=!v}).catch(()=>{});if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(v=>{ok=v;vb.classList.toggle('no',!v);vb.classList.toggle('yes',v);if(v)vb.textContent='Enter VR'}).catch(()=>{ok=false;vb.classList.add('no')});else{ok=false;vb.classList.add('no')}
   wb.onclick=()=>pg?R.xr.getSession()?.end():enter(true);vb.onclick=()=>pg?goIn():enter(false);
   async function enter(ar){if(!(ar?okw:ok)){note(isSecureContext&&navigator.xr?'No headset found here. Open this page directly in the Quest browser, not inside another site.':'VR needs a headset browser and an https:// address. Open this page directly in the Quest browser.');return}
-    try{hz??=handsUI({app,THREE,R,rig,cam,scene:app.scene,st,GH,free,near,roofAt,STOPS,curStop,headYaw,turn,toggle:()=>{level(true);toggle()},nextLook,map:mc,go:i=>asHead(()=>go(i)),setMode:vMode,jump:(x,y)=>{asHead(()=>jump(x,y));if(st.mode==='walk')st.h=GH(st.x,st.y)},toPage,win,stand:(x,y)=>{asHead(()=>{st.x=x;st.y=y;st.vx=st.vy=0});st.h=GH(st.x,st.y)},
+    try{hz??=handsUI({app,THREE,R,rig,cam,scene:app.scene,st,GH,free,near,roofAt,STOPS,curStop,headYaw,turn,toggle:()=>{level(true);toggle()},nextLook,map:mc,go:i=>asHead(()=>go(i)),place:p=>{level(true);st.auto=false;asHead(()=>app.borough.go(p));if(st.mode==='walk')st.h=GH(st.x,st.y);if(p[3]!==undefined)st.vrYaw+=wrap(Math.atan2(p[3]-st.x,p[4]-st.y)-headYaw());asHead(()=>{});sync();wrist()},setMode:vMode,jump:(x,y)=>{asHead(()=>jump(x,y));if(st.mode==='walk')st.h=GH(st.x,st.y)},toPage,win,stand:(x,y)=>{asHead(()=>{st.x=x;st.y=y;st.vx=st.vy=0});st.h=GH(st.x,st.y)},
       mapXY:(u,v)=>[B[0]+u*(B[2]-B[0]),B[3]-v*(B[3]-B[1])],lookName:()=>({sun:'sun',grey:'overcast',dusk:'dusk'})[app.look],label:()=>({name:$('nm').textContent,pc:$('pc').textContent,cap:lastS>=0?STOPS[lastS].t:''})});
       const s=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['hand-tracking','bounded-floor','layers']});await R.xr.setSession(s);win.ar=ar;cam.position.set(0,EYE,0);cam.rotation.set(0,0,0);cam.updateMatrixWorld(true);hz.enter();app.hz=hz;if(ar){pg=true;hang=4;moved=false;R.xr.setFoveation(.2);win.blank();buttons()}else goIn();
       s.addEventListener('end',()=>{if(vr)goOut();pg=vr=false;pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;stick.x=stick.y=0;hang=0;win.show(false);win.ar=false;hz.leave();drag=null;pts.clear();rig.position.set(0,0,0);rig.rotation.set(0,0,0);buttons();app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}}

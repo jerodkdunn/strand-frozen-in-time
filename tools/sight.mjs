@@ -1,0 +1,8 @@
+// For each tour stop's subject: from where along the route is it in clear view? node tools/sight.mjs
+import fs from'fs';import{heights,inPoly}from'../src/core.js';import{PATH}from'../src/props.js';
+const D=JSON.parse(fs.readFileSync('dist/core.json')),{GH}=heights(D);
+const B=D.b.filter(b=>!['crypt','market'].includes(b.hero)).map(b=>{const p=[];for(let i=0;i<b.p.length;i+=2)p.push([b.p[i]/100,b.p[i+1]/100]);const X=p.map(q=>q[0]),Y=p.map(q=>q[1]);const cx=X.reduce((a,c)=>a+c)/p.length,cy=Y.reduce((a,c)=>a+c)/p.length;return{i:b.i,p,top:GH(cx,cy)+b.h,bb:[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)],hero:b.hero}});
+export const los=(a,b,skip=[])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let s=1;s<L-1;s+=.7){const t=s/L,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,h=a[2]+(b[2]-a[2])*t;for(const q of B)if(h<q.top&&x>q.bb[0]&&x<q.bb[2]&&y>q.bb[1]&&y<q.bb[3]&&!skip.includes(q.hero)&&inPoly(q.p,x,y))return q.i}return null};
+export{GH,PATH,B};
+if(process.argv[1].endsWith('sight.mjs')){const T={bridge:[[290,40,14],[305,0,14],[330,-60,14],[360,-120,14]],savoy:[[127,55,18],[127,55,22],[124,55,20],[130,57,20]],cross:[[-181,-158,16],[-181,-158,22],[-181,-158,30]],benHigh:[[-245,-840,70],[-245,-840,95]]};
+ for(const k in T){console.log(k);for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/6);for(let j=0;j<n;j++){const x=a[0]+(b[0]-a[0])*j/n,y=a[1]+(b[1]-a[1])*j/n;const m=T[k][0];if(k!=='benHigh'&&Math.hypot(m[0]-x,m[1]-y)>190)continue;if(k==='benHigh'&&y>-200)continue;const v=T[k].map(t=>los([x,y,GH(x,y)+a[2]],t));if(v.some(q=>q===null))console.log(' ',x.toFixed(0),y.toFixed(0),v.map(q=>q===null?'see':q).join(' '))}}}}
