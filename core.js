@@ -1,15 +1,17 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=e80c5f73';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=e80c5f73';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=e80c5f73';
-import{heroes,preHero}from'./heroes.js?v=e80c5f73';
-import{props}from'./props.js?v=e80c5f73';
-import{arch,archPlan}from'./arch.js?v=e80c5f73';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=e80c5f73';
-import{marketGround,marketIn,marketPit}from'./market.js?v=e80c5f73';
-import{rohPlan}from'./roh.js?v=e80c5f73';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=e80c5f73';
-import{places}from'./places.js?v=e80c5f73';
-import{lettering}from'./brands.js?v=e80c5f73';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=1631348d';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=1631348d';
+import{frontsPlan,fronts}from'./fronts.js?v=1631348d';
+import{charing}from'./charing.js?v=1631348d';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=1631348d';
+import{heroes,preHero}from'./heroes.js?v=1631348d';
+import{props}from'./props.js?v=1631348d';
+import{arch,archPlan}from'./arch.js?v=1631348d';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=1631348d';
+import{marketGround,marketIn,marketPit}from'./market.js?v=1631348d';
+import{rohPlan}from'./roh.js?v=1631348d';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=1631348d';
+import{places}from'./places.js?v=1631348d';
+import{lettering}from'./brands.js?v=1631348d';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -30,13 +32,14 @@ export function generate(D,triF,opt={}){
   const B=new Builder(),{GH,raw,raw0,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
   const ctx={B,D,GH,raw,raw0,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
-  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rohPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
+  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rohPlan(D);frontsPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
-  heroes(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);
+  heroes(ctx);charing(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
+  fronts(ctx);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],glow:ctx.glow||[],inst:ctx.inst,ms:Date.now()-T0}
 }
 function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){
@@ -91,7 +94,7 @@ function building(ctx,b){
     const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
     farQuad(B,F,kind===2?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
     if(kind===2){B.sel(mid[0],mid[1],'hi');let run=0;const mine=[];for(const i of R){for(const q of sg)if(q.k===i)mine.push({n:q.n,s:run+q.t,c:q.c});run+=E[i].l}const shop=F.L>3&&!st.noShop&&(mine.length>0||(!b.fm&&(sg.length>0?F.L<30:r()<.5)));
-      facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:b.fm,txt:ctx.txt,front:ctx.front});ctx.fr.push({F,h0,top,b:b.i,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
+      facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:b.fm,txt:ctx.txt,front:ctx.front,ctx});ctx.fr.push({F,h0,top,b:b.i,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
       if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
     ds.push([R,F,kind])
   }

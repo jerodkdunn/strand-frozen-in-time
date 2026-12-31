@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=e80c5f73';
-import{MAT,rng,Frame}from'./builder.js?v=e80c5f73';
-import{ngWall}from'./gallery.js?v=e80c5f73';
-import{smWall}from'./stmartin.js?v=e80c5f73';
-import{myWall}from'./stmary.js?v=e80c5f73';
+import{brand,SW,SH}from'./brands.js?v=1631348d';
+import{MAT,rng,Frame}from'./builder.js?v=1631348d';
+import{ngWall}from'./gallery.js?v=1631348d';
+import{smWall}from'./stmartin.js?v=1631348d';
+import{myWall}from'./stmary.js?v=1631348d';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -100,9 +100,12 @@ export function column(B,F,s,d,r,h0,h1,o={}){
   if(o.order==='cor')for(let i=0;i<8;i++){const t=i*Math.PI/4+.4,c=Math.cos(t),z=Math.sin(t);B.box(F,s+c*r*1.05-r*.17,s+c*r*1.05+r*.17,y1+cap*.12,y1+cap*(i%2?.72:.45),d+z*r*1.05-r*.17,d+z*r*1.05+r*.17,'flrtb')}
 }
 const fr=(s,a)=>[s[0]*a,s[1]*a,s[2]*a];
+// fronts drawn from photographs, by name (fronts.js)
+export const FX={};
 // ---------------------------------------------------------------- one street facade
 export function facade(B,F,b,st,o){
   if(st.chapel&&F.L>15)return chapel(B,F,st,o);if(st.ng)return ngWall(B,F,b,st,o);if(b.hero==='stmartin')return smWall(B,F,b,st,o);if(b.hero==='stmary')return myWall(B,F,b,st,{...o,west:F.nx<0});
+  if(b.fx&&FX[b.fx](B,F,b,st,o)!==false)return;
   const r=o.r,{L}=F,H=o.H,h0=o.h0,hb=o.hb;let trim=st.trim||fr(st.col,1.04);const top=h0+H;
   const set=(m,c)=>{B.m=m;B.c=c};
   const f=o.f,gf=f===1?H:Math.min(st.gf,H*.42),nf=f===1?0:Math.max(1,f-1);let fh=(H-gf-(st.cor>.6?.6:.2))/Math.max(1,nf);
@@ -255,7 +258,7 @@ function chapel(B,F,st,o){
     hole([[c-1.15,c-.35,y2+.8,y2+3.6,1,1],[c+.35,c+1.15,y2+.8,y2+3.6,1,1]],A1,L,y2,top);set(MAT.ASHLAR,C);if(!o.lod)for(const e of[A1,L-.5])B.box(F,e,e+.5,hb,top,0,.22,'flr')}
   set(MAT.STUCCO,TR);cornice(B,F,0,L,top-.4,st.cor,0,{dent:false});set(MAT.ASHLAR,C);B.panel(F,0,L,top,top+.8);B.q(F,[0,top-.6,-.34],[L,top-.6,-.34],[L,top+.8,-.34],[0,top+.8,-.34],[0,0,-1]);set(MAT.STUCCO,TR);B.box(F,0,L,top+.8,top+.92,-.4,.07,'ftb')
 }
-function ground(B,F,b,st,o){
+export function ground(B,F,b,st,o){
   if(st.steel&&F.L>60)return steelfront(B,F,b,st,o);
   const{L}=F,{h0,hb,gf,r,set,trim,jog}=o,y1=h0+gf,gc=st.gmat===2&&st.trim?st.trim:st.col;
   set(st.gmat===2?MAT.STUCCO:st.gmat,gc);
@@ -277,7 +280,7 @@ function ground(B,F,b,st,o){
     return
   }
   // ---- shopfronts
-  const n=Math.max(1,Math.round(L/(5.2+r()*2.2))),sw=L/n,py=y1-.42,fy=py-.72; // fascia fy..py
+  const n=o.n||Math.max(1,Math.round(L/(5.2+r()*2.2))),sw=L/n,py=y1-.42,fy=py-.72; // fascia fy..py
   set(MAT.STUCCO,gc);B.panel(F,0,L,py,y1);
   // every named shop takes the bay it stands in on the map; the big ones spread into free neighbours
   const slot=Array(n).fill(null);for(const q of o.shops||[]){const k0=Math.max(0,Math.min(n-1,Math.floor(q.s/sw)));for(const d of[0,1,-1,2,-2]){const k=k0+d;if(k>=0&&k<n&&!slot[k]){slot[k]={q,br:brand(q.n),main:1};break}}}

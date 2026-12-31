@@ -1,10 +1,10 @@
 // Covent Garden Market: Charles Fowler's three ranges of 1830, the granite colonnades and corner lodges, the later iron and glass halls,
 // and the two sunken courtyards you can walk down into. Plan from the survey, roofs from the laser, details from photographs.
-import{MAT,Frame}from'./builder.js?v=e80c5f73';
-import{glass,balustrade}from'./facade.js?v=e80c5f73';
-import{lump}from'./orders.js?v=e80c5f73';
-import{gablet}from'./gallery.js?v=e80c5f73';
-import{ring}from'./stmartin.js?v=e80c5f73';
+import{MAT,Frame}from'./builder.js?v=1631348d';
+import{glass,balustrade}from'./facade.js?v=1631348d';
+import{lump}from'./orders.js?v=1631348d';
+import{gablet}from'./gallery.js?v=1631348d';
+import{ring}from'./stmartin.js?v=1631348d';
 // s runs along the market from the church side to the east, t across it to the north, y up from the floor
 const O=[-9.65964,242.28573],U=[.81332,.581816],P=(s,t)=>[O[0]+U[0]*s-U[1]*t,O[1]+U[1]*s+U[0]*t],L=(x,y)=>{x-=O[0];y-=O[1];return[x*U[0]+y*U[1],-x*U[1]+y*U[0]]};
 export const G=21.45;const DP=3.7,CAP=4.05,STR=5.25;
@@ -38,7 +38,7 @@ export function kit(B,O,U,G){const P=(s,t)=>[O[0]+U[0]*s-U[1]*t,O[1]+U[1]*s+U[0]
 export function market(ctx){const{B,triF}=ctx,low=B.low;ctx.statues??=[];B.ao=1;B.flag=0;B.emis=0;
   const{fr,lit,sel,hdg,Q,bar,arc,hole}=kit(B,O,U,G);
   // timber shopfront filling an arched opening: stall board, panes, name board, fanlight
-  const FC=[[30,34,36],[34,50,44],[40,44,62],[26,28,30],[92,30,34],[70,126,140],[44,46,48]],signs=ctx.mkSigns=[];let sd=7;
+  const FC=[[30,34,36],[34,50,44],[40,44,62],[26,28,30],[92,30,34],[70,126,140],[44,46,48]],signs=ctx.mkSigns??=[];let sd=7;
   const front=(F,c,w,y0,sp,ri,o={})=>{sd=(sd*17+29)&1023;const col=o.col||FC[sd%FC.length],d=-.26,b=B.bake;B.bake=false;set(B,MAT.PLAIN,col);B.box(F,c-w,c+w,y0,y0+.5,d-.05,d+.08,'ft');B.box(F,c-w,c+w,sp-.42,sp-.02,d-.04,d+.1,'ftb');const n=o.door?3:2;for(let i=0;i<n;i++){const a=c-w+2*w*i/n,z=a+2*w/n,dr=o.door&&i===1;glass(B,F,a+.05,z-.05,y0+(dr?.12:.5),sp-.42,d,dr?5:2,(sd+i*31)&255,col)}glass(B,F,c-w,c+w,sp-.02,sp+ri,d,3,sd&255,col,{arch:ri});set(B,MAT.PLAIN,col);for(const e of[-1,1])B.box(F,c+e*(w-.05)-.05,c+e*(w-.05)+.05,y0,sp,d,d+.07,'flr');if(o.name)signs.push([F,c,sp-.22,.3,w*1.7,o.name,d+.115]);B.bake=b};
   const sash=(F,c,w,y0,y1,o={})=>{const b=B.bake;glass(B,F,c-w,c+w,y0,y1,-.14,0,(sd+=41)&255,[232,230,222],o.arch?{arch:o.arch}:{});B.bake=b};
   const NM=['BENJAMIN POLLOCK','WHITTARD','THE WINE PLACE','PYLONES','MOOMIN SHOP','SHAKE SHACK','CREME DE LA CREPE','LINKS','TEA HOUSE','SAPPHO','THE CHEESE BARGE','MARKET BOOKS','HAT STAND','PIPE SHOP','PIAZZA PRINTS','THE CLOCK MAKER'];

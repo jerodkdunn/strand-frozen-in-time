@@ -1,10 +1,10 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=e80c5f73';
-import{sign,glass,column,pediment}from'./facade.js?v=e80c5f73';
-import{human,stamp}from'./sdf.js?v=e80c5f73';
-import{PATH}from'./props.js?v=e80c5f73';
-import{SW,SH}from'./brands.js?v=e80c5f73';
+import{MAT,Frame,rng}from'./builder.js?v=1631348d';
+import{sign,glass,column,pediment}from'./facade.js?v=1631348d';
+import{human,stamp}from'./sdf.js?v=1631348d';
+import{PATH}from'./props.js?v=1631348d';
+import{SW,SH}from'./brands.js?v=1631348d';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -85,8 +85,8 @@ export function places(ctx){
     ['uk','in','uk','ca','uk'].forEach((f,i)=>wallFlag(R,s+(i-2)*4.6,R.h0+R.gf+2.9,'uk'));for(const d of[-4.4,4.4]){const p=F.at(s+d,1.0);topiary(p[0],p[1],g,1.1)}for(const d of[-5.6,5.6]){const p=F.at(s+d,2.8);set(MAT.PLAIN,GOLD,12);B.lathe(p[0],p[1],[[.12,g-.05],[.12,g+.1],[.08,g+.15],[.08,h]],10);colliders.push([p[0],p[1],.3])}}
   // ================= other hotels, houses and halls: [x,y,building,name,width,style...]
   const hotel=(x,y,b,t,o={})=>{const R=at(x,y,b),L=R.F.L,w=Math.min(o.w||5.5,L-.8),s=Math.min(L-w/2-.3,Math.max(w/2+.3,R.s));canopy(R,s,w,o.dep||2.4,R.g+3.7,.7,{c:o.c||K,t,y:o.y||'serif',tc:o.tc||GILT,rods:1});doors(R,s,w*.62,3.2,o.n||3,o.d||BRONZE,{mat:o.mat});for(const k of[-1,1]){const p=R.F.at(s+k*w*.45,.75);if(L>w+1)topiary(p[0],p[1],R.g,.9);if(o.fl)wallFlag(R,Math.min(L-.6,Math.max(.6,s+k*w*.42)),R.h0+R.gf+1.6,o.fl)}};
-  hotel(232,194,623,'ONE ALDWYCH',{w:4.6,c:[52,50,48],fl:'uk'});hotel(262,315,617,'THE WALDORF HILTON',{w:8,fl:'uk',mat:[80,20,30]});hotel(276,220,638,'ME LONDON',{w:5,c:[18,18,20],tc:W,y:'deco'});hotel(-170,-158.5,336,'THE CLERMONT',{w:8,c:[30,36,48],fl:'uk',mat:[40,46,70]});
-  {const R=at(-187,-178.5,336);say(R.F,Math.min(R.F.L-6,R.s),R.h0+R.gf+.1,.85,.55,'CHARING CROSS STATION','sans',W,{back:[24,36,92]});const p=R.F.at(Math.min(R.F.L-1,R.s+7),1.1);roundel(p[0],p[1],R.g+4.1,.6,Math.atan2(R.n[1],R.n[0]))}
+  hotel(232,194,623,'ONE ALDWYCH',{w:4.6,c:[52,50,48],fl:'uk'});hotel(262,315,617,'THE WALDORF HILTON',{w:8,fl:'uk',mat:[80,20,30]});hotel(276,220,638,'ME LONDON',{w:5,c:[18,18,20],tc:W,y:'deco'});
+  {const F=ctx.cxF;B.sel(...F.at(F.L/2,0).slice(0,2),'hero');say(F,F.L*.62,17.35,.8,.05,'CHARING CROSS STATION','sans',W,{back:[24,36,92]});const p=F.at(5,.9);roundel(p[0],p[1],16.1,.6,Math.atan2(F.ny,F.nx))}
   // ================= theatres
   const theatre=(x,y,b,t,o={})=>{const R=at(x,y,b);if(R.d>16)return;const L=R.F.L,w=Math.min(o.w||9,L-.6),s=Math.min(L-w/2-.2,Math.max(w/2+.2,R.s)),c=o.c||[120,20,28],tc=o.tc||[250,214,130];canopy(R,s,w,o.dep||2.6,R.g+3.9,1.05,{c,t:o.show||t,y:o.y||'serif',tc,bulbs:1,rods:1});doors(R,s,w*.7,3.3,Math.round(w*.7/1.1),o.d||[70,24,24]);const F=R.F,bg=o.bg||c;for(const k of[-1,1])if(L>w+2.2)poster(F,s+k*(w/2-.1),R.g+.9,1.0,1.7,(o.show||t).replace(' ','|'),bg,tc,'serif',.3);
     const y0=R.h0+R.gf+.6;if(!o.nob){blade(R,Math.max(.6,s-w/2+.3),y0,y0+Math.min(9,R.top-y0-2),t,'serif',c,tc)}if(o.big){const W2=Math.min(L*.8,o.big);poster(F,s,y0+.3,W2,Math.min(4.2,W2*.45),(o.show||t).replace(' ','|'),bg,tc,o.y||'serif',.4)}};
@@ -105,6 +105,7 @@ export function places(ctx){
   const br=rng(31),FL=[[214,60,110],[236,236,230],[150,60,160],[230,80,40],[240,190,60]],basket=(p,h,F)=>{const r=br;p=[p[0],p[1],0,0,F.nx,F.ny];set(MAT.PLAIN,K);rod([p[0],p[1],h+.95],[p[0]-p[4]*.6,p[1]-p[5]*.6,h+1.05],.016);rod([p[0],p[1],h+.95],[p[0],p[1],h+.3],.01);set(MAT.GRASS,[54,92,38]);B.lathe(p[0],p[1],[[0,h-.28],[.24,h-.12],[.36,h+.08],[.3,h+.24],[0,h+.32]],7);for(let i=0;i<(B.low?8:16);i++){const a=r()*6.283,t=r(),R=.37*(1-t*.35),x=p[0]+Math.cos(a)*R,y=p[1]+Math.sin(a)*R,z=h+.02+t*.26;set(MAT.PLAIN,FL[Math.floor(r()*5)]);B.lathe(x,y,[[0,z-.04],[.055,z],[0,z+.05]],4)}};
   const lantern=(p,h,F)=>{set(MAT.PLAIN,K);const n=[F.nx,F.ny];rod([p[0],p[1],h+.55],[p[0]-n[0]*.6,p[1]-n[1]*.6,h+.65],.022);B.lathe(p[0],p[1],[[.19,h+.34],[.06,h+.5],[0,h+.58]],4);set(MAT.PLAIN,[255,206,130],6,130);B.lathe(p[0],p[1],[[.09,h-.06],[.16,h+.34]],4)};
   // ================= street nameplates in the Westminster pattern, on the walls at every corner the survey names:
+  const F0=(F,s)=>{const p=F.at(s,0);return[p[2],p[3]]};
   // white enamel, condensed black capitals, the postal district and the borough in red
   {const RED=[206,22,34],INK=[22,22,24],k=.27/64,put=(F,s,y,d,t,col,h=1)=>{const e=ctx.plate(t);if(e)sign(B,F,s,s+e.w*k*h,y,y+.27*h,d,e,col);return e?e.w*k*h:0};
     ctx.nameplate=(F,s0,y,d,nm,pc,corner)=>{const full=t=>{const e=ctx.plate(t);return e?e.w*k:0},T=nm.toUpperCase().replace(/'/g,'’'),wd=T.split(' ');let L=[T];
@@ -112,7 +113,7 @@ export function places(ctx){
       const pw=full(pc),gap=.1,w=Math.max(...L.map((t,q)=>full(t)+(q===L.length-1?pw+gap:0)),full('CITY OF WESTMINSTER')*.46)+.16,h=.2+L.length*.235,e0=corner?Math.min(s0,F.L-s0)<2.2?(s0<F.L/2?w/2+.2:F.L-w/2-.2):s0:s0,s=Math.max(w/2+.1,Math.min(F.L-w/2-.1,e0)),a=s-w/2;
       set(MAT.PLAIN,[60,62,66]);B.box(F,a-.015,a+w+.015,y-.015,y+h+.015,d-.05,d,'flrtb');set(MAT.PLAIN,[250,250,246]);B.box(F,a,a+w,y,y+h,d-.002,d+.012,'flrtb');
       L.forEach((t,q)=>{const yy=y+.13+(L.length-1-q)*.235,e=put(F,a+.07,yy,d+.02,t,INK);if(q===L.length-1)put(F,a+w-.07-pw,yy,d+.02,pc,RED)});put(F,a+.075,y+.035,d+.02,'CITY OF WESTMINSTER',RED,.46)};
-    for(const[nm,X,Y]of D.pl||[]){if(nm==='Strand'&&X===1857)continue;const R=at(X/10,Y/10);if(R.d>1)continue;const c=R.F.at(R.s,0);B.sel(c[0],c[1],'hi');ctx.nameplate(R.F,R.s,R.shop?R.h0+R.gf+.34:R.h0+2.95,R.shop?.29:.2,nm,X/10<-318&&Y/10<-255?'SW1':'WC2',true)}}
+    for(const[nm,X,Y]of D.pl||[]){if(nm==='Strand'&&X===1857)continue;const R=at(X/10,Y/10);if(R.d>1)continue;const c=R.F.at(R.s,0);B.sel(c[0],c[1],'hi');let F=R.F,s=R.s;if(F.curved){const q=F.at(s,0);F=new Frame([[q[0]-F0(F,s)[0]*2.4,q[1]-F0(F,s)[1]*2.4],[q[0]+F0(F,s)[0]*2.4,q[1]+F0(F,s)[1]*2.4]]);s=2.4}ctx.nameplate(F,s,R.shop?R.h0+R.gf+.34:R.h0+2.95,ctx.D?.b.find(b=>b.i===R.b)?.fx?.37:R.shop?.29:.2,nm,X/10<-318&&Y/10<-255?'SW1':'WC2',true)}}
   // ================= the roundabout: bollards round every island, lit keep-left posts, signs
   ctx.bol=[];{const un=ctx.un;for(const p of D.road)for(const h of p.slice(1)){const q=un(h);let cx=0,cy=0,A=0,L=0;q.forEach((a,i)=>{const n=q[(i+1)%q.length];cx+=a[0]/q.length;cy+=a[1]/q.length;A+=a[0]*n[1]-n[0]*a[1];L+=Math.hypot(n[0]-a[0],n[1]-a[1])});A=A/2;if(cx<-445||cx>-255||cy<-312||cy>-165||L<8||L>400)continue;const big=Math.abs(A)>250,sg=A>0?1:-1;let acc=0;const st=big?1.9:2.6;
         for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;for(let s=st-acc;s<l;s+=st){const x=a[0]+(b[0]-a[0])*s/l-(b[1]-a[1])/l*sg*.62,y=a[1]+(b[1]-a[1])*s/l+(b[0]-a[0])/l*sg*.62;if(pathD(x,y)>1&&!ctx.bol.some(o=>Math.hypot(o[0]-x,o[1]-y)<1.3))ctx.bol.push([x,y])}acc=(acc+l)%st}

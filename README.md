@@ -92,5 +92,14 @@ python3 -m http.server 8000
   - [London - Nelson's Column (47325021482)](https://commons.wikimedia.org/wiki/File:London_-_Nelson%27s_Column_%2847325021482%29.jpg), Fred Romero from Paris, France, CC BY 2.0
   - [210 Trafalgar Square (49077284293)](https://commons.wikimedia.org/wiki/File:210_Trafalgar_Square_%2849077284293%29.jpg), Jeff & Brian, CC BY-SA 2.0
   - [211 Trafalgar Square (49077284028)](https://commons.wikimedia.org/wiki/File:211_Trafalgar_Square_%2849077284028%29.jpg), Jeff & Brian, CC BY-SA 2.0
+  - [Charing Cross Station London (1)](https://commons.wikimedia.org/wiki/File:Charing_Cross_Station_London_%281%29.jpg), Ricardalovesmonuments, CC BY-SA 4.0
+  - [Building on William IV Street London](https://commons.wikimedia.org/wiki/File:Building_on_William_IV_Street_London.jpg), Ricardalovesmonuments, CC BY-SA 4.0
+  - [22 Buckingham Street 20130414 170](https://commons.wikimedia.org/wiki/File:22_Buckingham_Street_20130414_170.jpg), Elisa.rolle, CC BY-SA 3.0
+  - [-i---i- (6985976632)](https://commons.wikimedia.org/wiki/File:-i---i-_%286985976632%29.jpg), Ged Carroll from Hong Kong mostly, HKSAR, CC BY 2.0
+  - [-i---i- (7132117577)](https://commons.wikimedia.org/wiki/File:-i---i-_%287132117577%29.jpg), Ged Carroll from Hong Kong mostly, HKSAR, CC BY 2.0
+  - [Buses in Strand, Charing Cross, London, 15-4-2017](https://commons.wikimedia.org/wiki/File:Buses_in_Strand,_Charing_Cross,_London,_15-4-2017.jpg), psteph, CC0
+  - [Gatti Family - 410 The Strand London WC2R 0NS](https://commons.wikimedia.org/wiki/File:Gatti_Family_-_410_The_Strand_London_WC2R_0NS.jpg), Spudgun67, CC BY-SA 4.0
+  - [London - Wellington House](https://commons.wikimedia.org/wiki/File:London_-_Wellington_House.jpg), Fred Romero from Paris, France, CC BY 2.0
+  - [133-134 The Strand](https://commons.wikimedia.org/wiki/File:133-134_The_Strand.jpg), Ethan Doyle White, CC BY-SA 4.0
 - The people inside the statues' clothes start from the [MakeHuman](http://www.makehumancommunity.org/) base mesh and shape targets (CC0).
 - Shop names and positions come from OpenStreetMap and Overture places data, so some may be out of date. Shopfronts, hotels and signs are likenesses. Names and marks belong to their owners, who have no connection with this project.

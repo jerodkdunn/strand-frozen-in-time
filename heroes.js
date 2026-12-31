@@ -1,15 +1,16 @@
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=e80c5f73';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=e80c5f73';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=1631348d';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=1631348d';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,TOP as NG_TOP}from'./gallery.js?v=e80c5f73';
-import{MAT,rng,Frame}from'./builder.js?v=e80c5f73';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=e80c5f73';
-import{market}from'./market.js?v=e80c5f73';
-import{roh}from'./roh.js?v=e80c5f73';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=e80c5f73';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=e80c5f73';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=1631348d';
+import{MAT,rng,Frame}from'./builder.js?v=1631348d';
+import{charingPlan,charingShed}from'./charing.js?v=1631348d';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=1631348d';
+import{market}from'./market.js?v=1631348d';
+import{roh}from'./roh.js?v=1631348d';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=1631348d';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=1631348d';
 
-import{inPoly}from'./core.js?v=e80c5f73';
+import{inPoly}from'./core.js?v=1631348d';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -18,7 +19,7 @@ export function preHero(b,un){ // trim porticos out of footprints so walls sit b
   if(b.hero==='stmary'){b.p=myFoot.flat().map(v=>Math.round(v*100));b.e=[2,2,2,2];b.nh=[0,0,0,0];b.s='C';b.f=2;b.top=MY_TOP;return true}
   if(b.hero==='stmartin'){b.p=[-299.8,-120.5,-257.9,-120.2,-258.1,-95.1,-299.8,-95.4].map(v=>Math.round(v*100));b.e=[2,2,2,2];b.nh=[0,0,0,0];b.s='C';b.f=2;b.top=SM_TOP;return true}
   if(b.hero==='stpaulcg'){stpaulPlan(b);return false}
-  if(b.hero==='station'){b.p=[-159.4,-146.4,-197.2,-189.7,-179.6,-205,-141.8,-161.8].map(v=>Math.round(v*100));b.e=[2,2,1,2];b.nh=[0,0,0,0];b.s='H';b.f=6;b.h=26;return true}
+  if(b.hero==='station'){charingPlan(b);return true}
   return false}
 // ---- portico: front frame F (columns stand on it), depth back to the wall
 function portico(B,F,o){
@@ -119,7 +120,7 @@ export function heroes(ctx){
   {const x=-316,y=-47,g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,3.4,3.4,2.4,184);plinth(B,x,y,g+2.4,2.4,2.4,8.6,184,[186,180,170]);set('cavell',x-.1,y-1.75,g+2.38,184,1.75);ctx.colliders.push([x,y,2.4])}
   // ================= Charing Cross: Eleanor Cross + the station behind the hotel
   {const x=-181,y=-158,g=GH(x,y);B.sel(x,y,'hero');B.c=[176,164,144];B.m=MAT.ASHLAR;B.bake=true;{const P=[...Array(8)].map((_,i)=>{const a=.3+(i+.5)*Math.PI/4;return[x+Math.cos(a)*2.95,y+Math.sin(a)*2.95]});const F=new Frame([...P,P[0]],0,0);F.R=null;B.panel(F,0,F.L,g-.4,g+.16);B.poly(P,[],g+.16,1,triF)}B.bake=false;set('eleanor',x,y,g+.12,90-.3*180/Math.PI,1);ctx.colliders.push([x,y,3.2]);
-    for(const q of hp.ns)if(q.m===7&&q.h>20||(q.h===30)){const p=un(q.p),[cx,cy]=cen(p);let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});if(Math.abs(A)<200)continue;mass(ctx,p,GH(cx,cy)-1,q.h,3,[168,170,170],q.rs==='round')}}
+    mass(ctx,charingShed(),9,16.4,3,[168,170,170]);for(const q of hp.ns)if(q.m===7&&q.h>20){const p=un(q.p),[cx,cy]=cen(p);let A=0;p.forEach((a,i)=>{const n=p[(i+1)%p.length];A+=a[0]*n[1]-n[0]*a[1]});if(Math.abs(A)<200)continue;mass(ctx,p,GH(cx,cy)-1,q.h,3,[168,170,170],q.rs==='round')}}
   market(ctx);roh(ctx);stpaul(ctx);skyline(ctx)
   // crypt entrance pavilion (glass drum)
   {const p=un(H.crypt.p),[x,y]=cen(p),g=GH(x,y);B.sel(x,y,'hero');for(let i=0;i<p.length;i++){const F=new Frame([p[i],p[(i+1)%p.length]]);F.R=null;glass(B,F,0,F.L,g,g+3.6,0,3,i,[60,62,64])}B.m=MAT.LEAD;B.c=[120,122,124];B.poly(p,[],g+3.6,1,triF);const F=new Frame([...p,p[0]]);F.R=null;B.mould(F,0,F.L,[[0,g+3.4],[.35,g+3.45],[.35,g+3.7],[0,g+3.75]]);ctx.colliders.push([x,y,5.6])}
