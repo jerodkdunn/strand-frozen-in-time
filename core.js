@@ -1,20 +1,22 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=08a59ecd';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=08a59ecd';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=08a59ecd';
-import{heroes,preHero}from'./heroes.js?v=08a59ecd';
-import{props}from'./props.js?v=08a59ecd';
-import{arch,archPlan}from'./arch.js?v=08a59ecd';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=08a59ecd';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=08a59ecd';
-import{places}from'./places.js?v=08a59ecd';
-import{lettering}from'./brands.js?v=08a59ecd';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=e80c5f73';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=e80c5f73';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=e80c5f73';
+import{heroes,preHero}from'./heroes.js?v=e80c5f73';
+import{props}from'./props.js?v=e80c5f73';
+import{arch,archPlan}from'./arch.js?v=e80c5f73';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=e80c5f73';
+import{marketGround,marketIn,marketPit}from'./market.js?v=e80c5f73';
+import{rohPlan}from'./roh.js?v=e80c5f73';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=e80c5f73';
+import{places}from'./places.js?v=e80c5f73';
+import{lettering}from'./brands.js?v=e80c5f73';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export const BASIN=9.4;
 export function heights(D){
   const g=D.hc,f=D.hf,s=(q,x,y,k)=>{const u=Math.max(0,Math.min(q.nx-1.001,(x-q.x0)/q.d)),v=Math.max(0,Math.min(q.ny-1.001,(y-q.y0)/q.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*q.nx+i;return((q.v[o]*(1-a)+q.v[o+1]*a)*(1-b)+(q.v[o+q.nx]*(1-a)+q.v[o+q.nx+1]*a)*b)/k};
-  const far=(x,y)=>s(f,x,y,10),raw=(x,y)=>savoyGround(x,y,courtGround(x,y,x>-590&&x<550&&y>-430&&y<390?s(g,x,y,100):far(x,y)));
+  const far=(x,y)=>s(f,x,y,10),raw0=(x,y)=>savoyGround(x,y,courtGround(x,y,x>-590&&x<550&&y>-430&&y<390?s(g,x,y,100):far(x,y))),raw=(x,y)=>marketGround(x,y,raw0(x,y));
   const bs=D.basin,st=D.steps,A=st[1],Bb=st[0]; // steps run from A (top) to B (bottom)
   const dx=Bb[0]-A[0],dy=Bb[1]-A[1],l2=dx*dx+dy*dy;
   const floor=(x,y)=>{const t=Math.min(1,Math.max(0,(-214-y)/26));return BASIN*(1-t)+Math.min(BASIN,raw(x,y))*t};
@@ -22,20 +24,20 @@ export function heights(D){
       if(inPoly(st,x,y)){const t=Math.min(1,Math.max(0,((x-A[0])*dx+(y-A[1])*dy)/l2));return raw(A[0]-1,A[1]+3)*(1-t)+BASIN*t}
       if(inPoly(bs,x,y))return floor(x,y)}
     const q=deck(x,y,raw);return q?q.h:raw(x,y)};
-  return{GH,raw,far,floor}
+  return{GH,raw,raw0,far,floor}
 }
 export function generate(D,triF,opt={}){
-  const B=new Builder(),{GH,raw,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
-  const ctx={B,D,GH,raw,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
+  const B=new Builder(),{GH,raw,raw0,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
+  const ctx={B,D,GH,raw,raw0,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
-  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
+  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rohPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
   heroes(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
-  return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],inst:ctx.inst,ms:Date.now()-T0}
+  return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],glow:ctx.glow||[],inst:ctx.inst,ms:Date.now()-T0}
 }
 function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){
   B.sel(cx,cy,kind);const m=B.m,e=B.emis,p=B.p2,f=B.flag,c=B.c;B.m=Math.min(255,Math.round(fh*40));B.emis=Math.min(255,Math.round(bw*40));B.p2=seed&255;B.flag=(Math.min(15,floors)|(style<<4));B.c=col;B.bake=true;
@@ -135,12 +137,15 @@ function gable(B,F,c,w,top,st,seed){
 function ground(ctx){
   const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147]];
   B.flag=1;B.ao=1;const map=new Map(),ez=1/50;
+  // the ground opens over the market's sunken courtyards
+  const cut=(q,id,n)=>{if(!marketPit(...q[0],...q[1],...q[2]))return B.tri(...id);if(!n)return;const m=[[0,1],[1,2],[2,0]].map(([a,b])=>[(q[a][0]+q[b][0])/2,(q[a][1]+q[b][1])/2]),v=m.map(p=>B.v(p[0],p[1],ctx.raw0(...p)-.3,0,0,1,p[0],p[1],0,0,1));for(const[a,b,c]of[[0,3,5],[3,1,4],[5,4,2],[3,4,5]]){const Q=[...q,...m],J=[...id,...v];cut([Q[a],Q[b],Q[c]],[J[a],J[b],J[c]],n-1)}};
   for(let i=0;i<I.length;i+=3){
     const x=V[I[i]*3]/100,y=V[I[i]*3+1]/100;B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'ground');const id=[];
     B.bake=true;
     for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
         const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
-        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw(X,Y))-(m===1?.11:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+    const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(marketPit(...q[0],...q[1],...q[2])){cut(q,id,4);continue}
     B.tri(id[0],id[1],id[2])}
   B.bake=false;
   // kerbs
@@ -160,6 +165,8 @@ function ground(ctx){
         s+=run;acc+=run}}}
   // railings and garden walls along the surveyed fence lines
   const mb=D.b.find(b=>b.hero==='market'),mkp=mb&&un(mb.p);for(const[t,l]of D.fence)if(Math.hypot(l[0][0]-392,l[0][1]-262)>34)if(!t||l.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-l[i][0],p[1]-l[i][1]),0)>5)for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const m=Math.ceil(L/8);for(let s=0;s<m;s++){const p=u=>[a[0]+(b[0]-a[0])*u/m,a[1]+(b[1]-a[1])*u/m],q=p(s),w=p(s+1);const c0=(q[0]+w[0])/2,c1=(q[1]+w[1])/2;if(inPoly(D.basin,c0,c1)||mkp&&inPoly(mkp,c0,c1))continue;
+      // oak posts with a rail, where the market's service yard meets the street
+      if(!t&&Math.hypot(c0+24.7,c1-186)<14){const n=Math.max(1,Math.round(L/m/1.75));B.flag=0;B.m=MAT.PLAIN;B.c=[66,52,40];for(let k=0;k<n;k++){const r=[q[0]+(w[0]-q[0])*k/n,q[1]+(w[1]-q[1])*k/n],e=[(w[0]-q[0])/n,(w[1]-q[1])/n],f=new Frame([r,[r[0]+e[0],r[1]+e[1]]]),z=ctx.raw(...r);f.R=null;B.sel(r[0],r[1],'base');B.box(f,0,.2,z-.2,z+1.08,-.1,.1,'flrt');B.q(f,[0,z-.2,-.1],[.2,z-.2,-.1],[.2,z+1.08,-.1],[0,z+1.08,-.1],[0,0,-1]);if(k%4!==2){B.box(f,.2,f.L,z+.52,z+.66,-.05,.05,'ftb');B.q(f,[.2,z+.52,-.05],[f.L,z+.52,-.05],[f.L,z+.66,-.05],[.2,z+.66,-.05],[0,0,-1])}}continue}
       const F=new Frame([q,w]),h0=Math.min(ctx.raw(...q),ctx.raw(...w)),H=t?1.0:1.35;if(t){B.sel(q[0],q[1],'base');B.flag=5;B.m=MAT.ASHLAR;B.c=[178,170,154];B.box(F,0,F.L,h0-.2,h0+H,-.18,.18,'flrt');B.q(F,[0,h0-.2,-.18],[F.L,h0-.2,-.18],[F.L,h0+H,-.18],[0,h0+H,-.18],[0,0,-1])}
       else{B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'marks');B.flag=10;B.m=MAT.PLAIN;B.c=[34,36,38];for(const g of[1,-1]){const id=[[q,0],[w,0],[w,H],[q,H]].map(([r,h],k)=>B.v(r[0],r[1],h0-.05+h,F.nx*g,F.ny*g,0,(k===1||k===2?F.L:0)+s*7.7,h,0,0,1));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}}}}
   B.flag=0

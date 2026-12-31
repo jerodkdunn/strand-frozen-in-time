@@ -1,10 +1,10 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=08a59ecd';
-import{sign,glass,column,pediment}from'./facade.js?v=08a59ecd';
-import{human,stamp}from'./sdf.js?v=08a59ecd';
-import{PATH}from'./props.js?v=08a59ecd';
-import{SW,SH}from'./brands.js?v=08a59ecd';
+import{MAT,Frame,rng}from'./builder.js?v=e80c5f73';
+import{sign,glass,column,pediment}from'./facade.js?v=e80c5f73';
+import{human,stamp}from'./sdf.js?v=e80c5f73';
+import{PATH}from'./props.js?v=e80c5f73';
+import{SW,SH}from'./brands.js?v=e80c5f73';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -66,6 +66,8 @@ export function places(ctx){
       const F2=new Frame([p,q]);railing([p[0],p[1]],[q[0],q[1]],1.35)}
     for(const u of[-w/2-e,w/2+e]){const p=P(u,-.05);post(p[0],p[1],2.6,.06,[26,28,60],g)}const A=P(-w/2-e,-.05),Z=P(w/2+e,-.05);set(MAT.PLAIN,[0,25,120]);for(const f of[new Frame([A,Z]),new Frame([Z,A])]){set(MAT.PLAIN,[0,25,120],0,40);B.box(f,-.1,f.L+.1,g+2.45,g+2.95,-.05,.05,'flrtb');say(f,f.L/2,g+2.7,.36,.056,k===1?'CHARING CROSS STATION':'PUBLIC SUBWAY','sans',W,{max:f.L*.94})}
     const m=[(A[0]+Z[0])/2,(A[1]+Z[1])/2];set(MAT.PLAIN,K);roundel(m[0],m[1],g+3.62,.55,Math.atan2(ry,rx))}
+  // ================= Covent Garden Market: names over the shops and boards
+  for(const[F,s,h,H,w,t,d]of ctx.mkSigns||[]){const p=F.at(s,0),bd=d>0;B.sel(p[0],p[1],'hero');B.flag=0;say(F,s,h,H,d,t,t[0]==='C'&&d===.04?'serif':bd?'serif':['serif','sans','round','plate'][t.length%4],d===.04||!bd?[238,206,132]:[46,38,30],{max:w,e:bd?0:50})}B.emis=0;
   // ================= the Savoy: lettering, flags and lights on the court built in savoy.js
   if(ctx.savoySign){const F=ctx.savoySign,m=F.L/2;[...'SAVOY'].forEach((t,i)=>{const e=ctx.fit(t,'thin',34),c=m+(i-2)*1.72,w=.54;if(!e)return;for(const[k,d,q,E]of[[1.05,.015,[30,44,36],0],[1,.03,[72,178,108],70]]){set(MAT.PLAIN,q);B.emis=E;sign(B,F,c-w*k/2*1.25,c+w*k/2*1.25,20.22-.8*k,20.22+.8*k,d,e,q)}});B.emis=0;
     const q=F.at(m+.62,.1),z=F.at(m-.5,.34),T=[F.tx,F.ty];B.flag=0;set(MAT.PLAIN,GOLD,12);rod([q[0],q[1],21.95],[q[0],q[1],25.7],.035);B.lathe(q[0],q[1],[[0,25.65],[.09,25.85],[0,26.2]],5);const Z=new Frame([[z[0]-T[0]*.34,z[1]-T[1]*.34],[z[0]+T[0]*.34,z[1]+T[1]*.34]]);B.poly;{const s=[[0,1.1],[.68,1.1],[.68,.55],[.34,0],[0,.55]],o=B.fv(Z,.34,22.6,.12,0,0,1,0,0,1),I=s.map(p=>B.fv(Z,p[0],22+p[1],.02,(p[0]-.34)*.8,(p[1]-.6)*.4,.8,0,0,1));for(let i=0;i<5;i++){const a=I[i],b=I[(i+1)%5];B.tri(o,b,a);B.tri(o,a,b)}}cloth([q[0],q[1],25.5],[-T[0]*.8,-T[1]*.8,-.1],[0,0,-.42],'uk',.05);

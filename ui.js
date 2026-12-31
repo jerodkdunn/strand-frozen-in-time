@@ -1,13 +1,14 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=08a59ecd';
-import{archOpen}from'./arch.js?v=08a59ecd';
-import{savoyOpen}from'./savoy.js?v=08a59ecd';
-import{courtOpen}from'./somerset.js?v=08a59ecd';
-import{PATH}from'./props.js?v=08a59ecd';
-import{handsUI}from'./hands.js?v=08a59ecd';
+import{inPoly}from'./core.js?v=e80c5f73';
+import{archOpen}from'./arch.js?v=e80c5f73';
+import{marketOpen,marketIn}from'./market.js?v=e80c5f73';
+import{savoyOpen}from'./savoy.js?v=e80c5f73';
+import{courtOpen}from'./somerset.js?v=e80c5f73';
+import{PATH}from'./props.js?v=e80c5f73';
+import{handsUI}from'./hands.js?v=e80c5f73';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=08a59ecd';
-import{pane}from'./window.js?v=08a59ecd';
+import{deck}from'./bridge.js?v=e80c5f73';
+import{pane}from'./window.js?v=e80c5f73';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -39,7 +40,7 @@ export function ui(app){
   const circ=G.colliders.filter(c=>c[0]!=='w'),segs=G.colliders.filter(c=>c[0]==='w').map(c=>[[c[1],c[2]],[c[3],c[4]]]);
   // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
   const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
-  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const open=(x,y)=>{const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
   const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;for(const c of circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of segs)if(segD(x,y,...s)<.32)return false;return true};
   const near=(x,y,R=420)=>{if(free(x,y))return[x,y];for(let r=.5;r<R;r=r*1.06+.4)for(let i=0;i<28;i++){const a=i*Math.PI/14+r,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(free(X,Y))return[X,Y]}return R<420?null:[300,214]};
   // buildings as height blocks for free flight
@@ -75,7 +76,8 @@ export function ui(app){
     if(m==='walk'){[st.x,st.y]=near(st.x,st.y)}if(m==='fly'){const r=roofAt(st.x,st.y);st.h=Math.max(st.h,GH(st.x,st.y)+2,r+1)}if(m==='tour'){let b=0,bd=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-st.x,p[1]-st.y);if(d<bd){bd=d;b=i}});st.t=T[b]>=TT-1?0:T[b];st.play=true}sync()}
   function go(i){const s=STOPS[i];if(st.mode==='tour'){st.t=s.t0;st.play=true;if(vr)st.vrYaw+=wrap(pose(st.t).yaw-headYaw())}else{const p=pose(s.t0);st.x=p.x;st.y=p.y;st.h=p.h;st.yaw=p.yaw;st.pitch=p.pitch;if(vr){st.vrYaw+=wrap(p.yaw-headYaw());st.h-=EYE}if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);st.vx=st.vy=0}sync()}
   function jump(x,y){if(st.mode==='tour')setMode('walk');st.x=clamp(x,BOX[0],BOX[2]);st.y=clamp(y,BOX[1],BOX[3]);if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)}
-  app.view=(x,y,e,yaw,pitch,fov=66)=>{st.mode='fly';st.x=x;st.y=y;st.h=GH(x,y)+e;st.yaw=yaw*DEG;st.pitch=pitch*DEG;st.ox=st.op=0;cam.fov=fov;put();cam.updateProjectionMatrix();cam.updateMatrixWorld(true)};
+  const expo=()=>{const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],hall=(1-up)*(marketIn(st.x,st.y,8)?1.4:1),dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*Math.max(1,hall)*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));return t};
+  app.view=(x,y,e,yaw,pitch,fov=66)=>{st.mode='fly';st.x=x;st.y=y;st.h=GH(x,y)+e;st.yaw=yaw*DEG;st.pitch=pitch*DEG;st.ox=st.op=0;cam.fov=fov;put();cam.updateProjectionMatrix();cam.updateMatrixWorld(true);if(app.vis)app.U.uExp.value=expo()};
   app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.roofAt=roofAt;app.move=move;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
   // ================= motion
   function tour(dt){if(st.play&&!drag){st.t+=dt*st.rate*(vr?.7:1);if(st.t>=TT){st.t=TT;st.play=false;sync()}}const p=pose(st.t);st.x=p.x+(vr?st.rx:0);st.y=p.y+(vr?st.ry:0);st.h=vr?p.h-EYE:p.h;if(!vr){st.yaw=p.yaw;st.pitch=p.pitch;if(!drag&&st.play){st.idle+=dt;if(st.idle>1.6){const k=Math.exp(-dt*1.3);st.ox*=k;st.op*=k}}}}
@@ -95,7 +97,7 @@ export function ui(app){
       if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05||pad.q>.2)setMode(pad.q||st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch,pad.q?(st.mode==='walk'?11:80):0)}
     put();grounded?.();mapT-=dt;if(mapT<0){mapT=vr?.5:pg?.2:.08;if(!vr||hz.busy())hud();if(pg&&win.on)win.draw()}if(pg&&win.on)win.nubs();
     // eyes adapt: open up in shaded streets
-    if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
+    if(app.vis){const t=expo();const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
     // hold a smooth frame rate by trading internal resolution
     if(!app.LOW&&!vr&&!pg&&document.visibilityState==='visible'){warm+=dt;if(warm>4){if(app.fps<42)slow+=dt;else slow=Math.max(0,slow-dt*.5);if(slow>2.5&&(app.scale||1.5)>.7){app.scale=(app.scale||Math.min(1.5,devicePixelRatio||1))*.8;slow=0;warm=2;app.post()}}}};
   let wv=0;function wheel(){wv*=.88;return Math.abs(wv)<.02?0:wv}
