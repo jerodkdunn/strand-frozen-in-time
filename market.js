@@ -1,10 +1,10 @@
 // Covent Garden Market: Charles Fowler's three ranges of 1830, the granite colonnades and corner lodges, the later iron and glass halls,
 // and the two sunken courtyards you can walk down into. Plan from the survey, roofs from the laser, details from photographs.
-import{MAT,Frame}from'./builder.js?v=ca469be2';
-import{glass,balustrade}from'./facade.js?v=ca469be2';
-import{lump}from'./orders.js?v=ca469be2';
-import{gablet}from'./gallery.js?v=ca469be2';
-import{ring}from'./stmartin.js?v=ca469be2';
+import{MAT,Frame}from'./builder.js?v=84965b41';
+import{glass,balustrade}from'./facade.js?v=84965b41';
+import{lump}from'./orders.js?v=84965b41';
+import{gablet}from'./gallery.js?v=84965b41';
+import{ring}from'./stmartin.js?v=84965b41';
 // s runs along the market from the church side to the east, t across it to the north, y up from the floor
 const O=[-9.65964,242.28573],U=[.81332,.581816],P=(s,t)=>[O[0]+U[0]*s-U[1]*t,O[1]+U[1]*s+U[0]*t],L=(x,y)=>{x-=O[0];y-=O[1];return[x*U[0]+y*U[1],-x*U[1]+y*U[0]]};
 export const G=21.45;const DP=3.7,CAP=4.05,STR=5.25;

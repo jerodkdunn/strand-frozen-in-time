@@ -1,20 +1,21 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=ca469be2';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=ca469be2';
-import{frontsPlan,fronts}from'./fronts.js?v=ca469be2';
-import{embank,embankGround,embankDeck}from'./embank.js?v=ca469be2';
-import{lawns}from'./lawns.js?v=ca469be2';
-import{lamps}from'./lamps.js?v=ca469be2';
-import{charing}from'./charing.js?v=ca469be2';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=ca469be2';
-import{heroes,preHero}from'./heroes.js?v=ca469be2';
-import{props}from'./props.js?v=ca469be2';
-import{arch,archPlan}from'./arch.js?v=ca469be2';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=ca469be2';
-import{marketGround,marketIn,marketPit}from'./market.js?v=ca469be2';
-import{rohPlan}from'./roh.js?v=ca469be2';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=ca469be2';
-import{places}from'./places.js?v=ca469be2';
-import{lettering}from'./brands.js?v=ca469be2';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=84965b41';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=84965b41';
+import{frontsPlan,fronts}from'./fronts.js?v=84965b41';
+import{embank,embankGround,embankDeck}from'./embank.js?v=84965b41';
+import{lawns}from'./lawns.js?v=84965b41';
+import{drink}from'./drink.js?v=84965b41';
+import{lamps}from'./lamps.js?v=84965b41';
+import{charing}from'./charing.js?v=84965b41';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=84965b41';
+import{heroes,preHero}from'./heroes.js?v=84965b41';
+import{props}from'./props.js?v=84965b41';
+import{arch,archPlan}from'./arch.js?v=84965b41';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=84965b41';
+import{marketGround,marketIn,marketPit}from'./market.js?v=84965b41';
+import{rohPlan}from'./roh.js?v=84965b41';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=84965b41';
+import{places}from'./places.js?v=84965b41';
+import{lettering}from'./brands.js?v=84965b41';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -42,7 +43,7 @@ export function generate(D,triF,opt={}){
   heroes(ctx);charing(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
   ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
-  fronts(ctx);lamps(ctx);embank(ctx);lawns(ctx);
+  fronts(ctx);lamps(ctx);embank(ctx);lawns(ctx);drink(B,ctx);
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],glow:ctx.glow||[],inst:ctx.inst,ms:Date.now()-T0}
 }
 function farQuad(B,F,kind,cx,cy,h0,h1,col,fh,bw,seed,style,floors){
