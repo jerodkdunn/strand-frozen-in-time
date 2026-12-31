@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=95ea80b9';
-import{PATH}from'./props.js?v=95ea80b9';
-import{handsUI}from'./hands.js?v=95ea80b9';
+import{inPoly}from'./core.js?v=ebade65a';
+import{PATH}from'./props.js?v=ebade65a';
+import{handsUI}from'./hands.js?v=ebade65a';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=95ea80b9';
-import{pane}from'./window.js?v=95ea80b9';
+import{deck}from'./bridge.js?v=ebade65a';
+import{pane}from'./window.js?v=ebade65a';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -73,7 +73,7 @@ export function ui(app){
   function go(i){const s=STOPS[i];if(st.mode==='tour'){st.t=s.t0;st.play=true;if(vr)st.vrYaw+=wrap(pose(st.t).yaw-headYaw())}else{const p=pose(s.t0);st.x=p.x;st.y=p.y;st.h=p.h;st.yaw=p.yaw;st.pitch=p.pitch;if(vr){st.vrYaw+=wrap(p.yaw-headYaw());st.h-=EYE}if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);st.vx=st.vy=0}sync()}
   function jump(x,y){if(st.mode==='tour')setMode('walk');st.x=clamp(x,BOX[0],BOX[2]);st.y=clamp(y,BOX[1],BOX[3]);if(st.mode==='walk')[st.x,st.y]=near(st.x,st.y);else st.h=Math.max(st.h,GH(st.x,st.y)+2,roofAt(st.x,st.y)+1)}
   app.view=(x,y,e,yaw,pitch,fov=66)=>{st.mode='fly';st.x=x;st.y=y;st.h=GH(x,y)+e;st.yaw=yaw*DEG;st.pitch=pitch*DEG;st.ox=st.op=0;cam.fov=fov;put();cam.updateProjectionMatrix();cam.updateMatrixWorld(true)};
-  app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
+  app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.roofAt=roofAt;app.move=move;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
   // ================= motion
   function tour(dt){if(st.play&&!drag){st.t+=dt*st.rate*(vr?.7:1);if(st.t>=TT){st.t=TT;st.play=false;sync()}}const p=pose(st.t);st.x=p.x+(vr?st.rx:0);st.y=p.y+(vr?st.ry:0);st.h=vr?p.h-EYE:p.h;if(!vr){st.yaw=p.yaw;st.pitch=p.pitch;if(!drag&&st.play){st.idle+=dt;if(st.idle>1.6){const k=Math.exp(-dt*1.3);st.ox*=k;st.op*=k}}}}
   function move(dt,f,s,u,run,yaw,pitch,top=0){const walk=st.mode==='walk',v=top||(walk?(run?7.5:2.7):(run?46:13));let fx=Math.sin(yaw),fy=Math.cos(yaw),fh=0;if(!walk){fh=Math.sin(pitch);fx*=Math.cos(pitch);fy*=Math.cos(pitch)}
@@ -82,14 +82,14 @@ export function ui(app){
         // slide: try headings either side of the blocked one
         let ok=false;for(const a of[.35,-.35,.7,-.7,1.05,-1.05,1.35,-1.35]){const c=Math.cos(a),q=Math.sin(a),X=dx*c-dy*q,Y=dx*q+dy*c;if(free(st.x+X*c,st.y+Y*c)){st.x+=X*c;st.y+=Y*c;ok=true;break}}if(!ok){st.vx=st.vy=0;break}}
       const g=GH(st.x,st.y)+(vr?0:EYE);st.h+=(g-st.h)*(1-Math.exp(-dt*12))}
-    else{const x=clamp(st.x+st.vx*dt,BOX[0],BOX[2]),y=clamp(st.y+st.vy*dt,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*dt,0,170);const core=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>6.4&&H<13.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y)),edge=(X,Y,H)=>[[.9,0],[-.9,0],[0,.9],[0,-.9]].some(([a,b])=>H<roofAt(X+a,Y+b)),tight=edge(st.x,st.y,st.h);
+    else for(let n=clamp(Math.ceil(Math.hypot(st.vx,st.vy,st.vh)*dt/.6),1,14),i=0,d=dt/n;i<n;i++){const x=clamp(st.x+st.vx*d,BOX[0],BOX[2]),y=clamp(st.y+st.vy*d,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*d,0,170);const core=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>6.4&&H<13.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y)),edge=(X,Y,H)=>[[.9,0],[-.9,0],[0,.9],[0,-.9]].some(([a,b])=>H<roofAt(X+a,Y+b)),tight=edge(st.x,st.y,st.h);
       // keep an arm's length off the walls, unless already closer than that
       const hit=(X,Y,H)=>core(X,Y,H)||!tight&&edge(X,Y,H);
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}
   const K=(...a)=>a.some(k=>keys.has(k))?1:0;let mapT=0,slow=0,warm=0;
   app.step=(dt,fr)=>{let grounded=null;
     if(vr){grounded=settle(dt);xr(dt)}else{if(pg)paged(dt);const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y-pad.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x+pad.x,u=K('KeyE','Space')-K('KeyQ','KeyC')+pad.u,t=K('ArrowRight')-K('ArrowLeft')+pad.t;if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}if(pad.p){if(st.mode==='tour'){st.op=clamp(st.op+pad.p*dt,-1.2,1.2);st.idle=0}else st.pitch=clamp(st.pitch+pad.p*dt*1.1,-1.45,1.45)}
-      if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(pad.q||st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch,pad.q?(st.mode==='walk'?2.7+2.3*ease(clamp(pad.q*2-1,0,1)):11+23*ease(clamp(pad.q*2-1,0,1))):0)}
+      if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05||pad.q>.2)setMode(pad.q||st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch,pad.q?(st.mode==='walk'?11:80):0)}
     put();grounded?.();mapT-=dt;if(mapT<0){mapT=vr?.5:pg?.2:.08;if(!vr||hz.busy())hud();if(pg&&win.on)win.draw()}if(pg&&win.on)win.nubs();
     // eyes adapt: open up in shaded streets
     if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
@@ -145,7 +145,7 @@ export function ui(app){
   // eyes at standing height. Small differences stay as they are; a big one is corrected under a blink once it has lasted, or when a mode is chosen
   let off=0,floorT=0,lh=null,rs=null,moved=false,hang=0;
   // ---- the page in stereo
-  function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on){hz.page(dt);const m=hz.sticks.get(0),l=hz.sticks.get(1);if(m[2]){pad.x=m[0];pad.y=m[1];pad.q=m[2]}if(l[2]){pad.t=l[0];pad.p=-l[1]}}}
+  function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on){hz.page(dt);const m=hz.sticks.get(0),l=hz.sticks.get(1);if(m[2]){pad.x=m[0];pad.y=m[1];pad.q=m[2]}if(l[2]){pad.t=l[0]*1.2;pad.p=l[1]*1.2}}}
   const buttons=()=>{document.body.classList.toggle('touch',pg||coarse);wb.textContent=pg?'Leave 3D':'View in 3D';vb.textContent=pg?'Step inside':ok?'Enter VR':'VR';$('fs').hidden=pg};
   // from the page to standing in it, and back, at the same spot and facing the same way
   function goIn(){const y=st.yaw+st.ox;pg=false;win.show(false);vr=true;st.ox=st.op=0;st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;if(st.mode==='tour')st.play=true;

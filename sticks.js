@@ -1,5 +1,5 @@
 // Two joysticks standing in front of the page, at hand height. Close a hand on one (a grip or a pinch), tilt it, let go and it springs back.
-// Left moves you, right turns your head, so flying goes where you look. All in rig space, which is the room.
+// Left moves you, right turns your head, so flying goes where you look: pull back to look up, as in a plane. All in rig space, which is the room.
 export function joysticks({THREE,parent,cam,win}){
   const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),root=new THREE.Group();root.visible=false;parent.add(root);
   const mat=c=>new THREE.ShaderMaterial({transparent:true,uniforms:{c:{value:new THREE.Color(c)}},vertexShader:'varying vec3 n,e;void main(){vec4 p=modelViewMatrix*vec4(position,1.);e=-p.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*p;}',
@@ -36,6 +36,7 @@ export function joysticks({THREE,parent,cam,win}){
         const s=e.stick;if(!s)continue;const p=e.src?anchor(e):null;if(!p){s.lost+=dt;if(s.lost>.35)drop(s);continue}s.lost=0;if(e.src.hand&&!(c!==null&&c<1.6||o!==null&&o<.034)){drop(s);continue}
         a.copy(p).sub(s.from);const X=(a.x*cs+a.z*sn)/TRAVEL,Y=-(a.x*sn-a.z*cs)/TRAVEL,l=Math.max(1,Math.hypot(X,Y)),k=1-Math.exp(-dt*26);s.x+=(X/l-s.x)*k;s.y+=(Y/l-s.y)*k}
       for(const s of S){if(!s.e){const k=Math.exp(-dt*16);s.x*=k;s.y*=k;if(Math.hypot(s.x,s.y)<.01)s.x=s.y=0}s.lean.rotation.set(s.y*.5,0,-s.x*.5);const near=!s.e&&hs.some(e=>e.src&&!e.stick&&reach(e,s)<.075);s.km.uniforms.c.value.copy(s.e?RED:near?HOT:PALE)}},
-    // a small dead middle, then gentle near the centre and quick at the edge. y is towards you
-    get(i){const s=S[i],m=Math.hypot(s.x,s.y);if(m<.1)return[0,0,0];const q=Math.min(1,(m-.1)/.88),k=q*(.35+.65*q)/m;return[s.x*k,s.y*k,q]}};
+    // past a small dead middle, each has its own curve. Move: slow and exact for most of the way, then it opens right up.
+    // Look: lively near the middle, easing off towards the edge. y is towards you
+    get(i){const s=S[i],m=Math.hypot(s.x,s.y);if(m<.08)return[0,0,0];const q=Math.min(1,(m-.08)/.88),k=(i?q*(1.28-.28*q):q*(.14+.16*q+.70*q*q))/m;return[s.x*k,s.y*k,q]}};
   return w}
