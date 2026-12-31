@@ -1,5 +1,6 @@
 // Headset interface. With hands: one hand holds a pinch to open the menu, slides to a button and lets go; the other pinches
 // to go to a spot or to travel. With controllers or no hands, a panel by the hip takes the trigger or a long look. All in rig space.
+import{joysticks}from'./sticks.js?v=95ea80b9';
 export function handsUI(c){
   const{THREE,R,rig,cam,scene,st,GH}=c,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),DEG=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
   const CW=1040,CH=580,W=.52,H=W*CH/CW,G=12,bw=(CW-40-4*G)/5;
@@ -27,7 +28,7 @@ export function handsUI(c){
   // the menu mark that rides by the pinching fingers
   const bc=document.createElement('canvas');bc.width=bc.height=96;{const g=bc.getContext('2d');g.fillStyle='#17191d';g.beginPath();g.arc(48,48,46,0,7);g.fill();g.fillStyle='#f7f5ee';for(const y of[29,44,59])g.fillRect(26,y,44,8)}
   const badge=mesh(quad,basic({map:new THREE.CanvasTexture(bc),depthWrite:false,opacity:0}),61);badge.scale.set(.034,.034,1);badge.visible=false;badge.rotation.order='YXZ';root.add(badge);
-  rig.add(root);
+  rig.add(root);const stk=joysticks({THREE,parent:root,cam,win});
   // ---- state
   const h=[0,1].map(i=>({i,ray:R.xr.getController(i),grip:R.xr.getControllerGrip(i),hand:R.xr.getHand(i),src:null,ges:null,o:V(),d:V(),hit:null}));
   const keep=(k,d)=>{try{return localStorage.getItem('strand.'+k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('strand.'+k,v)}catch{}};let side=+keep('side',-1),ease=+keep('ease',1),mn=null,armed=true,gone=99,lhy=0,turnV=0,still=0,seen=null,vk=0,clock=0;
@@ -57,11 +58,11 @@ export function handsUI(c){
   // where thumb and finger meet
   const pinchAt=e=>{const j=e.hand.joints,t=j?.['thumb-tip'],i=j?.['index-finger-tip'];return t?.visible&&i?.visible?V().addVectors(t.position,i.position).multiplyScalar(.5):null},menuHand=e=>!!e.src?.hand&&e.src.handedness===(side<0?'left':'right');
   const REACH=.16,DEAD=.014,LEASH=.22;
-  for(const e of h){e.ray.addEventListener('connected',v=>{e.src=v.data;kinds()});e.ray.addEventListener('disconnected',()=>{e.src=null;win.release(e.i,true);e.touch=null;if(e.ges?.grab)win.drop();if(e.ges?.go)e.ges.loose=1e-3;else e.ges=null;e.hit=null;kinds()});
-    e.ray.addEventListener('selectstart',()=>{if(!on)return;if(win.on){if(e.touch)return;cast(e);const z=win.zone(e.o,e.d);if(z?.k==='page')win.press(e.i,z.h);else if(z)e.ges={grab:win.grab(z,e.o,e.d)};return}if(menuHand(e)){if(!mn)openMenu(e);return}if(mn)return;if(e.ges?.loose){e.ges.loose=0;return}active=e.i;cast(e);if(e.hit){const k=at(e.hit.p);if(k)press(k,e.hit.p);return}const w=place(e);if(!w)return;
+  for(const e of h){e.ray.addEventListener('connected',v=>{e.src=v.data;kinds()});e.ray.addEventListener('disconnected',()=>{e.src=null;win.release(e.i,true);e.touch=null;if(e.stick)stk.let(e);if(e.ges?.grab)win.drop();if(e.ges?.go)e.ges.loose=1e-3;else e.ges=null;e.hit=null;kinds()});
+    e.ray.addEventListener('selectstart',()=>{if(!on)return;if(win.on){if(stk.grab(e)||e.touch)return;cast(e);const z=win.zone(e.o,e.d);if(z?.k==='page')win.press(e.i,z.h);else if(z)e.ges={grab:win.grab(z,e.o,e.d)};return}if(menuHand(e)){if(!mn)openMenu(e);return}if(mn)return;if(e.ges?.loose){e.ges.loose=0;return}active=e.i;cast(e);if(e.hit){const k=at(e.hit.p);if(k)press(k,e.hit.p);return}const w=place(e);if(!w)return;
       // an arm that is already stretched has less room to push, so it counts for more
       const ext=Math.hypot(w.x-cam.position.x,w.z-cam.position.z);e.ges={p:w.clone(),v:V(),t:0,go:false,loose:0,room:clamp(.60-ext,.07,REACH),aim:st.mode==='walk'?ground(e.o,e.d):null}});
-    e.ray.addEventListener('selectend',()=>{if(win.on){if(e.ges?.grab)win.drop();e.ges=null;if(!e.touch)win.release(e.i);return}if(mn?.e===e){mn.up=true;return}const g=e.ges;if(!g)return;if(g.go){const o=open(e);if(o===null?!!e.src?.hand:o<.032){g.loose=1e-3;return}e.ges=null;return}e.ges=null;if(g.t>.7)return;if(st.auto){st.auto=false;draw()}else if(st.mode==='tour'){c.toggle();draw()}else if(g.aim)blink(()=>c.stand(g.aim[0],g.aim[1]))})}
+    e.ray.addEventListener('selectend',()=>{if(win.on){stk.let(e);if(e.ges?.grab)win.drop();e.ges=null;if(!e.touch)win.release(e.i);return}if(mn?.e===e){mn.up=true;return}const g=e.ges;if(!g)return;if(g.go){const o=open(e);if(o===null?!!e.src?.hand:o<.032){g.loose=1e-3;return}e.ges=null;return}e.ges=null;if(g.t>.7)return;if(st.auto){st.auto=false;draw()}else if(st.mode==='tour'){c.toggle();draw()}else if(g.aim)blink(()=>c.stand(g.aim[0],g.aim[1]))})}
   function kinds(){const n=h.some(e=>e.src?.hand),p=h.some(e=>e.src&&!e.src.hand&&e.src.targetRayMode==='tracked-pointer');if(n!==anyHand||p!==anyPad){anyHand=n;anyPad=p;if(on)draw()}}
   // turn something square to the wearer's eyes, upright, about its own middle
   function toEyes(o){a.copy(cam.position).sub(o.position);const flat=Math.hypot(a.x,a.z);if(flat+Math.abs(a.y)<.02)return;o.rotation.set(-Math.atan2(a.y,flat),flat>.03?Math.atan2(a.x,a.z):o.rotation.y,0);o.updateMatrix()}
@@ -85,7 +86,7 @@ export function handsUI(c){
       if(!e.src?.hand||!j?.wrist?.visible||mn?.open&&mn.e===e)continue;const r=n=>Math.max(.004,(j[n].jointRadius||.008)*(n==='wrist'?.8:.92)*fat);for(const n of J)if(j[n])put(balls,nb++,j[n].position,q4.identity(),r(n),r(n),r(n));for(const[p,n]of BONE){if(!j[p]||!j[n])continue;a.copy(j[p].position);b.copy(j[n].position).sub(a);const l=b.length();if(l<1e-4)continue;a.addScaledVector(b,.5);q4.setFromUnitVectors(UP,b.multiplyScalar(1/l));const k=Math.min(r(p),r(n));put(bones,nc++,a,q4,k,l,k)}}
     balls.count=nb;bones.count=nc;balls.instanceMatrix.needsUpdate=bones.instanceMatrix.needsUpdate=true;balls.visible=nb>0;bones.visible=nc>0}
   // ---- every frame; returns the travel asked for
-  function frame(dt){const out={f:0,s:0,u:0,run:false,pitch:0,top:0},hy=facing();gz.copy(ZN).applyQuaternion(cam.quaternion);
+  function frame(dt){if(stk.root.visible)stk.show(false);const out={f:0,s:0,u:0,run:false,pitch:0,top:0},hy=facing();gz.copy(ZN).applyQuaternion(cam.quaternion);
     // The panel hangs by your hip. It goes with your body, not your head: a headset only reports the head, so the hands and
     // how long you have faced a new way tell whether you turned round or are just looking
     turnV+=(Math.abs(wrap(hy-lhy))/Math.max(dt,.004)-turnV)*(1-Math.exp(-dt*8));lhy=hy;clock+=dt;
@@ -124,14 +125,14 @@ export function handsUI(c){
     // redraw the panel only when it is being looked at: uploading it mid-flight costs a frame
     if(glance&&clock>.5&&Math.hypot(st.x-mapAt[0],st.y-mapAt[1])>4){clock=0;draw()}return out}
   // ---- over the page: a pinch, a trigger or a fingertip on the glass works it like a mouse
-  function page(dt){for(const m of[panel,badge,veil,lid,ring,...beams])m.visible=false;fade=null;mn=null;glance=false;
-    const hs=h.map(e=>{e.o.copy(e.ray.position);e.d.copy(ZN).applyQuaternion(e.ray.quaternion);e.hit=null;if(!e.src)return null;if(e.ges?.grab){win.drag(e.ges.grab,e.o,e.d,dt);return{k:e.ges.grab.k,h:[0,0]}}
+  function page(dt){stk.root.visible=true;stk.step(h,dt);for(const m of[panel,badge,veil,lid,ring,...beams])m.visible=false;fade=null;mn=null;glance=false;
+    const hs=h.map(e=>{e.o.copy(e.ray.position);e.d.copy(ZN).applyQuaternion(e.ray.quaternion);e.hit=null;if(!e.src)return null;if(e.stick){if(e.touch||win.pressed(e.i)){win.release(e.i,true);e.touch=null}return null}if(e.ges?.grab){win.drag(e.ges.grab,e.o,e.d,dt);return{k:e.ges.grab.k,h:[0,0]}}
       const t=e.src.hand&&e.hand.joints?.['index-finger-tip'],n=t?.visible?win.near(t.position):null,was=e.touch;
       if(n&&n[2]<.10&&n[2]>-.12&&(was||n[2]>.004&&!win.pressed(e.i))){e.touch=n;if(win.pressed(e.i)){if(n[2]>.014)win.release(e.i);else win.move(e.i,n,dt)}else if(n[2]<.004&&was&&was[2]>=.004)win.press(e.i,n);return{k:'page',h:n}}
       if(was){win.release(e.i,true);e.touch=null}if(!e.ray.visible&&!win.pressed(e.i))return null;if(win.pressed(e.i)){const r=win.ray(e.o,e.d);if(r)win.move(e.i,r,dt);return r?{k:'page',h:r}:null}return win.zone(e.o,e.d)});
     win.tick(dt,hs);drawHands()}
   c.app.hzRay=i=>h[i];
-  return{frame,page,blink,busy:()=>glance,recentre:()=>{yaw=lhy=facing();po.copy(cam.position);moving=false;still=0;seen=null},draw:()=>{if(on&&!win.on)draw()},enter(){on=true;st.auto=false;root.visible=true;po.set(0,-9,0);moving=false;still=0;seen=null;vk=0;mn=null;gone=99;yaw=lhy=facing();kinds();draw()},leave(){on=false;st.auto=false;root.visible=ring.visible=false;fade=null;mn=null;for(const e of h)e.ges=null},tip:H=>pinchAt(h.find(e=>e.src?.handedness===H)),
+  return{frame,page,sticks:stk,blink,busy:()=>glance,recentre:()=>{yaw=lhy=facing();po.copy(cam.position);moving=false;still=0;seen=null},draw:()=>{if(on&&!win.on)draw()},enter(){on=true;st.auto=false;root.visible=true;po.set(0,-9,0);moving=false;still=0;seen=null;vk=0;mn=null;gone=99;yaw=lhy=facing();kinds();draw()},leave(){on=false;stk.show(false);st.auto=false;root.visible=ring.visible=false;fade=null;mn=null;for(const e of h)e.ges=null},tip:H=>pinchAt(h.find(e=>e.src?.handedness===H)),
     // for the tests: where a button is, in rig space
     spot(k){const r=BT[k];return V(((r[0]+r[2]/2)/CW-.5)*W,(.5-(r[1]+r[3]/2)/CH)*H,0).applyMatrix4(panel.matrix)},normal:()=>V(0,0,1).transformDirection(panel.matrix),middle:()=>panel.position.clone(),across:()=>V(1,0,0).transformDirection(panel.matrix),home:()=>V((home[0]/CW-.5)*W,(.5-home[1]/CH)*H,0).applyMatrix4(panel.matrix),get info(){return{menu:!!mn?.open,menuHot:mn?.open?mn.hist.at(-1)?.[1]:null,panel:panel.visible,veil:vk,side,glance,top:clock,hot:dwell.k,anyHand,anyPad,aim,yaw,looking}}}
 }

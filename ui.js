@@ -1,10 +1,10 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=0cdf7b78';
-import{PATH}from'./props.js?v=0cdf7b78';
-import{handsUI}from'./hands.js?v=0cdf7b78';
+import{inPoly}from'./core.js?v=95ea80b9';
+import{PATH}from'./props.js?v=95ea80b9';
+import{handsUI}from'./hands.js?v=95ea80b9';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=0cdf7b78';
-import{pane}from'./window.js?v=0cdf7b78';
+import{deck}from'./bridge.js?v=95ea80b9';
+import{pane}from'./window.js?v=95ea80b9';
 const st={h:20};
 const BOX=[-465,-332,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -64,7 +64,7 @@ export function ui(app){
   function pose(t){const f=clamp(t/CD,0,CN-1.0001),i=f|0,u=f-i,c=k=>{const A=CV[k],a=A[Math.max(0,i-1)],b=A[i],d=A[i+1],e=A[Math.min(CN-1,i+2)];return b+.5*u*(d-a+u*(2*a-5*b+4*d-e+u*(3*(b-d)+e-a)))};const s=CV[5][i]+(CV[5][i+1]-CV[5][i])*u;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;S[m]<=s?a=m:b=m}return{x:c(0),y:c(1),h:c(2),yaw:c(3),pitch:c(4),s,i:a}}
   // ================= state
   Object.assign(st,{mode:'tour',play:false,t:0,x:0,y:0,h:0,yaw:0,pitch:0,vx:0,vy:0,vh:0,ox:0,op:0,rate:1,vrYaw:0,idle:0,rx:0,ry:0,auto:false});app.nav=st;
-  const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,pg=false,drag=null,lift=0;const pad={x:0,y:0,t:0,u:0};
+  const keys=new Set(),stick={x:0,y:0,on:false};let vr=false,pg=false,drag=null,lift=0;const pad={x:0,y:0,t:0,u:0,p:0,q:0};
   // vr: standing in it. pg: the page itself in stereo, where everything but the drawing runs as it does on a desktop
   function put(){if(pg){win.look(st.x,st.h,-st.y,clamp(st.pitch+st.op,-1.45,1.45),st.yaw+st.ox);return}if(vr){st.fl=st.h+lift;rig.position.set(st.x,st.fl,-st.y);rig.rotation.y=-st.vrYaw;return}cam.position.set(st.x,st.h,-st.y);cam.rotation.order='YXZ';cam.rotation.set(clamp(st.pitch+st.op,-1.45,1.45),-(st.yaw+st.ox),0)}
   const curStop=()=>{let b=0,bd=1e9;STOPS.forEach((s,i)=>{const d=st.mode==='tour'?Math.abs(st.t-s.t0)*2.5:Math.hypot(st.x-s.at[0],st.y-s.at[1]);if(d<bd){bd=d;b=i}});return[b,bd]};
@@ -88,8 +88,8 @@ export function ui(app){
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}
   const K=(...a)=>a.some(k=>keys.has(k))?1:0;let mapT=0,slow=0,warm=0;
   app.step=(dt,fr)=>{let grounded=null;
-    if(vr){grounded=settle(dt);xr(dt)}else{if(pg)paged(dt);const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y-pad.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x+pad.x,u=K('KeyE','Space')-K('KeyQ','KeyC')+pad.u,t=K('ArrowRight')-K('ArrowLeft')+pad.t;if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}
-      if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch)}
+    if(vr){grounded=settle(dt);xr(dt)}else{if(pg)paged(dt);const f=K('KeyW','ArrowUp')-K('KeyS','ArrowDown')-stick.y-pad.y+wheel(),s=K('KeyD')-K('KeyA')+stick.x+pad.x,u=K('KeyE','Space')-K('KeyQ','KeyC')+pad.u,t=K('ArrowRight')-K('ArrowLeft')+pad.t;if(t){if(st.mode==='tour'){st.ox+=t*dt*1.5;st.idle=0}else st.yaw+=t*dt*1.5}if(pad.p){if(st.mode==='tour'){st.op=clamp(st.op+pad.p*dt,-1.2,1.2);st.idle=0}else st.pitch=clamp(st.pitch+pad.p*dt*1.1,-1.45,1.45)}
+      if(st.mode==='tour'){if(Math.abs(f)>.05||Math.abs(s)>.05)setMode(pad.q||st.h-GH(st.x,st.y)>4?'fly':'walk');else tour(dt)}if(st.mode!=='tour')move(dt,f,s,st.mode==='fly'?u:0,K('ShiftLeft','ShiftRight'),st.yaw,st.pitch,pad.q?(st.mode==='walk'?2.7+2.3*ease(clamp(pad.q*2-1,0,1)):11+23*ease(clamp(pad.q*2-1,0,1))):0)}
     put();grounded?.();mapT-=dt;if(mapT<0){mapT=vr?.5:pg?.2:.08;if(!vr||hz.busy())hud();if(pg&&win.on)win.draw()}if(pg&&win.on)win.nubs();
     // eyes adapt: open up in shaded streets
     if(app.vis){const v=app.vis(st.x+Math.sin(st.yaw)*7,st.y+Math.cos(st.yaw)*7),up=clamp((st.h-GH(st.x,st.y)-6)/16,0,1),g=(1-up)*(1-ease(clamp((v-.10)/.42,0,1))),L=app.LOOK[app.look],dim=(1-up)*ease(clamp((13-segD(st.x,st.y,[-24,63],[-5,41.5]))/11,0,1)),t=L.exp*(1+g*(L.night===1?.15:.85))*(1+dim*(L.night===1?.35:1.15));const jd=app.ax===undefined?99:Math.hypot(st.x-app.ax,st.y-app.ay);app.ax=st.x;app.ay=st.y;app.ad=app.ad&&app.al===app.look&&jd<12?app.ad+(t-app.ad)*(1-Math.exp(-dt*1.4)):t;app.al=app.look;app.U.uExp.value=app.ad*(blink?.015+.985*Math.max(1-ease(clamp(blink/.18,0,1)),ease(clamp((blink-.24)/.28,0,1))):1)}
@@ -145,7 +145,7 @@ export function ui(app){
   // eyes at standing height. Small differences stay as they are; a big one is corrected under a blink once it has lasted, or when a mode is chosen
   let off=0,floorT=0,lh=null,rs=null,moved=false,hang=0;
   // ---- the page in stereo
-  function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on)hz.page(dt)}
+  function paged(dt){watch();if(hang>0&&--hang===0||win.on&&moved){moved=false;win.place();win.show(true)}pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;const z=v=>Math.abs(v)<.18?0:v;for(const i of R.xr.getSession()?.inputSources??[]){const g=i.gamepad;if(!g||i.hand)continue;const X=z(g.axes[2]??0),Y=z(g.axes[3]??0);if(i.handedness==='left'){pad.x=X;pad.y=Y}else{pad.t=X;pad.u=-Y}}if(win.on){hz.page(dt);const m=hz.sticks.get(0),l=hz.sticks.get(1);if(m[2]){pad.x=m[0];pad.y=m[1];pad.q=m[2]}if(l[2]){pad.t=l[0];pad.p=-l[1]}}}
   const buttons=()=>{document.body.classList.toggle('touch',pg||coarse);wb.textContent=pg?'Leave 3D':'View in 3D';vb.textContent=pg?'Step inside':ok?'Enter VR':'VR';$('fs').hidden=pg};
   // from the page to standing in it, and back, at the same spot and facing the same way
   function goIn(){const y=st.yaw+st.ox;pg=false;win.show(false);vr=true;st.ox=st.op=0;st.rx=st.ry=0;lift=off=floorT=0;lh=null;moved=false;if(st.mode==='walk')st.h=GH(st.x,st.y);else if(st.mode==='fly')st.h-=EYE;if(st.mode==='tour')st.play=true;
@@ -179,7 +179,7 @@ export function ui(app){
     try{hz??=handsUI({app,THREE,R,rig,cam,scene:app.scene,st,GH,free,near,roofAt,STOPS,curStop,headYaw,turn,toggle:()=>{level(true);toggle()},nextLook,map:mc,go:i=>asHead(()=>go(i)),setMode:vMode,jump:(x,y)=>{asHead(()=>jump(x,y));if(st.mode==='walk')st.h=GH(st.x,st.y)},toPage,win,stand:(x,y)=>{asHead(()=>{st.x=x;st.y=y;st.vx=st.vy=0});st.h=GH(st.x,st.y)},
       mapXY:(u,v)=>[B[0]+u*(B[2]-B[0]),B[3]-v*(B[3]-B[1])],lookName:()=>({sun:'sun',grey:'overcast',dusk:'dusk'})[app.look],label:()=>({name:$('nm').textContent,pc:$('pc').textContent,cap:lastS>=0?STOPS[lastS].t:''})});
       const s=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['hand-tracking','bounded-floor','layers']});await R.xr.setSession(s);win.ar=ar;cam.position.set(0,EYE,0);cam.rotation.set(0,0,0);cam.updateMatrixWorld(true);hz.enter();app.hz=hz;if(ar){pg=true;hang=4;moved=false;R.xr.setFoveation(.2);win.blank();buttons()}else goIn();
-      s.addEventListener('end',()=>{if(vr)goOut();pg=vr=false;pad.x=pad.y=pad.t=pad.u=0;stick.x=stick.y=0;hang=0;win.show(false);win.ar=false;hz.leave();drag=null;pts.clear();rig.position.set(0,0,0);rig.rotation.set(0,0,0);buttons();app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}}
+      s.addEventListener('end',()=>{if(vr)goOut();pg=vr=false;pad.x=pad.y=pad.t=pad.u=pad.p=pad.q=0;stick.x=stick.y=0;hang=0;win.show(false);win.ar=false;hz.leave();drag=null;pts.clear();rig.position.set(0,0,0);rig.rotation.set(0,0,0);buttons();app.post();cam.aspect=innerWidth/innerHeight;cam.fov=66;cam.updateProjectionMatrix()})}catch(e){note('The headset didn’t start: '+e.message)}}
   // ================= begin on the tour, holding on the first view until told to go
   st.t=0;st.play=!new URLSearchParams(location.search).has('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;tour(0);put();sync();hud();
 }

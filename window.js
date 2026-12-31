@@ -15,8 +15,8 @@ export function pane({THREE,rig,cam,R}){
   add(mat('vec4(position.xy*2.,1.,1.)','vec4(0.)',{transparent:true,colorWrite:false,depthWrite:true}),49);
   // frame, a bar to carry it by and corners to stretch it
   const line=()=>flat({color:0xf7f5ee,opacity:.9}),edge=[0,1,2,3].map(()=>add(line(),50)),bar=add(line(),50),knob=[0,1,2,3].map(()=>add(line(),50));
-  const keep=()=>{try{return+localStorage.getItem('strand.page')}catch{}};
-  const w={on:false,W:2.2,H:1.3,D:1.35,yaw:0,home:V(),g,iw:1280,ih:720};{const k=keep();if(k>.5)w.W=Math.min(4.5,k)}
+  const keep=()=>{try{return localStorage.getItem('strand.pane2').split(',').map(Number)}catch{}};
+  const w={on:false,W:.78,H:.45,D:.66,far:.66,eye:1.6,yaw:0,home:V(),g,iw:1280,ih:720};{const k=keep();if(k?.[0]>.35&&k[1]>.35){w.W=Math.min(4.5,k[0]);w.far=clamp(k[1],.4,4)}}
   const inv=new THREE.Matrix4(),a=V(),b=V();
   // ---- the page's own interface, drawn from the live document. What changes all the time has a small picture of its own; the rest is redrawn only when it changes
   const $=i=>document.getElementById(i),cv=document.createElement('canvas'),cx=cv.getContext('2d'),tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;t.anisotropy=4;return t};let zm=1;const zoom=v=>{zm=v?clamp(w.iw/1100,1,1.5):1;const s=document.body.style;v?s.setProperty('--z',zm.toFixed(3)):s.removeProperty('--z')};let ut=null,busy=false,dirty=true,wait=0,css='',shot=0;
@@ -51,10 +51,11 @@ export function pane({THREE,rig,cam,R}){
   w.release=(i,lost)=>{const p=P[i],e=p.down;if(!e)return;p.down=null;if(e.id==='scrub')return;if(!p.sc)send(e,lost?'pointercancel':'pointerup',p);const t=e.closest(TAP);if(!lost&&!p.mv&&t&&t.id!=='joy')t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:p.x,clientY:p.y}));dirty=true};
   w.pressed=i=>!!P[i].down;
   // ---- the pane in the room
-  function size(){w.H=w.W*w.ih/w.iw;for(const q of[hole,seal,skin])q.scale.set(w.W,w.H,1);const t=.01;edge.forEach((e,i)=>{const h=i<2,s=i%2?1:-1;e.position.set(h?0:s*(w.W+t)/2,h?s*(w.H+t)/2:0,0);e.scale.set(h?w.W+2*t:t,h?t:w.H,1)});bar.position.set(0,-w.H/2-.075,0);bar.scale.set(Math.min(.5,w.W*.4),.022,1);knob.forEach((k,i)=>{k.position.set((i&1?1:-1)*w.W/2,(i&2?1:-1)*w.H/2,0);k.scale.set(.05,.05,1)});for(const l of live)l.key=''}
+  let u=1;
+  function size(){w.H=w.W*w.ih/w.iw;for(const q of[hole,seal,skin])q.scale.set(w.W,w.H,1);u=clamp(w.W/1.8,.42,1);const t=.01*u;w.bar=w.H/2+.075*u;edge.forEach((e,i)=>{const h=i<2,s=i%2?1:-1;e.position.set(h?0:s*(w.W+t)/2,h?s*(w.H+t)/2:0,0);e.scale.set(h?w.W+2*t:t,h?t:w.H,1)});bar.position.set(0,-w.bar,0);bar.scale.set(Math.min(.5,w.W*.4),.022*u,1);knob.forEach((k,i)=>{k.position.set((i&1?1:-1)*w.W/2,(i&2?1:-1)*w.H/2,0);k.scale.set(.05*u,.05*u,1)});for(const l of live)l.key=''}
   // the page's view is taken from where you sat when the pane was hung; leaning away from there shifts it, as with a real window
-  function pose(p){g.position.copy(p);const x=p.x-cam.position.x,y=p.y-cam.position.y,z=p.z-cam.position.z,l=Math.max(.3,Math.hypot(x,z));w.yaw=Math.atan2(x,-z);w.D=l;g.rotation.set(clamp(Math.atan2(y,l)*.9,-.9,.9),-w.yaw,0);w.home.set(p.x-Math.sin(w.yaw)*l,p.y,p.z+Math.cos(w.yaw)*l);g.updateMatrix();inv.copy(g.matrix).invert()}
-  w.place=()=>{w.iw=innerWidth;w.ih=innerHeight;w.W=clamp(w.W,.5,Math.min(4.5,2.4*w.iw/w.ih));a.set(0,0,-1).applyQuaternion(cam.quaternion);const y=Math.atan2(a.x,-a.z);pose(a.set(cam.position.x+Math.sin(y)*1.35,cam.position.y-.06,cam.position.z-Math.cos(y)*1.35));size()};
+  function pose(p){g.position.copy(p);const x=p.x-cam.position.x,y=p.y-cam.position.y,z=p.z-cam.position.z,l=Math.max(.3,Math.hypot(x,z));w.yaw=Math.atan2(x,-z);w.D=l;w.eye=cam.position.y;g.rotation.set(clamp(Math.atan2(y,l)*.9,-.9,.9),-w.yaw,0);w.home.set(p.x-Math.sin(w.yaw)*l,p.y,p.z+Math.cos(w.yaw)*l);g.updateMatrix();inv.copy(g.matrix).invert()}
+  w.place=()=>{w.iw=innerWidth;w.ih=innerHeight;w.W=clamp(w.W,.35,Math.min(4.5,2.4*w.iw/w.ih));a.set(0,0,-1).applyQuaternion(cam.quaternion);const y=Math.atan2(a.x,-a.z);pose(a.set(cam.position.x+Math.sin(y)*w.far,cam.position.y-.08*Math.min(1,w.far),cam.position.z-Math.cos(y)*w.far));size()};
   // the page's camera, carried over to the room: the room turns about the wearer's place, the pane stays put
   const q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),e1=new THREE.Euler(0,0,0,'YXZ');
   w.look=(x,y,z,pitch,yaw)=>{q1.setFromEuler(e1.set(pitch,-yaw,0));q2.setFromEuler(e1.set(0,w.yaw,0));rig.quaternion.copy(q1).multiply(q2);rig.position.set(x,y,z).sub(a.copy(w.home).applyQuaternion(rig.quaternion))};
@@ -66,12 +67,12 @@ export function pane({THREE,rig,cam,R}){
   // a fingertip against the glass: where, and how far in front
   w.near=p=>{a.copy(p).applyMatrix4(inv);return Math.abs(a.x)<w.W/2&&Math.abs(a.y)<w.H/2?[a.x,a.y,a.z]:null};
   // what a ray meets: the bar, a corner, or the page
-  w.zone=(o,d)=>{const h=w.ray(o,d);if(!h)return null;const X=Math.abs(h[0]),Y=Math.abs(h[1]),c=Math.hypot(X-w.W/2,Y-w.H/2);if(c<.10&&(X>w.W/2-.02||Y>w.H/2-.02))return{k:'corner',h};if(X<bar.scale.x/2+.12&&h[1]<-w.H/2-.015&&h[1]>-w.H/2-.17)return{k:'bar',h};return X<w.W/2&&Y<w.H/2?{k:'page',h}:null};
+  w.zone=(o,d)=>{const h=w.ray(o,d);if(!h)return null;const X=Math.abs(h[0]),Y=Math.abs(h[1]),c=Math.hypot(X-w.W/2,Y-w.H/2);if(c<.10*u&&(X>w.W/2-.02*u||Y>w.H/2-.02*u))return{k:'corner',h};if(X<bar.scale.x/2+.12*u&&h[1]<-w.H/2-.015*u&&h[1]>-w.H/2-.17*u)return{k:'bar',h};return X<w.W/2&&Y<w.H/2?{k:'page',h}:null};
   w.grab=(z,o,d)=>{const t=z.h[2];return{k:z.k,t,r:Math.hypot(o.x-cam.position.x,o.z-cam.position.z)||.3,off:V().copy(o).addScaledVector(d,t).sub(g.position).negate(),p:g.position.clone()}};
   // carry it: point to move, reach out or draw in to push it away or bring it near
-  w.drag=(q,o,d,dt)=>{const e=1-Math.exp(-dt*14);if(q.k==='corner'){const h=w.ray(o,d);if(!h)return;w.W+=(clamp(2*w.W*(Math.abs(h[0])*w.W+Math.abs(h[1])*w.H)/(w.W*w.W+w.H*w.H),.5,Math.min(4.5,2.4*w.iw/w.ih))-w.W)*e;size();return}
+  w.drag=(q,o,d,dt)=>{const e=1-Math.exp(-dt*14);if(q.k==='corner'){const h=w.ray(o,d);if(!h)return;w.W+=(clamp(2*w.W*(Math.abs(h[0])*w.W+Math.abs(h[1])*w.H)/(w.W*w.W+w.H*w.H),.35,Math.min(4.5,2.4*w.iw/w.ih))-w.W)*e;size();return}
     const r=Math.hypot(o.x-cam.position.x,o.z-cam.position.z),t=q.t*Math.pow(clamp(r/q.r,.4,2.5),1.7);a.copy(o).addScaledVector(d,t).add(q.off).sub(cam.position);const l=a.length();a.multiplyScalar(clamp(l,.4,4)/l).add(cam.position);q.p.lerp(a,e);pose(V().copy(q.p))};
-  w.drop=()=>{try{localStorage.setItem('strand.page',w.W)}catch{}};
+  w.drop=()=>{try{localStorage.setItem('strand.pane2',[w.W.toFixed(3),w.D.toFixed(3)])}catch{}};
   // each frame: what is pointed at, the marks on the glass, and any redraw that is due
   w.tick=(dt,hs)=>{let z=null,mark=null;dots.forEach((m,i)=>{const h=hs[i];m.visible=!!h&&h.k==='page';if(h)z=h.k==='page'?z:h.k;if(m.visible){m.position.set(h.h[0],h.h[1],0);m.scale.setScalar((P[i].down?.7:1)*w.D/1.35);const[x,y]=px(h.h);mark=P[i].down?.closest(TAP)??under(x,y).closest(TAP)??mark}});
     lit.visible=!!mark&&mark.tagName==='BUTTON';if(lit.visible){const r=mark.getBoundingClientRect(),q=mark.closest('#chips')?.getBoundingClientRect(),l=Math.max(r.left,q?.left??0),e=Math.min(r.right,q?.right??1e5);lit.visible=e>l;spot(lit,l,r.top,Math.max(1,e-l),r.height);lit.material.opacity=P.some(p=>p.down&&!p.mv)?.38:.16}w.mark=mark;

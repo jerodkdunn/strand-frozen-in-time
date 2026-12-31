@@ -10,7 +10,7 @@ On a Quest, open that address in the headset's browser and choose **Enter VR**. 
 - **Menu:** hold a pinch with your left hand, slide to a button and let go. Let go anywhere else to close it.
 - **Move:** pinch with your right hand, hold and push. A nudge creeps, a full push flies. When walking, pinch at the ground to go there.
 - The menu can swap hands, and has a comfort setting that darkens the edges of your view while you move.
-- **View in 3D:** shows this same page with real depth, hung in your own room. Point and pinch to click, pinch and drag to look around, and use the pad to walk. Bring it close and you can touch it. Pinch the bar below it to move it, or a corner to resize it. **Step inside** puts you in the street.
+- **View in 3D:** shows this same page with real depth, hung in your own room. Grab the two joysticks in front of it: left moves you, right turns your head. Point and pinch to click, and pinch and drag to look around. Bring it close and you can touch it. Pinch the bar below it to move it, or a corner to resize it. **Step inside** puts you in the street.
 - With no hands in view, or with controllers, a panel sits by your left hip instead. Look at a button to press it, or use the trigger.
 
 The page is plain files with no build step. Any static host with https works. To run it locally:
