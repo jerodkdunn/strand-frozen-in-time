@@ -1,10 +1,10 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=d8ad86ac';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=d8ad86ac';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=d8ad86ac';
-import{heroes,preHero}from'./heroes.js?v=d8ad86ac';
-import{props}from'./props.js?v=d8ad86ac';
-import{places}from'./places.js?v=d8ad86ac';
-import{lettering}from'./brands.js?v=d8ad86ac';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=93bc7035';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=93bc7035';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=93bc7035';
+import{heroes,preHero}from'./heroes.js?v=93bc7035';
+import{props}from'./props.js?v=93bc7035';
+import{places}from'./places.js?v=93bc7035';
+import{lettering}from'./brands.js?v=93bc7035';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -65,7 +65,7 @@ function building(ctx,b){
   const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
   const turn=i=>{const e=E[(i+n-1)%n],f=E[i],x=((e.c[0]-e.a[0])*(f.c[1]-f.a[1])-(e.c[1]-e.a[1])*(f.c[0]-f.a[0]))/(e.l*f.l),d=((e.c[0]-e.a[0])*(f.c[0]-f.a[0])+(e.c[1]-e.a[1])*(f.c[1]-f.a[1]))/(e.l*f.l);return Math.atan2(x,d)};
   const rt=E.filter(e=>e.e===2),ref=rt.length?rt:E.filter(e=>e.e===1).length?E.filter(e=>e.e===1):E;
-  let gs=0,gl=0;for(const e of ref){gs+=e.g*e.l;gl+=e.l}const hg=gs/gl,top=hg+b.h;
+  let gs=0,gl=0;for(const e of ref){gs+=e.g*e.l;gl+=e.l}const hg=gs/gl,top=b.top??hg+b.h;
   // merge edges into frames
   const T=E.map((_,i)=>turn(i)),mer=i=>{const e=E[(i+n-1)%n],f=E[i];if(e.e!==f.e||!f.e)return false;const a=Math.abs(T[i]);return a<.1||(a<.75&&e.l<6.5&&f.l<6.5)};
   let start=0;for(let i=0;i<n;i++)if(!mer(i)){start=i;break}

@@ -1,11 +1,11 @@
-import{drawLettering,SW,SH}from'./brands.js?v=d8ad86ac';
+import{drawLettering,SW,SH}from'./brands.js?v=93bc7035';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=d8ad86ac';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=d8ad86ac';
-import*as S from'./shaders.js?v=d8ad86ac';
-import{buildInstances}from'./instances.js?v=d8ad86ac';
-import{statues}from'./statues.js?v=d8ad86ac';
-import{ui}from'./ui.js?v=d8ad86ac';
+import{generate,heights,inPoly}from'./core.js?v=93bc7035';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=93bc7035';
+import*as S from'./shaders.js?v=93bc7035';
+import{buildInstances}from'./instances.js?v=93bc7035';
+import{statues}from'./statues.js?v=93bc7035';
+import{ui}from'./ui.js?v=93bc7035';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));

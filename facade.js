@@ -1,5 +1,7 @@
-import{brand,SW,SH}from'./brands.js?v=d8ad86ac';
-import{MAT,rng,Frame}from'./builder.js?v=d8ad86ac';
+import{brand,SW,SH}from'./brands.js?v=93bc7035';
+import{MAT,rng,Frame}from'./builder.js?v=93bc7035';
+import{ngWall}from'./gallery.js?v=93bc7035';
+import{smWall}from'./stmartin.js?v=93bc7035';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -7,7 +9,7 @@ export function styleOf(s,r){
   switch(s){
     case'S':case'T':return{bw:3.5+r()*.6,gf:5.0,mat:MAT.ASHLAR,gmat:MAT.RUSTIC,col:pick(r,[ST,[208,200,184],[220,212,196]]),trim:null,win:pick(r,['ped','hood','arch']),order:r()<.6,bal:true,roof:r()<.7?'mansard':'flat',dorm:true,frame:pick(r,[[236,234,226],[60,58,54],[236,234,226]]),ww:.42,cor:1,bars:0};
     case'P':return{bw:4.2,gf:5.6,mat:MAT.ASHLAR,gmat:MAT.RUSTIC,col:[212,204,188],win:'ped',order:true,bal:true,roof:'flat',frame:[236,234,226],ww:.38,cor:1.1,bars:0,noShop:true};
-    case'Q':return{bw:5.2,gf:4.6,mat:MAT.ASHLAR,gmat:MAT.RUSTIC,col:[212,205,190],win:'ped',ratio:.5,order:false,pils:true,bal:true,roof:'flat',frame:[120,112,96],ww:.32,cor:1.2,bars:1,noShop:true,noDoor:true};
+    case'Q':return{ng:1,bw:3.45,gf:4.6,mat:MAT.ASHLAR,gmat:MAT.RUSTIC,col:[212,205,190],win:'ped',ratio:.5,order:false,pils:true,bal:true,roof:'flat',frame:[120,112,96],ww:.32,cor:1.2,bars:1,noShop:true,noDoor:true};
     case'C':return{bw:5,gf:6,mat:MAT.ASHLAR,gmat:MAT.ASHLAR,col:[214,207,190],win:'arch',ratio:.62,order:false,bal:true,roof:'flat',frame:[70,72,72],ww:.36,cor:1.0,bars:1,noShop:true,noDoor:true};
     case'CB':return{bw:5.4,gf:10.2,mat:MAT.BRICK,gmat:MAT.BRICK,col:[142,100,80],trim:[206,194,170],win:'arch',order:false,bal:false,roof:'none',frame:[200,196,186],ww:.36,cor:.5,bars:1,noShop:true,noDoor:true};
     case'H':return{bw:3.7,gf:5.4,mat:MAT.ASHLAR,gmat:MAT.RUSTIC,col:[220,206,176],win:'ped',order:true,bal:true,roof:'mansard',dorm:true,frame:[236,234,226],ww:.42,cor:1.1,bars:0,noShop:true};
@@ -99,7 +101,7 @@ export function column(B,F,s,d,r,h0,h1,o={}){
 const fr=(s,a)=>[s[0]*a,s[1]*a,s[2]*a];
 // ---------------------------------------------------------------- one street facade
 export function facade(B,F,b,st,o){
-  if(st.chapel&&F.L>15)return chapel(B,F,st,o);
+  if(st.chapel&&F.L>15)return chapel(B,F,st,o);if(st.ng)return ngWall(B,F,b,st,o);if(b.hero==='stmartin')return smWall(B,F,b,st,o);
   const r=o.r,{L}=F,H=o.H,h0=o.h0,hb=o.hb;let trim=st.trim||fr(st.col,1.04);const top=h0+H;
   const set=(m,c)=>{B.m=m;B.c=c};
   const f=o.f,gf=f===1?H:Math.min(st.gf,H*.42),nf=f===1?0:Math.max(1,f-1);let fh=(H-gf-(st.cor>.6?.6:.2))/Math.max(1,nf);
@@ -166,6 +168,8 @@ export function facade(B,F,b,st,o){
     // projecting timber/stone oriel bays on Victorian fronts
     if(st.bayw&&nb>=2&&nf>=3){for(let j=o.seed%2;j<nb;j+=2){const c=X(j)+w/2,hw=w*.42,y0=lv[0][0]+.3,y1=lv[Math.min(1,nf-2)][1]-.15;set(MAT.STUCCO,trim);oriel(B,F,c,hw,y0,y1,fh,st,o.seed+j)}}
   }
+  // the wall carries on up behind cornice and blocking course: without it a slot of sky shows under the balustrade
+  if(nf){set(st.mat,st.col);B.panel(F,0,L,lv[nf-1][1],top+.04)}
   // ---- main cornice & parapet
   set(st.trim?MAT.STUCCO:st.mat,trim);
   cornice(B,F,0,L,corH,st.cor,0,{dent:!o.lod&&!jog&&st.cor>.6});
@@ -314,3 +318,4 @@ export function sign(B,F,s0,s1,h0,h1,d,e,col,o={}){if(!e)return;
   const m=B.m,c=B.c,f=B.flag;B.m=MAT.PLAIN;B.c=col;B.flag=2;const u0=(e.x+1.5)/SW,u1=(e.x+e.w-1.5)/SW,v1=(e.y+1.5)/SH,v0=(e.y+62.5)/SH,U=(x,y,s,h)=>B.fv(F,s,h,d,0,0,1,x,y,1);
   const q=o.v?[[u1,v0],[u1,v1],[u0,v1],[u0,v0]]:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],i=[[s0,h0],[s1,h0],[s1,h1],[s0,h1]].map((p,k)=>U(q[k][0],q[k][1],p[0],p[1]));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3]);B.m=m;B.c=c;B.flag=f
 }
+export function urn(B,x,y,h,s=1){B.lathe(x,y,[[.3,h],[.3,h+.3],[.12,h+.4],[.16,h+.5],[.36,h+.85],[.34,h+1.05],[.4,h+1.1],[.14,h+1.25],[.05,h+1.5],[0,h+1.52]].map(p=>[p[0]*s,h+(p[1]-h)*s]),8)}

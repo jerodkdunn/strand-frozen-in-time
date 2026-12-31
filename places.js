@@ -1,10 +1,10 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=d8ad86ac';
-import{sign,glass,column,pediment}from'./facade.js?v=d8ad86ac';
-import{human,stamp}from'./sdf.js?v=d8ad86ac';
-import{PATH}from'./props.js?v=d8ad86ac';
-import{SW,SH}from'./brands.js?v=d8ad86ac';
+import{MAT,Frame,rng}from'./builder.js?v=93bc7035';
+import{sign,glass,column,pediment}from'./facade.js?v=93bc7035';
+import{human,stamp}from'./sdf.js?v=93bc7035';
+import{PATH}from'./props.js?v=93bc7035';
+import{SW,SH}from'./brands.js?v=93bc7035';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -157,6 +157,11 @@ export function places(ctx){
         for(const s of[s0+.02,s1-.02]){const p=F.at(s,.42),h=h0+2.55;set(MAT.PLAIN,K);rod([p[0],p[1],h+.42],[p[0]-p[4]*.4,p[1]-p[5]*.4,h+.5],.02);B.lathe(p[0],p[1],[[.14,h+.3],[.05,h+.42],[0,h+.48]],4);set(MAT.PLAIN,[255,206,130],6,120);B.lathe(p[0],p[1],[[.07,h],[.12,h+.3]],4)}}
       if(q.br.cafe)for(const s of[s0+1.1,s1-1.1]){const p=F.at(s,1.5),g=GH(p[0],p[1]);if(pathD(p[0],p[1])<2.7||ctx.inRoad&&ctx.inRoad(F.at(s,2.6)))continue;set(MAT.PLAIN,[186,188,190]);B.lathe(p[0],p[1],[[.22,g],[.22,g+.03],[.03,g+.05],[.03,g+.72],[.33,g+.73],[.33,g+.76],[0,g+.76]],8);for(const k of[-1,1]){const c=F.at(s+k*.62,1.5),C=new Frame([[c[0]-c[4]*.2,c[1]-c[5]*.2],[c[0]+c[4]*.2,c[1]+c[5]*.2]]),D2=new Frame([C.p[1],C.p[0]]);const f=C.nx*c[2]*k+C.ny*c[3]*k>0?C:D2;set(MAT.PLAIN,q.br.b||[90,40,40]);B.box(f,0,.4,g+.42,g+.46,-.2,.2,'flrtb');for(const h of[f,new Frame([f.p[1],f.p[0]])])B.box(h,0,.4,g+.62,g+.86,h===f?.17:-.2,h===f?.2:-.17,'ft');set(MAT.PLAIN,[60,60,62]);for(const[u,v]of[[.02,-.18],[.36,-.18],[.02,.17],[.36,.17]]){B.box(f,u,u+.025,g,g+(v>0?.86:.42),v,v+.025,'flr')}}colliders.push([p[0],p[1],.75])}}}
   // ================= names cut in stone on the public buildings
+  if(ctx.sm){const{F,h}=ctx.sm;B.sel(-306,-108,'hero');const T=['D·SACRAM AEDEM',' S·MARTINI PAROCHIANI ','EXTRUI FEC·A·D·MDCCXXVI'],q=T,e=q.map(t=>txt(t,'serif'));if(e.every(Boolean)){const H=(F.L-1.1)*64/e.reduce((a,v)=>a+v.w,0);let c=.55;q.forEach((t,i)=>{const w=e[i].w/64*H;say(F,c+w/2,h,H,.012,t,'serif',[92,84,72],{e:0});c+=w})}}
+  // National Gallery: gilded name on the frieze, two banners between the end columns
+  if(ctx.ng){const{F,L,f,sp}=ctx.ng;B.sel(-394,-137,'hero');say(F,L/2,f+10.25,.56,.54*.86+.03,[...'THE NATIONAL GALLERY'].join('\u2009\u2009'),'serif',[150,96,22],{max:12.5,e:0});
+    for(const c of[sp/2,L-sp/2]){const a=c-.62,z=c+.62,h0=f+3.3,h1=f+8.7;set(MAT.PLAIN,[186,24,44]);B.box(F,a,z,h0,h1,-.02,.02,'flr');B.q(F,[a,h0,-.02],[z,h0,-.02],[z,h1,-.02],[a,h1,-.02],[0,0,-1]);set(MAT.PLAIN,K);for(const h of[h0,h1])B.box(F,a-.1,z+.1,h-.02,h+.02,-.04,.04,'fb');
+      [['NATIONAL',.36],['GALLERY',.86]].forEach(([t,o])=>{const e=txt(t,'serif');if(!e)return;set(MAT.PLAIN,W);const w=.42,hh=w*e.w/64,k=Math.min(1,3.6/hh);sign(B,F,a+o+w*k/2,a+o-w*k/2,h0+1.1+hh*k,h0+1.1,.035,e,W,{v:1})})}}
   for(const[x,y,b,t,c]of[[349,221,null,'SOMERSET HOUSE'],[330,262,639,'BUSH HOUSE'],[309,322,null,'INDIA HOUSE'],[430,247,653,'KING’S COLLEGE LONDON'],[-372,-45,null,'NATIONAL PORTRAIT GALLERY']]){const R=at(x,y,b);if(R.d>25)continue;const y0=R.h0+R.gf-.5;say(R.F,Math.max(4,Math.min(R.F.L-4,R.s)),y0,.6,.38,t,'times',c||[40,36,30],{max:R.F.L*.8,e:0});if(t==='INDIA HOUSE')wallFlag(R,R.s,R.h0+R.gf+2,'in')}
   set(MAT.PLAIN,W);B.emis=0;B.flag=0
 }

@@ -1,15 +1,17 @@
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=93bc7035';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{MAT,rng,Frame}from'./builder.js?v=d8ad86ac';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=d8ad86ac';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=93bc7035';
+import{MAT,rng,Frame}from'./builder.js?v=93bc7035';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=93bc7035';
 
-import{inPoly}from'./core.js?v=d8ad86ac';
+import{inPoly}from'./core.js?v=93bc7035';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
   const drop=k=>{const p=[],e=[],n=[];const P=un(b.p);P.forEach((q,i)=>{if(!k.includes(i)){p.push(Math.round(q[0]*100),Math.round(q[1]*100));e.push(b.e[i]);n.push(0)}});b.p=p;b.e=e;b.nh=n};
-  if(b.hero==='ngallery'){drop([7,8,14,15,20,21].filter(i=>i));b.e=b.e.map((e,i)=>e);b.s='Q';b.f=2;b.h=15.6;return true}
+  if(b.hero==='ngallery'){drop([7,8,13,14,19,20]);b.s='Q';b.f=2;b.top=NG_TOP;b.up=null;return true}
   if(b.hero==='stmary'){drop([3,4,5,6]);b.e=b.e.map(()=>2);b.s='C';b.f=2;b.h=15.4;return true}
-  if(b.hero==='stmartin'){b.p=[-299.8,-120.5,-257.9,-120.2,-258.1,-95.1,-299.8,-95.4].map(v=>Math.round(v*100));b.e=[2,2,2,2];b.nh=[0,0,0,0];b.s='C';b.f=2;b.h=14.6;return true}
+  if(b.hero==='stmartin'){b.p=[-299.8,-120.5,-257.9,-120.2,-258.1,-95.1,-299.8,-95.4].map(v=>Math.round(v*100));b.e=[2,2,2,2];b.nh=[0,0,0,0];b.s='C';b.f=2;b.top=SM_TOP;return true}
   if(b.hero==='stpaulcg'){b.p=[-99.4,191.6,-86.8,173.9,-57.5,194.7,-70.1,212.4].map(v=>Math.round(v*100));b.e=[2,2,2,2];b.nh=[0,0,0,0];b.s='CB';b.f=1;b.h=10.4;return true}
   if(b.hero==='station'){b.p=[-159.4,-146.4,-197.2,-189.7,-179.6,-205,-141.8,-161.8].map(v=>Math.round(v*100));b.e=[2,2,1,2];b.nh=[0,0,0,0];b.s='H';b.f=6;b.h=26;return true}
   return false}
@@ -56,7 +58,6 @@ function tower(B,x,y,rot,st){
 let TRI;
 function disc(B,F,s,h,d,R,n,c,em=0){const C=B.c;B.c=c;B.emis=em;const z=B.fv(F,s,h,d,0,0,1,0,0,1),id=[];for(let i=0;i<n;i++){const t=i*2*Math.PI/n;id.push(B.fv(F,s+Math.cos(t)*R,h+Math.sin(t)*R,d,0,0,1,0,0,1))}for(let i=0;i<n;i++)B.tri(z,id[i],id[(i+1)%n]);B.c=C;B.emis=0}
 function hand(B,F,s,h,l,t,w){const c=Math.sin(t),q=Math.cos(t),d=.18,P=[[s-q*w-c*l*.15,h+c*w-q*l*.15],[s+q*w-c*l*.15,h-c*w-q*l*.15],[s+q*w*.3+c*l,h-c*w*.3+q*l],[s-q*w*.3+c*l,h+c*w*.3+q*l]].map(p=>[p[0],p[1],d]);B.q(F,...P,[0,0,1])}
-export function urn(B,x,y,h,s=1){B.lathe(x,y,[[.3,h],[.3,h+.3],[.12,h+.4],[.16,h+.5],[.36,h+.85],[.34,h+1.05],[.4,h+1.1],[.14,h+1.25],[.05,h+1.5],[0,h+1.52]].map(p=>[p[0]*s,h+(p[1]-h)*s]),8)}
 const plinth=(B,x,y,h0,w,l,H,head,c=GRAN)=>{const a=head*Math.PI/180,tx=Math.cos(a),ty=-Math.sin(a),nx=Math.sin(a),ny=Math.cos(a);B.m=MAT.GRANITE;B.c=c;const q=(s,t)=>[x+tx*s*w/2+nx*t*l/2,y+ty*s*w/2+ny*t*l/2],P=[q(-1,-1),q(1,-1),q(1,1),q(-1,1)];for(let i=0;i<4;i++){const F=new Frame([P[i],P[(i+1)%4]],1,1);F.R=null;B.bake=true;B.panel(F,0,F.L,h0+H*.14,h0+H*.88);B.mould(F,0,F.L,[[.3,h0-.3],[.3,h0+H*.08],[.12,h0+H*.13],[0,h0+H*.14]]);B.bake=false;B.mould(F,0,F.L,[[0,h0+H*.88],[.1,h0+H*.9],[.22,h0+H*.95],[.22,h0+H]])}
   const g=P.map((p,i)=>{const d=.24;return q([-1,1,1,-1][i]*(1+d*2/w),[-1,-1,1,1][i]*(1+d*2/l))});B.poly(g,[],h0+H,1,TRI)};
 export function heroes(ctx){
@@ -64,25 +65,10 @@ export function heroes(ctx){
   const set=(k,x,y,h,hd,s=1)=>(ctx.statues??=[]).push({k,x,y,h,hd,s});
   const plane=(F,hb,H,res=.5)=>{F.R=B.rect(F.L,H,res);F.R.y0=hb;F.R.pts=F.p;return F};
   // ================= National Gallery
-  {const g=GH(-394,-145),col=hp.ng.filter(q=>q.h===13).map(q=>cen(un(q.p)));B.sel(-394,-130,'hero');
-    const mkP=(a,b,pts,r,o)=>{const F=plane(new Frame([a,b]),g-.5,20);const at=[],bk=[];for(const p of pts){const s=(p[0]-F.ax)*F.tx+(p[1]-F.ay)*F.ty,d=(p[0]-F.ax)*F.nx+(p[1]-F.ay)*F.ny;(Math.abs(d)<1?at:bk).push(s)}portico(B,F,{at,r,h0:g+2.6,hc:10.4,pod:g-.4,ent:2,order:'cor',...o})};
-    const main=col.filter(p=>p[0]>-405&&p[0]<-383),fr=main.filter(p=>(p[1]+138)-(p[0]+403)*.262<1.2);const s=[...fr].sort((a,b)=>a[0]-b[0]);
-    mkP(s[0],s[s.length-1],s,.62,{dep:7.2,rise:3.7,back:[.0,19]});
-    // flanking stairs up to the portico floor, as on the real terrace front
-    {const F=new Frame([s[0],s[s.length-1]]);F.R=null;B.m=MAT.ASHLAR;B.c=PORT;B.bake=true;for(const e of[-1,1])for(let i=0;i<16;i++){const x0=e<0?-1.4-(i+1)*.36:F.L+1.4+i*.36;B.box(F,x0,x0+.36,g-.3,g+2.6-(i+1)*.163,-2.6,.4,'flrt')}
-      B.box(F,-7.4,-1,g-.3,g+.9,.4,.75,'flrt');B.box(F,F.L+1,F.L+7.4,g-.3,g+.9,.4,.75,'flrt');B.bake=false}
-    for(const c of[-426,-365]){const q=col.filter(p=>Math.abs(p[0]-c)<8).sort((a,b)=>a[0]-b[0]);B.sel(c,-127,'hero');mkP(q[0],q[q.length-1],q,.55,{dep:3.3,rise:1.6,ent:1.9,anta:false})}
-    B.sel(-396,-125,'hero');const t=g+15.6;B.bake=true;tower(B,-396.3,-125.7,.26,[{n:8,r:5.2,h0:t-1,h1:t+5.4,op:{w:.42,y:.25,h:.6},pil:.5,cor:.7}]);B.m=MAT.LEAD;B.c=LEADC;B.lathe(-396.3,-125.7,[[5.5,t+6],[5.2,t+6.7],[5.0,t+7.6],[4.4,t+9.2],[3.3,t+10.7],[1.9,t+11.7],[1.1,t+12],[1.1,t+13.6],[1.35,t+13.7],[.9,t+14.6],[.2,t+15.2],[.06,t+16.8],[0,t+16.8]],20);
-    for(const[x,y]of[[-446.8,-136.1],[-347.1,-109.5]]){B.sel(x,y,'hero');tower(B,x,y,.26,[{n:8,r:1.85,h0:t-.5,h1:t+3.6,op:{w:.55,y:.2,h:.7},cor:.35}]);B.m=MAT.LEAD;B.c=LEADC;B.lathe(x,y,[[2.1,t+3.9],[1.95,t+4.6],[1.5,t+5.6],[.8,t+6.2],[.25,t+6.5],[.12,t+7.6],[0,t+7.6]],14)}B.bake=false}
+  {const col=hp.ng.filter(q=>q.h===13).map(q=>cen(un(q.p))),at=c=>col.filter(p=>Math.abs(p[0]-c)<8).sort((a,b)=>a[0]-b[0]);
+    const s=col.filter(p=>p[0]>-405&&p[0]<-383&&(p[1]+138)-(p[0]+403)*.262<1.2).sort((a,b)=>a[0]-b[0]);ngHero(B,ctx,s,[at(-426),at(-365)],GH)}
   // ================= St Martin-in-the-Fields
-  {const x0=-307.2,g=GH(-311,-108),F=plane(new Frame([[x0+1.1,-98.6],[x0+1.1,-117.6]]),g-.5,24);B.sel(-303,-108,'hero');const n=6,L=F.L;
-    portico(B,F,{at:[...Array(n)].map((_,i)=>L*i/(n-1)),r:.68,h0:g+1.7,hc:10.6,pod:g-.3,ent:2.3,dep:6.6,rise:3.9,steps:10,order:'cor',back:[0,L]});
-    const t=g+14.6,cx=-293.2,cy=-108;B.sel(cx,cy,'hero');
-    tower(B,cx,cy,0,[{r:4.6,h0:t-1,h1:t+7.2,op:{w:.3,y:.3,h:.52},pil:.7,cor:.75,mat:MAT.RUSTIC,urn:1.1},{r:4.15,h0:t+7.9,h1:t+17.2,op:{w:.36,y:.16,h:.66},pil:.72,cor:.8,urn:1.3},{r:3.6,h0:t+18,h1:t+22,clock:1.45,cor:.55,cc:[24,40,86]},{n:8,r:2.75,h0:t+22.5,h1:t+29.4,op:{w:.55,y:.1,h:.76,c:[62,66,70]},pil:.34,cor:.55}]);
-    B.m=MAT.ASHLAR;B.c=PORT;B.bake=true;const s=t+30;B.lathe(cx,cy,[[2.7,s],[2.55,s+.6],[2.0,s+1.8],[1.72,s+3.4],[1.3,s+7],[.72,s+12],[.34,s+14.6],[.42,s+14.9],[.2,s+15.2]],8,{a0:Math.PI/8,a1:Math.PI/8+2*Math.PI});for(let i=0;i<8;i+=2)for(const[q,r]of[[4.4,1.5],[8.2,1.06]]){const a=i*Math.PI/4;B.m=MAT.PLAIN;B.c=[40,42,44];B.lathe(cx+Math.cos(a)*r*.93,cy+Math.sin(a)*r*.93,[[0,s+q-.55],[.28,s+q-.2],[.28,s+q+.2],[0,s+q+.55]],8)}
-    B.m=MAT.PLAIN;B.c=GOLD;B.lathe(cx,cy,[[0,s+15.1],[.42,s+15.4],[.5,s+15.8],[.3,s+16.2],[.06,s+16.3],[.05,s+18],[0,s+18]],10);B.bake=false;const vF=new Frame([[cx-.9,cy],[cx+.7,cy]]);vF.R=null;B.box(vF,0,1.6,s+17.2,s+17.55,-.03,.03,'flrtb');
-    // giant pilasters along the nave
-    for(const[a,b]of[[[-299.8,-120.5],[-257.9,-120.2]],[[-258.1,-95.1],[-299.8,-95.4]]]){const G=new Frame([a,b]);G.R=null;B.sel(-280,-108,'hero');B.m=MAT.ASHLAR;B.c=PORT;for(let i=0;i<=8;i++)pilaster(B,G,.6+(G.L-1.2)*i/8,1.0,g+1.2,g+13.6,.3,1)}}
+  smHero(B,ctx,GH);
   // ================= St Mary le Strand
   {const ux=.853,uy=.522,wx=388.15,wy=258.95,g=GH(382,256),t=g+15.4;B.sel(388,259,'hero');
     // semicircular Ionic porch
