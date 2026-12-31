@@ -1,8 +1,8 @@
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{MAT,rng,Frame}from'./builder.js?v=9b6e1971';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=9b6e1971';
+import{MAT,rng,Frame}from'./builder.js?v=426cac25';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf}from'./facade.js?v=426cac25';
 
-import{inPoly}from'./core.js?v=9b6e1971';
+import{inPoly}from'./core.js?v=426cac25';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -132,7 +132,7 @@ export function heroes(ctx){
     // plinths: George IV (NE), empty plinth (NW), Havelock & Napier to the south
     const pl=(x,y,w,l,H,hd)=>{const g=GH(x,y);B.sel(x,y,'hero');plinth(B,x,y,g,w,l,H,hd);ctx.colliders.push([x,y,Math.max(w,l)/2+.4]);return g+H};
     let h=pl(-341.5,-152.6,2.6,4.8,4.6,194);set('george',-341.5,-152.6,h,194,1.4);pl(-429,-174.6,2.6,4.8,4.6,194);
-    for(const[k,x,y,hd]of[['havelock',-411.5,-236.5,165],['napier',-341,-227.5,205]]){h=pl(x,y,2.2,2.2,4.2,hd);set(k,x,y,h-.02,hd,1.75)}
+    for(const[k,x,y,hd]of[['havelock',-411.5,-236.5,165],['napier',-341,-227.5,205]]){plinth(B,x,y,GH(x,y),1.75,1.75,.42,hd);const H=k==='havelock';h=pl(x,y,1.25,1.25,4,hd);set(k,x,y,h-.02,hd,H?1:1.8)}
     // Charles I on the roundabout — the point all distances from London are measured to
     h=pl(-350,-276,2.2,3.9,4.1,176);{const a=176*Math.PI/180,g=h-4.1,O=[];for(let i=0;i<24;i++){const t=i*Math.PI/12,u=Math.cos(t)*.72,v=Math.sin(t)*1.5;O.push([-350+u*Math.cos(a)+v*Math.sin(a),-276-u*Math.sin(a)+v*Math.cos(a)])}O.reverse();const F=new Frame([...O,O[0]],0,0);F.R=null;let ar=0;for(let i=0;i<O.length;i++){const p=O[i],q=O[(i+1)%O.length];ar+=p[0]*q[1]-q[0]*p[1]}if(ar<0){O.reverse()}const F2=new Frame([...O,O[0]],0,0);F2.R=null;B.m=MAT.GRANITE;B.c=[132,126,122];B.panel(F2,0,F2.L,h-.02,h+.2);B.poly(O,[],h+.2,1,triF);set('charles',-350,-276,h+.2,176,1);for(const s of[0,1]){const hd=176+s*180,b=hd*Math.PI/180;set('arms'+s,-350+Math.sin(b)*1.93,-276+Math.cos(b)*1.93,g+2.1,hd,1.02)}}}
   // Edith Cavell memorial

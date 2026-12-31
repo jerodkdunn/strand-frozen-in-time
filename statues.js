@@ -6,7 +6,7 @@ void main(){mat4 M=modelMatrix;
 M=M*instanceMatrix;
 #endif
 vec4 w=M*vec4(position,1.);vW=w.xyz;vN=mat3(M)*normal;vU=aU;vA=aA;vS=length(M[0].xyz);gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS=`uniform sampler2D tCv;uniform float uRng;uniform vec4 uTint,uRec;uniform float uTone;
+const FS=`uniform sampler2D tCv;uniform float uRng;uniform vec4 uTint,uRec;uniform float uTone,uCav;
 in vec3 vW,vN;in vec2 vU;in float vA,vS;out vec4 o;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -15,7 +15,7 @@ void main(){vec3 Ng=normalize(vN),V=normalize(cameraPosition-vW);
   vec2 z=vec2(textureSize(tCv,0)),dx=dFdx(vU),dy=dFdy(vU),e=1./z;float rg=2.*uRng*vS,h0=texture(tCv,vU).r;
   float hu=texture(tCv,vU+vec2(e.x,0.)).r-texture(tCv,vU-vec2(e.x,0.)).r,hv=texture(tCv,vU+vec2(0.,e.y)).r-texture(tCv,vU-vec2(0.,e.y)).r;vec2 g=vec2(hu,hv)*.5*z*rg;
   vec3 Px=dFdx(vW),Py=dFdy(vW),r1=cross(Py,Ng),r2=cross(Ng,Px);float D=dot(Px,r1);vec3 G=sign(D)*(dot(g,dx)*r1+dot(g,dy)*r2),N=normalize(abs(D)*Ng-G);
-  float cv=clamp(1.+(h0-texture(tCv,vU,3.2).r)*uRng*440.,.18,1.3);
+  float cv=clamp(1.+(h0-texture(tCv,vU,3.2).r)*uRng*uCav,.18,1.3);
   float ao=mix(.10,1.,vA)*vA*min(cv,1.1);vec3 lm=glm(vW);lm.r=mix(sqrt(lm.r),1.,clamp((vW.y-13.)*.10,.35,1.));
   float nl=max(dot(N,uSun),0.),s=nl>0.?shadow(vW,Ng)*mix(1.,min(1.,ao*1.5),.6):0.;vec3 dN=fwidth(N);float rq=min(.35,dot(dN,dN)*.35);
   // rain-washed tops lighten or green, sheltered hollows darken
@@ -25,7 +25,7 @@ void main(){vec3 Ng=normalize(vN),V=normalize(cameraPosition-vW);
   vec3 R=reflect(-V,N);R.y=mix(R.y,abs(R.y),.8);float r=sqrt(uTint.a*uTint.a+rq),F=mix(.10,.05,uRec.a)+.55*pow(1.-max(dot(N,V),0.),4.)*(1.-uTint.a);
   vec3 er=env(vW,R,max(r,.3))*mix(.55,1.,lm.r);o=fin(a*(am+uSunC*nl*s)+er*F*ao+specSun(N,V,max(r,.24),.16-.10*uRec.a)*s*min(1.,cv),vW,1.);}`;
 //            colour, polish            what rain does to the tops, how much
-const B1=[.052,.045,.037,.40],B2=[.060,.066,.056,.42],LOOKS={lion:[B1,[.075,.082,.072,.35]],charles:[[.042,.039,.035,.40],[.055,.062,.056,.3]],george:[[.040,.043,.038,.40],[.085,.115,.095,.45]],havelock:[B2,[.10,.14,.115,.5]],napier:[B2,[.10,.14,.115,.5]],mermaid:[[.085,.120,.102,.40],[.20,.29,.245,.7]],capital:[[.040,.040,.036,.5],[.085,.105,.09,.5]],nelson:[[.33,.30,.25,1],[.47,.44,.37,.7],1],arms0:[[.44,.39,.31,1],[.58,.53,.44,.7],1],cavell:[[.68,.66,.61,1],[.80,.78,.73,.5],1]};LOOKS.triton=LOOKS.mermaid;LOOKS.arms1=LOOKS.arms0;for(let i=0;i<4;i++)LOOKS['relief'+i]=LOOKS.lion;
+const B1=[.052,.045,.037,.40],B2=[.060,.066,.056,.42],LOOKS={lion:[B1,[.075,.082,.072,.35],0,120],charles:[[.042,.039,.035,.40],[.055,.062,.056,.3]],george:[[.040,.043,.038,.40],[.085,.115,.095,.45]],havelock:[B2,[.10,.14,.115,.5],0,170],napier:[B2,[.10,.14,.115,.5]],mermaid:[[.085,.120,.102,.40],[.20,.29,.245,.7]],capital:[[.040,.040,.036,.5],[.085,.105,.09,.5]],nelson:[[.33,.30,.25,1],[.47,.44,.37,.7],1],arms0:[[.44,.39,.31,1],[.58,.53,.44,.7],1],cavell:[[.68,.66,.61,1],[.80,.78,.73,.5],1]};LOOKS.triton=LOOKS.mermaid;LOOKS.arms1=LOOKS.arms0;for(let i=0;i<4;i++)LOOKS['relief'+i]=[B1,[.075,.082,.072,.35]];
 async function read(text){
   const k=text.indexOf('\n'),H=JSON.parse(text.slice(0,k)),raw=Uint8Array.from(atob(text.slice(k+1).trim()),c=>c.charCodeAt(0)),d=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),out={};let o=0;
   for(const m of H.m){const n=m.v,T=m.t*3,P=[];for(let i=0;i<15;i++){const l=i<13?n:T;P.push(d.subarray(o,o+l));o+=l}
@@ -41,6 +41,6 @@ async function read(text){
 export function matrix(p){const a=p.hd*Math.PI/180,c=Math.cos(a)*p.s,q=Math.sin(a)*p.s;return new THREE.Matrix4().set(-c,0,q,p.x,0,p.s,0,p.h,-q,0,-c,-p.y,0,0,0,1)}
 export async function statues({text,pic,list,scene,U,mk,LOW}){
   const M=await read(text);pic.generateMipmaps=true;pic.minFilter=THREE.LinearMipmapLinearFilter;pic.anisotropy=LOW?2:8;pic.format=THREE.RedFormat;pic.needsUpdate=true;const by={};for(const p of list)(by[p.k]??=[]).push(p);
-  for(const k in by){const m=M[k];if(!m)continue;const L=LOOKS[k],mat=mk(VS,FS);mat.uniforms={...U,tCv:{value:pic},uRng:{value:m.r},uTint:{value:new THREE.Vector4(...L[0])},uRec:{value:new THREE.Vector4(...L[1])},uTone:{value:L[2]||0}};
+  for(const k in by){const m=M[k];if(!m)continue;const L=LOOKS[k],mat=mk(VS,FS);mat.uniforms={...U,tCv:{value:pic},uRng:{value:m.r},uTint:{value:new THREE.Vector4(...L[0])},uRec:{value:new THREE.Vector4(...L[1])},uTone:{value:L[2]||0},uCav:{value:L[3]||440}};
     const n=by[k].length,o=n>1?new THREE.InstancedMesh(m.g,mat,n):new THREE.Mesh(m.g,mat);if(n>1){by[k].forEach((p,i)=>o.setMatrixAt(i,matrix(p)));o.computeBoundingSphere()}else{o.matrixAutoUpdate=false;o.matrix.copy(matrix(by[k][0]))}o.userData.cast=true;scene.add(o)}
 }
