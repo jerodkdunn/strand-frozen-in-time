@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=dfb6d790';
-import{MAT,rng,Frame}from'./builder.js?v=dfb6d790';
-import{ngWall}from'./gallery.js?v=dfb6d790';
-import{smWall}from'./stmartin.js?v=dfb6d790';
-import{myWall}from'./stmary.js?v=dfb6d790';
+import{brand,SW,SH}from'./brands.js?v=ca469be2';
+import{MAT,rng,Frame}from'./builder.js?v=ca469be2';
+import{ngWall}from'./gallery.js?v=ca469be2';
+import{smWall}from'./stmartin.js?v=ca469be2';
+import{myWall}from'./stmary.js?v=ca469be2';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -271,7 +271,7 @@ export function ground(B,F,b,st,o){
     const strips=F.curved?[...Array(nb)].map((_,j)=>[j===0?0:X(j),j===nb-1?L:X(j+1)]):[[0,L]];
     for(const[a,c]of strips){B.panel(F,a,c,yT,y1)}
     for(let j=0;j<=nb;j++){const a=j===0?0:X(j-1)+w/2+ww/2,c=j===nb?L:X(j)+w/2-ww/2;B.panel(F,a,c,hb,yT,0,[.72,.72,1,1])}
-    for(let j=0;j<nb;j++){const c=X(j)+w/2,a=c-ww/2,z=c+ww/2,dr=j===door,y=dr?h0+.12:ys;set(st.gmat,st.col);if(!dr)B.panel(F,a,z,hb,y,0,[.72,.72,1,1]);else B.box(F,a-.3,z+.3,hb,y,-.3,.35,'flrt');
+    for(let j=0;j<nb;j++){const c=X(j)+w/2,a=c-ww/2,z=c+ww/2,dr=j===door,y=dr?h0+.12:ys;if(dr&&b.i===294&&!o.lod)o.ctx.mosaicDoor={F,c,h0};set(st.gmat,st.col);if(!dr)B.panel(F,a,z,hb,y,0,[.72,.72,1,1]);else B.box(F,a-.3,z+.3,hb,y,-.3,.35,'flrt');
       if(ar)archFill(B,F,a,z,yT-ar,ar,yT);reveal(B,F,a,z,y,yT,.36,ar);glass(B,F,a,z,y,yT,-.36,dr?6:st.bars,(o.seed*3+j*17)&255,dr?pickc(o.seed):st.frame,{arch:ar});
       if(o.lod)continue;set(MAT.STUCCO,trim);if(!dr)B.box(F,a-.12,z+.12,y-.16,y,0,.14,'flrtb');if(ar)B.box(F,c-.15,c+.15,yT-.05,yT+.45,0,.14,'flrtb');
       if(dr&&!ar){B.box(F,a-.3,a-.02,h0,yT+.1,0,.2,'flr');B.box(F,z+.02,z+.3,h0,yT+.1,0,.2,'flr');B.mould(F,a-.45,z+.45,[[0,yT+.1],[.3,yT+.2],[.42,yT+.4],[.42,yT+.5],[0,yT+.55]],{m0:0,m1:0})}}
@@ -293,7 +293,7 @@ export function ground(B,F,b,st,o){
     if(S&&o.txt){B.emis=70;const c=(a1+z1)/2,fc=br.f||(lt?[24,26,30]:pickS(o.seed+k)),my=(fy+py)/2;
       if(br.stripe){B.emis=0;set(MAT.PLAIN,br.stripe);for(let q=a1+.1;q<z1-.3;q+=.62)B.box(F,q,Math.min(z1-.05,q+.44),fy+.05,fy+.11,.1,.112,'f');B.emis=70}
       if(S.main||(k&1)&&br.w>2){if(br.parts){const cs=br.parts.map(p=>[o.txt(p[0],p[2]),p]);let tw=cs.reduce((s,[e,p])=>s+(e?e.w/64*p[3]:0),0),q=Math.min(1,W*.94/tw),x=c-tw*q/2;for(const[e,p]of cs)if(e){const h=p[3]*q,ww=e.w/64*h;sign(B,F,x,x+ww,my+.03-h/2,my+.03+h/2,.114,e,p[1]);x+=ww}}
-        else{const e=o.txt(br.t,br.y);if(e){const h=Math.min(.66,W*.94/(e.w/64)),ww=e.w/64*h;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,.114,e,fc)}}}
+        else if(!br.coal){const e=o.txt(br.t,br.y);if(e){const h=Math.min(.66,W*.94/(e.w/64)),ww=e.w/64*h;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,.114,e,fc)}}}
       B.emis=0;if(S.main&&(br.cafe||br.pub))(o.front||[]).push({F,s0:a1,s1:z1,h0,br})}
     if(!o.lod){set(MAT.PLAIN,fr(col,.92));B.mould(F,a1,z1,[[.1,py-.06],[.2,py],[.24,py+.07],[0,py+.12]],{m0:0,m1:0})}
     // glazing with recessed doorway
@@ -311,7 +311,7 @@ export function ground(B,F,b,st,o){
       B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,1]);B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,-1],'f',[.6,.6,.6,.6])}
     if(S?.main&&!o.lod){ // projecting sign with the shop's initial or emblem, readable from along the street
       const s=side===0?z1-.12:a1+.12,R=br.pub?.42:.3,y=br.pub?py+.35:fy+.05,bc=br.gb||col,g=o.txt?.(br.g,br.pub?'pub':'heavy');set(MAT.PLAIN,[26,26,28]);B.box(F,s-.015,s+.015,y+R*2+.03,y+R*2+.06,0,.18+R*2,'flrtb');if(br.pub)B.box(F,s-.045,s+.045,y-.05,y+R*2+.05,.12,.2+R*2,'flrtb');set(MAT.PLAIN,bc);B.box(F,s-.055,s+.055,y,y+R*2,.16,.16+R*2,'flrtb');
-      if(g){const p=F.at(s,.16),q=F.at(s,.16+R*2),tx=p[2],ty=p[3];B.emis=70;for(const e of[1,-1]){const G=new Frame(e>0?[[p[0]+tx*.058,p[1]+ty*.058],[q[0]+tx*.058,q[1]+ty*.058]]:[[q[0]-tx*.058,q[1]-ty*.058],[p[0]-tx*.058,p[1]-ty*.058]]);const w=Math.min(1.9,g.w/64);sign(B,G,R-R*w*.8/1,R+R*w*.8/1,y+R*.2,y+R*1.8,0,g,br.gb?[244,243,238]:br.f||(lt?[24,26,30]:[236,226,196]))}B.emis=0}}
+      if(g){const p=F.at(s,.16),q=F.at(s,.16+R*2),tx=p[2],ty=p[3];B.emis=70;for(const e of[1,-1]){const G=new Frame(e>0?[[p[0]-tx*.058,p[1]-ty*.058],[q[0]-tx*.058,q[1]-ty*.058]]:[[q[0]+tx*.058,q[1]+ty*.058],[p[0]+tx*.058,p[1]+ty*.058]]);const w=Math.min(1.9,g.w/64);sign(B,G,R-R*w*.8/1,R+R*w*.8/1,y+R*.2,y+R*1.8,0,g,br.gb?[244,243,238]:br.f||(lt?[24,26,30]:[236,226,196]))}B.emis=0}}
   }
   set(st.mat===2?MAT.STUCCO:st.mat,trim);if(!o.lod)B.mould(F,0,L,[[0,y1-.3],[.1,y1-.26],[.16,y1-.1],[.34,y1-.05],[.34,y1+.05],[0,y1+.1]])
 }

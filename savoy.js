@@ -1,11 +1,11 @@
 // The Savoy and its court: the Edwardian stone blocks either side of the way in, their corner towers, the steel sign and the covered drive.
 // Levels and widths read off one photograph taken across the Strand (camera solved on the laser map); plan and roof heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=dfb6d790';
-import{glass,balustrade}from'./facade.js?v=dfb6d790';
-import{lump,swag}from'./orders.js?v=dfb6d790';
-import{recess}from'./gallery.js?v=dfb6d790';
-import{ring}from'./stmartin.js?v=dfb6d790';
-import{sub,inset,column}from'./arch.js?v=dfb6d790';
+import{MAT,Frame}from'./builder.js?v=ca469be2';
+import{glass,balustrade}from'./facade.js?v=ca469be2';
+import{lump,swag}from'./orders.js?v=ca469be2';
+import{recess}from'./gallery.js?v=ca469be2';
+import{ring}from'./stmartin.js?v=ca469be2';
+import{sub,inset,column}from'./arch.js?v=ca469be2';
 // c runs across the court to the east from the theatre corner, a runs into it from the sign
 const O=[122.51,51.56],C=[.87704,.48042],A=[.48042,-.87704],P=(c,a)=>[O[0]+C[0]*c+A[0]*a,O[1]+C[1]*c+A[1]*a],L=(x,y)=>[(x-O[0])*C[0]+(y-O[1])*C[1],(x-O[0])*A[0]+(y-O[1])*A[1]];
 const ST=[222,216,206],SOOT=[178,171,158],GREEN=[58,84,76],SLATE=[84,88,94],WHITE=[232,231,226],BRN=[78,58,46],STEEL=[128,133,138],LIT=[255,214,130];
@@ -39,7 +39,7 @@ function upper(B,F,o,fine){const L=F.L,r0=o.r0,cor=o.cor,B1=o.bays,edge=i=>i===0
   crown(B,F,0,L,cor,o.x||.95,fine,o);if(o.balc){const y=o.balc,[a,z]=o.br||[0,L];if(!fine){B.bake=true;cw(B);B.mould(F,a,z,[[0,y-.95],[.1,y-.9],[.14,y-.5],[.55,y-.42],[.8,y-.36],[.84,y-.08],[.9,y],[0,y+.02]],{m0:o.m0??1,m1:o.m1??1});B.bake=false}else{cw(B);balustrade(B,F,a,z,y,.92,.42,.72,{pier:3.6});const n=Math.round((z-a)/1.75);for(let i=0;i<n;i++){const c=a+(i+.5)*(z-a)/n;B.box(F,c-.14,c+.14,y-1.2,y-.4,.0,.6,'flrb',.85);lump(B,F,c,y-1.1,.13,.26,.3,.3)}}}}
 // slate roof rising from behind the parapet, dormers in rows
 function slate(B,triF,Q,e,d,h,col){const a=inset(Q,.4),z=inset(Q,d);B.bake=true;set(B,MAT.LEAD,[122,124,124]);B.poly(Q,[],e-.05,1,triF);B.poly(z,[],h,1,triF);set(B,MAT.SLATE,col);for(let i=0;i<Q.length;i++){const j=(i+1)%Q.length,F=new Frame([a[i],a[j]]),sl=Math.hypot(d,h-e),nz=d/sl,nn=(h-e)/sl,V=(q,y)=>B.v(q[0],q[1],y,F.nx*nn,F.ny*nn,nz,(q[0]-F.ax)*F.tx+(q[1]-F.ay)*F.ty,e+(y-e)*sl/(h-e),1/2048,1/2048,1),I=[V(a[i],e),V(a[j],e),V(z[j],h),V(z[i],h)];B.tri(I[0],I[1],I[2]);B.tri(I[0],I[2],I[3])}B.bake=false}
-function dormer(B,F,c,w,y,h,k,D,sd,round){cw(B);B.box(F,c-w-.2,c-w,y,y+h,-D,k,'flr');B.box(F,c+w,c+w+.2,y,y+h,-D,k,'flr');B.box(F,c-w,c+w,y+h-.12,y+h,-.2,k,'fb');pane(B,F,c,w,y+.1,y+h-.12,sd,WHITE,k-.1);cw(B);B.box(F,c-w-.28,c+w+.28,y+h,y+h+.14,-D,k+.09,'flrtb',1.5);if(round)for(let i=0;i<8;i++){const t=Math.PI*(1-i/8),u=Math.PI*(1-(i+1)/8),W=w+.3,p=v=>[c+Math.cos(v)*W,y+h+.14+Math.sin(v)*.42];B.q(F,[p(t)[0],y+h+.12,k+.06],[p(u)[0],y+h+.12,k+.06],[...p(u),k+.06],[...p(t),k+.06],[0,0,1]);B.q(F,[...p(t),k+.16],[...p(u),k+.16],[...p(u),-D],[...p(t),-D],[Math.cos((t+u)/2),Math.sin((t+u)/2),0],'t')}}
+function dormer(B,F,c,w,y,h,k,D,sd,round){cw(B);B.box(F,c-w-.2,c-w,y,y+h,-D,k,'flr');B.box(F,c+w,c+w+.2,y,y+h,-D,k,'flr');B.box(F,c-w,c+w,y+h-.12,y+h,-D,k,'fb');pane(B,F,c,w,y+.1,y+h-.12,sd,WHITE,k-.1);cw(B);B.box(F,c-w-.28,c+w+.28,y+h,y+h+.14,-D,k+.09,'flrtb',1.5);if(round)for(let i=0;i<8;i++){const t=Math.PI*(1-i/8),u=Math.PI*(1-(i+1)/8),W=w+.3,p=v=>[c+Math.cos(v)*W,y+h+.14+Math.sin(v)*.42];B.q(F,[p(t)[0],y+h+.12,k+.06],[p(u)[0],y+h+.12,k+.06],[...p(u),k+.06],[...p(t),k+.06],[0,0,1]);B.q(F,[...p(t),k+.16],[...p(u),k+.16],[...p(u),-D],[...p(t),-D],[Math.cos((t+u)/2),Math.sin((t+u)/2),0],'t')}}
 // round corner tower: five piers, three lights between each pair, carved bands, a stone dome with a ball
 function tower(B,ctx,lit,q,r,o){const N=15,a0=o.a0,ringP=[...Array(N+1)].map((_,i)=>{const t=a0+i*2*Math.PI/N;return[q[0]+Math.cos(t)*r,q[1]+Math.sin(t)*r]}),M=lit(new Frame(ringP,0,0),o.sp-o.y0+1,o.y0,.6),l=M.L/N,w=l*.33;let sd=o.sd;
   for(const fine of[false,true]){B.sel(...q,fine?'hi':'hero');for(let i=0;i<N;i++){const F=sub(M,i*l,(i+1)*l,0),c=F.L/2,z=F.L,hid=o.hide?.(i);const lev=hid?o.lev.filter(v=>v.w[0]>o.free):o.lev;
@@ -59,6 +59,7 @@ export function savoy(B,ctx,GH){const{triF}=ctx;ctx.statues??=[];B.ao=1;B.flag=0
   const jobs=[[NF,{...ed,bays:spread(NF.L-3.2,9,i=>i%2?'s':'w'),m0:0,m1:0,br:[0,NF.L-3]}],[WF,{...ed,bays:[...spread(WF.L-2.6,8,i=>i===3||i===6?'w':'s').map(([c,k])=>[c+2.4,k])],m0:0,m1:0,br:[2.8,WF.L]}],[SF,{...ed,r0:R0,lev:LV,balc:0,bays:spread(SF.L,4,()=>'s'),m0:1,m1:0}]];
   for(const fine of[false,true])for(const[F,o]of jobs){B.sel(...F.at(F.L/2,.5).slice(0,2),fine?'hi':'hero');upper(B,F,o,fine)}
   B.sel(...P(20,-15),'hero');cw(B);B.bake=true;B.panel(E1,0,E1.L,14,36.6);set(B,MAT.BRICK,[158,146,126]);B.panel(S2,0,S2.L,18.6,36.6);B.panel(EF,0,EF.L,18.6,36.6);for(const[a,b]of[[8,9],[9,10],[10,11],[11,0]]){const F=wall(pt(a),pt(b),19,18.6,0,0,1.6);B.panel(F,0,F.L,18.6,36.6)}B.bake=false;
+  set(B,MAT.BRICK,[172,158,132]);{const F=new Frame([pt(0),pt(11)]);F.R=null;B.panel(F,0,F.L,36.4,42.6,.03);const G=new Frame([pt(11),pt(10)]);G.R=null;B.panel(G,0,G.L,36.4,42.6,.03)}
   slate(B,triF,big.p.reduce((o,v,i)=>(i%2?o[o.length-1].push(v/100):o.push([v/100]),o),[]).filter((_,i)=>i!==4&&i!==6),36.55,4.4,46.8,SLATE);
   B.sel(...P(24,-30),'hi');{let sd=3;for(const[F,n]of[[NF,9],[WF,8]])for(let i=0;i<n;i++){const c=F===NF?(i+.5)*(F.L-3.2)/n:2.4+(i+.5)*(F.L-2.6)/n;dormer(B,F,c,.62,37,1.9,-.45,2.1,sd+=29,1);if(i%2===0)dormer(B,F,c,.5,40.8,1.5,-1.95,3.6,sd+=31,0)}for(const[c,a]of[[17,-18],[24,-10],[33,-22],[40,-16]]){const F=new Frame([P(c-1.5,a),P(c+1.5,a)]);set(B,MAT.ASHLAR,ST);for(const G of[F,new Frame([F.p[1],F.p[0]])])B.box(G,0,3,44,49.2,-.5,.5,'flrt');B.box(F,-.12,3.12,48.8,49.1,-.62,.62,'flrtb');set(B,MAT.PLAIN,[168,98,66]);for(let k=0;k<6;k++){const p=F.at(.3+k*.48,0);B.lathe(p[0],p[1],[[.15,49.2],[.13,49.8],[.16,49.86],[0,49.9]],6)}}}
   const tl=[{w:[18.95,20.45],br:1},{w:[22.1,24]},{w:[24.65,26.5]},{w:[27.65,29.5]},{w:[30.75,32.3]},{w:[34.4,35.75]},{w:[36.65,38.25]},{w:[39.45,40.8]}],sw=[[26.75,27.4],[29.75,30.45],[38.5,39.2]];

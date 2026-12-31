@@ -59,7 +59,8 @@ const T=[
 [/^Simpson/,{b:[24,26,30],f:GO,t:'SIMPSON’S IN THE STRAND',y:'serif',w:3,g:'♞',a:[60,18,22]}],[/^Savoy Grill/,{b:[26,28,30],f:GO,t:'SAVOY GRILL',y:'serif',w:2,g:'G'}],
 [/^Notes/,{b:[40,42,44],f:W,t:'NOTES',y:'sans',g:'♪',cafe:1}],[/^Costa|Soho Coffee|WatchHouse|Blank Street|Double Shot|Milk Train|Arabica|Nutshell|Le Pain/,{b:[50,62,56],f:CRM,y:'sans',g:'☕',cafe:1}],
 [/^Nell Gw/,{pub:1,b:[34,88,64],f:GO,t:'NELL GWYNNE TAVERN',y:'pub',w:3,g:'♛'}],
-[/Coal Hole|Harp|Chandos|Arms\b|Tavern|Wellington|Marquis|Sherlock|Halfway|Admiralty|Horse and|Chequers|Nell Gw|Savoy Tap|Old Shades|Retro Bar|Curmudgeon|Porterhouse|Beaufort/,{pub:1,f:GO,y:'pub',w:2,g:'♛'}],
+[/^The Coal Hole/,{pub:1,b:[26,22,20],f:GO,coal:1,t:' ',y:'pub',w:1,g:'♛'}],
+[/Harp|Chandos|Arms\b|Tavern|Wellington|Marquis|Sherlock|Halfway|Admiralty|Horse and|Chequers|Nell Gw|Savoy Tap|Old Shades|Retro Bar|Curmudgeon|Porterhouse|Beaufort/,{pub:1,f:GO,y:'pub',w:2,g:'♛'}],
 ];
 const PC=[[22,46,36],[24,24,28],[92,22,26],[26,34,66],[62,30,20]];
 const hash=n=>[...n].reduce((a,b)=>a*31+b.charCodeAt(0)|0,7)>>>0;
