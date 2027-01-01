@@ -1,12 +1,12 @@
 // The fronts of Whitehall: one builder for the classical palaces of government, set per building, and the smaller monuments in the road.
-import{MAT,Frame,rng}from'./builder.js?v=89b7047f';
-import{FX,glass,cornice,band,pediment,balustrade,pilaster,column,urn,sign}from'./facade.js?v=89b7047f';
-import{lump,swag,corPilaster,ionPilaster,ionic}from'./orders.js?v=89b7047f';
-import{surround,hood,recess}from'./gallery.js?v=89b7047f';
-import{ring,disc,archHole}from'./stmartin.js?v=89b7047f';
-import{turret,prism,pinnacle}from'./gothic.js?v=89b7047f';
-import{flag}from'./palace.js?v=89b7047f';
-import{parliament}from'./parliament.js?v=89b7047f';
+import{MAT,Frame,rng}from'./builder.js?v=a9f69add';
+import{FX,glass,cornice,band,pediment,balustrade,pilaster,column,urn,sign}from'./facade.js?v=a9f69add';
+import{lump,swag,corPilaster,ionPilaster,ionic}from'./orders.js?v=a9f69add';
+import{surround,hood,recess}from'./gallery.js?v=a9f69add';
+import{ring,disc,archHole}from'./stmartin.js?v=a9f69add';
+import{turret,prism,pinnacle}from'./gothic.js?v=a9f69add';
+import{flag}from'./palace.js?v=a9f69add';
+import{parliament}from'./parliament.js?v=a9f69add';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},PORT=[208,202,188],SH=[236,234,226];
 // one opening in a stretch of wall a..z, r0..r1
 function hole(B,F,a,z,c,w,y0,y1,r0,r1,arch,dp,fr,seed,bars=0){if(arch){B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);archHole(B,F,c-w,c+w,y0,y1,r0,r1,a,z)}else{B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);B.panel(F,c-w,c+w,r0,y0);B.panel(F,c-w,c+w,y1,r1)}if(!arch)recess(B,F,c-w,c+w,y0,y1,dp);glass(B,F,c-w,c+w,y0,y1,-dp+.04,bars,seed,fr,arch?{arch:w}:{})}

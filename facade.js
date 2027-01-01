@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=89b7047f';
-import{MAT,rng,Frame}from'./builder.js?v=89b7047f';
-import{ngWall}from'./gallery.js?v=89b7047f';
-import{smWall}from'./stmartin.js?v=89b7047f';
-import{myWall}from'./stmary.js?v=89b7047f';
+import{brand,SW,SH}from'./brands.js?v=a9f69add';
+import{MAT,rng,Frame}from'./builder.js?v=a9f69add';
+import{ngWall}from'./gallery.js?v=a9f69add';
+import{smWall}from'./stmartin.js?v=a9f69add';
+import{myWall}from'./stmary.js?v=a9f69add';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];

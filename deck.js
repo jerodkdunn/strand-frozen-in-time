@@ -1,5 +1,5 @@
 // Bridges and flyovers: decks at their surveyed level with pavements, parapets, piers and lane lines; footbridges; railway viaducts; and open track.
-import{MAT,Frame}from'./builder.js?v=89b7047f';
+import{MAT,Frame}from'./builder.js?v=a9f69add';
 const C=20;
 export function deckIndex(L){ // where the decks are, for standing on and for traffic
   const G=new Map();for(const d of L||[]){const p=d.p;d.q??=(()=>{const o=[];for(let i=0;i<p.length;i+=7)o.push([p[i]/100,p[i+1]/100,p[i+2]/100,p[i+3]/100+p[i+5]/100,p[i+4]/100+p[i+6]/100,p[i+3]/100,p[i+4]/100]);return o})();if(d.k==='rail')continue;

@@ -1,6 +1,6 @@
-import{bikes}from'./cycle.js?v=89b7047f';
+import{bikes}from'./cycle.js?v=a9f69add';
 // Waterloo Bridge, joined to Lancaster Place, and the boats and piers moored beside it.
-import{MAT,Frame,rng}from'./builder.js?v=89b7047f';
+import{MAT,Frame,rng}from'./builder.js?v=a9f69add';
 const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=14.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
 export const bridgePt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};

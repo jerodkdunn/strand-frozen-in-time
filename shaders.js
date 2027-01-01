@@ -1,5 +1,5 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=89b7047f';
-import{CROWD_G,CROWD_F}from'./crowd.js?v=89b7047f';
+import{VEH_F,VEH_G}from'./vehicles.js?v=a9f69add';
+import{CROWD_G,CROWD_F}from'./crowd.js?v=a9f69add';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -251,7 +251,14 @@ void main(){
   if(abs(N.y)>.5){ // roof
     float g=texture(tAlb,vec3(vW.xz*.05,4.)).r;alb*=.6+.6*g;float rq=.9;
 #ifdef CITY
-    if(N.y>.95)roofD(vUv,sd,d,alb,rq);
+    if(N.y>.95&&vM.w==255){ // slate slopes, party walls and stacks between the houses: narrow ranges have one ridge, deep ones a slate margin round a lead flat
+      float sp=max(float(vM.x)*.25,3.),an=float(vM.y)/255.*6.2832,pz=fwidth(vUv.y)*.7+.03,hw=5.2+mod(sd,5.)*.5,uu=vUv.x/hw,pu=fwidth(uu)*.8,hs=h21(vec2(floor(uu),sd*1.7)),z=vUv.y,w;if(sp>=15.&&sp<23.){sp*=.5;if(z>sp)z-=sp;}w=sp<15.?sp*.5:3.2+hs*2.2;vec2 dr=vec2(cos(an),-sin(an)); // dr: up from the first eaves
+      float s0=1.-smoothstep(w-pz,w+pz,z),s1=1.-smoothstep(w-pz,w+pz,sp-z),k=1.-smoothstep(1.2,4.5,pz),hd=1.-smoothstep(.12,.4,pu),tl=sp<15.?.42:.55;if(sp<15.)s1=1.-s0;
+      N=normalize(vec3(dr.x*(s1-s0)*tl*k,1.,dr.y*(s1-s0)*tl*k));vec3 fl2=mix(vec3(.15,.155,.155),vec3(.21,.20,.185),h11(hs*7.))*(.75+.5*hs);alb=mix(fl2,alb*(.8+.45*mix(.5,hs,hd)),clamp(s0+s1,0.,1.));
+      if(sp>=15.){float q=min(z,sp-z)-w;alb*=1.-.3*smoothstep(.5+pz,.0,abs(q))*k;vec2 g=vec2(fract(uu)*hw,mod(z-w,7.5));float b=step(1.2,g.x)*step(g.x,1.2+1.6*hs+.8)*step(2.2,g.y)*step(g.y,4.2)*step(.45,hs)*step(.3,q);alb=mix(alb,hs>.72?vec3(.16,.22,.27):vec3(.30,.29,.28),b*k*hd);}
+      float pw=smoothstep(.03+pu,.03-pu,abs(fract(uu)-.5))*hd,e=sp<15.?abs(z-sp*.5):min(abs(z-w*.8),abs(sp-z-w*.8)),cs=smoothstep(.09+pu,.09-pu,abs(fract(uu)-.5))*smoothstep(1.1+pz,1.1-pz,e)*hd*k;
+      alb=mix(alb,vec3(.20,.16,.13),pw*.5);alb=mix(alb,vec3(.26,.12,.075),cs*.85);}
+    else if(N.y>.95)roofD(vUv,sd,d,alb,rq);
 #endif
     vec3 c=alb*(amb(N)*.95+uSunC*max(dot(N,uSun),0.)*shadow(vW,N));o=fin(c,vW,1.);return;}
   float gf=st==3?0.:4.5,y=vUv.y,x=vUv.x;float fy=y<gf?y/gf:(y-gf)/fh,row=y<gf?-1.:floor(fy);float v=y<gf?fy:fract(fy),u=fract(x/bw),col=floor(x/bw);

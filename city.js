@@ -7,15 +7,15 @@ export function decodeCity(buf,far,tri,TS=1000,low=false){
   const{n,H,o,tot}=head(buf);
   const X=new Int16Array(buf.slice(o,o+tot*2)),Y=new Int16Array(buf.slice(o+tot*2,o+tot*4));
   const tiles=new Map();let k=0;
-  for(let i=0;i<n;i++){const[c,st,h,m,own,cr,cg,cb]=H[i];let cx=0,cy=0;const p=[];for(let j=0;j<c;j++){const x=X[k+j]/4,y=Y[k+j]/4;p.push([x,y]);cx+=x/c;cy+=y/c}k+=c;
+  for(let i=0;i<n;i++){const[c,st_,h,m,own,cr,cg,cb]=H[i],st=st_&15,pit=st_>>4;let cx=0,cy=0;const p=[];for(let j=0;j<c;j++){const x=X[k+j]/4,y=Y[k+j]/4;p.push([x,y]);cx+=x/c;cy+=y/c}k+=c;
     if(low&&h<9){let a=0;for(let q=0,j=c-1;q<c;j=q++)a+=p[j][0]*p[q][1]-p[q][0]*p[j][1];if(a<130)continue}
     const key=(TS>1000&&h>=24?'t':'')+Math.floor(cx/TS)+','+Math.floor(cy/TS);let t=tiles.get(key);if(!t)tiles.set(key,t={v:0,i:0,b:[]});
-    let g=far(cx,cy);g=Math.max(g,3.2);const sq=c===4&&h<17&&m===0&&(st===1||st===2);t.b.push([p,st,h,m,g,i,sq,own,cr+cg+cb?[cr,cg,cb]:0]);t.v+=c*4+(sq?10:c);t.i+=c*6+(sq?18:(c-2)*3)}
+    let g=far(cx,cy);g=Math.max(g,3.2);const sq=c===4&&h<17&&m===0&&(st===1||st===2);t.b.push([p,st,h,m,g,i,sq,own,cr+cg+cb?[cr,cg,cb]:0,pit]);t.v+=c*4+(sq?10:c);t.i+=c*6+(sq?18:(c-2)*3)}
   const out=[];
   for(const[tk,t]of tiles){
     const P=new Float32Array(t.v*3),N=new Int8Array(t.v*4),C=new Uint8Array(t.v*4),U=new Float32Array(t.v*2),M=new Uint8Array(t.v*4),LM=new Uint16Array(t.v*2),I=new Uint32Array(t.i);let v=0,q=0,OW=0,q1=-1,q2=-1;if(low)t.b.sort((a,b)=>b[2]-a[2]);// tallest first, so a far tile can stop early
     const put=(x,y,h,nx,ny,nh,c,u,w,m)=>{P[v*3]=x;P[v*3+1]=h;P[v*3+2]=-y;N[v*4]=nx*127;N[v*4+1]=nh*127;N[v*4+2]=-ny*127;C[v*4]=c[0];C[v*4+1]=c[1];C[v*4+2]=c[2];C[v*4+3]=255;U[v*2]=u;U[v*2+1]=w;LM[v*2]=OW;M.set(m,v*4);return v++};
-    for(const[p,st,h,m,g,id,sq,own,cc]of t.b){OW=own;if(h<18&&q1<0)q1=q;if(h<12&&q2<0)q2=q;
+    for(const[p,st,h,m,g,id,sq,own,cc,pit]of t.b){OW=own;if(h<18&&q1<0)q1=q;if(h<12&&q2<0)q2=q;
       const pal=PAL[st],c=cc||pal[(id*7919>>>3)%pal.length],n=p.length,top=g+h,bot=m>0?g+m:g-2.5,fl=Math.min(15,Math.max(1,Math.round((h-4.5)/3.5)+1)),fh=h>50?3.8:Math.max(2.9,Math.min(4.2,(h-4.9)/Math.max(1,fl-1)||3.4)),big=h>54;
       const mat=[Math.round(fh*40),st===3?72:Math.round((2.6+(id%5)*.3)*40),id&255,(big?15:fl)|(st<<4)];
       for(let j=0;j<n;j++){const a=p[j],b=p[(j+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l;
@@ -25,6 +25,9 @@ export function decodeCity(buf,far,tri,TS=1000,low=false){
       if(sq){const l0=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),l1=Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1]),w=l0>=l1?p:[p[1],p[2],p[3],p[0]],rh=Math.min(4,Math.min(l0,l1)*.38),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],r0=mid(w[3],w[0]),r1=mid(w[1],w[2]),L=Math.hypot(w[1][0]-w[0][0],w[1][1]-w[0][1])||1,nx=(w[1][1]-w[0][1])/L,ny=-(w[1][0]-w[0][0])/L;
         for(const[a,b,s,e,sg]of[[w[0],w[1],r1,r0,1],[w[2],w[3],r0,r1,-1]]){const i=put(...a,top,nx*.55*sg,ny*.55*sg,.83,rc,0,0,mat);put(...b,top,nx*.55*sg,ny*.55*sg,.83,rc,0,0,mat);put(...s,top+rh,nx*.55*sg,ny*.55*sg,.83,rc,0,0,mat);put(...e,top+rh,nx*.55*sg,ny*.55*sg,.83,rc,0,0,mat);I.set([i,i+1,i+2,i,i+2,i+3],q);q+=6}
         for(const[a,b,s]of[[w[1],w[2],r1]]){const i=put(...a,top,-ny*-1,nx*-1,0,c,0,0,[mat[0],mat[1],mat[2],1|(st<<4)]);put(...b,top,-ny*-1,nx*-1,0,c,1,0,mat);I.set([i,i+1,i],q);q+=3;q+=3}
+      }else if(pit){ // pitched: the shader lays slate slopes across the top, ridges along the longest side
+        let e=0,bl=0;for(let j=0;j<n;j++){const b=p[(j+1)%n],l=Math.hypot(b[0]-p[j][0],b[1]-p[j][1]);if(l>bl){bl=l;e=j}}const b=p[(e+1)%n],ux=(b[0]-p[e][0])/bl,uy=(b[1]-p[e][1])/bl,W=p.map(a=>-(a[0]-p[e][0])*uy+(a[1]-p[e][1])*ux),w0=Math.min(...W),w1=Math.max(...W),rm=[Math.min(255,Math.round((w1-w0)*4)),Math.round((Math.atan2(ux,-uy)/6.2832+1)%1*255),id&255,255],s=v;
+        p.forEach((a,j)=>put(...a,top,0,0,1,[[92,95,104],[104,104,108],[84,88,98],[112,98,90]][id%4],(a[0]-p[e][0])*ux+(a[1]-p[e][1])*uy,W[j]-w0,rm));for(const f of tri(p,[])){const A=p[f[0]],B=p[f[1]],D=p[f[2]],cr=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);I.set(cr>0?[s+f[0],s+f[1],s+f[2]]:[s+f[0],s+f[2],s+f[1]],q);q+=3}
       }else{const s=v,ex=p[1][0]-p[0][0],ey=p[1][1]-p[0][1],el=Math.hypot(ex,ey)||1;for(const a of p)put(...a,top,0,0,1,rc,((a[0]-p[0][0])*ex+(a[1]-p[0][1])*ey)/el,(-(a[0]-p[0][0])*ey+(a[1]-p[0][1])*ex)/el,mat);for(const f of tri(p,[])){const A=p[f[0]],B=p[f[1]],D=p[f[2]];const cr=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);I.set(cr>0?[s+f[0],s+f[1],s+f[2]]:[s+f[0],s+f[2],s+f[1]],q);q+=3}}
     }
     const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('aCol',new THREE.BufferAttribute(C,4,true));G.setAttribute('aUv',new THREE.BufferAttribute(U,2));G.setAttribute('aMat',new THREE.BufferAttribute(M,4,true));G.setAttribute('aLm',new THREE.BufferAttribute(LM,2,false));G.setIndex(new THREE.BufferAttribute(I.subarray(0,q),1));G.computeBoundingSphere();G.userData={tall:tk[0]==='t',cut:low?[q1<0?q:q1,q2<0?q:q2,q]:0};out.push(G)}
