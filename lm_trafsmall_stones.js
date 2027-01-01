@@ -1,8 +1,8 @@
 // A Conversation with Oscar Wilde (Maggi Hambling, 1998) in Adelaide Street and In the Beginning (Mike Chapman, 1999) under the portico of St Martin-in-the-Fields.
 // The granite was measured from six photographs solved together (tools/fit/wilde.py), the stone block from five (tools/fit/begin.py).
-import{MAT}from'./builder.js?v=822f3a3a';
-import{SW,SH}from'./brands.js?v=822f3a3a';
-import{place,clearing}from'./lm_trafsmall.js?v=822f3a3a';
+import{MAT}from'./builder.js?v=ae43ef97';
+import{SW,SH}from'./brands.js?v=ae43ef97';
+import{place,clearing}from'./lm_trafsmall.js?v=ae43ef97';
 // foot of the bench and its heading toward the head end; the wall of the churchyard and the plane tree behind it fixed both
 export const WILDE={x:-228.82,y:-123.77,hd:8};
 // length, kinks, heights and half widths: foot, foot slab meets seat, seat meets slope, head

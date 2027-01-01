@@ -1,0 +1,26 @@
+Shaftesbury Avenue theatres: Lyric, Apollo, Gielgud, Sondheim (src/lm_shaftesbury.js)
+Street photographs used for measuring and comparing. All from Mapillary, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+G: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=276424558715591
+GW: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=973439995726718
+GC: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=705186024838057
+GE: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=726230369541520
+S: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=995463294893400
+S2: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=244725398581487
+LW: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1815342712251155
+LC: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=3243511215951816
+LE: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=350977057452110
+AW: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=885205183019386
+AE: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=7103937249650756
+SW: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1789076602091319
+RU: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=4537420053161252
+WG: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1031755059452644
+WT: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=2313911459355379
+AR: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1694645288422340
+GB: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=859167195618153
+flattened front sheets: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=295972799923824
+flattened front sheets: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1258753244801881
+flattened front sheets: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1337613937127858
+flattened front sheets: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=584586303755210
+flattened front sheets: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1737112800838953
+flattened front sheets: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=2839341339767193

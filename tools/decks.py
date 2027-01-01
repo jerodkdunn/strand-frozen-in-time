@@ -156,6 +156,13 @@ for d in out:
         if d['k']=='foot' or not wet_.contains(Point(p)):continue
         u=P[-1]-P[max(0,len(P)-6)];u=u/np.hypot(*u);n=0
         while n<90 and wet_.contains(Point(p+u*step*(n+1))):n+=1
+        if n<6 and d['k']=='road' and q(np.array(d['h']))[-1]-raw([p])[0]<2.6: # it stops at the quay of this bank: only ease it down on to the street within 30 m
+            E=np.array([p+u*step*(k+1) for k in range(6)]);zg=raw(E);h0=q(np.array(d['h']))[-1];h=np.maximum(zg+.02,[h0+(zg[-1]-h0)*(k+1)/6 for k in range(6)])
+            for K,v in(('p',E),('h',h),*((K,np.full(6,q(np.array(d[K]))[-1])) for K in('l','r','pl','pr'))):d[K]=q(np.concatenate([q(np.array(d[K])),v]))
+            if not end:
+                for K in('inl','inr'):
+                    if K in d:d[K]={i+6 for i in d[K]}
+            print('landed',d['n'],[round(float(v),2) for v in h-zg]);continue
         m=n+(4 if d['k']=='rail' else 18);E=np.array([p+u*step*(k+1) for k in range(m)]);h0=q(np.array(d['h']))[-1];zb=5.2
         h=np.array([h0 if k<=n else (h0 if d['k']=='rail' else h0+(zb-h0)*min(1,(k-n)/(m-n-1))) for k in range(m)])
         for K,v in(('p',E),('h',h),*((K,np.full(m,q(np.array(d[K]))[-1])) for K in('l','r','pl','pr'))):d[K]=q(np.concatenate([q(np.array(d[K])),v]))
@@ -174,6 +181,12 @@ for t in list(tracks):
         tracks.append(np.array([[*(p+u*step*k),a[-1,2]] for k in range(n+4)]))
 rd=lambda a,n=2:[round(float(v),n) for v in a]
 for d in out:d.pop('g',None);d['il']=sorted(d.pop('inl',[]));d['ir']=sorted(d.pop('inr',[]));d['p']=[rd(p) for p in d['p']];[d.__setitem__(k,rd(d[k])) for k in('h','l','r','pl','pr')];d['z']=rd(raw(d['p']))
+# decks measured from photographs: data/fix.json gives their widths, or null where the map has one that is not there
+for n,v in FIX().get('deck',{}).items():
+    for d in [d for d in out if d['n']==n]:
+        if v is None:out.remove(d)
+        elif len(v['l'])==len(d['p']):d.update(v)
+        else:print('deck fix does not fit',n)
 # one level for each sheet of water, from the low edge of its whole outline
 lk=[]
 for a,g in AR:

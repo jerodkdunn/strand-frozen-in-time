@@ -80,3 +80,62 @@ def stops(C,REG,rd):
         at.append(m)
     return mk,bike,at
 def translate(l,d):return LineString(np.array(l.coords)+d)
+# lettering on the road, as strokes: unit wide, unit tall, read by someone driving up to it
+_a=lambda cx,cy,rx,ry,a,b,n=7:[(cx+rx*math.sin(math.radians(a+(b-a)*i/(n-1))),cy+ry*math.cos(math.radians(a+(b-a)*i/(n-1)))) for i in range(n)]
+GLY={'B':[[(0,0),(0,1),(.6,1)]+_a(.6,.77,.33,.23,0,180,5)+[(0,.54)],[(.6,.54)]+_a(.6,.27,.4,.27,0,180,5)+[(0,0)]],'U':[[(0,1),(0,.3)]+_a(.5,.3,.5,.3,270,90,7)+[(1,.3),(1,1)]],
+ 'S':[_a(.5,.76,.48,.24,75,-90,6)+_a(.5,.76,.5,.24,-90,-180,4)+_a(.5,.26,.5,.26,0,90,4)+_a(.5,.26,.5,.26,90,255,6)],'L':[[(0,1),(0,0),(.9,0)]],'A':[[(0,0),(.5,1),(1,0)],[(.2,.36),(.8,.36)]],'N':[[(0,0),(0,1),(1,0),(1,1)]],
+ 'E':[[(.9,1),(0,1),(0,0),(.9,0)],[(0,.52),(.75,.52)]],'T':[[(0,1),(1,1)],[(.5,1),(.5,0)]],'O':[_a(.5,.5,.5,.5,0,360,13)],'P':[[(0,0),(0,1),(.55,1)]+_a(.55,.73,.42,.27,0,180,6)+[(0,.46)]]}
+def word(txt,p,u,t,H=1.6,w=.42,gap=.2,lead=.9):
+    """two or more words stacked along the lane, the first furthest away; u = the way the reader travels"""
+    u=np.asarray(u,float);r=np.array([u[1],-u[0]]);o=[];L=txt.split()
+    for k,z in enumerate(L):
+        W_=len(z)*w+(len(z)-1)*gap;b=(len(L)-1-k)*(H+lead)
+        for i,c in enumerate(z):
+            for g in GLY[c]:o.append((t,LineString([np.asarray(p)+r*(-W_/2+i*(w+gap)+a*w)+u*(b+h*H) for a,h in g])))
+    return o
+def buses(C,REG,rd,cz,stops,mk,bike):
+    """BUS LANE in the lanes, and a yellow bay with BUS STOP at each stop; takes painted bicycles out from under the words"""
+    out=[];at=[];road=rd.buffer(-.3);wide=rd.buffer(-.1);inn=REG.buffer(-.6)
+    def put(txt,c,u,t):
+        L=word(txt,c,u,t);z=MultiPoint([q for _,l in L for q in l.coords]).convex_hull
+        if not inn.contains(z) or not wide.contains(z) or z.intersects(cz) or any(math.dist(c,a)<10 for a in at):return False
+        out.extend(L);at.append(tuple(np.asarray(c)+np.asarray(u)*2));return True
+    for x,y in stops:
+        P=Point(x,y);b=None
+        for q,pt,lf,rg in C.prof:
+            if len(pt)<3 or q['c'] in('service','footway') or not q.get('n'):continue
+            d=np.hypot(*(pt-(x,y)).T);i=int(d.argmin())
+            if d[i]>16:continue
+            tn=np.gradient(pt,axis=0);tn/=np.maximum(np.hypot(*tn.T),1e-9)[:,None];nv=np.stack([-tn[:,1],tn[:,0]],1);l=float((np.array((x,y))-pt[i])@nv[i]);sg=1 if l>0 else -1;w=lf if sg>0 else rg;e=abs(abs(l)-w[i])
+            if e<5 and (b is None or e<b[0]):b=(e,q,pt,tn,nv,sg,w,lf,rg,i)
+        if not b:continue
+        e,q,pt,tn,nv,sg,w,lf,rg,i=b
+        if lf[i]+rg[i]<6.2:continue
+        fw=1 if oneway(q) or sg>0 else -1;o=LineString(pt+nv*(sg*(w-2.95))[:,None]);s=o.project(Point(x,y));a,z=(s-20,s+4) if fw>0 else (s-4,s+20);a,z=max(a,1),min(z,o.length-1)
+        if z-a<9:continue
+        l=shapely_sub(o,a,z)
+        if cz.intersects(l):l=max(lines(l.difference(cz)),key=lambda g:g.length,default=None)
+        if l is None or l.length<8 or not road.buffer(.1).contains(l) or not inn.contains(l) or any(g.distance(l)<1 for t,g in out if t==16):continue
+        out.append((16,l.simplify(.05)))
+        for m in(0,-1):
+            k=int(np.hypot(*(pt-np.array(l.coords[m])).T).argmin());c=np.array(l.coords[m]);v=nv[k]*sg;out.append((16,LineString([c,c+v*2.3])))
+        m=l.interpolate(.5,normalized=True);k=int(np.hypot(*(pt-(m.x,m.y)).T).argmin());u=tn[k]*fw;put('BUS STOP',np.array((m.x,m.y))+nv[k]*sg*1.12-u*2,u,15)
+    for t,l in mk:
+        if t!=9 or l.length<22:continue
+        # a bus lane's broad line: the kerb side is the side with less road beyond it
+        for s in np.arange(9 if l.length>30 else 5,l.length-9,70):
+            p=np.array(l.interpolate(s).coords[0]);r=np.array(l.interpolate(s+1).coords[0])-p;r/=max(np.hypot(*r),1e-9);b=None
+            for q,pt,lf,rg in C.prof:
+                if len(pt)<3 or not q.get('n'):continue
+                d=np.hypot(*(pt-p).T);i=int(d.argmin())
+                if b is None or d[i]<b[0]:b=(d[i],q,pt,i,lf,rg)
+            if b is None or b[0]>9:continue
+            d,q,pt,i,lf,rg=b;tn=pt[min(i+1,len(pt)-1)]-pt[max(i-1,0)];tn=tn/max(np.hypot(*tn),1e-9);nn=np.array([-tn[1],tn[0]]);sg=1 if (p-pt[i])@nn>0 else -1
+            W_=(lf if sg>0 else rg)[i]-abs((p-pt[i])@nn)
+            if not 2.6<W_<3.9:continue
+            fw=1 if oneway(q) or sg>0 else -1;put('BUS LANE',p+nn*sg*(W_*.5-.33),tn*fw,8)
+    bk=[b for b in bike if all(math.dist(b[:2],a)>4.6 for a in at)]
+    return out,bk
+def shapely_sub(l,a,b):
+    from shapely.ops import substring
+    return substring(l,a,b)

@@ -1,16 +1,16 @@
-import{tube}from'./tube.js?v=822f3a3a';
-import{rooftops}from'./rooftops.js?v=822f3a3a';
-import{terraces}from'./terraces.js?v=822f3a3a';
+import{tube}from'./tube.js?v=ae43ef97';
+import{rooftops}from'./rooftops.js?v=ae43ef97';
+import{terraces}from'./terraces.js?v=ae43ef97';
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{ramps}from'./ramps.js?v=822f3a3a';
-import{PATH2}from'./westminster.js?v=822f3a3a';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=822f3a3a';
-import{building,ground,inPoly}from'./core.js?v=822f3a3a';
-import{lettering}from'./brands.js?v=822f3a3a';
-import{LANDMARKS}from'./landmarks.js?v=822f3a3a';
-import{nameplates,nearestWall}from'./plates.js?v=822f3a3a';
-import{bikes}from'./cycle.js?v=822f3a3a';
-import{deckIndex,decks}from'./deck.js?v=822f3a3a';
+import{ramps}from'./ramps.js?v=ae43ef97';
+import{PATH2}from'./westminster.js?v=ae43ef97';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=ae43ef97';
+import{building,ground,inPoly}from'./core.js?v=ae43ef97';
+import{lettering}from'./brands.js?v=ae43ef97';
+import{LANDMARKS}from'./landmarks.js?v=ae43ef97';
+import{nameplates,nearestWall}from'./plates.js?v=ae43ef97';
+import{bikes}from'./cycle.js?v=ae43ef97';
+import{deckIndex,decks}from'./deck.js?v=ae43ef97';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export function areaHeights(D,marks=[]){

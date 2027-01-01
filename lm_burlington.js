@@ -1,14 +1,14 @@
 // Burlington House, Piccadilly: the gatehouse range and side wings (Banks & Barry, 1868-73), the old house across the court (Campbell, c. 1717, with
-// Smirke's third storey of 1873) and the Piccadilly entrance of Burlington Arcade (Beresford Pite, 1911-31). Survey buildings 25158 and 25151.
+// Smirke's third storey of 1873). Burlington Arcade is lm_arcades.js. Survey building 25158.
 // Levels are metres above the sea, measured from eleven photographs whose cameras were solved together (tools/burl_measure.py, burl_court.py, burl_main.py).
-import{MAT}from'./builder.js?v=822f3a3a';
-import{kit,claim,E}from'./lm_picc_kit.js?v=822f3a3a';
-import{sign}from'./facade.js?v=822f3a3a';
-import{flag}from'./palace.js?v=822f3a3a';
+import{MAT}from'./builder.js?v=ae43ef97';
+import{kit,claim,E}from'./lm_picc_kit.js?v=ae43ef97';
+import{sign}from'./facade.js?v=ae43ef97';
+import{flag}from'./palace.js?v=ae43ef97';
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;P.inv=(x,y)=>[(x-a[0])*t[0]+(y-a[1])*t[1],(x-a[0])*t[1]-(y-a[1])*t[0]];P.hd=Math.atan2(t[1],-t[0])*57.2958;return P};
 // S: along Piccadilly from the west corner, d out into the street. M: along the old house, d out into the court
 const S=line([-1165.12,-160.29],[-1101.61,-126.99]),M=line(S(10.6,-64.3),S(52.3,-66.4));
-export const NUM=[25158,25151];
+export const NUM=[25158];
 const C=32.79,CC=32.6,RC=-.42,PV=.05,DC=-12.86,DW=-17.04,MC=19.72,MW=-4;
 const WN=-57.5,WE=[50.3,47.9],WW=[14.9,11.0]; // inner faces of the side wings: at the gate end and at the far end
 const COURT=[[WW[0],DW],[25.45,DW],[25.45,DC],[39.75,DC],[39.75,DW],[WE[0],DW],[WE[1],WN]].map(p=>S(...p)).concat([M(42.4,6.2),M(42.4,-.7),M(MC+20.85,-.7),M(MC+20.85,0),M(0,0),M(0,-.7),M(-3.3,-.7),M(-3.3,6.2)],[S(WW[1],WN)]);
@@ -18,10 +18,10 @@ const PASS=[S(25.9,.9),S(39.9,.9),S(39.4,DC-.3),S(25.8,DC-.3)];
 const HA=d=>19.05-.011*Math.min(0,d),HC=d=>19.2-.0072*(d-DC); // the archway and the court rise gently to the north
 // the court lies higher than the survey's ground model, which filled it from the basements
 export function deck(x,y){const[s,d]=S.inv(x,y);if(d>1||d<-72||s<-20||s>62)return null;if(s>25.6&&s<40&&d<=.9&&d>DC)return HA(d);if(inn(COURT,x,y))return HC(d);const[a,b]=M.inv(x,y);if(a>12&&a<29.7&&b<=0&&b>-3.3)return b<-1.1?20.2:Math.max(HC(d),20.2+Math.ceil((b+1.1)/.37)*-.15);return null}
-export const walk=[PASS,[M(12.3,.1),M(29.4,.1),M(29.4,-3.1),M(12.3,-3.1)],[S(-11.9,-1),S(-4.4,-1),S(-4.9,-9.5),S(-11.9,-9.5)]];
+export const walk=[PASS,[M(12.3,.1),M(29.4,.1),M(29.4,-3.1),M(12.3,-3.1)]];
 const inR_=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};export const open=(x,y)=>walk.some(r=>inR_(r,x,y));
 const ST=[178,171,155],SD=[158,151,135],HONEY=[152,138,113],LEAD=[104,110,114],SLATE=[84,88,94],BRK=[150,126,98],FR=[70,48,36],WHITE=[214,212,204],IRON=[34,26,26],RUST=[52,27,23],GILT=[204,160,78],DARK=[24,25,27];
-export function plan(ctx){const O=[S(-.4,1.2),S(66.3,1.2),S(71.8,.4),S(71.5,-11.8),S(66,-20),S(64,-60),S(62.8,-82),S(60.5,-127),S(-8.3,-123.8),S(-3.6,-64.3),S(-.4,-4.6)];claim(ctx,NUM,'burlington',[O,COURT,[ARC(-.2,.5),ARC(AL+.2,.5),ARC(AL+.2,-11),ARC(-.2,-11)]])}
+export function plan(ctx){const O=[S(-.4,1.2),S(66.3,1.2),S(71.8,.4),S(71.5,-11.8),S(66,-20),S(64,-60),S(62.8,-82),S(60.5,-127),S(-8.3,-123.8),S(-3.6,-64.3),S(-.4,-4.6)];claim(ctx,NUM,'burlington',[O,COURT])}
 export function build(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,op,wall,jamb,back,pane,arc,ring,disc,box,teeth,balustrade,balusters,iron,poly,post,lump}=K;
   B.R=null;B.ao=1;B.flag=0;B.emis=0;B.sel(...S(30,-5),'hero');
@@ -254,42 +254,5 @@ export function build(ctx){
     set(MAT.PLAIN,[206,218,226]);for(const[a,d,h]of[[-5.2,22,1.1],[-3.4,24.5,1.3],[-1.2,26,1.2],[1.4,25.4,1.35],[3.6,23.6,1.1],[5.4,20.6,1.2],[6.0,17.2,1.3],[5.2,13.4,1.1],[3.1,10.8,1.2],[.4,9.4,1.3],[-2.6,10.2,1.15],[-4.8,12.6,1.25],[-6.1,16,1.2],[-5.9,19.2,1.1],[2.2,20.2,1.25],[-2.0,20.6,1.2]]){const q=Q(a,d),y=hf(...q)+.02;B.sel(...q,'hi');B.lathe(...q,[[.011,y],[.013,y+h*.6],[.024,y+h*.9],[.03,y+h],[0,y+h+.05]],low?4:6,{ao:1});B.lathe(...q,[[.16,y+.005],[0,y+.02]],6)}
     // red-brown lamp standards with gilt bands
     for(const[s,d]of[[25.2,-22.6],[18.2,-22.3],[40,-22.6],[46.6,-22.3],[46.3,-36],[45.9,-49],[17.8,-36],[16.4,-49]]){const q=S(s,d),y=hf(...q);B.sel(...q,'hero');set(MAT.PLAIN,RUST);B.lathe(...q,[[.2,y],[.2,y+.25],[.13,y+.35],[.12,y+.9],[.07,y+1.0],[.06,y+2.6],[.1,y+2.7],[.05,y+2.76],[.05,y+3.0]],low?5:8);if(!low){set(MAT.PLAIN,GILT,12);for(const h of[.95,1.8,2.66])B.lathe(...q,[[.085,y+h],[.1,y+h+.03],[.085,y+h+.06]],8);B.flag=0}set(MAT.PLAIN,[255,232,186],6);B.emis=90;B.lathe(...q,[[.12,y+3.02],[.2,y+3.5]],6);B.emis=0;B.flag=0;set(MAT.PLAIN,RUST);B.lathe(...q,[[.23,y+3.5],[.2,y+3.58],[.08,y+3.74],[.05,y+3.86],[0,y+3.95]],6);glow(q,y+3.3,.8);ctx.colliders.push([q[0],q[1],.2])}}
-  arcade();
   // ==== Burlington Arcade: the Piccadilly entrance =========================================================================
-  function arcade(){const P=ARC,F=fr(P(0,0),P(AL,0),18.8,34,{res:.8}),L=AL,c=5.15,AB=[200,193,176];STC=AB;at(F,c);const AH=3.95,cr=25.0,ri=1.05,big=op(c,AH*2,18.8,cr,ri,{seg:1,n:low?8:20});
-    const LC=[2.1,5.03,7.98],ops=LC.map(x=>op(x,1.76,27.3,31.3,.88));bake(true,()=>{st();wall(F,0,L,18.8,27.3,[big],0);wall(F,0,L,27.3,33.2,ops,0)});st();jamb(F,big,-1.2,0);
-    // rim of the broad arch
-    const R=(AH*AH+ri*ri)/2/ri,th=Math.asin(AH/R);arc(F,c,cr-R,[[R,0],[R,.12],[R+.12,.18],[R+.3,.14],[R+.42,.2],[R+.46,0]],low?10:24,Math.PI/2-th,Math.PI/2+th);
-    // the sweeping broken pediment over it
-    for(const e of[-1,1]){const n=low?6:14,pt=t=>{const x=4.55-t*3.75,y=26.15+1.5*(t*t*(3-2*t));return[c+e*x,y]};for(let i=0;i<n;i++){const a=pt(i/n),b=pt((i+1)/n),W=[[-.5,0],[-.34,.3],[-.14,.5],[0,.55],[.1,.5],[.1,0]];for(let j=0;j<W.length-1;j++){const[u,d0]=W[j],[v,d1]=W[j+1];const q=[[a[0],a[1]+u,d0],[b[0],b[1]+u,d0],[b[0],b[1]+v,d1],[a[0],a[1]+v,d1]],nn=[0,-(d1-d0),v-u],l=Math.hypot(...nn)||1;const Qd=e>0?[q[1],q[0],q[3],q[2]]:q;B.q(F,...Qd,nn.map(x=>x/l))}}const v=[c+e*.52,27.12];if(low)box(F,v[0]-.4,v[0]+.4,26.75,27.5,0,.6,'flrtb');else for(const[r,d]of[[.46,.52],[.32,.6],[.18,.68]]){disc(F,v[0],v[1],r,d,16);arc(F,v[0],v[1],[[r,0],[r,d]],16,0,6.283)}}
-    slab(F,[[c-1.22,25.66],[c+1.22,25.66],[c+1.22,26.5],[c-1.22,26.5]],.1,.34);set(MAT.PLAIN,[222,220,210]);box(F,c-1.12,c+1.12,25.74,26.42,.34,.36,'f');sign(B,F,c-1.0,c+1.0,26.06,26.36,.37,ctx.txt('BURLINGTON','serif'),[30,30,30]);sign(B,F,c-.5,c+.5,25.8,26.02,.37,ctx.txt('ARCADE','serif'),[30,30,30]);st();
-    // a term on a scrolled bracket at each side
-    for(const e of[-1,1]){const x=e<0?.62:L-.9;at(F,x);box(F,x-.5,x+.5,18.8,27.2,0,.12,'flr');slab(F,[[x-.12,22.3],[x+.12,22.3],[x+.34,26.0],[x-.34,26.0]],.12,.5);lump(F,x,22.45,.2,.25,.3,.15);lump(F,x,26.15,.44,.34,.4,.25);lump(F,x,26.72,.19,.26,.36,.28);lump(F,x,26.95,.24,.14,.34,.24);lump(F,x-e*.5,25.5,.3,.34,.3,.12);if(!low)for(let i=0;i<6;i++)lump(F,x,22.9+i*.42,.09,.16,.07,.5)}
-    // the loggia: paired columns, three arches, windows behind
-    for(const o of ops){st();jamb(F,o,-1.1,0);arc(F,(o.a+o.z)/2,30.42,[[.88,.04],[1.02,.1],[1.1,.1],[1.14,0]],low?8:14);slab(F,[[(o.a+o.z)/2-.14,31.28],[(o.a+o.z)/2+.14,31.28],[(o.a+o.z)/2+.2,31.95],[(o.a+o.z)/2-.2,31.95]],0,.2);const g=op((o.a+o.z)/2,1.76,27.3,29.95);set(MAT.PLAIN,[150,146,136]);back(F,o,-1.08,.6);pane(F,op((o.a+o.z)/2,1.2,27.4,29.7),-1.04,1,WHITE)}st();
-    const col=(x,d)=>{const p=F.at(x,d);B.lathe(p[0],p[1],[[.27,27.3],[.27,27.42],[.21,27.5],[.2,28.2],[.175,29.55],[.19,29.58]],low?6:12);cap2(x,d)};const cap2=(x,d)=>{box(F,x-.24,x+.24,29.58,29.62,d-.2,d+.22,'flrb');fine(F,x,()=>{for(const e of[-1,1])lump(F,x+e*.22,29.72,.1,.12,.1,d+.12);for(const e of[-.1,.1])lump(F,x+e,29.68,.09,.1,.07,d+.17)});box(F,x-.25,x+.25,29.82,29.9,d-.25,d+.25,'flrb')};
-    for(const x of[3.2,3.93,6.14,6.87])col(x,.14);for(const x of[.62,L-1.0,L-.3].slice(0,2))pil(F,x,.72,27.3,29.9,.35,.14);for(const[a,z]of[[2.98,4.16],[5.92,7.1],[.2,1.22],[8.86,L]]){bake(true,()=>mld(F,a,z,[[0,29.9],[.34,29.9],[.34,30.08],[.42,30.14],[.5,30.3],[0,30.36]],{m0:0,m1:0}))}box(F,0,L,27.12,27.3,0,.34,'flrtb');
-    bake(true,()=>mld(F,0,L,[[0,32.0],[.06,32.04],[.06,32.2],[0,32.24],[0,32.4],[.14,32.46],[.2,32.56],[.58,32.62],[.66,32.9],[0,33.02]],{m0:1,m1:1}));fine(F,c,()=>teeth(F,0,L,32.46,32.6,0,.46,.28,.5));bake(true,()=>box(F,0,L,33,33.3,-.5,-.02,'ft'));balustrade(F,0,L,33.3,.82,-.06,.3,[[.4,.4],[2.9,.3],[c,1.35],[7.4,.3],[L-.4,.4]],.25);
-    // royal arms: crowned shield between two beasts
-    {at(F,c);st();box(F,c-1.4,c+1.4,34.1,34.3,-.5,.1,'flrt');const H=34.3;lump(F,c,H+.72,.5,.68,.28,-.2);lump(F,c,H+1.55,.3,.26,.3,-.22);lump(F,c,H+1.85,.14,.14,.2,-.15);for(const e of[-1,1]){for(const[x,y,w,h,t]of[[.95,.75,.24,.62,.18],[.82,1.35,.2,.36,-.2],[.66,1.72,.2,.17,.3],[1.2,.3,.2,.34,.5],[.72,.3,.13,.36,-.2],[.58,1.1,.22,.09,-.5]])lump(F,c+e*x,H+y,w,h,.34,-.24,e*t);if(e<0)for(const k of[-1,1])box(F,c-.72+k*.12-.02,c-.72+k*.12+.02,H+1.85,H+2.35,-.12,-.06,'flrt')}}
-    // flagpole and flag
-    {const a=F.at(3.6,.4),b=F.at(6.9,2.6);B.sel(a[0],a[1],'hero');set(MAT.PLAIN,WHITE);const n=6;for(let i=0;i<4;i++){const t=i*Math.PI/2,u=(i+1)*Math.PI/2,V3=(p,h,q)=>B.v(p[0]+Math.cos(q)*.035,p[1]+Math.sin(q)*.035,h+Math.sin(q*1.0)*.02,Math.cos((t+u)/2),Math.sin((t+u)/2),.2,0,0,1/2048,1/2048,1),A=[V3(a,27.6,t),V3(a,27.6,u),V3(b,28.6,u),V3(b,28.6,t)];B.tri(A[0],A[1],A[2]);B.tri(A[0],A[2],A[3]);B.tri(A[0],A[2],A[1]);B.tri(A[0],A[3],A[2])}}
-    // passage: bowed shop windows either side of the gates, then the roofed walk
-    const D=-9.6,g=19.4;st();for(const e of[-1,1]){const x0=e<0?c-AH:c+AH,xi=e<0?2.65:7.3,w=Math.abs(xi-x0);at(F,(x0+xi)/2);set(MAT.PLAIN,[26,24,22]);const arcP=[];const n=low?3:6;for(let i=0;i<=n;i++){const t=i/n*Math.PI/2;arcP.push(P(e<0?x0+Math.sin(t)*w:x0-Math.sin(t)*w,-.75-1.5+Math.cos(t)*1.5))}arcP.push(P(xi,D));const pts=e<0?arcP:arcP.slice().reverse();for(let i=0;i<pts.length-1;i++){const G=fr(pts[i],pts[i+1]);at(G,0);set(MAT.PLAIN,[26,24,22]);box(G,0,G.L,g-.3,g+.8,-.3,0,'f');box(G,0,G.L,22.2,22.65,-.3,.06,'ftb');const N=Math.max(1,Math.round(G.L/2.4));for(let k=0;k<N;k++){const o=op((k+.5)*G.L/N,G.L/N-.06,g+.8,22.2);pane(G,o,-.02,G.L>3?2:1,[26,24,22]);glow(G.at((k+.5)*G.L/N,.3),21.5,.25)}set(MAT.PLAIN,[26,24,22]);for(let k=0;k<=N;k++)box(G,Math.min(G.L-.06,k*G.L/N),Math.min(G.L,k*G.L/N+.06),g+.8,22.2,-.02,.05,'flr');if(G.L>3){st([112,105,90]);wall(G,0,G.L,22.65,27,[],0);for(let k=0;k<N;k++)pane(G,op((k+.5)*G.L/N,1.1,23.3,25.2),.02,1,WHITE)}}
-      const cen=P(e<0?x0+w*.3:x0-w*.3,-2.2);set(MAT.PLAIN,[150,156,160]);for(let i=0;i<pts.length-2+(0);i++){const a=e<0?pts[i]:pts[i+1],b=e<0?pts[i+1]:pts[i+2]||pts[i+1];if(!b)continue;const q=[a,b].map(p=>B.v(p[0],p[1],22.65,0,0,1,p[0],p[1],1/2048,1/2048,1)),t=B.v(cen[0],cen[1],23.3,0,0,1,cen[0],cen[1],1/2048,1/2048,1);B.tri(q[0],q[1],t);B.tri(q[1],q[0],t)}
-      {const J=e<0?fr(P(.3,-1.2),P(.3,D)):fr(P(L-.3,D),P(L-.3,-1.2));at(J,3);st([126,118,102]);wall(J,0,J.L,22.6,28.6,[],0);const y=28.6;B.q(J,[0,y,0],[J.L,y,0],[J.L,y,2.4],[0,y,2.4],[0,-1,0],'t',[.4,.4,.4,.4]);const Y=fr(...(e<0?[P(xi,-1.25),P(.3,-1.25)]:[P(L-.3,-1.25),P(xi,-1.25)]));at(Y,1);wall(Y,0,Y.L,24,28.6,[],0)}post2(P(x0,0),P(xi,-2.3));post2(P(xi,-2.3),P(xi,D))}
-    const gx=[2.65,7.3];B.sel(...P(c,-5),'hero');set(MAT.YORK,[170,164,150]);poly([P(.3,.2),P(L-.3,.2),P(L-.3,D),P(.3,D)],(x,y)=>Math.max(19.42,Math.min(19.5,19.42)),1);
-    // glazed vault
-    {const n=6,sp=27;for(let i=0;i<n;i++){const t=Math.PI*i/n,u=Math.PI*(i+1)/n,W=(a,d)=>{const r=(gx[1]-gx[0])/2,p=P(c-.17+Math.cos(a)*r,d);return B.v(p[0],p[1],sp+Math.sin(a)*r*.6,0,0,-1,a*2,d,1/2048,1/2048,.8)};set(MAT.PLAIN,i===2||i===3?[150,160,166]:[128,122,108]);const A=[W(t,-1.2),W(u,-1.2),W(u,D),W(t,D)];B.tri(A[0],A[2],A[1]);B.tri(A[0],A[3],A[2]);B.tri(A[0],A[1],A[2]);B.tri(A[0],A[2],A[3])}}
-    {const W=fr(P(.3,-1.2),P(L-.3,-1.2));at(W,c);st([176,168,150]);const o=op(c-.17-.3+.0,gx[1]-gx[0],18.8,28.2,1.2)}
-    // the far end: gates and the long roof running north
-    {const E1=fr(P(gx[0]-.1,D),P(gx[1]+.1,D));at(E1,2);set(MAT.PLAIN,[70,62,50]);box(E1,0,E1.L,19,28.5,-.2,0,'f',.5);for(let i=0;i<3;i++){const o=op(.45+1.2+i*1.1-.0,.95,19.5,23);pane(E1,o,.02,5,[40,34,28])}arc(E1,E1.L/2,24.4,[[1.5,.05],[1.7,.12],[1.85,0]],12);post2(P(gx[0],D),P(gx[1],D))}
-    for(const x of[gx[0]+.06,4.3,5.7,gx[1]-.06]){const p=P(x,-1.5);B.sel(...p,'hero');set(MAT.PLAIN,[28,26,24]);B.lathe(...p,[[.09,19.4],[.07,19.9],[.055,22.1],[.1,22.2],[0,22.4]],6);ctx.colliders.push([p[0],p[1],.12])}
-    // body of the arcade
-    const ring=[[-13.3,-11],[-3.5,-11],[-16.2,-178],[-27.6,-177.1],[-25.3,-144.8],[-22,-98.2],[-18.7,-60.4],[-22.1,-49.8],[-26.1,-31.2],[-19.7,-19.1],[-14.9,-12.4]].map(p=>S(...p)),R2=ring.slice().reverse();
-    B.sel(...S(-15,-60),'hero');bake(true,()=>{for(let i=0;i<R2.length;i++){const a=R2[i],b=R2[(i+1)%R2.length],G=fr(a,b,19,29,{res:1.8});if(G.L<11&&i===R2.length-2+0){}const isF=Math.hypot(a[0]-ring[1][0],a[1]-ring[1][1])<.1&&Math.hypot(b[0]-ring[0][0],b[1]-ring[0][1])<.1||Math.hypot(a[0]-ring[0][0],a[1]-ring[0][1])<.1&&Math.hypot(b[0]-ring[1][0],b[1]-ring[1][1])<.1;if(isF)continue;at(G,G.L/2);set(MAT.BRICK,BRK);wall(G,0,G.L,18.5,29.4,[],0)}});
-    const mid=(d,o,h)=>{const s=-8-(d+2)*-.0778*-1;return S(-8.15+(d+2)*.0785+o,d)};set(MAT.LEAD,LEAD);B.sel(...S(-15,-60),'hero');poly(R2,29.3,1);
-    {const A=mid(-10,-2.6),Bp=mid(-176,-2.6),C2=mid(-176,2.6),Dp=mid(-10,2.6),r0=mid(-10.2,0),r1=mid(-175.8,0);for(const[a,b,x,y]of[[A,Bp,r1,r0],[C2,Dp,r0,r1]]){const G=fr(b,a),dd=2.6;at(G,G.L/2);set(MAT.PLAIN,[136,150,156]);B.q(G,[0,29.35,0],[G.L,29.35,0],[G.L-.2,31.6,-dd],[.2,31.6,-dd],[0,.76,.65])}const G=fr(Dp,A);at(G,2.6);set(MAT.PLAIN,[170,176,176]);const t=[[0,29.35],[G.L,29.35],[G.L/2,31.6]].map(p=>B.fv(G,p[0],p[1],0,0,0,1,p[0],p[1],1));B.tri(t[0],t[1],t[2])}
-    // side faces of the entrance block above its neighbours
-    for(const[a,b]of[[P(L,0),P(L,-9.6)],[P(0,-9.6),P(0,0)],[P(L,-9.6),P(0,-9.6)]]){const G=fr(a,b,18.8,34,{res:1.4});at(G,G.L/2);bake(true,()=>{st();wall(G,0,G.L,Math.hypot(a[0]-P(L,-9.6)[0],a[1]-P(L,-9.6)[1])<.1?28.5:18.8,34.1,[],0)})}B.sel(...P(c,-5),'hero');set(MAT.LEAD,LEAD);poly([P(0,-.3),P(L,-.3),P(L,-9.6),P(0,-9.6)],33.1,1);STC=ST;post2(P(0,0),P(.9,0));post2(P(L-1.6,0),P(L,0))}
 }

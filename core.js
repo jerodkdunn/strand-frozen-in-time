@@ -1,27 +1,27 @@
-import{measured,stretches}from'./measured.js?v=822f3a3a';
-import{deck,bridge,bridgeProps}from'./bridge.js?v=822f3a3a';
-import{bikes}from'./cycle.js?v=822f3a3a';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=822f3a3a';
-import{frontsPlan,fronts}from'./fronts.js?v=822f3a3a';
-import{embank,embankGround,embankDeck}from'./embank.js?v=822f3a3a';
-import{lawns}from'./lawns.js?v=822f3a3a';
-import{drink}from'./drink.js?v=822f3a3a';
-import{coutts,couttsPlan}from'./coutts.js?v=822f3a3a';
-import{lamps}from'./lamps.js?v=822f3a3a';
-import{charing}from'./charing.js?v=822f3a3a';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=822f3a3a';import{rowStyle}from'./terraces.js?v=822f3a3a';
-import{heroes,preHero}from'./heroes.js?v=822f3a3a';
-import{props}from'./props.js?v=822f3a3a';
-import{arch,archPlan}from'./arch.js?v=822f3a3a';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=822f3a3a';
-import{marketGround,marketIn,marketPit}from'./market.js?v=822f3a3a';
-import{rohPlan}from'./roh.js?v=822f3a3a';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=822f3a3a';
-import{places}from'./places.js?v=822f3a3a';
-import{lettering}from'./brands.js?v=822f3a3a';
-import{nash,isNash}from'./nash.js?v=822f3a3a';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=822f3a3a';
-import{church,isChurch}from'./church.js?v=822f3a3a';
+import{measured,stretches}from'./measured.js?v=ae43ef97';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=ae43ef97';
+import{bikes}from'./cycle.js?v=ae43ef97';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=ae43ef97';
+import{frontsPlan,fronts}from'./fronts.js?v=ae43ef97';
+import{embank,embankGround,embankDeck}from'./embank.js?v=ae43ef97';
+import{lawns}from'./lawns.js?v=ae43ef97';
+import{drink}from'./drink.js?v=ae43ef97';
+import{coutts,couttsPlan}from'./coutts.js?v=ae43ef97';
+import{lamps}from'./lamps.js?v=ae43ef97';
+import{charing}from'./charing.js?v=ae43ef97';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=ae43ef97';import{rowStyle}from'./terraces.js?v=ae43ef97';
+import{heroes,preHero}from'./heroes.js?v=ae43ef97';
+import{props}from'./props.js?v=ae43ef97';
+import{arch,archPlan}from'./arch.js?v=ae43ef97';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=ae43ef97';
+import{marketGround,marketIn,marketPit}from'./market.js?v=ae43ef97';
+import{rohPlan}from'./roh.js?v=ae43ef97';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=ae43ef97';
+import{places}from'./places.js?v=ae43ef97';
+import{lettering}from'./brands.js?v=ae43ef97';
+import{nash,isNash}from'./nash.js?v=ae43ef97';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=ae43ef97';
+import{church,isChurch}from'./church.js?v=ae43ef97';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -119,6 +119,8 @@ export function building(ctx,b){
       if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
     ds.push([R,F,kind])
   }
+  // a floor, so flying in through a wall never shows the river under the house; drawn live, outside the baked light
+  if(!b.top&&!b.inner&&st.roof!=='none'){const bk=B.bake,rr=B.R;B.R=null;B.bake=false;B.sel(cx,cy,'base');B.flag=0;B.m=MAT.PLAIN;B.c=[46,44,42];B.poly(p,[],hg-.04,1,ctx.triF);B.bake=bk;B.R=rr}
   roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy);if(b.up)raised(ctx,b,hg,top,st,cx,cy)
 }
 // fly towers, set-back floors and plant rooms, as the roof survey found them
@@ -159,8 +161,9 @@ function gable(B,F,c,w,top,st,seed){
   B.m=st.mat;B.c=st.col;B.q(F,[a,top,0],[a,h,0],[a,h,-3],[a,top,-3],[-1,0,0],'s');B.q(F,[z,top,0],[z,h,0],[z,h,-3],[z,top,-3],[1,0,0],'s')
 }
 // ---------------------------------------------------------------- ground
+const LOWT={1:1,7:1,11:1,12:1,13:1}; // the kinds of ground that lie a kerb lower than the pavement
 export function ground(ctx){
-  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE,MAT.ASPHALT,MAT.ASPHALT,MAT.GRASS,MAT.ASPHALT,MAT.ASPHALT,MAT.ASPHALT],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147],[214,190,150],[84,88,96],[96,74,48],[150,142,128],[92,84,74],[126,92,83]];
+  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE,MAT.ASPHALT,MAT.ASPHALT,MAT.GRASS,MAT.ASPHALT,MAT.ASPHALT,MAT.ASPHALT,MAT.SETT,MAT.BLOCK],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147],[214,190,150],[84,88,96],[96,74,48],[150,142,128],[92,84,74],[126,92,83],[122,116,106],[132,134,137]];
   B.flag=1;B.ao=1;const map=new Map(),ez=1/50;
   // the ground opens over the market's sunken courtyards
   const cut=(q,id,n)=>{if(!marketPit(...q[0],...q[1],...q[2]))return B.tri(...id);if(!n)return;const m=[[0,1],[1,2],[2,0]].map(([a,b])=>[(q[a][0]+q[b][0])/2,(q[a][1]+q[b][1])/2]),v=m.map(p=>B.v(p[0],p[1],ctx.raw0(...p)-.3,0,0,1,p[0],p[1],0,0,1));for(const[a,b,c]of[[0,3,5],[3,1,4],[5,4,2],[3,4,5]]){const Q=[...q,...m],J=[...id,...v];cut([Q[a],Q[b],Q[c]],[J[a],J[b],J[c]],n-1)}};
@@ -169,10 +172,10 @@ export function ground(ctx){
     B.bake=true;
     for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
         const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
-        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1||m===7||m===11?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
-    const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(ctx.ramps?.near(q)){const P=ctx.ramps.cut(q);if(P.length!==1||P[0]!==q){B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'ground');const ty=V[I[i]*3+2],dz=ty===1||ty===7||ty===11?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
+        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(LOWT[m]?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+    const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(ctx.ramps?.near(q)){const P=ctx.ramps.cut(q);if(P.length!==1||P[0]!==q){B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'ground');const ty=V[I[i]*3+2],dz=LOWT[ty]?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
     if(marketPit(...q[0],...q[1],...q[2])){cut(q,id,4);continue}
-    if(rampNear(q)){const k=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]),P=rampCut(q);if(P.length!==1||P[0].length!==3||P[0].some((p,i)=>p!==q[i])){const ty=V[I[i]*3+2],dz=ty===1||ty===7||ty===11?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
+    if(rampNear(q)){const k=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]),P=rampCut(q);if(P.length!==1||P[0].length!==3||P[0].some((p,i)=>p!==q[i])){const ty=V[I[i]*3+2],dz=LOWT[ty]?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
     B.tri(id[0],id[1],id[2])}
   B.bake=false;
   // kerbs
@@ -186,7 +189,7 @@ export function ground(ctx){
       for(let s=0;s<m;s++){const q=[a[0]+(b[0]-a[0])*s/m,a[1]+(b[1]-a[1])*s/m],w=[a[0]+(b[0]-a[0])*(s+1)/m,a[1]+(b[1]-a[1])*(s+1)/m];B.sel(q[0],q[1],'ground');B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'ground');B.m=MAT.PLAIN;B.c=[150,148,144];
         flat(q,w,nx,ny,0,0,-.13,.012,[-nx,-ny,0]);flat(q,w,nx,ny,0,.3,.012,.008,[0,0,1])}}});
   // markings
-  for(const[t,c]of D.mk){const p=un(c);const w=[.075,.1,.16,.26,.075,.08,.22,.1,.15,.25,1.4,1.4,1.4,1.4,.075][t],on=[1e9,2,.2,1e9,1e9,.9,.4,4,1e9,1e9,1e9,1e9,1e9,1e9,.6][t],off=[0,4,.22,0,0,1.6,.4,2,0,0,0,0,0,0,.6][t],up=t>9&&t<14?-.104:-.095;B.m=MAT.PLAIN;B.c=t===0?[206,164,52]:t===4?[168,34,30]:t>9&&t<14?[[64,96,70],[58,92,132],[128,62,52],[164,146,108]][t-10]:[214,214,206];let acc=0;
+  for(const[t,c]of D.mk){const p=un(c);const w=[.075,.1,.16,.26,.075,.08,.22,.1,.15,.25,1.4,1.4,1.4,1.4,.075,.13,.15][t],on=[1e9,2,.2,1e9,1e9,.9,.4,4,1e9,1e9,1e9,1e9,1e9,1e9,.6,1e9,1][t],off=[0,4,.22,0,0,1.6,.4,2,0,0,0,0,0,0,.6,0,1][t],up=t>9&&t<14?-.104:-.095;B.m=MAT.PLAIN;B.c=t===0||t>14?[206,164,52]:t===4?[168,34,30]:t>9&&t<14?[[64,96,70],[58,92,132],[128,62,52],[164,146,108]][t-10]:[214,214,206];let acc=0;
     for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.02)continue;const dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L;let s=0;
       while(s<L){let ph=on>1e8?0:acc%(on+off),run=on>1e8?Math.min(6,L-s):ph<on?Math.min(on-ph,L-s):Math.min(on+off-ph,L-s);if(run<1e-4)run=1e-3;
         if(on>1e8||ph<on){const x0=a[0]+dx*s,y0=a[1]+dy*s,x1=x0+dx*run,y1=y0+dy*run,q=on>1e8&&run<L?0:0;B.sel(Math.floor(x0/160)*160+80,Math.floor(y0/160)*160+80,'marks');

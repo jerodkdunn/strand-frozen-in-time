@@ -1,7 +1,7 @@
 // see scanned.js
-import{MAT,Frame,rng}from'./builder.js?v=822f3a3a';
-import{sign,glass}from'./facade.js?v=822f3a3a';
-import{lump,corinthian}from'./orders.js?v=822f3a3a';
+import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
+import{sign,glass}from'./facade.js?v=ae43ef97';
+import{lump,corinthian}from'./orders.js?v=ae43ef97';
 const PI=Math.PI,P0=MAT.PLAIN;
 // A piece's own axes: u to the viewer's right as they face it, v towards the viewer, h up; hd is the compass heading it faces.
 export const site=(ctx,x,y,hd,kind='hi')=>{const B=ctx.B,a=hd*PI/180,f=[Math.sin(a),Math.cos(a)],t=[-f[1],f[0]],P=(u,v)=>[x+u*t[0]+v*f[0],y+u*t[1]+v*f[1]],

@@ -1,6 +1,6 @@
 # Carriageways, cycle tracks and pavements from measured positions: mapped kerb lines, surveyed crossing points at the kerb,
 # and pavement centre lines read against the building line. Shared by every area.
-import json,math,os,functools,numpy as np,shapely
+import json,math,os,functools,numpy as np,shapely,shapely.affinity
 from shapely.geometry import *
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -28,8 +28,13 @@ def SG():
     a=a+([(q,LineString(xy(q['p']))) for q in json.load(open(f)) if len(q['p'])>3] if os.path.exists(f) else [])
     for k,(q,g) in enumerate(a):q['_k']=k
     return a
+# corrections measured against photographs: outlines the survey has slightly off, trees that do not stand there
 @functools.lru_cache(None)
-def BG():return [(i,q,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0)) for i,q in enumerate(L('buildings'))]
+def FIX():
+    f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/fix.json');return json.load(open(f)) if os.path.exists(f) else {}
+def mv(i,g):d=FIX().get('shift',{}).get(str(i));return shapely.affinity.translate(g,*d) if d else g
+@functools.lru_cache(None)
+def BG():return [(i,q,mv(i,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0))) for i,q in enumerate(L('buildings'))]
 W=dict(motorway=7,trunk=5.2,primary=4.6,secondary=4.4,tertiary=3.9,residential=3.0,unclassified=3.1,living_street=2.8,service=1.9)
 class City:
     def __init__(s,box_,pad=40):
@@ -46,7 +51,7 @@ class City:
         s.B=[b for b in BG() if inb(b[2])]
         s.F={k:[f for f in v if R.contains(Point(f['at']))] for k,v in L('furniture').items()}
         s.A=[(q,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0)) for q in L('areas') if len(q['p'][0])>5];s.A=[a for a in s.A if inb(a[1])]
-        s.T=[t for t in L('trees')['rows'] if R.contains(Point(t[0],t[1]))]
+        s.T=[t for t in L('trees')['rows'] if R.contains(Point(t[0],t[1])) and not any(math.hypot(t[0]-x,t[1]-y)<r for x,y,r in FIX().get('notree',[]))]
     def area(s,*c):return unary_union([g for q,g in s.A if q['c'] in c])
 def layout(C,step=3.0,verbose=True):
     solid=unary_union([b[2] for b in C.B if not b[1].get('part_of')]);C.solid=solid
@@ -77,7 +82,7 @@ def layout(C,step=3.0,verbose=True):
             q=l.intersection(G[k]);d=min(math.dist(p,z) for z in shapely.get_coordinates(q))
             if best is None or d<best[0]:best=(d,k)
         return best
-    stat=dict(kerb=0,node=0,cyc=0,pair=0,walk=0,guess=0);quads=[];C.prof=[]
+    stat=dict(kerb=0,node=0,cyc=0,pair=0,walk=0,guess=0);quads=[];C.prof=[];RES=[]
     for k,(q,g) in enumerate(C.road):
         n=max(2,int(math.ceil(g.length/step))+1);S=np.linspace(0,g.length,n);pt=np.array([g.interpolate(t).coords[0] for t in S]);w0=W[q['c']]
         if q.get('width'):w0=q['width']/2
@@ -121,7 +126,17 @@ def layout(C,step=3.0,verbose=True):
             h=np.minimum(h,cap)
             # between a pair of carriageways the road surface is continuous unless a kerb is recorded right there
             nr=np.min(np.abs(S[:,None]-S[m][None]),1) if m.any() else np.full(n,99.)
-            h=np.where(pair&(nr>4),cap,h)
+            # two carriageways mapped apart have something between them: where the measured inner kerbs leave room, a raised reservation stays (cut out further down)
+            if mr is not None and os.environ.get('NOMED')!='1':
+                minor=q['c'] in('residential','unclassified','living_street')
+                res=pair&(nr>4)&(cf>(.6 if minor else .3))&(cap-est>.3)&(cap-est<3.2)&bool(q.get('n') and q['c'] not in('service','track','pedestrian'))
+                for i in range(n-1):
+                    if res[i] and res[i+1]:
+                        nn=[np.array([-tn[j][1],tn[j][0]])*sg for j in(i,i+1)]
+                        z=MultiPoint([pt[i]+nn[0]*est[i],pt[i+1]+nn[1]*est[i+1],pt[i+1]+nn[1]*(cap[i+1]+.05),pt[i]+nn[0]*(cap[i]+.05)]).convex_hull
+                        if z.geom_type=='Polygon':RES.append(z)
+            else:res=np.zeros(n,bool)
+            h=np.where(pair&(nr>4),np.where(res,np.minimum(est,cap),cap) if res.any() else cap,h)
             h=np.array([np.median(h[max(0,i-1):i+2]) for i in range(n)]);side.append(np.maximum(h,1.2))
         lf,rg=side
         nv=np.stack([-tn[:,1],tn[:,0]],1);A=pt+nv*lf[:,None];Bq=pt-nv*rg[:,None];C.prof.append((q,pt,lf,rg))
@@ -139,10 +154,17 @@ def layout(C,step=3.0,verbose=True):
         if (q.get('sub') or '')=='cycle_crossing':continue
         tr.append(g.buffer((q.get('width') or 2.0)/2,cap_style=2))
     trk=unary_union(tr).buffer(.4).buffer(-.4).difference(solid.buffer(.8)) if tr else Polygon()
+    if RES:
+        # not across junctions: roads that run over it are kept clear (the two carriageways themselves never do)
+        rv=unary_union(RES).buffer(.3).buffer(-.3)
+        rv=rv.difference(unary_union([g.buffer(W[q['c']]+.5) for q,g in C.road if g.intersection(rv).length>.4]+[Polygon()]))
+        rv=unary_union([p for p in polys(rv.buffer(-.3).buffer(.3)) if p.area>6 and p.length>18]+[Polygon()]).simplify(.05)
+        C.res=rv
+    else:C.res=Polygon()
     cx=unary_union([g.buffer((q.get('width') or 2)/2+.3) for q,g in C.cyc if q.get('sub')=='cycle_crossing']+[Polygon()])
     rd=rd.union(cx.intersection(rd.buffer(1.5)))
     rd=rd.buffer(-.9).buffer(.9).difference(isl)
-    rd=unary_union([p for p in polys(rd) if p.area>25]).simplify(.06)
+    rd=unary_union([p for p in polys(rd.difference(C.res)) if p.area>25]).simplify(.06)
     trk=trk.difference(rd)
     trk=unary_union([p for p in polys(trk) if p.area>4]+[Polygon()]).simplify(.05)
     C.rd,C.trk,C.isl=rd,trk,isl

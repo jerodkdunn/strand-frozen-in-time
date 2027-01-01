@@ -50,6 +50,7 @@ for off in(.35,.6):
         if l.length>3 and not l.intersects(bridge):mk.append((0,l.simplify(.05)))
 park=[Polygon([(-520,-330),(-300,-330),(-300,-120),(-520,-120)])] # the square and its roundabout were set by hand from photographs
 mk+=[(t,l) for t,l in lm+sm if not l.intersects(bridge)];bike=[b for b in lb+sb if not bridge.contains(Point(b[:2]))]
+bm_,bike=paint.buses(C,REG,rn,cz,[q[:2] for q in D['pt'].get('bus_stop',[])],[m for m in lm if not m[1].intersects(bridge)],bike);mk+=bm_
 for q,g in C.cyc:
     w=q.get('width') or 2.0;two=w>=2.6
     if two:

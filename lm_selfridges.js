@@ -1,9 +1,9 @@
 // Selfridges, Oxford Street. Plan from the survey outline; bays, columns and storey levels from five photographs whose cameras were solved together (typical miss 3-4 cm in the near bays).
 // Set out front by front: s metres along the front from a corner, d metres out from the survey line, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=822f3a3a';
-import{glass,sign}from'./facade.js?v=822f3a3a';
-import{lump}from'./orders.js?v=822f3a3a';
-import{flag}from'./palace.js?v=822f3a3a';
+import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
+import{glass,sign}from'./facade.js?v=ae43ef97';
+import{lump}from'./orders.js?v=ae43ef97';
+import{flag}from'./palace.js?v=ae43ef97';
 const SW=[-2157.01,469.49],SE=[-2004.83,498.40],NE=[-2043.06,618.20],NW=[-2185.02,569.55],BACK=[NE,[-2104.74,600.11],[-2106.24,592.85],[-2138.4,583.07],[-2151.46,579.09],[-2151.14,577.9],NW];
 const PITCH=6.575,C0=77.45,WR=49.6;                     // column spacing; middle of the long front; depth of the columned returns
 const LED=28.72,HB=29.42,HN=41.24,AR=42.0,FZ=42.85,CO=45.3,TOP=46.5,BAL=48.95;

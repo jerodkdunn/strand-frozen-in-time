@@ -16,6 +16,8 @@ def uncut(A):
         o+=[(q,g)] if c is None or not c.intersects(g) else [(q,l) for l in lines(g.difference(c)) if l.length>1.5]
     return o
 for k_ in('road','drive','cyc','foot','steps','ped'):setattr(C,k_,uncut(getattr(C,k_)))
+import os as _o
+if CFG.get('nomed'):_o.environ['NOMED']='1'
 rd,trk,isl=layout(C)
 for p_ in CFG.get('carriageway',[]):rd=rd.union(Polygon(p_).buffer(.01).intersection(REG)).buffer(0)
 RDX=[Polygon(p_).intersection(REG) for p_ in CFG.get('carriageway',[])]
@@ -77,7 +79,7 @@ if RAMP:
 # ---- buildings
 CORE=[Polygon(np.array(b['p']).reshape(-1,2)/100).buffer(0) for b in json.load(open('dist/core.json'))['b']];ct=STRtree(CORE)
 def incore(g):return sum(CORE[k].intersection(g).area for k in ct.query(g))>.4*g.area
-ST=CFG.get('style',{});LK=json.load(open('data/look.json')) if os.path.exists('data/look.json') else None;SKIP=set(CFG.get('skip',[]));HERO={int(k):v for k,v in CFG.get('hero',{}).items()}
+ST={**CFG.get('style',{}),**FIX().get('style',{})};LK=json.load(open('data/look.json')) if os.path.exists('data/look.json') else None;SKIP=set(CFG.get('skip',[]))|set(FIX().get('skip',[]));HERO={int(k):v for k,v in CFG.get('hero',{}).items()}
 byid={q['id']:(i,q,g) for i,q,g in C.B};parts={}
 for i,q,g in C.B:
     if q.get('part_of'):parts.setdefault(q['part_of'],[]).append((i,q,g))
@@ -102,13 +104,14 @@ def add(i,q,g,own,top=None):
         if p.area<10:continue
         s=p.simplify(.3);s=s if s.geom_type=='Polygon' and s.is_valid else p
         a=p.area;st=ST.get(str(own)) or ST.get(str(i));f=None
+        if str(i) in FIX().get('h',{}):q={**q,**dict.fromkeys(('h','low','top'),FIX()['h'][str(i)])}
         h=q.get('h') or 0
         if h<2.2:
             if a<40:continue
             h=q.get('osm_height') or 4
-        if isinstance(st,list):st,f=st[0],st[1]
-        m=q.get('osm_facade_material') or byid.get(q.get('part_of'),(0,{}))[1].get('osm_facade_material')
         kc=0
+        if isinstance(st,list):kc=st[2] if len(st)>2 else 0;st,f=st[0],st[1]
+        m=q.get('osm_facade_material') or byid.get(q.get('part_of'),(0,{}))[1].get('osm_facade_material')
         if not st and LK:
             z=LK[str(i)] if isinstance(LK,dict) else LK[i]
             if q.get('part_of') and not m:o=LK[str(own)] if isinstance(LK,dict) else LK[own];z=[o[0],z[1],o[2]]
@@ -194,7 +197,7 @@ if CFG.get('tile') or CFG.get('names'):
         if not n or len(n)>34 or ord(max(n))>0x2122:continue
         if not k and (cf<.72 or not SHOPS.search(cat) or re.search(r'\bltd|limited|\bllc|online|\.com|\.co|consult|escort|luggage|group|agency|offices?\b|trading|holdings|property|estates|associates|ventures|architect|invest|chambers|dental|clinic|surgery|solicitor|recruit|closed|service|permanently|@|\d{4}',n,re.I)):continue
         n=clean(n).replace('Jhon','John')
-        if n and len(n)<=24:C_.append((n,*r['at'],1+cf if k else cf,7 if re.search('restaurant|cafe|coffee|pub|bar$|bakery|eatery|dessert|juice|food',cat) else 9 if re.search('apparel|fashion|shoe|jewel',cat) else 8))
+        if n and len(n)<=24 and not re.search(r'\b(Statue|Memorial|Monument)\b',n):C_.append((n,*r['at'],1+cf if k else cf,7 if re.search('restaurant|cafe|coffee|pub|bar$|bakery|eatery|dessert|juice|food',cat) else 9 if re.search('apparel|fashion|shoe|jewel',cat) else 8))
     C_.sort(key=lambda c:(-c[3],c[0],c[1]));seen=[];cnt=0
     for n,x,y,s,kind in C_:
         if any(m==n and abs(x-a)+abs(y-c)<60 for m,a,c in seen):continue
@@ -307,8 +310,25 @@ def take(k,z):
     z=only(z);G[k]=only(rest.intersection(z));rest=only(rest.difference(z))
 # the ceremonial roads to the palace are laid in red
 RD_={'The Mall','Constitution Hill','Spur Road','Queens Gardens','Marlborough Road'};rr_=unary_union(RDX+[g.buffer(13) for q,g in C.road if q.get('n') in RD_]+[Polygon()]);nr_=unary_union([g.buffer(13) for q,g in C.road if q.get('n') not in RD_ and q['c'] in('trunk','primary','secondary','tertiary','unclassified')]+[Polygon()]).difference(unary_union([g.buffer(7) for q,g in C.road if q.get('n') in RD_]+[Polygon()]))
-take('cycle',trk);take('redroad',rd.intersection(rr_).difference(nr_));take('road',rd);take('ballast',ballast if CFG.get('tile') else Polygon());take('beds',beds.difference(lawn));take('gravel',gravel);take('path',paths.intersection(green.difference(lawn)));take('grass',green.union(lawn));take('plaza',plz);take('sett',sett);G['pave']=rest
-MAT=dict(pave=0,road=1,sett=2,plaza=3,grass=4,basin=5,gravel=6,cycle=7,beds=8,path=9,ballast=10,redroad=11);gv=[];gi=[];vm={}
+# what each street is laid with, from the map's own notes: cobbles in the mews (unless it says tarmac), granite blocks in the small streets of the West End, tarmac elsewhere
+def paved():
+    from streets import prof
+    R=prof();o=([],[]);oth=[]
+    for q,g in C.road:
+        sf=((R.get(q.get('_i')) or {}).get('tags') or {}).get('surface');mw=bool(re.search(r'\bMews\b',q.get('n') or ''))
+        if q['c'] in('trunk','primary','secondary'):k=None
+        elif sf in('sett','cobblestone','unhewn_cobblestone','pebblestone') or mw and sf not in('asphalt','concrete','paving_stones'):k=0
+        elif sf in('paving_stones','paved','bricks'):k=0 if mw else 1
+        else:k=None
+        if k is None:oth.append((q,g))
+        else:o[k].append(g)
+    keep=unary_union([g.buffer((q.get('width') or 2*W[q['c']])/2+1.2,cap_style=2) for q,g in oth]+[Polygon()])
+    # a mews without kerbs is cobbled from wall to wall
+    mw=[g.difference(rd.buffer(.5)) for q,g in SG() if q['t']=='road' and re.search(r'\bMews\b',q.get('n') or '') and q.get('c') in(*W,'pedestrian') and q.get('level',0)>=0 and ((R.get(q.get('_i')) or {}).get('tags') or {}).get('surface')!='asphalt' and g.intersects(REG)]
+    global MEWS;MEWS=unary_union([g.buffer(6.5,cap_style=2) for g in mw if g.length>1]+[Polygon()]).difference(unary_union([g.buffer((q.get('width') or 2*W[q['c']])/2+3.2,cap_style=2) for q,g in C.road if 'Mews' not in (q.get('n') or '')]+[Polygon()]))
+    a,b=[unary_union([g.buffer(8,cap_style=2) for g in v]+[Polygon()]).difference(keep) for v in o];return a,b.difference(a)
+take('cycle',trk);take('redroad',rd.intersection(rr_).difference(nr_));SF_=paved();take('settroad',rd.intersection(SF_[0]));take('blockroad',rd.intersection(SF_[1]));take('road',rd);take('ballast',ballast if CFG.get('tile') else Polygon());take('beds',beds.difference(lawn));take('gravel',gravel);take('path',paths.intersection(green.difference(lawn)));take('grass',green.union(lawn));take('plaza',plz);take('sett',sett.union(MEWS));G['pave']=rest
+MAT=dict(pave=0,road=1,sett=2,plaza=3,grass=4,basin=5,gravel=6,cycle=7,beds=8,path=9,ballast=10,redroad=11,settroad=12,blockroad=13);gv=[];gi=[];vm={}
 def vid(x,y,m):
     k=(round(x*50),round(y*50),m)
     if k not in vm:vm[k]=len(gv);gv.append(k)
@@ -336,9 +356,10 @@ import paint
 if CFG.get('tile'):sigs=[Point(f['at']) for f in C.F.get('traffic_signals',[])];cr=[p for p in cr if any(p.distance(z)<20 for z in sigs)]
 cz=unary_union([p.buffer(4.5) for p in cr]+[Polygon()]);ln_mk,ln_bk,LT_=paint.lanes(C,REG,rd,trk,cz);st_mk,st_bk,ASL=paint.stops(C,REG,rd)
 main=[(q,g) for q,g in C.road if q['c'] in('trunk','primary','secondary','tertiary','unclassified','residential')]
-redz=unary_union([g.buffer(12) for q,g in main if q.get('n') in RED]+[Polygon()]);yel=unary_union([g.buffer(12) for q,g in main]+[g.buffer(12) for q,g in C.road if q.get('n')=='Oxford Street']+[Polygon()])
+bare=unary_union([C.res,isl]+[Polygon(h) for p in polys(rd) for h in p.interiors if Polygon(h).area<60]).buffer(1.0) # no lines round central strips and refuges
+redz=unary_union([g.buffer(12) for q,g in main if q.get('n') in RED or q['c']=='trunk']+[Polygon()]);yel=unary_union([g.buffer(12) for q,g in main]+[g.buffer(12) for q,g in C.road if q.get('n')=='Oxford Street']+[Polygon()])
 for off in(.35,.6):
-    for l in lines(rd.buffer(-off).boundary.intersection(yel).difference(cz).difference(trk.buffer(1.2)).intersection(REG.buffer(-.5))):
+    for l in lines(rd.buffer(-off).boundary.intersection(yel).difference(cz).difference(bare).difference(trk.buffer(1.2)).intersection(REG.buffer(-.5))):
         for z,t in((redz,4),(yel.difference(redz),0)):
             for k in lines(l.intersection(z)):
                 if k.length>3:mk.append((t,k.simplify(.05)))
@@ -370,6 +391,7 @@ for p in cr:
             if l.distance(Point(c0))<.5:mk.append((t,l))
 # cycle tracks: a broken line down two-way tracks, and a painted bicycle every 28 m each way
 mk+=ln_mk+st_mk;bike=ln_bk+st_bk
+bs_mk,bike=paint.buses(C,REG,rd,cz,[f['at'] for f in C.F.get('bus_stop',[])],ln_mk,bike);mk+=bs_mk
 for q,g in C.cyc:
     w=q.get('width') or 2.0
     if q.get('sub')=='cycle_crossing':
@@ -398,6 +420,11 @@ for x,y,g,h,mp,sp in C.T:
     tree.append([round(x,2),round(y,2)]);TH.append(round((h or 0)*10) if h and h>=4 else 0)
 P['tree']=tree
 fen=[[{'wall':1,'retaining_wall':1,'hedge':2}.get(q['c'],0),[[round(x,2),round(y,2)] for x,y in g.simplify(.1).coords]] for q,g in C.edge if q['c'] in('wall','fence','retaining_wall','hedge') and g.length>1.5 and REG.intersects(g)]
+for x,y,r in FIX().get('cut',[]):
+    fen=[[k,[[round(u,2),round(v,2)] for u,v in l.coords]] for k,c in fen for l in lines(LineString(c).difference(Point(x,y).buffer(r)))]
+for x,y,r in FIX().get('rail',[]):
+    for f in fen:
+        if f[0]==1 and math.hypot(sum(p[0] for p in f[1])/len(f[1])-x,sum(p[1] for p in f[1])/len(f[1])-y)<r:f[0]=0
 gates=[[round(v,2) for v in f['at']] for f in fur('gate')]
 walk=REG.difference(river.buffer(.6)).difference(lake.buffer(.4)).difference(solid.buffer(.3)).difference(shut).difference(unary_union([g.buffer(.25) for g in C.wall]+[Polygon()]).difference(unary_union([Point(p).buffer(1.6) for p in gates]+[Polygon()])))
 wk=[p for p in polys(walk.buffer(-.15)) if p.area>400];print('walkable',[round(p.area) for p in wk][:8])
@@ -483,8 +510,12 @@ if CFG.get('tile'):
         for l in lines(bz.buffer(.02).boundary.intersection(rd.buffer(-.5))):
             if l.length>1:mk.append((6 if 0 else 14,l.simplify(.05)))
     print('parked',PK,'cycle marks',len(ln_mk),'bicycles',len(bike),'advanced stops',len(ASL))
+# nothing on wheels stands on a central strip
+if C.res.area>1:
+    for k_,l_,w_ in(('bus',10.5,2.5),('cab',4.6,1.8),('car',4.6,1.8)):
+        O[k_]=[v for v in O[k_] if affinity.translate(affinity.rotate(box(-w_/2,-l_/2,w_/2,l_/2),-v[2],origin=(0,0)),v[0],v[1]).intersection(C.res).area<.25]
 # ---- people on the pavements, thicker where visitors gather
-stand=opn.intersection(REG).difference(low.buffer(.5)).difference(solid.buffer(.7)).difference(lake.buffer(1)).difference(green.difference(paths)).difference(unary_union([g.buffer(.6) for g in C.wall]+[Polygon()]));shapely.prepare(stand)
+stand=opn.intersection(REG).difference(C.res.buffer(.3)).difference(low.buffer(.5)).difference(solid.buffer(.7)).difference(lake.buffer(1)).difference(green.difference(paths)).difference(unary_union([g.buffer(.6) for g in C.wall]+[Polygon()]));shapely.prepare(stand)
 crowd=[(1,None)]+[(c['n'],Polygon(c['p'])) for c in CFG.get('crowd',[])];npe=CFG.get('people',300)
 def person(x,y,h):
     if not stand.contains(Point(x,y)) or any(abs(o[0]-x)<.62 and abs(o[1]-y)<.62 for o in O['person']) or any(math.dist(t[:2],(x,y))<.8 for t in tree) or any(math.dist(t[:2],(x,y))<.7 for t in O['lamp']+O['bollard']+O['signal']):return 0
@@ -595,12 +626,15 @@ def retail(b):
         d=sorted((_rs[i][0].distance(m),_rs[i][1]) for i in _rt.query(m.buffer(15)))
         if d and d[0][0]<15 and d[0][1] in RET_:o.append(k)
     return o
+from streets import FIX as FIX_
+def fsh(i,fs):
+    d=FIX_().get('shift',{}).get(str(i));return [dict(f,w=[v+round(d[k%2]*100) for k,v in enumerate(f['w'])]) for f in fs] if d else fs
 for b in B:
     o=dict(i=b['i'],o=b['own'],p=rnd2(b['r']),s=b['s'],f=b['F'],h=b['H'],e=b['e'],nh=[round(float(x),1) for x in b['nh']])
     if b['roof']:o['rf']=b['roof']
     if b['n']:o['n']=b['n']
     if b.get('upb'):o['up']=b['upb']
-    if str(b['i']) in FR_ and not b['hero']:o['fs']=FR_[str(b['i'])]['fs']
+    if str(b['i']) in FR_ and not b['hero']:o['fs']=fsh(b['i'],FR_[str(b['i'])]['fs'])
     if b['hero']:o['hero']=b['hero']
     if b['kc']:o['kc']=b['kc']
     if b.get('sg'):o['sg']=b['sg']

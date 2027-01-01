@@ -1,0 +1,15 @@
+Palace Theatre, Cambridge Circus (src/lm_theatres.js)
+Street photographs used for measuring and comparing. All from Mapillary, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+A: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=653778863612647
+B: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=326763829964166
+C: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=670487778187028
+D: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1707229943116142
+E: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1603724431265769
+F/K3: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1710640489347462
+G: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=344919204724189
+N1: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=2098411864429415
+K1: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1005498350658781
+K2: street photo by jeffreymartin, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=185235084630927
+flattened back wall sheets: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1590141609497317
+flattened back wall sheets: street photo by cernbyln, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=3362564623951713

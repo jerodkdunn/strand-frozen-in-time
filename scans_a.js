@@ -1,5 +1,5 @@
 // see scanned.js. Plinths are drawn here from the measurements of the scans; u runs to the figure's right, v the way it faces.
-import{Frame,MAT}from'./builder.js?v=822f3a3a';import{sign}from'./facade.js?v=822f3a3a';
+import{Frame,MAT,rng}from'./builder.js?v=ae43ef97';import{sign}from'./facade.js?v=ae43ef97';
 const R=Math.PI/180;
 const face=(x,y,hd)=>{const a=hd*R,f=[Math.sin(a),Math.cos(a)];return(u,v)=>[x+f[1]*u+f[0]*v,y-f[0]*u+f[1]*v]};
 const rect=(W,w,d,u=0,v=0)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(p=>W(p[0]+u,p[1]+v));
@@ -19,6 +19,30 @@ const lines=(ctx,W,w,d,h,s,gap,T,c,side=0)=>T.forEach((t,i)=>line(ctx,W,w,d,h-i*
 const RIDER=[.50,.57,.465,.515,.40,.555,.345,.44,.33,.37,.43,.335,.50,.30,.56,.20,.53,.185,.47,.265,.40,.285,.29,.30,.36,.20,.35,.10,.31,.09,.315,.19,.22,.29,.05,.275,-.10,.30,-.20,.24,-.30,.15,-.42,.09,-.43,.05,-.46,.06,-.455,.12,-.35,.20,-.33,.27,-.45,.21,-.53,.20,-.54,.235,-.46,.265,-.37,.33,-.36,.42,-.46,.44,-.58,.38,-.57,.42,-.46,.50,-.34,.515,-.20,.52,-.08,.50,-.07,.56,-.06,.66,-.02,.76,-.01,.80,-.02,.86,.02,.90,.065,.89,.08,.84,.06,.79,.075,.75,.17,.66,.16,.63,.07,.67,.06,.58,.10,.53,.20,.56,.29,.66,.35,.73,.37,.76,.385,.72,.44,.66];
 function raised(ctx,F,P,s,h,k,d,t){const{B}=ctx,Q=[];for(let i=0;i<P.length;i+=2)Q.push([P[i],P[i+1]]);let A=0;Q.forEach((p,i)=>{const q=Q[(i+1)%Q.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)Q.reverse();const n=Q.length,f=Q.map(p=>B.fv(F,s+p[0]*k,h+p[1]*k,d+t,0,0,1,p[0],p[1],1));
   for(const[a,b,c]of ctx.triF(Q,[]))B.tri(f[a],f[b],f[c]);Q.forEach((p,i)=>{const q=Q[(i+1)%n],x=q[0]-p[0],y=q[1]-p[1],l=Math.hypot(x,y),e=(z,v,o)=>B.fv(F,s+z[0]*k+y/l*o,h+z[1]*k-x/l*o,v,y/l*.9,-x/l*.9,.4,0,0,.75),a=e(p,d,.004),b=e(q,d,.004),c=e(q,d+t,0),m=e(p,d+t,0);B.tri(a,b,c);B.tri(a,c,m)})}
+// draw on a face that swells out by f(h) at each height
+const swell=(B,f,g)=>{const fv=B.fv;B.fv=(F,s,h,d,...a)=>fv.call(B,F,s,h,d+f(h),...a);try{g()}finally{delete B.fv}};
+// the laurel branch on Mill's pedestal: each leaf from its stalk to its tip, as it lies in a photograph of the front
+const LAUREL=[[265,510,240,395],[275,520,300,400],[300,530,355,405],[330,530,380,460],[190,590,190,450],[400,480,430,395],[430,475,475,400],[500,465,575,415],[520,470,590,480],[470,480,500,565],[430,510,440,610],[450,510,475,610],[535,500,540,615],[560,495,590,615],[560,500,620,540],[615,490,650,400],[620,490,690,430],[640,500,740,470],[640,510,735,510],[630,510,650,590],[650,530,700,560],[310,565,400,540],[305,570,405,605],[700,580,800,545],[710,585,805,610],[705,585,735,640]],STALK=[200,600,270,555,330,535,395,490,470,478,560,485,620,500,640,540,700,575,760,590];
+// draw on a face that leans back by k for every unit of height above h0
+const lean=(B,k,h0,f)=>{const fv=B.fv;B.fv=(F,s,h,d,...a)=>fv.call(B,F,s,h,d-(h-h0)*k,...a);try{f()}finally{delete B.fv}};
+// nobody walks through these walls
+const solid=(ctx,P)=>P.forEach((p,i)=>ctx.colliders.push(['w',...p,...P[(i+1)%P.length]]));
+// a round bar along the points P (in space), r thick there
+const bar=(B,P,r,n=5)=>{const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],un=a=>{const l=Math.hypot(...a)||1;return a.map(q=>q/l)};let L=null,u=null;P.forEach((p,i)=>{const t=un(sub(P[Math.min(P.length-1,i+1)],P[Math.max(0,i-1)]));u=u?un(sub(u,t.map(q=>q*(u[0]*t[0]+u[1]*t[1]+u[2]*t[2])))):un(cr(t,Math.abs(t[2])<.9?[0,0,1]:[1,0,0]));const w=cr(t,u),k=Array.isArray(r)?r[i]:r,N=[...Array(n)].map((_,j)=>{const a=j/n*6.2832,c=Math.cos(a),e=Math.sin(a),q=u.map((z,o)=>z*c+w[o]*e);return B.v(p[0]+q[0]*k,p[1]+q[1]*k,p[2]+q[2]*k,q[0],q[1],q[2],j/n,i*.1)});if(L)for(let j=0;j<n;j++){const m=(j+1)%n;B.tri(L[j],L[m],N[m]);B.tri(L[j],N[m],N[j])}L=N})};
+// a piece of timber or bronze sawn to an outline: P is its side [[z forward,height]...], x0..x1 its width along the bench, W the bench's own frame (x to the sitters' left)
+function sawn(ctx,W,g,P,x0,x1){const{B}=ctx;let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)P=[...P].reverse();const n=P.length,O=W(0,0),dir=(a,b)=>{const q=W(-a,b);return[q[0]-O[0],q[1]-O[1]]},at=(x,z,h,nx,nz,nh)=>{const q=W(-x,z),d=dir(nx,nz);return B.v(q[0],q[1],g+h,d[0],d[1],nh,x+z,h)};
+  for(const[x,e]of[[x0,-1],[x1,1]]){const f=P.map(p=>at(x,p[0],p[1],e,0,0));for(const[a,b,c]of ctx.triF(P,[]))e>0?B.tri(f[a],f[c],f[b]):B.tri(f[a],f[b],f[c])}
+  P.forEach((p,i)=>{const q=P[(i+1)%n],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nz=(q[1]-p[1])/l,nh=-(q[0]-p[0])/l,a=at(x0,...p,0,nz,nh),b=at(x0,...q,0,nz,nh),c=at(x1,...q,0,nz,nh),d=at(x1,...p,0,nz,nh);B.tri(a,b,c);B.tri(a,c,d)})}
+// black railings along P, drawn the way the map draws its own; f: how far apart their feet may be before they step
+const rails=(ctx,P,H=1.35)=>{const{B}=ctx;B.flag=10;B.m=MAT.PLAIN;B.c=[34,36,38];let u=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],F=new Frame([a,b]),h=Math.min(ctx.GH(...a),ctx.GH(...b))-.05;for(const e of[1,-1]){const q=[[a,0],[b,0],[b,H],[a,H]].map(([r,z],k)=>B.v(r[0],r[1],h+z,F.nx*e,F.ny*e,0,u+(k===1||k===2?F.L:0),z,0,0,1));B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])}u+=F.L;ctx.colliders.push(['w',...a,...b])}B.flag=0};
+// a clipped evergreen hedge along P, half r thick and h high, a little uneven
+const hedge=(ctx,P,r,h,seed=3)=>{const{B}=ctx,q=rng(seed);B.m=MAT.GRASS;const V=P.map(()=>[.86+q()*.28,.92+q()*.2]);for(let i=0;i<P.length-1;i++){B.c=[46+q()*10,61+q()*12,31+q()*6];for(const[a,b]of[[P[i],P[i+1]],[P[i+1],P[i]]]){const F=new Frame([a,b]),z=Math.min(ctx.GH(...a),ctx.GH(...b)),w=V[i][0]*r,k=V[i][1]*h;F.R=null;const pr=[[w*.8,z-.1],[w,z+k*.3],[w*.97,z+k*.72],[w*.8,z+k*.92],[w*.45,z+k],[0,z+k*1.01]];B.mould(F,-.12,F.L+.12,pr);
+  // close the two ends of the row
+  if(i===0||i===P.length-2)for(const[t,sg]of[[-.12,-1],[F.L+.12,1]]){const e=i===0?(a===P[0]?-1:1):(b===P.at(-1)?1:-1);if(sg!==e)continue;const dx=(b[0]-a[0])/F.L,dy=(b[1]-a[1])/F.L,at=(d,h)=>B.v(a[0]+dx*t+F.nx*d,a[1]+dy*t+F.ny*d,h,dx*sg,dy*sg,0,d,h,0,0,1);for(let n=0;n<pr.length-1;n++){const q=[at(0,pr[n][1]),at(pr[n][0],pr[n][1]),at(pr[n+1][0],pr[n+1][1]),at(0,pr[n+1][1])];for(const[x,y,c]of[[0,1,2],[0,2,3]]){B.tri(q[x],q[y],q[c]);B.tri(q[x],q[c],q[y])}}}}}};
+// paving set a little above uneven ground, with an edge that goes down into it: a fan or a grid of points, row by row
+const paved=(ctx,N,up=.07,m=MAT.YORK,c=[142,138,128])=>{const{B}=ctx;B.flag=1;B.m=m;B.c=c;const V=N.map(r=>r.map(([u,v])=>B.v(u,v,ctx.GH(u,v)+up,0,0,1,u,v,0,0,1))),up2=(a,b,d)=>{const n=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);return n>0};for(let i=0;i<N.length-1;i++)for(let j=0;j<N[i].length-1;j++){const t=(a,b,d)=>{const[pa,pb,pd]=[a,b,d].map(([x,y])=>N[x][y]);if(Math.abs((pb[0]-pa[0])*(pd[1]-pa[1])-(pb[1]-pa[1])*(pd[0]-pa[0]))<1e-6)return;const[x,y,z]=[a,b,d].map(([x,y])=>V[x][y]);up2(pa,pb,pd)?B.tri(x,y,z):B.tri(x,z,y)};t([i,j],[i+1,j],[i+1,j+1]);t([i,j],[i+1,j+1],[i,j+1])}B.flag=0;
+  const E=N.at(-1);for(let j=0;j<E.length-1;j++)for(const[a,b]of[[E[j],E[j+1]],[E[j+1],E[j]]]){const F=new Frame([a,b]);F.R=null;const z=Math.min(ctx.GH(...a),ctx.GH(...b));B.box(F,0,F.L,z-.15,z+up,-.001,0,'f')}};
+const disc=(x,y,r,k,n)=>[...Array(k+1)].map((_,i)=>[...Array(n+1)].map((_,j)=>{const a=j/n*2*Math.PI;return[x+r*i/k*Math.cos(a),y+r*i/k*Math.sin(a)]}));
 const start=(ctx,x,y,m,c)=>{const B=ctx.B;B.sel(x,y,'hero');B.bake=true;B.flag=0;B.emis=0;B.ao=1;B.m=m;B.c=c;return B};
 const oct=(W,r,sq=1)=>[...Array(8)].map((_,i)=>{const a=(i*45+22.5)*R;return W(r/Math.cos(22.5*R)*Math.sin(a)*-1,r/Math.cos(22.5*R)*Math.cos(a)*sq)});
 const round=(x,y,r,n)=>[...Array(n)].map((_,i)=>[x+r*Math.cos(i/n*2*Math.PI),y+r*Math.sin(i/n*2*Math.PI)]);
@@ -30,8 +54,16 @@ const GREY=[150,148,144],PINK=[168,140,128];
 // dark brown bronze, a little green where the rain lies
 const MARBLE=[[.60,.585,.54,1],[.70,.69,.64,.6],1,110];
 const WORN=[[.40,.375,.325,1],[.33,.34,.275,.6],1,110];
+const GRANITE=[[.285,.265,.225,1],[.27,.25,.21,.5],1,110];
 const CROWN=[[.31,.298,.265,1],[.27,.29,.215,.6],1,110];
 const BRONZE=[[.041,.039,.032,.45],[.072,.094,.076,.5],0,210];
+// a bronze kept almost black
+const NIGHT=[[.022,.022,.021,.36],[.034,.045,.040,.42],0,225];
+// worn bright where people sit with them
+const BENCHB=[[.100,.064,.028,.33],[.050,.044,.034,.42],0,225];
+// a warm brown bronze going dark
+const HUNT=[[.034,.029,.024,.34],[.038,.040,.036,.44],0,225];
+const CHEST=[[.045,.030,.019,.36],[.036,.033,.028,.45],0,225];
 const SCROLL=[[.066,.052,.031,.38],[.088,.095,.068,.5],0,230];
 const PARK=[[.056,.051,.039,.40],[.105,.140,.112,.55],0,230];
 // the pillar of the Sullivan memorial: [height, half width]
@@ -62,6 +94,41 @@ function buxton(ctx,x,y,g,hd){const W=face(x,y,hd),low=ctx.B.low,B=start(ctx,x,y
   // blue stars on the lowest band, two to a face
   B.c=[44,52,98];for(let k=0;k<8;k++){const V=face(x,y,hd+k*45),h=5.56,o=S(h)+.012,sl=(S(5.8)-S(5.34))/.46;for(const s of[-1,1]){const v=(r,a,d)=>{const t=r*Math.cos(a)*.95,p=V(s*.23+r*Math.sin(a),o+d+sl*t),n=V(0,1);return B.v(p[0],p[1],g+h+t,(n[0]-x)*.95,(n[1]-y)*.95,.25,r,a)},m=v(0,0,.05);for(let i=0;i<12;i++){const a=i*30*R;B.tri(m,v(i%2?.06:.13,a,0),v(i%2?.13:.06,a+30*R,0))}}}
   L(0,0,[[.1,10.1],[.11,10.2],[.17,10.25],[.11,10.31],[.06,10.37],[.055,10.5],[.1,10.54],[.18,10.58],[.17,10.63],[.05,10.67],[.05,10.78],[.12,10.82],[.2,10.87],[.19,10.92],[.05,10.96],[.055,11.03],[.14,11.1],[.24,11.16],[.22,11.22],[.1,11.27],[0,11.3]],8,[132,126,112])}
+// Joseph Bazalgette's arch over the Temple Stairs, about 1868, round and above the King's Reach monument. Every size comes from a photograph from the river (the monument, whose size the scan gives, solves its camera). u east, v towards the road; the river face stands at v=-.42
+function temple(ctx,x,y,g,hd){const B=start(ctx,x,y,MAT.ASHLAR,[142,138,129]),low=B.low,W=face(x,y,hd),r=rng(7),H=8.4,D=2.75,E=.42,zs=1.35,top=7.5,mid=(D-E)/2,dep=(D+E)/2,ST=[142,138,129],q=(c,k)=>c.map(v=>v*k),A=i=>[Math.cos(i*Math.PI/180),Math.sin(i*Math.PI/180)];
+  for(const[V,d]of[[W,D],[face(x,y,hd+180),E]]){const river=d===E,F=new Frame([V(H,d),V(-H,d)]);F.R=null;
+    // P: a point of this face, u from the middle, h above the pavement, o how far it stands out
+    const P=(u,h,o,n)=>B.fv(F,H-u,g+h,o,n[0],n[1],n[2],H-u,h,n[3]??1),Q=(a,b,c,e,n)=>{const i=[a,b,c,e].map(p=>P(p[0],p[1],p[2],n));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3])};
+    // the wall behind the blocks, seen only as the dark of the joints
+    B.bake=true;B.m=MAT.PLAIN;B.c=[74,71,65];const N=low?18:36,R0=4.1;for(let i=0;i<N;i++){const[a,b]=A(180*i/N),[c,e]=A(180*(i+1)/N);Q([R0*a,zs+R0*b,0],[R0*c,zs+R0*e,0],[R0*c,top,0],[R0*a,top,0],[0,0,1])}
+    for(const s of[-1,1])Q([s*R0,zs-.1,0],[s*(H+.05),zs-.1,0],[s*(H+.05),top,0],[s*R0,top,0],[0,0,1]);B.bake=false;
+    // the roll round the arch
+    B.c=ST;{const pr=[[3.45,-.02],[3.47,.05],[3.56,.11],[3.7,.13],[3.84,.1],[3.93,.05],[3.97,.05],[3.99,.11],[4.11,.11],[4.15,0]];for(let i=0;i<N;i++)for(let j=0;j<pr.length-1;j++){const[a,b]=A(180*i/N),[c,e]=A(180*(i+1)/N),[r0,o0]=pr[j],[r1,o1]=pr[j+1],l=Math.hypot(r1-r0,o1-o0),nr=-(o1-o0)/l,nd=(r1-r0)/l,w=(a,b,r,o)=>P(a*r,zs+b*r,o,[-a*nr,b*nr,nd]),k=[w(a,b,r0,o0),w(c,e,r0,o0),w(c,e,r1,o1),w(a,b,r1,o1)];B.tri(k[0],k[1],k[2]);B.tri(k[0],k[2],k[3])}}
+    // nine courses; the eight stones of each haunch run out into them
+    const Z=[1.35,1.97,2.6,3.22,3.84,4.46,5.09,5.71,6.33,6.95,7.5],XE=[5.2,5.12,5.0,4.84,4.6,4.28,3.82,3.2],th=i=>i*10.3,elbow=i=>{const[a,b]=A(th(i)),z=i===8?top:Z[i],rz=zs+4.17*b;return i===0?[4.17,zs]:[4.17*a+Math.max(i<4?.22:0,(z-rz)*a/b),z]};
+    const inside=(p,L)=>{let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+    for(const s of[-1,1]){for(let i=0;i<8;i++){const a=elbow(i),b=elbow(i+1),z0=i===0?zs:Z[i],z1=i===7?top:Z[i+1],e=XE[i],L=[];for(let k=0;k<=3;k++){const[c,n]=A(th(i)+10.3*k/3);L.push([4.17*c,zs+4.17*n])}L.push([b[0],z1]);if(e>b[0]+.02)L.push([e,z1]);if(i===7)L.push([e,z0],[a[0],z0]);else{L.push([e,z0]);if(a[0]>4.2)L.push([a[0],z0])}
+        // draw every stone a little smaller than its place, so that the joints stay open
+        const cx=L.reduce((t,p)=>t+p[0],0)/L.length,cz=L.reduce((t,p)=>t+p[1],0)/L.length,sh=k=>L.map(p=>{const l=Math.hypot(p[0]-cx,p[1]-cz);return[cx+(p[0]-cx)*(1-k/l),cz+(p[1]-cz)*(1-k/l)]}),flat=M=>M.flatMap(p=>[H-s*p[0],p[1]+g]);
+        B.c=q(ST,.97+.06*r());raised(ctx,F,flat(sh(.022)),0,0,1,0,.06);const M=sh(.1);B.c=q(ST,.84);raised(ctx,F,flat(M),0,0,1,.05,.02);
+        // the worm-eaten face: a net of little bosses
+        if(!low){B.c=q(ST,.97);const I=sh(.15),c=.135,x0=Math.min(...I.map(p=>p[0])),x1=Math.max(...I.map(p=>p[0])),h0=Math.min(...I.map(p=>p[1])),h1=Math.max(...I.map(p=>p[1]));for(let u=x0+c/2;u<x1;u+=c)for(let h=h0+c/2;h<h1;h+=c){const p=[u+(r()-.5)*.05,h+(r()-.5)*.05];if(!inside(p,I))continue;const t=r()*1.5,k=[0,1,2,3].map(j=>{const a=t+j*Math.PI/2+(r()-.5)*.5,l=.05+.022*r();return[p[0]+Math.cos(a)*l,p[1]+Math.sin(a)*l]}),T=P(s*p[0],p[1],.105,[0,0,1]);k.forEach((e,j)=>{const f=k[(j+1)%4],m=[(e[0]+f[0])/2-p[0],(e[1]+f[1])/2-p[1]],l=Math.hypot(...m),n=[-s*m[0]/l*.6,m[1]/l*.6,.8];B.tri(T,P(s*e[0],e[1],.065,n),P(s*f[0],f[1],.065,n))})}}}
+      for(let i=0;i<9;i++){const z0=i===8?6.33:Z[i],z1=i===8?top:Z[i+1];if(i===8)continue;const zt=i===7?6.95:z1,e=XE[i];let u=e;while(u<H-.05){let l=1.1+r()*1.1;if(H-u-l<.8)l=H+.05-u;B.c=q(ST,.93+.1*r());raised(ctx,F,[u+.02,z0+.02,u+l-.02,z0+.02,u+l-.02,zt-.02,u+.02,zt-.02].map((v,j)=>j%2?v+g:H-s*v),0,0,1,0,.06);u+=l}}
+      {let u=3.2;while(u<H-.05){let l=1.2+r()*1.1;if(H-u-l<.8)l=H+.05-u;B.c=q(ST,.93+.1*r());raised(ctx,F,[u+.02,6.97,u+l-.02,6.97,u+l-.02,top,u+.02,top].map((v,j)=>j%2?v+g:H-s*v),0,0,1,0,.06);u+=l}}
+      // foot of the pier, its ledge where the arch springs
+      B.bake=true;B.m=MAT.ASHLAR;B.c=ST;const a=s>0?[V(H,d),V(3.45,d)]:[V(-3.45,d),V(-H,d)],G=new Frame(a,s>0?1:0,s>0?0:1);G.R=null;B.mould(G,0,G.L,[[0,river?-6:-.3],[.12,river?-6:-.3],[.12,1.02],[.14,1.06],[.2,1.15],[.22,1.28],[.06,1.35],[0,1.36]].map(p=>[p[0],g+p[1]]));B.m=MAT.PLAIN;B.bake=false}
+    // keystone
+    B.c=q(ST,1.02);raised(ctx,F,[-.49,4.8,.49,4.8,.87,top,-.87,top].map((v,j)=>j%2?v+g:H-v),0,0,1,0,.36);
+    // blocks under the string course and brackets under the cornice
+    B.c=ST;for(let i=-10;i<=10;i++){const u=H-i*.8;if(Math.abs(i)>1)B.box(F,u-.18,u+.18,g+7.4,g+7.5,.05,.16,'flrb');const b=(h0,h1,o0,o1,w)=>{const n=[0,-.5,.85];for(const e of[-1,1]){const S=[[u+e*w,g+h0,.04],[u+e*w,g+h0,o0],[u+e*w,g+h1,o1],[u+e*w,g+h1,.04]];B.q(F,...S,[e,0,0],'s')}B.q(F,[u-w,g+h0,o0],[u+w,g+h0,o0],[u+w,g+h1,o1],[u-w,g+h1,o1],[0,-.5,.85],'f')};b(7.78,8.1,.12,.17,.14);b(8.1,8.3,.17,.3,.14);b(8.3,8.44,.3,.52,.14);B.box(F,u-.18,u+.18,g+8.42,g+8.6,.04,.6,'flrb')}}
+  // ends of the building
+  B.m=MAT.ASHLAR;B.c=ST;B.bake=true;for(const s of[-1,1]){const V=s>0?[W(H,-E),W(H,D)]:[W(-H,D),W(-H,-E)],F=new Frame(V,1,1);F.R=null;B.mould(F,0,F.L,[[.12,-6],[.12,1.02],[.14,1.06],[.2,1.15],[.22,1.28],[.06,1.35],[.05,1.36],[.05,top]].map(p=>[p[0],g+p[1]]))}
+  // the vault
+  {const N=low?14:28,L=[[3.45,-.3],[3.45,zs]];for(let i=1;i<=N;i++){const[a,b]=A(180*i/N);L.push([3.45*a,zs+3.45*b])}L.push([-3.45,-.3]);for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[c,e]=L[i+1],l=Math.hypot(c-a,e-b),m=(k,z,v)=>{const p=W(k,v),o=W(0,0),n=z>zs?[-k/3.45,-(z-zs)/3.45]:[-Math.sign(k),0],t=W(n[0],0);return B.v(p[0],p[1],g+z,t[0]-o[0],t[1]-o[1],n[1],v,i*.39+(k===c&&z===e?l:0),0,0,.9)};for(let j=0;j<3;j++){const v0=-E+(D+E)*j/3,v1=-E+(D+E)*(j+1)/3,i0=m(a,b,v0),i1=m(c,e,v0),i2=m(c,e,v1),i3=m(a,b,v1);B.tri(i0,i1,i2);B.tri(i0,i2,i3)}}}
+  // entablature and attic
+  const S=(w,d,p,o)=>ring(ctx,rect(W,w,d,0,mid),p.map(v=>[v[0],g+v[1]]),o);B.m=MAT.PLAIN;B.c=ST;S(H,dep,[[.05,7.5],[.17,7.51],[.19,7.62],[.1,7.7],[.04,7.73],[.04,8.6]],{top:0});S(H,dep,[[.04,8.6],[.64,8.61],[.66,8.84],[.73,8.9],[.8,9.04],[.82,9.18],[.3,9.34]]);
+  B.m=MAT.ASHLAR;S(8.1,1.34,[[0,9.25],[0,10.6],[-.06,10.68],[-.1,10.84],[-.3,11.02],[-.42,11.12]]);S(3.6,1.24,[[-.1,10.54],[.4,10.55],[.36,10.66],[.16,11.0],[.05,11.12],[0,11.2],[0,12.95]],{top:0});B.m=MAT.PLAIN;S(3.6,1.24,[[0,12.95],[.07,13.0],[.1,13.16],[.3,13.4],[.6,13.58],[.67,13.7],[.67,13.94],[.58,14.04],[0,14.14]],{top:0});B.m=MAT.ASHLAR;S(3.6,1.24,[[-.05,14.1],[-.05,14.76],[-.09,14.8]]);B.bake=false;
+  for(const s of[-1,1]){const C=[[3.45,-E],[H,-E],[H,D],[3.45,D]].map(p=>W(p[0]*s,p[1]));C.forEach((p,i)=>{const n=C[(i+1)%4];ctx.colliders.push(['w',...p,...n])})}}
 export const SC=[
   // Sir George Frampton, 1912: the stump rises straight from a low stone kerb, its front to the path and the Long Water
   {k:'sc_peterpan',at:[-3698.12,-130.52],hd:78,h:.16,r:2.2,post:1.3,look:PARK,foot(ctx,x,y,g){const B=start(ctx,x,y,MAT.YORK,YORKC);ring(ctx,oct(face(x,y,78),1.28),[[0,g-.3],[0,g+.13],[-.03,g+.16]])}},
@@ -122,15 +189,175 @@ export const SC=[
     S(2.05,[[2.05,-.3],[2.05,.27],[2.03,.3]]);S(1.69,[[1.69,.29],[1.6,.67],[1.57,.71]]);S(1.25,[[1.25,.7],[1.15,1.08],[1.12,1.12]]);S(.83,[[.83,1.11],[.825,1.16],[.8,1.19],[.775,2.13],[.76,2.17],[.73,2.19]]);S(.64,[[.64,2.18],[.63,2.23],[.545,2.57],[.52,2.61]]);
     S(.43,[[.43,2.6],[.392,4.25],[.35,6.25],[.305,7.9],[.262,9.0],[.235,9.22],[.16,9.58],[.085,9.82],[.01,10]]);B.bake=false;
     const T=(h,z,t)=>line(ctx,W,.775*q,.795*q,g+h*q,z,t,[196,176,150]);T(2.0,.075,'IN MEMORY OF');T(1.815,.125,'SPEKE');T(1.565,.07,'VICTORIA NYANZA');T(1.42,.07,'AND THE NILE');T(1.27,.07,'1864')}},
-  // King's Reach, 1936: a granite pylon astride the river wall, a bronze tablet on each face, a boy and a river god's mask at each end. Only the land side is in the scan, so the river side repeats it
-  {k:'sc_reach',at:[749.58,117.62],hd:357,h:0,r:2.6,post:0,look:BRONZE,more:[0,180].map(a=>({k:'sc_reacharms',dx:0,dy:0,hd:357+a})),foot(ctx,x,y,g){const q=.44,B=start(ctx,x,y,MAT.ASHLAR,[150,146,137]),S=(W,w,d,P,o)=>ring(ctx,rect(W,w*q,d*q),P.map(p=>[p[0]*q,g+p[1]*q]),o),W=face(x,y,357);
+  // King's Reach, 1935: a granite pylon astride the river wall under the arch of the Temple Stairs, a bronze tablet to the road, cut letters to the river, a boy and a river god's mask at each end
+  {k:'sc_reach',at:[749.58,117.62],hd:357,h:0,r:8,post:0,look:BRONZE,more:[...[0,180].map(a=>({k:'sc_reacharms',dx:0,dy:0,hd:357+a})),...[[0,3.11],[180,.78]].map(([a,d])=>({k:'sc_thames',dx:Math.sin((357+a)*R)*d,dy:Math.cos((357+a)*R)*d,h:5.02,hd:357+a,look:GRANITE}))],foot(ctx,x,y,g){temple(ctx,x,y,g,357);const q=.44,B=start(ctx,x,y,MAT.ASHLAR,[150,146,137]),S=(W,w,d,P,o)=>ring(ctx,rect(W,w*q,d*q),P.map(p=>[p[0]*q,g+p[1]*q]),o),W=face(x,y,357);solid(ctx,rect(W,3.75*q,1.04*q));solid(ctx,rect(W,2.6*q,1.32*q));
     S(W,3.6,.89,[[.13,-6],[.13,.55],[.1,.63],[0,.8],[0,3.55]]);
     S(W,2.45,1.17,[[.13,-6],[.13,.55],[.1,.63],[0,.8],[0,7.0],[.04,7.03],[.04,7.07],[.1,7.16],[.1,7.33],[-.02,7.38],[-.02,7.62],[.0,7.68],[.04,7.76],[.07,7.9],[.085,8.2],[.06,8.26],[-.02,8.3],[-.03,8.72],[-.1,8.78]]);
     B.bake=false;for(const a of[0,180]){const V=face(x,y,357+a),F=new Frame([V(1.6*q,1.17*q),V(-1.6*q,1.17*q)]);F.R=null;const P=(s0,s1,h0,h1,d,c,m=MAT.PLAIN)=>{B.m=m;B.c=c;B.box(F,s0*q,s1*q,g+h0*q,g+h1*q,0,d*q,'flrt')};
-      P(.04,3.16,2.1,6.45,.07,[40,40,37]);P(.14,3.06,6.45,7.08,.07,[40,40,37]);
-      // the moulded frame round the tablet, and the field within it a little greener
-      for(const[a0,a1,b0,b1]of[[.04,3.16,2.1,2.2],[.04,.13,2.2,6.45],[3.07,3.16,2.2,6.45],[.14,.23,6.38,7.0],[2.97,3.06,6.38,7.0],[.23,2.97,6.91,7.0]])P(a0,a1,b0,b1,.11,[54,52,46]);P(.2,3.0,2.27,6.34,.078,[43,45,42]);
-      const T=(h,z,t)=>line(ctx,V,1.4*q,(1.17+.08)*q,g+h*q,z,t,[150,146,120]);T(6.0,.17,"KING'S REACH");['SO NAMED IN HONOUR OF','THE TWENTY-FIFTH YEAR','OF THE REIGN OF','KING GEORGE V'].forEach((t,i)=>T(5.25-i*.4,.085,t));T(3.3,.1,'1910   1935');
+      if(a){ // to the river the words are cut in the stone of a sunk panel
+        for(const[a0,a1,b0,b1]of[[.1,.2,2.1,7.0],[3.0,3.1,2.1,7.0],[.2,3.0,2.1,2.2]])P(a0,a1,b0,b1,.03,[158,154,142]);P(.2,3.0,2.2,7.0,.008,[166,163,150]);const T=(h,z,t)=>line(ctx,V,1.15*q,(1.17+.012)*q,g+h,z,t,[52,50,45]);T(2.69,.2,'MCMX');T(2.3,.37,"KING\u2019S");T(1.93,.37,'REACH');T(1.55,.21,'MCMXXXV')}
+      else{const Z=[54,50,43];P(.04,3.16,2.1,6.57,.07,Z);P(.24,2.96,6.57,7.05,.07,Z);
+        for(const[a0,a1,b0,b1]of[[.04,3.16,2.1,2.2],[.04,.13,2.2,6.57],[3.07,3.16,2.2,6.57],[.24,.33,6.5,7.05],[2.87,2.96,6.5,7.05],[.33,2.87,6.97,7.05]])P(a0,a1,b0,b1,.11,[62,55,45]);P(.2,3.0,2.27,6.46,.078,[56,54,47]);
+        const T=(px,z,t,w=1.38)=>line(ctx,V,w*q,1.25*q,g+(7.03-(px-410)/173.7)*q,z,t,[98,92,75]);['IN','COMMEMORATION','OF THE','TWENTY-FIFTH','ANNIVERSARY','OF THE ACCESSION','OF HIS MAJESTY',0,'THIS REACH OF','THE RIVER BETWEEN','LONDON BRIDGE','AND WESTMINSTER','BRIDGE WAS WITH','HIS MAJESTY\u2019S','GRACIOUS PERMISSION','NAMED BY','THE PORT OF LONDON','AUTHORITY'].forEach((t,i)=>t&&T(450+i*37.1,.088,t));T(706,.125,'KING GEORGE V');T(1122,.125,'\u2018KING\u2019S REACH\u2019');
+        line(ctx,(u,v)=>V(u+.27,v),.34,1.25*q,g+(7.03-(1203-410)/173.7)*q,.05,'Chairman: The Right Honourable',[98,92,75]);line(ctx,(u,v)=>V(u+.27,v),.34,1.25*q,g+(7.03-(1225-410)/173.7)*q,.055,'LORD RITCHIE OF DUNDEE',[98,92,75]);line(ctx,(u,v)=>V(u-.42,v),.2,1.25*q,g+(7.03-(1225-410)/173.7)*q,.055,'MAY 1935',[98,92,75])}
       // the little upright flutes of the frieze, clear of the arms
       B.c=[112,108,100];for(const s of[-1,1])for(let i=0;i<5;i++){const u=1.6-s*(1.4+i*.17)*1;P(u-.035,u+.035,7.42,7.59,.012,[120,116,108])}}}},
+  {name:'Sherlock Holmes',at:[-2355.46,1406.91],hd:344,h:.95,k:'sc_sherlock',r:1,post:0,look:[[.021,.023,.018,.34],[.036,.055,.043,.42],0,225],
+    // John Doubleday, 1999: a tall tapering block of polished black granite at the kerb before Baker Street station
+    foot(ctx,x,y,g){const W=face(x,y,344),B=start(ctx,x,y,MAT.PLAIN,[24,25,25]),b=.68,k=.407,_=solid(ctx,rect(W,.7,.7));ring(ctx,rect(W,b+.03,b+.03,0,0),[[0,g-.2],[0,g+.02]]);ring(ctx,rect(W,b,b,0,0),[[-.0,g+.01],[-.94*k,g+.95]]);B.bake=false;const C=[168,168,160];
+      lean(B,k,g,()=>{line(ctx,W,b,b,g+.64,.108,'The Great Detective',C);line(ctx,(u,v)=>W(u+.05,v),b,b,g+.49,.108,'Museum',C);
+        B.c=C;raised(ctx,new Frame([W(b,b),W(-b,b)]),[0,-.3,.34,-.34,.5,-.3,.56,-.16,.6,0,.98,.02,1,.1,.95,.16,.55,.18,.42,.32,.3,.3,.3,.2,0,.24],b+.19,g+.485,.12,.004,.005);
+        lines(ctx,W,b,b,g+.66,.062,1.0,['This statue commissioned by the','Sherlock Holmes Society of London','','Abbey National plc','to commemorate its','150th Anniversary 1999'],C,3)})}},
+  {name:'John Stuart Mill',at:[711.39,167.77],hd:263,h:1.56,k:'sc_mill',r:1.4,post:0,look:NIGHT,
+    // Thomas Woolner, 1878: a pedestal of Portland stone with a wide foot, a hanging tablet and a branch of laurel
+    foot(ctx,x,y,g){const W=face(x,y,263),B=start(ctx,x,y,MAT.YORK,YORKC),_=solid(ctx,rect(W,.9,.93)),a=.54,b=.57,S=(w,d,p,o)=>ring(ctx,rect(W,w,d,0,0),p.map(v=>[v[0],g+v[1]]),o),cove=h=>h>1.08?0:.165*(1-Math.sqrt(Math.max(0,1-((1.08-h)/.34)**2)));
+      S(.86,.89,[[0,-.3],[0,.14],[-.02,.16]]);B.m=MAT.PLAIN;B.c=[166,159,144];S(a,b,[[.2,.14],[.2,.56],[.185,.58]]);
+      S(a,b,[[.15,.57],[.19,.585],[.208,.615],[.212,.65],[.205,.68],[.185,.705],[.165,.715],...[.74,.745,.76,.79,.83,.88,.94,1.01,1.08].map(h=>[cove(h),h]),[0,1.35],[.018,1.352],[.02,1.375],[.03,1.38],[.045,1.405],[.07,1.425],[.095,1.435],[.118,1.448],[.126,1.47],[.12,1.495],[.1,1.515],[.03,1.545],[-.06,1.56]]);B.bake=false;
+      const F=new Frame([W(a,b),W(-a,b)]),u=x=>a+(x-470)/768,v=y=>g+1.35-(y-205)/768;F.R=null;
+      raised(ctx,F,[95,205,822,205,822,410,705,410,690,385,215,385,207,400,95,400].map((t,i)=>i%2?v(t):u(t)),0,0,1,0,.016);B.c=[140,134,120];for(const q of[110,150,195,718,760,804])raised(ctx,F,[u(q-8),v(398),u(q+8),v(398),u(q+13),v(425),u(q-13),v(425)],0,0,1,0,.012);
+      line(ctx,W,a*.985,b+.014,v(300),.19,'JOHN STUART MILL',[128,122,108]);
+      B.c=[176,169,153];swell(B,h=>cove(h-g),()=>{for(const[p,q,r,t]of LAUREL){const X=u(p),Y=v(q),dx=u(r)-X,dy=v(t)-Y,l=Math.hypot(dx,dy),n=Math.min(.024,l*.2)/l,o=(k,w)=>[X+dx*k-dy*n*w,Y+dy*k+dx*n*w];raised(ctx,F,[...o(0,0),...o(.22,-.75),...o(.5,-1),...o(.78,-.62),...o(1,0),...o(.78,.62),...o(.5,1),...o(.22,.75)],0,0,1,0,.012);B.m=MAT.PLAIN}
+        for(let i=0;i<STALK.length-2;i+=2){const[p,q,r,t]=STALK.slice(i,i+4),X=u(p),Y=v(q),Z=u(r),V=v(t),l=Math.hypot(Z-X,V-Y),m=.006,e=-(V-Y)/l*m,f=(Z-X)/l*m;raised(ctx,F,[X-e,Y-f,Z-e,V-f,Z+e,V+f,X+e,Y+f],0,0,1,0,.017)}});
+      // the bronze slab and the fluted stool under him: x to his left, z forward, as in tools/sculpt/mill.py
+      {const t=1.56,Q=(w,d,x,z,p,o)=>ring(ctx,rect(W,w,d,-x,z),p.map(v=>[v[0],g+t+v[1]]),o),BZ=[33,34,32];B.c=BZ;B.m=MAT.PLAIN;Q(.44,.47,0,0,[[0,-.02],[0,.155]]);const xm=.055,zm=-.175,hw=.29,hd=.205;
+        for(let k=0;k<4;k++){const w=k%2?.47:.44,d=k%2?.44:.47,V=face(x,y,263+90*k),G=new Frame([V(w,d),V(-w,d)]);G.R=null;B.c=[25,26,25];for(const[i,j]of[[.035,.006],[.052,.012]]){const e=.007;for(const[p,q,r,l]of[[i,2*w-i,i*.9,i*.9+e],[i,2*w-i,.155-i*.9-e,.155-i*.9],[i,i+e,i*.9,.155-i*.9],[2*w-i-e,2*w-i,i*.9,.155-i*.9]])B.box(G,p,q,g+t+r,g+t+l,0,.004,'flrtb')}}
+        B.c=BZ;Q(hw+.03,hd+.03,xm,zm,[[0,.15],[0,.208],[-.006,.215],[-.016,.217],[-.014,.235],[-.03,.248]],{top:0});Q(hw-.009,hd-.009,xm,zm,[[0,.24],[0,.6]],{top:0});Q(hw,hd,xm,zm,[[-.01,.575],[0,.583],[.018,.588],[.02,.62],[.012,.627]]);
+        for(let k=0;k<4;k++){const w=k%2?hd:hw,d=k%2?hw:hd,c=face(...W(-xm,zm),263+90*k),G=new Frame([c(w,d),c(-w,d)]),n=k%2?9:12;G.R=null;const s=2*w/n;for(let i=0;i<=n;i++)B.box(G,Math.max(0,i*s-.011),Math.min(2*w,i*s+.011),g+t+.245,g+t+.582,-.01,0,'flr')}B.c=PORT}
+      // the worn eggs along the cushion, and the sunk frames on the sides
+      for(let k=0;k<4;k++){const w=k%2?b:a,d=k%2?a:b,V=face(x,y,263+90*k),G=new Frame([V(w,d),V(-w,d)]);G.R=null;B.c=[134,128,115];for(let i=0;i<9;i++){const s=(i+.5)/9*(2*w+.16)-.08;raised(ctx,G,[-.026,0,-.014,-.013,.012,-.013,.026,0,.012,.013,-.014,.013],s,g+1.468+(i%2)*.006,1,.118,.01)}
+        if(k){B.c=[158,151,137];for(const[p,q,r,t]of[[.1,2*w-.1,1.31,1.33],[.1,2*w-.1,.98,1.0],[.1,.12,1.0,1.31],[2*w-.12,2*w-.1,1.0,1.31]])B.box(G,p,q,g+r,g+t,0,.01,'flrtb')}}}},
+  {name:'Christopher Columbus',at:[-2143.64,-1257.53],hd:172,h:1.6,k:'sc_columbus',r:3.6,post:0,look:NIGHT,
+    // Tomas Banuelos, 1992, a gift of the people of Spain: a marble pedestal with a bowed front and bands of grey granite, in a round court with a compass star
+    foot(ctx,x,y,g){const W=face(x,y,172),B=start(ctx,x,y,MAT.SETT,[112,111,106]),_=solid(ctx,rect(W,.72,1.15,0,.15)),T=ctx.triF,MB=[170,166,152],GG=[92,99,98];apron(ctx,x,y,0,3.02,ctx.B.low?16:32,MAT.SETT,[112,111,106]);
+      // the star: long points on the axes, short ones between
+      {const P=[...Array(16)].map((_,i)=>{const a=i*22.5*R,r=i%2?1.62:i%4?2.3:2.92;return W(r*Math.sin(a),r*Math.cos(a))}),H=(u,v)=>ctx.GH(u,v)+.05;B.m=MAT.PLAIN;B.c=[150,148,139];B.flag=1;B.poly(P,[],H,1,T);B.flag=0;B.c=[104,102,95];for(let i=0;i<16;i+=2){const[p,q]=P[i],l=Math.hypot(p-x,q-y),n=[-(q-y)/l*.006,(p-x)/l*.006];B.poly([[x+n[0],y+n[1]],[x-n[0],y-n[1]],[p-n[0],q-n[1]],[p+n[0],q+n[1]]],[],(u,v)=>H(u,v)+.004,1,T)}}
+      const body=rect(W,.665,.93,0,0),bow=[...Array(ctx.B.low?7:15)].map((_,i,A)=>{const t=(i/(A.length-1)-.5)*2*64*R;return W(-.44*Math.sin(t)/Math.sin(64*R),.93+.27*(Math.cos(t)-Math.cos(64*R))/(1-Math.cos(64*R)))}).concat([W(-.44,.7),W(.44,.7)]),area=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0);if(area(bow)<0)bow.reverse();if(area(body)<0)body.reverse();
+      B.m=MAT.PLAIN;for(const P of[body,bow]){const S=(c,p)=>{B.c=c;ring(ctx,P,p.map(v=>[v[0],g+v[1]]))};S(MB,[[0,-.3],[0,.272],[-.008,.28]]);S([70,68,62],[[-.02,.27],[-.02,1.5]]);S(GG,[[0,.30],[0,.43]]);S(MB,[[-.008,.445],[0,.453],[0,1.40],[-.008,1.408]]);S(GG,[[0,1.43],[0,1.595],[-.005,1.6]])}
+      // the name follows the curve of the front
+      {const A=[...Array(ctx.B.low?7:15)].map((_,i,A)=>{const t=(i/(A.length-1)-.5)*2*64*R;return W(.44*-Math.sin(t)/Math.sin(64*R),.93+.27*(Math.cos(t)-Math.cos(64*R))/(1-Math.cos(64*R)))}),V0=W(.44,.93);if(Math.hypot(A[0][0]-V0[0],A[0][1]-V0[1])>.1)A.reverse();const F=new Frame(A);F.R=null;for(const[t,h,s]of[['CHRISTOPHER',1.03,.088],['COLUMBUS',.895,.088],['1446 \u2013 1506',.785,.062]]){const q=ctx.txt?.(t,'serif');if(!q)continue;const w=q.w/64*s,n=12,a=F.L/2-w/2;for(let i=0;i<n;i++)sign(B,F,a+w*i/n,a+w*(i+1)/n,g+h-s/2,g+h+s/2,.009,{...q,x:q.x-1.5+1.5+(q.w-3)*i/n,w:(q.w-3)/n+3},[120,114,100])}}
+      // low wall and railings behind
+      {const n=ctx.B.low?12:24,a0=78,a1=282,pt=(r,a)=>W(r*Math.sin(a*R)*-1,r*Math.cos(a*R));for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1)/n;let P=[pt(2.86,a),pt(3.14,a),pt(3.14,b),pt(2.86,b)];if(area(P)<0)P.reverse();B.c=[158,154,140];ring(ctx,P,[[0,g-.3],[0,g+.36]],{top:0,k:0});B.c=[170,166,152];ring(ctx,P,[[0,g+.368],[0,g+.45]],{k:0});
+          B.c=[30,32,31];const F=new Frame([pt(3.0,a),pt(3.0,b)]),L=F.L;F.R=null;for(const h of[.54,1.42])B.box(F,0,L,g+h,g+h+.035,-.012,.012,'frtb');const m=ctx.B.low?2:4;for(let j=0;j<m;j++){const s=(j+.5)*L/m;B.box(F,s-.009,s+.009,g+.45,g+1.56,-.009,.009,'flrb')}
+          ctx.colliders.push(['w',...pt(3.0,a),...pt(3.0,b)])}}
+      hedge(ctx,[...Array(ctx.B.low?6:10)].map((_,i,A)=>{const a=(88+(272-88)*i/(A.length-1))*R;return W(-3.62*Math.sin(a),3.62*Math.cos(a))}),.42,1.35,5);B.bake=false}},
+  {name:'William Tyndale',at:[-68.72,-525.83],hd:102,h:3.33,k:'sc_tyndale',r:1.7,post:0,look:NIGHT,
+    // Joseph Edgar Boehm, 1884: a tall pedestal with a baluster in each cut-out corner, tablets front and back, his monogram in a wreath. Profile taken off the scan, 1 unit = .61 m
+    foot(ctx,x,y,g){const k=.61,hd=102,W=face(x,y,hd),B=start(ctx,x,y,MAT.PLAIN,[168,164,150]),_=solid(ctx,rect(W,1.2,1.2)),low=ctx.B.low,S=(w,p,o)=>ring(ctx,rect(W,w*k,w*k),p.map(v=>[v[0]*k,g+v[1]*k]),o),ST=[168,164,150],DK=[150,146,132];
+      S(1.815,[[.07,-.5],[.07,.22],[0,.32],[0,.47],[.03,.5],[.065,.53],[.067,.59],[.05,.615],[0,.63]]);S(1.35,[[0,.6],[0,1.18],[-.012,1.205]]);S(1.17,[[.085,1.19],[.085,1.36],[.005,1.60],[0,1.63],[0,1.83],[-.02,1.85]]);
+      B.bake=false;S(.95,[[.175,1.84],[.165,1.88],[.14,1.9],[.13,1.93],[.105,1.96],[.10,2.02],[.075,2.06],[.04,2.09],[.022,2.12],[.005,2.15],[0,2.2],[0,2.36],[-.03,2.40]]);
+      // the shaft is a cross on plan; a baluster stands in each corner of it
+      const a=.625,b=.9,P=[[-a,-b],[a,-b],[a,-a],[b,-a],[b,a],[a,a],[a,b],[-a,b],[-a,a],[-b,a],[-b,-a],[-a,-a]].map(q=>W(q[0]*k,q[1]*k));ring(ctx,P,[[0,g+2.38*k],[0,g+3.74*k]],{top:0});
+      const C=[[.11,2.45],[.115,2.47],[.105,2.495],[.078,2.52],[.08,2.58],[.10,2.68],[.13,2.80],[.143,2.87],[.143,2.9],[.118,2.94],[.095,3.0],[.085,3.03],[.108,3.05],[.11,3.1],[.088,3.115],[.11,3.14],[.138,3.2],[.145,3.27],[.13,3.34],[.10,3.42],[.082,3.5],[.078,3.58],[.10,3.605],[.112,3.625],[.112,3.66]].filter((_,i)=>!low||i%2==0);
+      for(const u of[-1,1])for(const v of[-1,1]){const c=W(u*.79*k,v*.79*k);for(const[h,l]of[[2.38,2.45],[3.65,3.74]])ring(ctx,rect(W,.13*k,.13*k,u*.79*k,v*.79*k),[[0,g+h*k],[0,g+l*k]]);B.lathe(c[0],c[1],C.map(q=>[q[0]*k,g+q[1]*k]),low?8:16)}
+      S(.9,[[-.02,3.69],[.035,3.70],[.05,3.72],[.05,3.84],[.06,3.89],[.10,3.94],[.105,4.0],[.10,4.04],[.055,4.07]]);S(.955,[[0,4.05],[0,4.55],[.02,4.575]]);S(.955,[[.02,4.56],[.05,4.6],[.10,4.66],[.145,4.72],[.19,4.725],[.19,4.82],[.22,4.85],[.25,4.9],[.30,4.94],[.325,4.97],[.325,5.0],[.30,5.02],[-.03,5.085]]);
+      for(let q=0;q<4;q++){const V=face(x,y,hd+90*q),F=new Frame([V(a*k,b*k),V(-a*k,b*k)]),G=new Frame([V(.955*k,.955*k),V(-.955*k,.955*k)]),L=F.L,t=g+3.705*k,o=g+2.415*k,z=.4;F.R=G.R=null;B.c=ST;
+        // a moulded frame round each face
+        for(const[i,w,d]of[[.012,.05,.012],[.055,.045,.024],[.10,.012,.012]])for(const[l,r,c,e]of[[i,L-i,t-(i+w)*z,t-i*z],[i,L-i,o+i*z,o+(i+w)*z],[i,i+w,o+(i+w)*z,t-(i+w)*z],[L-i-w,L-i,o+(i+w)*z,t-(i+w)*z]])B.box(F,l,r,c,e,0,d,'flrtb');
+        if(q%2==0){B.c=[27,28,28];B.box(F,.114,L-.114,o+.114*z,t-.114*z,0,.009,'flrtb')}
+        if(!low){B.c=DK;const n=21;for(let i=0;i<n;i++){const s=(i+.5)*G.L/n;raised(ctx,G,[-.3,.5,-.5,.1,-.3,-.4,0,-.6,.3,-.4,.5,.1,.3,.5],s,g+4.665*k,.042,.045,.03)}B.c=ST}}
+      // front: wreath, T over W, and ribbons
+      {const w=.955*k,F=new Frame([W(w,w),W(-w,w)]),m=w,h=g+4.31*k,Z=(P,r,d=0,t=.016)=>{if(P.length>5&&!low){const N=[],K=[];for(let i=0;i<P.length-1;i++)for(let j=0;j<4;j++){const q=j/4,a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],e=P[Math.min(P.length-1,i+2)];N.push([0,1].map(o=>.5*(2*b[o]+(c[o]-a[o])*q+(2*a[o]-5*b[o]+4*c[o]-e[o])*q*q+(3*b[o]-a[o]-3*c[o]+e[o])*q*q*q)));K.push(r[i]+(r[i+1]-r[i])*q)}N.push(P.at(-1));K.push(r.at(-1));P=N;r=K}const A=[],D=[];P.forEach((p,i)=>{const u=P[Math.max(0,i-1)],v=P[Math.min(P.length-1,i+1)],x=v[0]-u[0],y=v[1]-u[1],l=Math.hypot(x,y),q=typeof r=='number'?r:r[i];A.push(p[0]-y/l*q,p[1]+x/l*q);D.unshift(p[0]+y/l*q,p[1]-x/l*q)});for(let i=0;i+3<A.length;i+=2){const n=D.length,e=[A[i],A[i+1],A[i+2],A[i+3],D[n-i-4],D[n-i-3],D[n-i-2],D[n-i-1]];raised(ctx,F,e,m,h,1,d,t)}};F.R=null;B.c=[178,174,160];
+        const n=low?12:22;for(let i=0;i<n;i++){const t=i/n*2*Math.PI,c=(r,a)=>[r*Math.sin(t+a),r*1.06*Math.cos(t+a)],e=6.283/n;raised(ctx,F,[...c(.112,0),...c(.108,e*.9),...c(.135,e*1.25),...c(.157,e*.9),...c(.15,0)],m,h,1,0,.02)}
+        Z([[-.085,.045],[-.045,-.075],[0,.03],[.045,-.075],[.085,.045]],.010);Z([[-.062,.072],[.062,.072]],.011,0,.022);Z([[0,.08],[0,-.085]],.011,0,.022);
+        for(const e of[-1,1]){const M=P=>P.map(p=>[p[0]*e,p[1]]);Z(M([[.155,.06],[.185,.095],[.22,.085],[.225,.045],[.255,.03],[.29,.06],[.30,.095],[.335,.10],[.36,.07],[.395,.085],[.42,.12]]),[.012,.018,.02,.016,.018,.02,.016,.018,.02,.016,.004]);Z(M([[.155,-.03],[.19,-.02],[.225,-.045],[.215,-.085],[.235,-.12],[.275,-.115],[.295,-.075],[.33,-.06],[.36,-.085],[.385,-.125]]),[.012,.018,.02,.016,.018,.02,.016,.018,.016,.004])}}
+      // the tablet, as it reads in photographs of it
+      {const d=b*k+.0095,w=.262,H=p=>g+2.2145-(p-105)/840*.695,c=[96,98,94],Q=(p,s,t,u=0)=>{const q=ctx.txt?.(t,'serif');if(!q)return;const F=new Frame([W(w,d),W(-w,d)]);F.R=null;const l=Math.min(q.w/64*s/2,w*.97),m=u?2*w-.012-l:w;sign(B,F,m-l,m+l,H(p)-s/2,H(p)+s/2,.003,q,c)};
+        for(const[p,s,t,u]of[[182,.070,'WILLIAM TYNDALE'],[250,.036,'FIRST TRANSLATOR OF THE'],[290,.036,'NEW TESTAMENT'],[328,.036,'INTO ENGLISH FROM THE GREEK.'],[366,.036,'BORN A.D. 1484,'],[405,.036,'DIED A MARTYR AT VILVORDE'],[445,.036,'IN BELGIUM, A.D. 1536.'],[497,.026,'\u201cTHY WORD IS A LAMP TO MY FEET, AND'],[528,.026,'A LIGHT TO MY PATH,\u201d \u201cTHE ENTRANCE'],[557,.026,'OF THY WORDS GIVETH LIGHT.\u201d'],[587,.020,'PSALM CXIX. 105. 130.',1],[613,.026,'\u201cAND THIS IS THE RECORD THAT GOD HATH'],[645,.026,'GIVEN TO US ETERNAL LIFE, AND THIS LIFE'],[675,.026,'IS IN HIS SON.\u201d     I. JOHN V. 11.'],[715,.031,'THE LAST WORDS'],[750,.033,'OF WILLIAM TYNDALE WERE'],[785,.033,'\u201cLORD! OPEN THE KING OF ENGLAND\u2019S EYES.\u201d'],[823,.030,'WITHIN A YEAR AFTERWARDS,'],[858,.030,'A BIBLE WAS PLACED IN EVERY'],[893,.030,'PARISH CHURCH BY THE KING\u2019S COMMAND.']])Q(p,s,t,u);
+        if(!low){const F=new Frame([W(w,d),W(-w,d)]);F.R=null;B.c=[62,64,62];for(const p of[216,471])B.box(F,w-.055,w+.055,H(p)-.002,H(p)+.002,0,.003,'flrtb')}}
+      // the moulded bronze base under his feet, running up to the height he stands at
+      B.c=[30,31,30];B.m=MAT.PLAIN;S(.88,[[.05,5.06],[.05,5.27],[.035,5.30],[-.012,5.33],[-.02,5.40],[-.05,5.43],[-.052,5.465],[-.07,5.487]])}},
+  {name:'Edward Jenner',at:[-3642.57,87.2],hd:262,h:1.825,k:'sc_jenner',r:2.6,gap:2.12,post:0,look:NIGHT,
+    // William Calder Marshall, 1858: a bowed pedestal between two stone benches that end in piers with urns. Measures off the scan, 1 unit = .365 m, and off photographs for the piers
+    foot(ctx,x,y,g){const k=.365,hd=262,W=face(x,y,hd),B=start(ctx,x,y,MAT.PLAIN,[163,155,137]),low=ctx.B.low,T=ctx.triF,ST=[163,155,137],DK=[145,137,119],Y=q=>g+(q-.5)*k,R0=1.58,Zb=u=>1.5+Math.sqrt(R0*R0-u*u)-Math.sqrt(R0*R0-1.05*1.05),N=low?8:18,
+        arc=(a,b,n,d=0)=>[...Array(n+1)].map((_,i)=>{const u=a+(b-a)*i/n;return[u,Zb(u)-d]}),M=P=>P.map(q=>W(q[0]*k,q[1]*k)),back=[[-1.29,-1.84],[1.29,-1.84],[1.29,1.5]],full=M([...back,...arc(1.05,-1.05,N),[-1.29,1.5]]),cut=M([...back,...arc(1.05,.8,2),...arc(.79,-.79,low?6:12,.13),...arc(-.8,-1.05,2),[-1.29,1.5]]),S=(P,p,o)=>ring(ctx,P,p.map(q=>[q[0]*k,Y(q[1])]),o);
+      S(full,[[.42,-.5],[.42,.93],[.37,1.0],[.37,1.74],[.35,1.8],[.28,1.84],[.235,1.9],[.18,1.97],[.14,2.03],[.07,2.09],[.03,2.17],[.01,2.25],[0,2.3],[0,2.46]]);S(cut,[[0,2.4],[0,3.9]],{top:0,k:0});
+      S(full,[[0,3.86],[.03,3.89],[.03,4.02],[.045,4.1],[.05,4.3],[.045,4.46],[.07,4.52],[.085,4.6],[.13,4.67],[.17,4.71],[.3,4.74],[.32,4.86],[.37,4.93],[.4,4.97],[.4,5.03],[.36,5.05],[.08,5.13],[.06,5.13],[.05,5.2],[0,5.23]]);
+      B.c=[31,33,32];S(full,[[-.05,5.2],[-.05,5.55],[-.06,5.565]]);solid(ctx,M([[-1.6,-2.1],[1.6,-2.1],[1.6,2.1],[-1.6,2.1]]));
+      // scales of bay leaf round the frieze
+      if(!low){B.c=DK;for(const[a,b]of[[full.slice(3,4+N),0],[[full[1],full[2]],1],[[full[0],full[1]],1],[[full.at(-1),full[0]],1]]){const F=new Frame(a);F.R=null;const n=Math.round(F.L/.062);for(let r=0;r<3;r++)for(let i=0;i<n;i++){const s=(i+.5+(r%2)*.5)*F.L/n;if(s>F.L-.02)continue;raised(ctx,F,[-.5,0,-.1,-.34,.5,0,-.1,.34],s,Y(4.1+r*.155),.074,.017,.012)}}B.c=ST}
+      // the red granite tablet in its moulded frame, curved like the front
+      const on=(a,b,n,d)=>{const F=new Frame(M(arc(a,b,n,d)));F.R=null;return F};{const F=on(.79,-.79,low?6:12,.13),L=F.L,e=.045;for(const[l,r,c,d]of[[0,L,Y(3.86)-e,Y(3.86)],[0,L,Y(2.46),Y(2.46)+e],[0,e,Y(2.46),Y(3.86)],[L-e,L,Y(2.46),Y(3.86)]])B.box(F,l,r,c,d,0,.03,'flrtb');B.c=[104,72,62];const Q=arc(.79,-.79,low?6:12,.13);for(let i=0;i<Q.length-1;i++){const G=new Frame(M([Q[i],Q[i+1]]));G.R=null;B.box(G,-.003,G.L+.003,Y(2.46)+.01,Y(3.86)-.01,0,.014,'f')};B.m=MAT.PLAIN;B.c=ST;
+        const q=ctx.txt?.('JENNER','serif');if(q){const s=.135,w=Math.min(q.w/64*s*1.08,L-2*e-.03),n=low?6:16,a=L/2-w/2;for(let i=0;i<n;i++)sign(B,F,a+w*i/n,a+w*(i+1)/n,Y(3.13)-s/2,Y(3.13)+s/2,.021,{...q,x:q.x+(q.w-3)*i/n,w:(q.w-3)/n+3},[52,34,30])}}
+      // a sunk panel at the back
+      {const F=new Frame([W(-1.29*k,-1.84*k),W(1.29*k,-1.84*k)]),L=F.L;F.R=null;for(const[l,r,c,d]of[[0,L,Y(3.82),Y(3.88)],[0,L,Y(2.3),Y(2.36)],[0,.085,Y(2.36),Y(3.82)],[L-.085,L,Y(2.36),Y(3.82)]])B.box(F,l,r,c,d,0,.016,'flrtb')}
+      // benches: wall, cap, seat on two curved blocks and a strut, and a step under them
+      const V0=-.376;for(const e of[-1,1]){const Bx=(u0,u1,v0,v1,p,o)=>{const a=Math.min(u0*e,u1*e),b=Math.max(u0*e,u1*e);ring(ctx,[W(a,v0),W(b,v0),W(b,v1),W(a,v1)],p.map(q=>[q[0],g+q[1]]),o)},fr=(v,u0,u1)=>{const F=new Frame(e*(u0-u1)>0?[W(e*u0,v),W(e*u1,v)]:[W(e*u1,v),W(e*u0,v)]);F.R=null;return F},rear=(v,u0,u1)=>{const F=new Frame(e*(u0-u1)>0?[W(e*u1,v),W(e*u0,v)]:[W(e*u0,v),W(e*u1,v)]);F.R=null;return F};
+        B.c=ST;Bx(.44,1.72,V0-.072,V0+.072,[[0,-.25],[0,.78],[.02,.79],[.03,.815],[.055,.83],[.06,.87],[.05,.88]]);
+        for(const F of[fr(V0+.072,.56,1.62),rear(V0-.072,.56,1.62)]){B.c=DK;B.box(F,0,F.L,g+.52,g+.70,0,.012,'flrtb');if(!low){B.c=ST;for(let j=0;j<3;j++)for(let i=0;i<22;i++)raised(ctx,F,[-.5,0,0,-.5,.5,0,0,.5],(i+.5+(j%2)*.4)*F.L/23,g+.555+j*.055,.034,.011,.007)}}
+        B.c=[154,147,131];Bx(.50,1.71,-.305,.035,[[0,.362],[.008,.375],[.008,.445],[0,.455]]);{const P=[W(e*.5,-.3),W(e*1.71,-.3),W(e*1.71,.03),W(e*.5,.03)];if(e>0)P.reverse();B.poly(P,[],g+.362,-1,T)}
+        for(const u of[.70,1.5])Bx(u-.10,u+.10,-.29,-.03,[[.03,.04],[.03,.09],[0,.15],[-.018,.21],[-.01,.28],[.025,.34],[.03,.365]],{top:0});Bx(1.07,1.12,-.29,-.06,[[0,.04],[0,.365]],{top:0});
+        B.m=MAT.YORK;B.c=YORKC;Bx(.5,2.0,-.45,.22,[[0,-.25],[0,.045],[-.008,.053]]);B.m=MAT.PLAIN;B.c=ST;
+        // the scroll that runs down from the pedestal
+        {const P=[0,0,0,.27,.03,.288,.07,.275,.10,.245,.16,.21,.24,.17,.31,.11,.36,.072,.41,.075,.44,.11,.48,.12,.51,.09,.505,.05,.48,0];for(const[F,z]of[[fr(V0,0,1),1],[rear(V0,0,1),-1]]){const f=z*e>0?q=>1-q:q=>q,Q=[];for(let i=0;i<P.length;i+=2)Q.push(f(.475+P[i]),g+.88+P[i+1]);raised(ctx,F,Q,0,0,1,0,.06);if(!low){const c=(r,n)=>[...Array(n)].flatMap((_,i)=>[r*Math.cos(i/n*6.2832),r*Math.sin(i/n*6.2832)]);raised(ctx,F,c(.075,12),f(.575),g+.99,1,.055,.018);B.c=DK;raised(ctx,F,c(.055,12),f(.575),g+.99,1,.07,.006);B.c=ST;raised(ctx,F,c(.032,10),f(.575),g+.99,1,.07,.02);raised(ctx,F,c(.03,8),f(.945),g+.935,1,.055,.016)}}}
+        // pier, carved with a plant, and its urn
+        const pu=1.9,c=W(e*pu,V0);Bx(pu-.19,pu+.19,V0-.19,V0+.19,[[.05,-.25],[.05,.17],[.035,.19],[.01,.215],[0,.23],[0,.775],[.02,.79],[.03,.815],[.062,.83],[.068,.875],[.055,.888]]);
+        if(!low)for(const F of[fr(V0+.19,pu-.19,pu+.19),rear(V0-.19,pu-.19,pu+.19)]){const L=F.L/2;B.c=DK;for(const[l,r,a,b]of[[.06,.32,.70,.712],[.06,.32,.288,.30],[.06,.072,.3,.70],[.308,.32,.3,.70]])B.box(F,l,r,g+a,g+b,0,.006,'flrtb');B.c=[172,165,148];raised(ctx,F,[-.006,0,.006,0,.005,.3,-.005,.3],L,g+.32,1,0,.014);for(const[dx,h,a,l]of[[0,.62,90,.11],[.01,.38,35,.11],[-.01,.38,145,.11],[.01,.47,50,.12],[-.01,.47,130,.12],[.01,.56,35,.10],[-.01,.56,145,.10]]){const C=Math.cos(a*R),Z=Math.sin(a*R),o=(p,q)=>[dx+C*p*l-Z*q*l,h-.62+Z*p*l+C*q*l];raised(ctx,F,[...o(0,0),...o(.35,-.22),...o(.7,-.2),...o(1,0),...o(.7,.2),...o(.35,.22)],L,g+.62,1,0,.02)}}
+        B.c=[158,149,130];ring(ctx,rect(W,.15,.15,e*pu,V0),[[0,g+.88],[0,g+.925],[-.006,g+.93]]);B.lathe(c[0],c[1],[[.138,.925],[.14,.945],[.125,.965],[.085,.99],[.06,1.02],[.05,1.06],[.052,1.085],[.07,1.095],[.066,1.11],[.10,1.13],[.145,1.18],[.165,1.235],[.168,1.28],[.155,1.32],[.135,1.37],[.125,1.42],[.13,1.46],[.155,1.495],[.162,1.515],[.155,1.53],[.13,1.53],[.12,1.48],[0,1.48]].map(q=>[q[0],g+q[1]]),low?10:20);
+        for(const z of[-1,1]){const p=(r,h)=>[...W(e*pu+z*r,V0),g+h];bar(B,[p(.15,1.27),p(.185,1.32),p(.195,1.38),p(.175,1.44),p(.17,1.5),p(.185,1.55),p(.21,1.565),p(.228,1.545),p(.22,1.515),p(.20,1.515)],[.022,.022,.02,.018,.018,.018,.018,.018,.016,.008],low?4:6)}
+        if(!low){const o=(a,r,h)=>[...W(e*pu+r*Math.sin(a),V0+r*Math.cos(a)),g+h];for(let j=0;j<4;j++){const a=(j*90+45)*R;B.c=[164,155,136];bar(B,[o(a,.14,1.375),o(a,.166,1.36),o(a,.178,1.315),o(a,.176,1.27),o(a,.16,1.235)],[.012,.03,.034,.026,.006],7);bar(B,[...Array(7)].map((_,i)=>{const t=i/6;return o(a+t*90*R,.165+.01*Math.sin(t*3.14),1.335-.075*Math.sin(t*3.14))}),[.012,.021,.018,.025,.018,.021,.012],5)}}
+        // a striped agave in it
+        {const n=low?6:11,r=rng(7+e);for(let i=0;i<n;i++){const a=i/n*6.2832+r()*.5,l=.26+r()*.12,t=.5+r()*.45,p=(q,w)=>{const d=.02+l*q*t,h=1.47+l*q*(1.25-t*.5)-l*q*q*t*.55,z=W(e*pu+d*Math.sin(a)+w*Math.cos(a),V0+d*Math.cos(a)-w*Math.sin(a));return[z[0],z[1],g+h]},Q=[0,.35,.7,1],w=[.016,.024,.016,0];for(const[c,f]of[[[150,148,84],1],[[74,98,58],.55]]){B.c=c;for(const s of[1,-1]){let L=null;Q.forEach((q,i)=>{const N=[-1,1].map(z=>{const v=p(q,z*w[i]*f);return B.v(v[0],v[1],v[2]+(f<1?.003*s:0),0,0,s,0,q)});if(L){if(s>0){B.tri(L[0],L[1],N[1]);B.tri(L[0],N[1],N[0])}else{B.tri(L[0],N[1],L[1]);B.tri(L[0],N[0],N[1])}}L=N})}}}}
+        solid(ctx,[[.5,-.6],[2.2,-.6],[2.2,.05],[.5,.05]].map(q=>W(e*q[0],q[1])))}B.bake=false}},
+  {name:'Allies: Churchill and Roosevelt',at:[-1387.1,77.9],hd:236,h:0,k:'sc_allies',r:1.5,post:0,look:BENCHB,
+    // Lawrence Holofcener, 1995: two friends on a bench, all of it bronze. The bench is measured off the scan, 1 unit = .155 m
+    foot(ctx,x,y,g){const k=.155,hd=236,W=face(x,y,hd),B=start(ctx,x,y,MAT.PLAIN,[64,31,26]),low=ctx.B.low,c=[64,31,26],S=(P,a,b)=>sawn(ctx,W,g,P.map(p=>[p[0]*k,p[1]*k]),a*k,b*k),box=(z0,z1,h0,h1,a,b)=>S([[z0,h0],[z1,h0],[z1,h1],[z0,h1]],a,b),sb=h=>-2.36-.278*(h-3.1);
+      for(const e of[-1,1]){const P=(Q,a=5.72,b=6.2)=>e>0?S(Q,a,b):S(Q,-b,-a);B.c=c;
+        P([[-2.5,0],[-1.92,0],[-1.92,1.7],[-2.0,2.7],[-2.62,5.95],[-2.72,6.07],[-3.18,6.07],[-3.28,5.97],[-2.52,2.7],[-2.5,1.6]]);P([[.98,0],[1.55,0],[1.55,2.05],[1.58,2.75],[1.45,3.0],[1.18,3.25],[1.12,3.5],[1.25,3.95],[.72,3.95],[.72,3.3],[.86,2.9],[.98,2.5]]);
+        B.c=[66,33,27];P([[-2.55,3.95],[-1.9,3.86],[-.9,3.74],[.2,3.78],[1.0,3.9],[1.4,3.86],[1.66,3.95],[1.78,4.13],[1.72,4.32],[1.5,4.42],[1.15,4.42],[.6,4.36],[-.3,4.22],[-1.1,4.22],[-1.8,4.34],[-2.2,4.44],[-2.72,4.47]],5.62,6.3);
+        B.c=c;P([[-2,.68],[1,.68],[1,1.03],[-2,1.03]],5.85,6.1);P([[-2.1,2.05],[1,2.05],[1,2.56],[-2.1,2.56]],5.8,6.12);
+        // the curved bracket under the front rail
+        P([[.72,2.08],[.98,2.08],[.98,1.4],[.94,1.4]].slice(0,0).concat([[.78,1.5],[.98,1.5],[.98,2.1],[.78,2.1]]),5.45,5.75);P([[.78,1.8],[.98,1.8],[.98,2.1],[.78,2.1]],5.0,5.46)}
+      box(.72,1.02,2.03,2.72,-5.75,5.75);S([[-2.52,2.2],[-2.2,2.2],[-2.34,2.86],[-2.66,2.86]],-5.75,5.75);S([[sb(4.95)-.06,4.95],[sb(4.95)+.28,4.95],[sb(5.95)+.3,5.93],[sb(5.95)+.05,6.0],[sb(5.95)-.08,5.95]],-5.75,5.75);
+      for(let i=0;i<16;i++){const u=-5.175+i*.69;S([[sb(2.8),2.8],[sb(2.8)+.2,2.8],[sb(5)+.2,5],[sb(5),5]],u-.165,u+.165)}
+      B.c=[82,52,42];for(const[z,h]of[[1.08,2.80],[.34,2.74],[-.33,2.70],[-.99,2.71],[-1.66,2.76]])S([[z-.27,h-.2],[z+.27,h-.2],[z+.27,h-.03],[z+.23,h],[z-.23,h],[z-.27,h-.03]],-5.72,5.72);
+      solid(ctx,rect(W,.98,.42,0,-.1));B.bake=false}},
+  {name:'San Martin',at:[-2140.16,-1100.14],hd:352,h:2.43,k:'sc_sanmartin',r:4,post:0,look:CHEST,
+    // Juan Carlos Ferraro, 1994: a battered pedestal of pale stone in a round paved court behind a gate. Sizes off photographs, the figure being 2.0 m
+    foot(ctx,x,y,g){const hd=352,W=face(x,y,hd),B=start(ctx,x,y,MAT.YORK,YORKC),low=ctx.B.low,ST=[172,168,156],P=(a,p,o)=>ring(ctx,rect(W,a,a),p.map(q=>[q[0],g+q[1]]),o);
+      paved(ctx,disc(x,y,3.7,low?4:8,low?16:32));paved(ctx,[3.2,3.9,4.5,5.0,5.42].map(v=>[-1.9,-.95,0,.95,1.9].map(u=>W(u,v))),.065);
+      solid(ctx,rect(W,.78,.78));B.bake=true;B.m=MAT.PLAIN;B.c=ST;P(.75,[[0,-.3],[0,.37],[-.01,.38]]);P(.575,[[.155,.37],[.15,.43],[.118,.52],[.075,.61],[.035,.70],[.012,.765],[0,.785]]);P(.5,[[.075,.79],[0,1.91]]);
+      P(.5,[[.0,1.90],[.012,1.92],[.045,1.945],[.088,1.965],[.125,1.99],[.135,2.01],[.135,2.055]]);B.c=[120,116,106];P(.625,[[0,2.05],[0,2.065]],{top:0});B.c=ST;P(.64,[[0,2.062],[0,2.105],[-.03,2.125],[-.085,2.17],[-.125,2.225],[-.155,2.29],[-.168,2.325],[-.175,2.33]]);B.bake=false;
+      const c=[136,131,119],F=[[1.785,.058,'GENERAL DON JOSE DE'],[1.613,.105,'SAN MARTIN'],[1.415,.092,'1778 - 1850'],[1.25,.052,'FOUNDER OF THE'],[1.145,.052,'ARGENTINE INDEPENDENCE'],[1.045,.052,'HE ALSO GAVE FREEDOM'],[.945,.052,'TO CHILE AND PERU']];
+      lean(B,.0665,g+.79,()=>{for(const[h,z,t]of F)line(ctx,W,.575,.577,g+h,z,t,c);for(const[h,z,t]of[[1.55,.036,'THE ARGENTINE-BRITISH COMMUNITY'],[1.44,.036,'IN ARGENTINA'],[1.33,.036,'TO THE PEOPLE OF LONDON']])line(ctx,W,.575,.577,g+h,z,t,c,1)});
+      B.m=MAT.PLAIN;B.c=[36,30,25];ring(ctx,rect(W,.355,.395,0,.02),[[0,g+2.32],[0,g+2.428],[-.005,g+2.432]]);
+      // railings round the back of the court and out to those of the garden; a hedge behind them
+      const A=(r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=(a0+(a1-a0)*i/n)*R;return W(r*Math.sin(a),r*Math.cos(a))});rails(ctx,[W(3.72,4.7),W(3.72,0),...A(3.72,90,270,10),W(-3.72,0),W(-3.72,5.5)].filter((_,i)=>i!==1&&i!==13));
+      hedge(ctx,A(4.35,92,268,low?6:10),.5,1.5)}},
+  {name:'Henry the Navigator',at:[-2223.62,-1179.39],hd:272,h:1.45,k:'sc_henry',r:3.2,post:0,look:NIGHT,
+    // Simoes de Almeida's prince on his rock: a white drum under a thick round slab of granite; the court after those of his neighbours
+    foot(ctx,x,y,g){const hd=272,W=face(x,y,hd),B=start(ctx,x,y,MAT.YORK,YORKC),low=ctx.B.low,S=p=>B.lathe(x,y,p.map(q=>[q[0],g+q[1]]),low?16:40),A=(r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=(a0+(a1-a0)*i/n)*R;return W(r*Math.sin(a),r*Math.cos(a))});
+      paved(ctx,disc(x,y,3.0,low?3:6,low?16:32));paved(ctx,[2.6,3.2,3.8,4.25].map(v=>[-1.7,0,1.7].map(u=>W(u,v))),.065);solid(ctx,round(x,y,.74,8));
+      B.bake=true;B.m=MAT.PLAIN;B.c=[178,175,166];S([[.71,-.3],[.71,.16]]);S([[.71,.16],[.69,.18]]);S([[.69,.18],[.66,.2]]);S([[.66,.2],[.66,1.262]]);
+      B.c=[84,82,68];S([[.66,1.262],[.675,1.262]]);S([[.675,1.262],[.675,1.274]]);S([[.675,1.274],[.71,1.285],[.75,1.315],[.775,1.355],[.783,1.395],[.775,1.42],[.76,1.428]]);S([[.76,1.428],[.745,1.43]]);S([[.745,1.43],[.745,1.446]]);S([[.745,1.446],[.738,1.45]]);S([[.738,1.45],[0,1.45]]);B.bake=false;
+      rails(ctx,[W(3.02,4.35),...A(3.02,90,270,low?8:14),W(-3.02,4.55)]);hedge(ctx,A(3.62,90,270,low?6:10),.48,1.5,9)}},
+  {name:'Diana, the Huntress fountain',at:[-2265.05,-672.05],hd:247.5,h:1.885,k:'sc_diana',r:4.2,post:0,look:HUNT,
+    more:[22.5,112.5,202.5,292.5].map(a=>({k:'sc_caryatid',dx:.53*Math.sin(a*R),dy:.53*Math.cos(a*R),h:.45,hd:a})),
+    // Feodora Gleichen, 1906. Set out from two photographs: the camera's bearing from the benches behind, sizes from the pool, which is 8.3 m across on the map
+    foot(ctx,x,y,g0){const g=g0-.22,hd=202.5,W=face(x,y,hd),low=ctx.B.low,B=start(ctx,x,y,MAT.PLAIN,[176,170,154]),pt=(r,a)=>W(r*Math.sin(a*R),r*Math.cos(a*R)),L=(c,p,n=low?20:48)=>{B.c=c;B.lathe(x,y,p.map(q=>[q[0],g+q[1]]),n)},ST=[160,151,130],LT=[170,164,147],BZ=[28,28,27];B.bake=true;solid(ctx,round(x,y,4.5,16));
+      // kerb of the pool, covering the ground round it
+      {B.m=MAT.YORK;B.c=[136,131,120];B.flag=1;const n=low?20:40,V=[...Array(n+1)].map((_,i)=>[4.6,5.35].map(r=>{const q=pt(r,i*360/n);return B.v(q[0],q[1],ctx.GH(...q)+.035,0,0,1,...q,0,0,1)}));for(let i=0;i<n;i++){B.tri(V[i][0],V[i+1][1],V[i][1]);B.tri(V[i][0],V[i+1][0],V[i+1][1])}B.flag=0;B.m=MAT.PLAIN}L(LT,[[4.62,.1],[4.62,.33]]);L(LT,[[4.62,.33],[4.60,.35],[4.06,.35],[4.04,.33]]);L([104,101,84],[[4.04,.33],[4.04,-.9]]);
+      // the raised basin: eight long faces with waved flutes, eight short ones with a shell
+      const Q=(r,da=0)=>[...Array(8)].flatMap((_,i)=>{const t=i*45,h=18.2;return[pt(r/Math.cos(h*R)*Math.cos(0)+da,t-h),pt(r/Math.cos(h*R)+da,t+h)]}),area=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0),ccw=P=>area(P)<0?P.reverse():P,S=(c,r,p,o)=>{B.c=c;ring(ctx,ccw(Q(r)),p.map(v=>[v[0],g+v[1]]),o)};
+      S([142,136,118],1.97,[[0,-.9],[0,-.04],[-.01,-.03]]);S(ST,1.78,[[.07,-.04],[.07,.07],[.055,.095],[.02,.125],[0,.135],[0,.405],[.03,.415]],{top:0});
+      {const P=ccw(Q(1.86)),I=ccw(Q(1.52)),z=g+.53,n=P.length;B.c=LT;for(let i=0;i<n;i++){const F=new Frame([P[i],P[(i+1)%n]]),G=new Frame([I[(i+1)%n],I[i]]);F.R=G.R=null;B.mould(F,0,F.L,[[-.05,g+.405],[0,g+.425],[.012,g+.46],[0,g+.505],[-.03,z]],{});const a=P[i],b=P[(i+1)%n],c=I[(i+1)%n],d=I[i],k=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],v=[k(a,d,.085),k(b,c,.085),c,d].map(q=>B.v(q[0],q[1],z,0,0,1,...q,0,0,1));B.tri(v[0],v[1],v[2]);B.tri(v[0],v[2],v[3]);B.c=[118,112,92];B.box(G,0,G.L,g+.3,z,-.02,0,'f');B.c=LT}
+        // still, dark water
+        B.c=[26,33,22];B.poly(I,[],()=>g+.46,1,ctx.triF)}
+      for(let i=0;i<8;i++){const t=i*45,h=18.2,a=pt(1.78/Math.cos(h*R),t-h),b=pt(1.78/Math.cos(h*R),t+h),c=pt(1.78/Math.cos(h*R),t+45-h);for(const[p,q,sh]of[[a,b,0],[b,c,1]]){let F=new Frame([p,q]);if(F.nx*(p[0]-x)+F.ny*(p[1]-y)<0)F=new Frame([q,p]);F.R=null;const z0=g+.155,z1=g+.39,M=(u,z,d)=>[u,z,d];
+          if(!sh){B.c=[186,176,154];B.box(F,.03,F.L-.03,z1-.012,z1,.0,.012,'ftb');B.box(F,.03,F.L-.03,z0,z0+.012,.0,.012,'ftb');const n=low?0:16;
+            for(let j=0;j<n;j++){const u0=.06+(F.L-.12)*(j+.5)/n,w=.014,pts=[...Array(6)].map((_,k)=>{const f=k/5;return[u0+.020*Math.sin((f-.5)*5.2),z0+.02+(z1-z0-.04)*f]});for(let k=0;k<5;k++){const[u,za]=pts[k],[v,zb]=pts[k+1];B.c=[112,102,82];B.q(F,[u-w,za,.009],[u+w*.4,za,.009],[v+w*.4,zb,.009],[v-w,zb,.009],[0,0,1]);B.c=[190,180,158];B.q(F,[u+w*.4,za,.019],[u+w*1.1,za,.010],[v+w*1.1,zb,.010],[v+w*.4,zb,.019],[.3,0,1])}}}
+          else if(!low){const m=F.L/2,zc=(z0+z1)/2,r=.088;B.c=[190,180,158];B.box(F,.02,.034,z0,z1,0,.010,'flr');B.box(F,F.L-.034,F.L-.02,z0,z1,0,.010,'flr');for(let j=0;j<14;j++){const a0=j/14*6.2832,a1=(j+1)/14*6.2832,e=(r,a,d)=>[m+r*Math.cos(a),zc+r*Math.sin(a),d];B.c=[150,138,114];B.q(F,e(r*.02,a0,.018),e(r*.9,a0,.006),e(r*.9,a1,.006),e(r*.02,a1,.018),[0,0,1]);B.c=[192,182,160];B.q(F,e(r*.9,a0,.006),e(r,a0,.014),e(r,a1,.014),e(r*.9,a1,.006),[0,0,1]);B.q(F,e(r,a0,.014),e(r*1.06,a0,0),e(r*1.06,a1,0),e(r,a1,.014),[0,0,1])}
+            for(let j=0;j<9;j++){const a=(20+140*j/8)*R,d=[Math.cos(a),Math.sin(a)],o=[m,zc-r*.72],l=r*(1.15+.35*Math.sin(a)),w=.0035;B.c=[196,186,164];B.q(F,[o[0]-w*.3,o[1],.020],[o[0]+w*.3,o[1],.020],[o[0]+d[0]*l+w*2,o[1]+d[1]*l,.016],[o[0]+d[0]*l-w*2,o[1]+d[1]*l,.016],[0,0,1])}}}}
+      // the island: a four-cornered slab with hollow sides over a dark riser
+      const star=(o,m=7)=>{const P=[];for(let i=0;i<4;i++){const t=i*90,c=pt(.72+o,t),n=[Math.sin((t+90)*R),Math.cos((t+90)*R)],e=s=>{const a=W((.72+o)*Math.sin(t*R)+n[0]*s,(.72+o)*Math.cos(t*R)+n[1]*s);return a};P.push(e(-.17-o*.4),e(.17+o*.4));const k=low?2:m;for(let j=1;j<k;j++){const f=j/k,A=t+90*f,r0=(.72+o),r=r0*(1-.34*Math.sin(Math.PI*Math.min(1,Math.max(0,(f*90-13)/64))));P.push(pt(r,A))}}return ccw(P.filter((p,i,Z)=>{const q=Z[(i+1)%Z.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.02}))};
+      B.c=[30,31,29];ring(ctx,star(-.035),[[0,g+.3],[0,g+.56]]);B.c=[138,131,106];ring(ctx,star(0),[[0,g+.555],[0,g+.66],[-.01,g+.67]]);
+      // a stem of leaves between the four terms, its feet curling out over the slab
+      L(BZ,[[.20,.67],[.13,.70],[.09,.80],[.062,1.0],[.05,1.3],[.055,1.6],[.10,1.8],[.14,1.93]],low?7:14);B.c=[31,31,30];for(let i=0;i<4;i++){const a=45+i*90,q=(r,h,s=0)=>[...pt(r,a+s),g+h];if(!low)for(const s of[-9,0,9])bar(B,[q(.07,.95),q(.12,.78,s*.5),q(.24,.705,s),q(.38,.70,s),q(.41,.715,s*1.1)],[.022,.030,.032,.024,.008],5)}
+      // bowl of veined marble
+      const MB=[196,191,178];L([168,160,134],[[0,1.905],[.30,1.905],[.44,1.915],[.62,1.945],[.80,1.995],[.915,2.045]]);L(MB,[[.915,2.045],[.945,2.065],[.958,2.10],[.955,2.135],[.935,2.158],[.90,2.165]]);L([176,172,160],[[.90,2.165],[.80,2.135],[.60,2.10],[.20,2.095]]);
+      // its veins: soft dark bands that thicken and thin, lying on the underside and over the rim
+      if(!low){const r0=rng(11),H=r=>r<.44?1.905+(r-.3)/.14*.01:r<.62?1.915+(r-.44)/.18*.03:r<.8?1.945+(r-.62)/.18*.05:1.995+(r-.8)/.115*.05,at=(r,a)=>{const q=pt(r,a);return B.v(q[0],q[1],g+H(r)-.0025,(q[0]-x)/r*.25,(q[1]-y)/r*.25,-.97,...q,0,0,1)};
+        for(let i=0;i<30;i++){let a=r0()*360,t=.36+r0()*.5;const d=r0()<.5?1:-1,n=6+Math.floor(r0()*5),v=72+r0()*50;B.c=[v,v-2,v+1];let P=null;for(let k=0;k<=n;k++){const w=(.003+.016*r0()**2)*Math.sin(Math.PI*(k+.3)/(n+.6)),r=Math.min(.913-w,Math.max(.32+w,t)),q=[at(r-w,a),at(r+w,a+w*12)];if(P){for(const[u,v,z]of[[0,1,2],[0,2,3]]){const Z=[P[0],P[1],q[1],q[0]];B.tri(Z[u],Z[v],Z[z]);B.tri(Z[u],Z[z],Z[v])}}P=q;a+=d*(2+r0()*5);t+=(r0()-.42)*.11}}}
+      // the string of her bow
+      {const V=face(x,y,247.5),q=(a,b,c)=>[...V(-a,c),g0+1.885+b];if(!low){B.c=[40,38,35];bar(B,[q(.350,2.030,.308),q(-.085,1.632,.195),q(.344,1.248,.212)],[.0022,.0022,.0022],4)}}
+      B.bake=false}},
 ];
