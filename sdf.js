@@ -1,9 +1,11 @@
 // Tiny SDF sculptor: smooth-union capsules & ellipsoids -> surface-nets mesh. Used for statues, lions, horses and people.
 const sm=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
-export const cap=(a,b,r0,r1=r0,c=0)=>({t:0,a,b,r0,r1,c}),ell=(p,r,c=0)=>({t:1,p,r,c}),rbox=(p,h,r,c=0)=>({t:2,p,h,r,c});
+export const cap=(a,b,r0,r1=r0,c=0)=>({t:0,a,b,r0,r1,c}),ell=(p,r,c=0)=>({t:1,p,r,c}),rbox=(p,h,r,c=0)=>({t:2,p,h,r,c}),flare=(y0,y1,ra,rb,n,c=0)=>({t:3,p:[0,(y0+y1)/2,0],h:[rb,(y1-y0)/2,rb],ra,n,c,k:.02});
 function ev(s,x,y,z){
   if(s.t===0){const[ax,ay,az]=s.a,bx=s.b[0]-ax,by=s.b[1]-ay,bz=s.b[2]-az,px=x-ax,py=y-ay,pz=z-az,h=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)/(bx*bx+by*by+bz*bz)));return Math.hypot(px-bx*h,py-by*h,pz-bz*h)-(s.r0+(s.r1-s.r0)*h)}
   if(s.t===1){const px=(x-s.p[0])/s.r[0],py=(y-s.p[1])/s.r[1],pz=(z-s.p[2])/s.r[2],k=Math.hypot(px,py,pz);return(k-1)*Math.min(s.r[0],s.r[1],s.r[2])*(k<1?1:1)}
+  if(s.t===3){ // cloth hanging from the waist: a flared cone with folds that deepen towards a clean hem
+    const X=x-s.p[0],Z=(z-s.p[2])*1.28,Y=y-s.p[1],t=Math.max(0,Math.min(1,.5-Y/(2*s.h[1]))),g=Math.atan2(X,Z),R=s.ra+(s.h[0]-s.ra)*t+.011*t*t*Math.sin(g*s.n+1.1*Math.sin(g*2));return Math.max((Math.hypot(X,Z)-R)*.9,Math.abs(Y)-s.h[1])}
   const qx=Math.abs(x-s.p[0])-s.h[0]+s.r,qy=Math.abs(y-s.p[1])-s.h[1]+s.r,qz=Math.abs(z-s.p[2])-s.h[2]+s.r;return Math.hypot(Math.max(qx,0),Math.max(qy,0),Math.max(qz,0))+Math.min(Math.max(qx,qy,qz),0)-s.r}
 // parts: list of primitives; cols: colour table; returns {pos,nrm,col,idx} in local y-up space
 export function sculpt(parts,cell,k,cols=[[90,90,90]],cut=null,bump=null){
@@ -20,7 +22,7 @@ export function sculpt(parts,cell,k,cols=[[90,90,90]],cut=null,bump=null){
     const x=lo[0]+(i+sx/c)*cell,y=lo[1]+(j+sy/c)*cell,z=lo[2]+(q+sz/c)*cell,e=cell*.35;
     let gx=f(x+e,y,z)-f(x-e,y,z),gy=f(x,y+e,z)-f(x,y-e,z),gz=f(x,y,z+e)-f(x,y,z-e);const l=Math.hypot(gx,gy,gz)||1;
     id[o]=pos.length/3;pos.push(x,y,z);nrm.push(gx/l,gy/l,gz/l);
-    let bd=9e9,bc=0;for(const s of parts){const d=ev(s,x,y,z);if(d<bd){bd=d;bc=s.c}}const cc=typeof cols==='function'?cols(bc,x,y,z):cols[bc]||cols[0];col.push(...cc)}
+    let bd=9e9,bc=0;for(const s of parts){const d=ev(s,x,y,z)-(s.t===3&&Math.abs(y-s.p[1])<s.h[1]+.012?.06:0);if(d<bd){bd=d;bc=s.c}}const cc=typeof cols==='function'?cols(bc,x,y,z):cols[bc]||cols[0];col.push(...cc)}
   for(let q=1;q<nz-1;q++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const o=i+j*nx+q*nx*ny,a=F[o]<0;
     for(let b=0;b<3;b++){if((F[o+S[b]]<0)===a)continue;const u=S[(b+1)%3],w=S[(b+2)%3],A=id[o],B=id[o-u],C=id[o-u-w],D=id[o-w];if(A<0||B<0||C<0||D<0)continue;a?idx.push(A,B,C,A,C,D):idx.push(A,C,B,A,D,C)}}
   return{pos,nrm,col,idx}
@@ -44,7 +46,7 @@ export const human=(o={})=>{ // 1.0 = 1.78 m tall adult; c: 0 skin 1 hair 2 top 
   const kn=(s,z)=>[s*hp,.50+(z>0?.03:0),z*.52+(z>0?.05:0)],ft=(s,z)=>[s*hp*1.02,.08+(z<0?Math.abs(z)*.14:0),z];
   for(const s of[-1,1]){const z=s*L*(w?1:.2),K=kn(s,z),A=ft(s,z-(z<0?.02:0));P.push({...cap([s*hp,.90,0],K,.095,.066,3),k:.05},{...cap(K,A,.062,.045,3),k:.04},{...cap([A[0],.045+(z<0?.05*w*2:0),A[2]-.03],[A[0]*1.1,.04,A[2]+.15],.048,.04,4),k:.03})}
   P.push(ell([0,.95,0],[hp+.085,.13,.12],3),cap([0,1.02,0],[0,1.33,.01],f?.115:.13,f?.125:.145,2),ell([0,1.30,0],[sh-.01,.15,.125],2),ell([0,1.12,.0],[f?.14:.165,.2,.12],2));
-  if(o.coat)P.push(ell([0,.78,-.0],[.2,.32,.17],2),cap([0,1.0,0],[0,.68,0],.165,.2,2));if(o.skirt)P.push(ell([0,.72,0],[.2,.25,.19],2));
+  if(o.coat)P.push(flare(f?.50:.55,1.1,f?.15:.17,f?.235:.245,7,2));if(o.skirt)P.push(flare(.52,1.02,.15,.235,8,2));
   for(const s of[-1,1]){const z=-s*ar*.30,e=[s*(sh+.06),1.10,z*.45-.02],h=o.phone&&s>0?[.09,1.2,.26]:o.fold?[-s*.08,1.12,.17]:[s*(sh+.05),.86,z+.06];P.push({...cap([s*sh,1.40,0],e,.058,.046,2),k:.045},{...cap(e,h,.043,.032,2),k:.03},{...ell([h[0],h[1]-.03,h[2]+.01],[.032,.055,.035],0),k:.02})}
   P.push({...cap([0,1.42,-.005],[0,1.54,.015],.055,.05,0),k:.04},{...ell([0,1.645,.02],[.075,.112,.095],0),k:.02},{...ell([0,1.60,.045],[.055,.07,.065],0),k:.03},{...ell([0,1.62,.115],[.013,.02,.018],0),k:.02});
   P.push({...ell([0,1.685,-.005],[.086,.092,.103],1),k:.012});if(o.long)P.push({...ell([0,1.55,-.06],[.085,.17,.06],1),k:.03});if(o.hat)P.push({...ell([0,1.72,0],[.1,.07,.115],5),k:.01});

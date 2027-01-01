@@ -1,25 +1,26 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=36aefd18';
-import{bikes}from'./cycle.js?v=36aefd18';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=36aefd18';
-import{frontsPlan,fronts}from'./fronts.js?v=36aefd18';
-import{embank,embankGround,embankDeck}from'./embank.js?v=36aefd18';
-import{lawns}from'./lawns.js?v=36aefd18';
-import{drink}from'./drink.js?v=36aefd18';
-import{coutts,couttsPlan}from'./coutts.js?v=36aefd18';
-import{lamps}from'./lamps.js?v=36aefd18';
-import{charing}from'./charing.js?v=36aefd18';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=36aefd18';
-import{heroes,preHero}from'./heroes.js?v=36aefd18';
-import{props}from'./props.js?v=36aefd18';
-import{arch,archPlan}from'./arch.js?v=36aefd18';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=36aefd18';
-import{marketGround,marketIn,marketPit}from'./market.js?v=36aefd18';
-import{rohPlan}from'./roh.js?v=36aefd18';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=36aefd18';
-import{places}from'./places.js?v=36aefd18';
-import{lettering}from'./brands.js?v=36aefd18';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=36aefd18';
-import{church,isChurch}from'./church.js?v=36aefd18';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=0de7d4dc';
+import{bikes}from'./cycle.js?v=0de7d4dc';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=0de7d4dc';
+import{frontsPlan,fronts}from'./fronts.js?v=0de7d4dc';
+import{embank,embankGround,embankDeck}from'./embank.js?v=0de7d4dc';
+import{lawns}from'./lawns.js?v=0de7d4dc';
+import{drink}from'./drink.js?v=0de7d4dc';
+import{coutts,couttsPlan}from'./coutts.js?v=0de7d4dc';
+import{lamps}from'./lamps.js?v=0de7d4dc';
+import{charing}from'./charing.js?v=0de7d4dc';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=0de7d4dc';
+import{heroes,preHero}from'./heroes.js?v=0de7d4dc';
+import{props}from'./props.js?v=0de7d4dc';
+import{arch,archPlan}from'./arch.js?v=0de7d4dc';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=0de7d4dc';
+import{marketGround,marketIn,marketPit}from'./market.js?v=0de7d4dc';
+import{rohPlan}from'./roh.js?v=0de7d4dc';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=0de7d4dc';
+import{places}from'./places.js?v=0de7d4dc';
+import{lettering}from'./brands.js?v=0de7d4dc';
+import{nash,isNash}from'./nash.js?v=0de7d4dc';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=0de7d4dc';
+import{church,isChurch}from'./church.js?v=0de7d4dc';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -80,6 +81,7 @@ function chimney(B,x,y,dx,dy,h0,h1,L,col,r){
 }
 export function building(ctx,b){
   if(isChurch(b)&&church(ctx,b))return;
+  if(isNash(b)&&nash(ctx,b))return;
   const{B,GH,triF,un}=ctx,r=rng(b.i+17),p=un(b.p),n=p.length,st=styleOf(b.s,r);if(n<3)return;if(b.rf)st.roof=b.rf;if(b.kc)st.col=b.kc;if(b.sty)Object.assign(st,b.sty);
   const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i]===0&&st.back&&b.h-b.nh[i]>7&&Math.hypot(c[0]-a[0],c[1]-a[1])>5?1:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
   const turn=i=>{const e=E[(i+n-1)%n],f=E[i],x=((e.c[0]-e.a[0])*(f.c[1]-f.a[1])-(e.c[1]-e.a[1])*(f.c[0]-f.a[0]))/(e.l*f.l),d=((e.c[0]-e.a[0])*(f.c[0]-f.a[0])+(e.c[1]-e.a[1])*(f.c[1]-f.a[1]))/(e.l*f.l);return Math.atan2(x,d)};

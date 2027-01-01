@@ -1,4 +1,4 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=36aefd18';
+import{VEH_F,VEH_G}from'./vehicles.js?v=0de7d4dc';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -166,7 +166,7 @@ void main(){
   vec3 E=(lm.r*amb(N)+lm.g*uBnc+lm.b*uLamp*(.7+.3*max(0.,-N.y+.4)))*ao;
   float nl=max(dot(N,uSun),0.);float s=nl>0.?shadow(vW,Ng)*mix(1.,ao,.5):0.;
   vec3 c=alb*(E+uSunC*nl*s);
-  float wet=uWet*(gr?1.:0.);if(wet>0.){float pd=smoothstep(.40,.62,texture(tAlb,vec3(vW.xz*.021,4.)).r+n.z*-.25+.12*g_dummy());alb*=1.-.45*wet;c*=1.-.45*wet;rough=mix(rough*.62,.08,pd*wet);N=normalize(mix(N,Ng,.55+.45*pd));}
+  float wet=uWet*(gr?1.:0.);if(wet>0.){float pd=smoothstep(.34,.80,texture(tAlb,vec3(vW.xz*.021,4.)).r+n.z*-.25+.12*g_dummy())*.8;alb*=1.-.45*wet;c*=1.-.45*wet;rough=mix(rough*.62,.08,pd*wet);N=normalize(mix(N,Ng,.55+.45*pd));}
   float f0=.04;float fr=f0+(1.-f0)*pow(1.-max(dot(N,V),0.),5.)*(1.-rough*.75);
   if(s>0.)c+=specSun(N,V,max(rough,.12),f0)*s;
   if(rough<.8||wet>0.){vec3 R=reflect(-V,N);R.y=abs(R.y);c+=env(vW,R,gr?max(rough,.62):rough)*fr*mix(.35,1.,ao)*(gr?clamp(lm.r*1.4,.15,1.):lm.r)*(1.-rough*.8);}

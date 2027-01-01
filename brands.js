@@ -69,11 +69,11 @@ export function brand(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=36aefd18';
+import{SIGN}from'./signs.js?v=0de7d4dc';
 export const SW=4096,SH=4096;
 export function lettering(){
-  const L=[],M=new Map();let x=0,y=0;
-  const put=(k,w,o)=>{let c=M.get(k);if(c)return c;if(x+w>SW){x=0;y+=64}if(y+64>SH){if(!L.full){L.full=1;console.warn('lettering atlas full',k)}return null}c={x,y,w,...o};x+=w;M.set(k,c);L.push(c);return c};
+  const L=[],M=new Map(),F=new Uint16Array(SH/64);L.lost=0;
+  const put=(k,w,o)=>{let c=M.get(k);if(c)return c;const r=F.findIndex(f=>f+w<=SW);if(r<0){if(!L.lost++)console.warn('lettering atlas full',k);return null}c={x:F[r],y:r*64,w,...o};F[r]+=w;M.set(k,c);L.push(c);return c};
   const AW={I:278,' ':278,'’':278,'.':278,J:556,M:833,W:944,L:611,T:611,F:611,Z:611,E:667,P:667,S:667,V:667,X:667,Y:667,G:778,O:778,Q:778},plate=t=>{const k='plate|'+t;let w=0;for(const c of t)w+=AW[c]??722;w=Math.ceil(w*.0535*.8);return put(k,w+8,{t,f:'plate',pw:w})};
   return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),fit:(t,f,w)=>put(f+'!'+t,Math.min(1024,w),{t,f,pw:Math.min(1024,w)-6}),glyph:(g,w=128)=>put('#'+g,w,{g})}
 }
