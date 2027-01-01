@@ -1,8 +1,8 @@
 // Methodist Central Hall, Westminster (Lanchester & Rickards, 1905-12), set out from matched photographs and the laser survey.
 // Local axes: u runs east towards the entrance on Storey's Gate, v runs north; the origin is the centre of the dome. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=86049957';
-import{sign,glass,column}from'./facade.js?v=86049957';
-import{corinthian,ionic,ionPilaster,corPilaster,lump}from'./orders.js?v=86049957';
+import{MAT,Frame}from'./builder.js?v=822f3a3a';
+import{sign,glass,column}from'./facade.js?v=822f3a3a';
+import{corinthian,ionic,ionPilaster,corPilaster,lump}from'./orders.js?v=822f3a3a';
 const O=[-518.65,-1088.15],PI=Math.PI,cos=Math.cos,sin=Math.sin,T2=2*PI/180,U=[cos(T2),-sin(T2)],V=[sin(T2),cos(T2)];
 const P=(u,v)=>[O[0]+U[0]*u+V[0]*v,O[1]+U[1]*u+V[1]*v],loc=(x,y)=>[(x-O[0])*U[0]+(y-O[1])*U[1],(x-O[0])*V[0]+(y-O[1])*V[1]];
 const STONE=[224,214,193],LEADC=[146,154,162],SOOT=[64,63,60],IRON=[27,28,29],BRONZE=[46,40,34],GOLD=[180,166,136];

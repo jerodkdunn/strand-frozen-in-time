@@ -1,6 +1,6 @@
 // PS Tattershall Castle: Humber paddle steamer of 1934, moored off Victoria Embankment as a public house. As she lay in 2025-26: grey hull, navy deckhouses.
-import{MAT}from'./builder.js?v=86049957';
-import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=86049957';
+import{MAT}from'./builder.js?v=822f3a3a';
+import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=822f3a3a';
 const GR=[108,119,129],NAVY=[36,49,92],WH=[212,214,212],RED=[200,58,60],BLK=[34,33,31],GUARD=[66,68,70],DECK=[120,112,100],WEED=[40,37,30],GOLD=[196,160,84],FRED=[166,52,58],PILE=[50,50,50],CANOPY=[116,178,142],MESH=[78,82,92],RUST=[92,74,62];
 const mixc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)),xs=(a,b,n)=>[...Array(n+1)].map((_,i)=>mix(a,b,i/n));
 export const TA={o:[2.86,-589.92],X:[-.17022,-.98541]};

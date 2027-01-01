@@ -1,4 +1,4 @@
-import{MAT}from'./builder.js?v=86049957';
+import{MAT}from'./builder.js?v=822f3a3a';
 // the painted bicycle that marks a cycle track: two wheels, frame, bars and saddle, about 1.7 m long, read by someone riding toward it
 const BK=(()=>{const L=(a,b)=>['l',...a,...b],w0=[-.42,-.52],w1=[.42,-.52],r=.27;return[['o',...w0,r],['o',...w1,r],L(w0,[-.16,-.02]),L([-.16,-.02],[.26,-.02]),L([.26,-.02],[-.02,-.5]),L([-.02,-.5],[-.16,-.02]),L([-.02,-.5],w0),L(w1,[.24,.16]),L([.24,.16],[.36,.2]),L([-.16,-.02],[-.2,.12]),L([-.3,.12],[-.1,.12])]})();
 export function bikes(ctx,L,at=(x,y,up)=>ctx.raw(x,y)+(up?.022:-.093)){const{B}=ctx;B.flag=1;B.ao=1;B.m=MAT.PLAIN;B.c=[216,216,208];const Z=.052;

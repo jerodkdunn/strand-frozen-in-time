@@ -1,5 +1,5 @@
 // Royal Artillery Memorial, 1925: Charles Sargeant Jagger, sculptor; Lionel Pearson, architect. Set out from seven photographs solved together.
-import{MAT}from'./builder.js?v=86049957';import{Kit,rect,ngon,add}from'./lm_hydecorner_kit.js?v=86049957';
+import{MAT}from'./builder.js?v=822f3a3a';import{Kit,rect,ngon,add}from'./lm_hydecorner_kit.js?v=822f3a3a';
 export const RA={o:[-2036.9,-801.4],X:[.936,.352],z:15.3};
 const PORT=[186,179,163],PALE=[192,186,172],WET=[172,167,154],INK=[136,128,112];
 // local axes: x east, y north, h above the terrace
