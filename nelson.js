@@ -1,5 +1,5 @@
 // Nelson's Column: the fluted granite shaft and Railton's bronze Corinthian capital, drawn leaf by leaf from a close photograph taken from below.
-import{MAT}from'./builder.js?v=1ed2eeed';
+import{MAT}from'./builder.js?v=89b7047f';
 const PI=Math.PI;
 export function nelsonShaft(B,x,y,g,rot,o={}){const low=B.low,N=24,k=low?4:6,seg=N*k;B.m=MAT.GRANITE;
   // square plinth, two rolls with a hollow between them

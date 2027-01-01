@@ -195,22 +195,24 @@ class Clay:
         I=np.argwhere(np.abs(s.F)<near);p=I*s.c+s.lo;s.F[I[:,0],I[:,1],I[:,2]]+=f(p[:,0],p[:,1],p[:,2]).astype(np.float32);return s
     def floor(s,y=0.):
         Y=(np.arange(s.n[1])*s.c+s.lo[1])[None,:,None];s.F=np.maximum(s.F,(y-Y).astype(np.float32));return s
-    def mesh(s,tris,ao=.35,smooth=0,focus=None,keep=None,NS=None):
+    def mesh(s,tris,ao=.35,smooth=0,focus=None,keep=None,NS=None,given=None):
         from skimage.measure import marching_cubes,label
         from scipy.ndimage import distance_transform_edt,gaussian_filter
         import fast_simplification as fs
         F=np.clip(s.F,-4*s.c,4*s.c);F=np.pad(F,1,constant_values=4*s.c)
         lab=label(F<0,connectivity=1);n=np.bincount(lab.ravel());big=[i for i in range(1,len(n)) if n[i]>150];F=np.where((lab>0)&~np.isin(lab,big),s.c,F)
         if smooth:F=gaussian_filter(F,smooth)
-        v,f,_,_=marching_cubes(F,0.);v=(v-1)*s.c+s.lo;full=len(f)
+        if given is None:v,f,_,_=marching_cubes(F,0.);v=(v-1)*s.c+s.lo
+        else:v,f=given;tris=len(f)   # a mesh laid out by hand
+        full=len(f)
         if keep is not None:   # throw away hidden faces before spending triangles on them
             f=f[keep(v[f].mean(1))];u,i=np.unique(f,return_inverse=True);v=v[u];f=i.reshape(-1,3)
         # spend more triangles on a face: swell it, simplify, and shrink it back
         FO=[] if focus is None else focus if isinstance(focus,list) else [focus]
         for ce,r0,m in FO:d=v-np.array(ce);r=np.linalg.norm(d,axis=1,keepdims=True);v=np.array(ce)+d*np.where(r<r0,m,1+r0*(m-1)/np.maximum(r,1e-9))
-        for g in(2,3,4,5,7,9):
+        for g in(2,3,4,5,7,9,1,2):
             if len(f)<=tris*1.03:break
-            for q in(1.,1.6,2.6):   # greedy passes can overshoot: step down more gently when they do
+            for q in(1.,1.25,1.6,2.,2.6):   # greedy passes can overshoot: step down more gently when they do
                 V2,F2=fs.simplify(v.astype(np.float32),f.astype(np.uint32),1-min(tris*q/len(f),.98),agg=g)
                 if len(F2)>tris*.93:break
             if len(F2)>tris*.8:v,f=V2,F2

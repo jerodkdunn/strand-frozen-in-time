@@ -1,7 +1,7 @@
 // Millbank Tower (Ronald Ward & Partners, 1963) with its river podium, curved wing and the Y-shaped block, as it stood before rebuilding.
 // Plan from the survey outline; bays and storeys counted in photographs, levels from the joint solution of their cameras. Map coordinates throughout.
-import{MAT,Frame}from'./builder.js?v=1ed2eeed';
-import{glass,sign}from'./facade.js?v=1ed2eeed';
+import{MAT,Frame}from'./builder.js?v=89b7047f';
+import{glass,sign}from'./facade.js?v=89b7047f';
 export const NUM=[23279,23280,23281,23277,23278];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 // levels, metres above sea level

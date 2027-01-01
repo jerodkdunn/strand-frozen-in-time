@@ -305,7 +305,7 @@ import paint
 if CFG.get('tile'):sigs=[Point(f['at']) for f in C.F.get('traffic_signals',[])];cr=[p for p in cr if any(p.distance(z)<20 for z in sigs)]
 cz=unary_union([p.buffer(4.5) for p in cr]+[Polygon()]);ln_mk,ln_bk,LT_=paint.lanes(C,REG,rd,trk,cz);st_mk,st_bk,ASL=paint.stops(C,REG,rd)
 main=[(q,g) for q,g in C.road if q['c'] in('trunk','primary','secondary','tertiary','unclassified','residential')]
-redz=unary_union([g.buffer(12) for q,g in main if q.get('n') in RED]+[Polygon()]);yel=unary_union([g.buffer(12) for q,g in main]+[Polygon()])
+redz=unary_union([g.buffer(12) for q,g in main if q.get('n') in RED]+[Polygon()]);yel=unary_union([g.buffer(12) for q,g in main]+[g.buffer(12) for q,g in C.road if q.get('n')=='Oxford Street']+[Polygon()])
 for off in(.35,.6):
     for l in lines(rd.buffer(-off).boundary.intersection(yel).difference(cz).difference(trk.buffer(1.2)).intersection(REG.buffer(-.5))):
         for z,t in((redz,4),(yel.difference(redz),0)):
@@ -313,7 +313,7 @@ for off in(.35,.6):
                 if k.length>3:mk.append((t,k.simplify(.05)))
 # centre and lane lines: read off the width that was found
 for n_,(q,pt,lf,rg) in enumerate(C.prof):
-    if q['c'] not in('trunk','primary','secondary','tertiary') or len(pt)<3:continue
+    if (q['c'] not in('trunk','primary','secondary','tertiary') and q.get('n')!='Oxford Street') or len(pt)<3:continue
     if (n_,1) in LT_:lf=lf-LT_[(n_,1)];rg=rg-LT_[(n_,-1)]
     tn=np.gradient(pt,axis=0);tn/=np.maximum(np.hypot(*tn.T),1e-9)[:,None];nv=np.stack([-tn[:,1],tn[:,0]],1);one='is_one_way' in str(q) or q['c']=='primary';wd=lf+rg;mid=(lf-rg)/2
     nl=int(np.clip(round(np.median(wd)/3.4),1,4));lt_=str(paint.tags(q).get('lanes',''))

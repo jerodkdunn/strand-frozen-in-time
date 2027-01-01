@@ -1,8 +1,8 @@
 // Piccadilly Circus: the Shaftesbury Memorial, the lit screen, and the fronts round about, with Regent Street's Quadrant.
-import{MAT,Frame}from'./builder.js?v=1ed2eeed';
-import{glass,sign,column}from'./facade.js?v=1ed2eeed';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=1ed2eeed';
-import{gablet}from'./gallery.js?v=1ed2eeed';
+import{MAT,Frame}from'./builder.js?v=89b7047f';
+import{glass,sign,column}from'./facade.js?v=89b7047f';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=89b7047f';
+import{gablet}from'./gallery.js?v=89b7047f';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const TN=Math.tan(Math.PI/8),RAD=Math.PI/180;
 // ---- the memorial. Its axis, and the compass bearing of one face of the octagon.

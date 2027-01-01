@@ -1,5 +1,5 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=1ed2eeed';
-import{CROWD_G,CROWD_F}from'./crowd.js?v=1ed2eeed';
+import{VEH_F,VEH_G}from'./vehicles.js?v=89b7047f';
+import{CROWD_G,CROWD_F}from'./crowd.js?v=89b7047f';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -332,6 +332,16 @@ ${VEH_G}${CROWD_G}void main(){
     a=mix(old,mid,smoothstep(.5-e1,.5+e1,n1+up*.06));a=mix(a,pale,smoothstep(.66-e1,.66+e1,n2+up*.10-.05)*(.35+.65*up));a*=mix(1.,.72+.56*fi,near);a*=1.-.25*near*smoothstep(.05,.0,abs(n1+up*.06-.5));
     vec3 t=normalize(cross(N,vec3(0,1,0))+1e-4);N=normalize(N+(t*(n1-.5)+vec3(0,1,0)*(n2-.5))*.5*near);a*=mix(.55,1.,smoothstep(-.1,.5,p.y));}
   else if(k==10){gl=1.;al=.32;}
+  else if(k==13){ // bus stop graphics: the flag with its roundel and route tiles, the timetable, and a poster that differs from stop to stop
+    rough=.3;vec2 q=vec2(p.z*sign(Ln.x),p.y);float fw=length(fwidth(q))+.0015;a=vec3(.62);
+    if(abs(Ln.x)<.5)a=vec3(.05);
+    else if(p.x<0.&&p.y>2.){vec2 c=q-vec2(.36*sign(Ln.x),2.80);float r=length(c);a=vec3(.70);a=mix(a,vec3(.52,.012,.012),smoothstep(fw,-fw,abs(r-.118)-.027));a=mix(a,vec3(.52,.012,.012),smoothstep(fw,-fw,max(abs(c.x)-.19,abs(c.y)-.030)));a=mix(a,vec3(.75),smoothstep(fw,-fw,max(abs(c.x)-.10,abs(c.y)-.013))*smoothstep(.2,.9,h11(floor(c.x*60.)+3.)+.35));
+      if(q.y<2.60){vec2 g=vec2((c.x+.23)/.153,(q.y-2.28)/.105),i=floor(g),f=fract(g);a=mix(vec3(.70),vec3(.03,.03,.035),step(.1,f.x)*step(f.x,.94)*step(.08,f.y)*step(f.y,.92)*.0);float on=step(h21(i+vI*9.),.78);a=mix(a,vec3(.52,.012,.012),on*step(.22,f.x)*step(f.x,.8)*step(.24,f.y)*step(f.y,.76)*step(.35,h21(floor(g*vec2(7.,6.))+vI)));a*=1.-.5*step(.97,max(f.x,f.y));}}
+    else if(p.x<0.){vec2 g=vec2(q.x*26.,p.y*48.);a=mix(vec3(.66),vec3(.12),step(.45,h21(floor(g*vec2(3.,1.))))*step(.5,fract(g.y))*smoothstep(.03,.008,fw)*.8+.12);if(p.y>1.70)a=vec3(.50,.012,.012);}
+    else{vec2 c=vec2((q.x+.05*sign(Ln.x))/1.1+.5,(p.y-.46)/1.8);float t=h11(vI*57.3+Ln.x),u=h11(vI*91.7+2.),w=fw;vec3 b=.5+.5*cos(6.283*(t+vec3(0.,.33,.67)));b=mix(b*b*.5,vec3(.55),.12);vec3 d=.5+.5*cos(6.283*(t+.42+u*.3+vec3(0.,.33,.67)));d*=d*.7;
+      a=b*(.55+.6*c.y);if(u<.34){float r=length((c-vec2(.5,.56))*vec2(1.1,1.8))-.36;a=mix(a,d,smoothstep(w,-w,r));a=mix(a,b*1.6,smoothstep(w,-w,abs(r+.12)-.03));}else if(u<.67){float e=c.y-.30-.25*sin(c.x*3.1+t*6.)-.1*c.x;a=mix(a,d,smoothstep(w,-w,e));e=c.y-.18-.2*sin(c.x*4.3+u*9.);a=mix(a,d*.35,smoothstep(w,-w,e));a=mix(a,vec3(.8,.72,.5),smoothstep(w,-w,length((c-vec2(.68,.74))*vec2(1.1,1.8))-.13));}else{vec2 g=floor(c*vec2(3.,5.));float z=h21(g+vI*31.);a=mix(a,z<.33?d:z<.6?b*.3:vec3(.68),step(z,.8)*step(c.y,.8));}
+      if(c.y>.86||c.y<.10){vec2 g=vec2(c.x*(c.y>.5?13.:30.),c.y*(c.y>.5?22.:60.));a=mix(a,vec3(.72),step(.3,h21(floor(g)+vI))*step(.3,fract(g.y))*step(.08,c.x)*step(c.x,.9)*(c.y>.5?step(.88,c.y)*step(c.y,.965):step(.03,c.y)*step(c.y,.085)));}
+      E0+=a*(.10*uSkyH.g+.9*night);}}
   vec3 lm=glm(vW);lm.r=mix(lm.r,1.,clamp((vW.y-glH())*.02,0.,.35));float ao=vA*(.72+.28*smoothstep(-1.,1.,N.y));
   float nl=max(dot(N,uSun),0.),s=nl>0.?shadow(k>0&&k<4||k==11?vW+N*.05:vW,N):0.;
   vec3 c=a*((lm.r*amb(N)*(.62+.38*N.y*.5+.19)+lm.g*uBnc+lm.b*uLamp*(k==4||k<4?1.3:1.))*ao+uSunC*nl*s);

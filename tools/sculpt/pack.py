@@ -69,7 +69,11 @@ def apart(v,f,w,g,n=9000):
     def on(v,f,n):t=v[f];a=np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1);i=r.choice(len(f),n,p=a/a.sum());p=r.random((2,n));k=p.sum(0)>1;p[:,k]=1-p[:,k];return t[i,0]+(t[i,1]-t[i,0])*p[0][:,None]+(t[i,2]-t[i,0])*p[1][:,None]
     return max(np.percentile(cKDTree(on(w,g,n*4)).query(on(v,f,n))[0],99.5),np.percentile(cKDTree(on(v,f,n*4)).query(on(w,g,n))[0],99.5))/float(np.ptp(v,axis=0).max())
 def lighter(p,name,t):
-    m=dict(np.load(p));b=int(m['body']);v,f=m['v'].astype(np.float32),m['f'].astype(np.uint32);extra=len(f)-b;t=max(t-extra,800)
+    m=dict(np.load(p))
+    if 'lv' in m:   # this one brings its own light mesh
+        if t<len(m['f'])*.8:m.update({k:m['l'+k] for k in('v','f','n','vf','nf','a')},body=len(m['lf']))
+        return m
+    b=int(m['body']);v,f=m['v'].astype(np.float32),m['f'].astype(np.uint32);extra=len(f)-b;t=max(t-extra,800)
     if b>t*1.04:
         g=f[:b];u,i=np.unique(g,return_inverse=True);w=v[u];g=i.reshape(-1,3).astype(np.uint32);fo=FOCUS.get(name)
         if fo:ce=np.array(fo[0]);d=w-ce;r=np.linalg.norm(d,axis=1,keepdims=True);w=(ce+d*np.where(r<fo[1],fo[2],1+fo[1]*(fo[2]-1)/np.maximum(r,1e-9))).astype(np.float32)

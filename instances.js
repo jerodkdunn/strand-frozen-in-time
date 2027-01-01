@@ -1,9 +1,9 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=1ed2eeed';
-import{fleet}from'./vehicles.js?v=1ed2eeed';
-import{crowd}from'./crowd.js?v=1ed2eeed';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=1ed2eeed';
-const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12};
+import{Builder,MAT,Frame,rng}from'./builder.js?v=89b7047f';
+import{fleet}from'./vehicles.js?v=89b7047f';
+import{crowd}from'./crowd.js?v=89b7047f';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=89b7047f';
+const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12,STOP:13};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
 let LQ=false,LEAF=null,GEO=null;const PG={},once=(k,f)=>{if(!PG[k]){const v=PG[k]=f();for(const q of Array.isArray(v)?v:[v])q.name=k}return PG[k]};
@@ -22,7 +22,11 @@ const G={
   post:()=>local(B=>{B.m=K.METAL;B.c=[190,26,24];B.lathe(0,0,[[.27,.18],[.24,.24],[.24,1.42],[.28,1.45],[.28,1.5],[.2,1.6],[.06,1.66],[0,1.66]],20);B.c=[16,16,18];B.lathe(0,0,[[.28,0],[.28,.18],[.24,.19]],20);bx(B,0,.225,1.28,.24,.05,.04);B.c=[230,228,220];bx(B,0,.232,1.0,.13,.03,.17)}),
   bin:()=>local(B=>{B.m=K.METAL;B.c=[30,32,34];B.lathe(0,0,[[.26,0],[.28,.05],[.28,.95],[.3,1.0],[.24,1.12],[0,1.16]],14)}),
   phone:()=>local(B=>{B.m=K.PHONE;B.c=[186,22,22];bx(B,0,0,.12,.86,.86,2.1);B.m=K.METAL;B.c=[150,20,20];bx(B,0,0,0,.92,.92,.13);B.c=[186,22,22];bx(B,0,0,2.2,.94,.94,.2);B.lathe(0,0,[[.66,2.4],[.6,2.48],[.36,2.56],[0,2.6]],4,{a0:Math.PI/4,a1:Math.PI*2.25});B.m=K.EM;B.c=[250,240,214];for(const[y,s]of[[.472,1],[-.472,-1]]){const F=new Frame(s<0?[[-.36,y],[.36,y]]:[[.36,y],[-.36,y]]);B.panel(F,0,.72,2.25,2.36)}}),
-  shelter:()=>local(B=>{B.m=K.METAL;B.c=[40,42,44];for(const x of[-1.9,0,1.9])bx(B,x,-.6,0,.08,.08,2.5);rounded(B,0,0,2.56,4.2,1.5,.12,.05,2);B.c=[150,30,28];bx(B,0,-.45,.52,3.2,.3,.05);B.m=K.SHELTER;B.c=[190,205,205];const F=new Frame([[-1.9,-.6],[1.9,-.6]]);B.panel(F,0,3.8,.25,2.35);const F2=new Frame([[1.9,-.6],[-1.9,-.6]]);B.panel(F2,0,3.8,.25,2.35);B.m=K.EM;B.c=[196,206,216];bx(B,1.95,-.05,.5,.12,1.1,1.8);B.m=K.METAL;B.c=[200,30,28];B.lathe(-2.5,.4,[[.045,0],[.045,3.1]],8);bx(B,-2.5,.4,2.65,.5,.04,.5)}),
+  // bus shelter: dark frame, thin curved-edge roof, red perch seat, a poster case at one end; the stop itself stands clear on its own post with the flag across the pavement
+  shelter:()=>local(B=>{B.m=K.METAL;B.c=[46,48,50];for(const x of[-1.9,0,1.9])bx(B,x,-.6,0,.07,.07,2.5);rounded(B,0,0,2.56,4.2,1.5,.1,.045,2);B.c=[150,154,156];bx(B,0,.74,2.5,4.1,.03,.13);B.c=[46,48,50];for(const h of[.2,2.36])bx(B,0,-.6,h,3.8,.05,.05);B.c=[178,30,30];bx(B,0,-.42,.56,3.2,.26,.045);B.c=[46,48,50];for(const x of[-1.2,0,1.2])bx(B,x,-.5,.4,.05,.2,.17);
+    bx(B,1.95,-.05,.34,.16,1.24,2.06);B.m=K.STOP;B.c=[200,200,200];bx(B,1.95,-.05,.46,.18,1.1,1.8);
+    B.m=K.METAL;B.c=[120,124,126];B.lathe(-2.7,.62,[[.11,0],[.11,.03],[.04,.06],[.04,3.06],[.045,3.07],[.0,3.1]],LQ?6:10);bx(B,-2.7,.36,2.26,.03,.5,.78);B.c=[60,62,64];bx(B,-2.7,.62,1.2,.1,.34,.62);B.m=K.STOP;B.c=[200,200,200];bx(B,-2.7,.36,2.28,.04,.46,.74);bx(B,-2.7,.62,1.23,.12,.29,.56)}),
+  shelterGlass:()=>local(B=>{B.m=K.SHELTER;B.c=[190,205,205];for(const F of[new Frame([[-1.87,-.6],[1.87,-.6]]),new Frame([[1.87,-.6],[-1.87,-.6]])])B.panel(F,0,3.74,.26,2.35)}),
   planter:()=>local(B=>{B.m=K.PLAIN;B.c=[166,160,150];rounded(B,0,0,.28,2.6,5.4,.56,.12,2);B.c=[62,54,44];bx(B,0,0,.5,2.4,5.2,.08)}),
   shrub:()=>local(B=>{B.m=K.LEAF;const r=rng(4);for(let i=0;i<170;i++){const a=r()*6.283,x=(r()-.5)*2.3,y=(r()-.5)*5.1,hh=.62+.5*r()*(1-Math.abs(x)*.4)+.25*Math.sin(y*2.3+1),s=.24+r()*.16,ty=(r()-.2)*.9,c=Math.cos(a),q=Math.sin(a);B.c=[[92,112,58],[116,124,66],[76,102,60],[104,108,72]][Math.floor(r()*4)];const id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>B.v(x+c*u*s-q*v*s*ty,y+q*u*s+c*v*s*ty,hh+v*s*Math.sqrt(1-Math.min(.9,ty*ty)),x*.3-q*.4,y*.05+c*.4,.85,(u+1)/2,(v+1)/2,0,0,.55+.45*(v+1)/2));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}}),
 
@@ -71,7 +75,7 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
   const g=GEO??=Object.fromEntries(Object.keys(G).map(k=>{const q=geo(G[k]());q.name=k;return[k,q]}));
   const far=LOW?90:260;
   {const o={far:LOW?300:1200};add(g.lampStreet,mat,O.lamp.filter(l=>!l[3]).map(l=>[l[0],l[1],l[2],1]),o);add(g.lampHeritage,mat,O.lamp.filter(l=>l[3]).map(l=>[l[0],l[1],l[2],1]),o)}
-  for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,glassy,O.shelter,{cast:true});
+  for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,mat,O.shelter,{cast:true});add(g.shelterGlass,glassy,O.shelter,{far:LOW?90:260});
   // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
   const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});
   const folk=crowd({THREE,O,GH,mat,LOW,put:m=>{scene.add(m);all.push(m)}});

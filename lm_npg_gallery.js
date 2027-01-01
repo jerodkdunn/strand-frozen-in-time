@@ -1,11 +1,11 @@
 // The National Portrait Gallery, measured from matched photographs: Ewan Christian's north wing with the 2023 doors, his pedimented porch, the low wing
 // between them, the pilastered fronts to St Martin's Place that carry on the National Gallery, and the Duveen wing in Orange Street.
-import{MAT,Frame,rng}from'./builder.js?v=1ed2eeed';
-import{glass,cornice,balustrade,sign}from'./facade.js?v=1ed2eeed';
-import{corPilaster,corinthian,lump}from'./orders.js?v=1ed2eeed';
-import{surround,hood,recess,gablet}from'./gallery.js?v=1ed2eeed';
-import{PORT,SHADE,LEAD,IRON,GREY,GOLD,BRONZE,BLACK,set,stone,plain,lit,wall,off,blk,courses,sweep,arc,legs,door,archWall,hole,fan,shaft,dentils,eggs,console,ringPath,disc,line,slope,rail,fine,giant,pila}from'./lm_npg_kit.js?v=1ed2eeed';
-import{relief,bust,arms,WHO}from'./lm_npg_carve.js?v=1ed2eeed';
+import{MAT,Frame,rng}from'./builder.js?v=89b7047f';
+import{glass,cornice,balustrade,sign}from'./facade.js?v=89b7047f';
+import{corPilaster,corinthian,lump}from'./orders.js?v=89b7047f';
+import{surround,hood,recess,gablet}from'./gallery.js?v=89b7047f';
+import{PORT,SHADE,LEAD,IRON,GREY,GOLD,BRONZE,BLACK,set,stone,plain,lit,wall,off,blk,courses,sweep,arc,legs,door,archWall,hole,fan,shaft,dentils,eggs,console,ringPath,disc,line,slope,rail,fine,giant,pila}from'./lm_npg_kit.js?v=89b7047f';
+import{relief,bust,arms,WHO}from'./lm_npg_carve.js?v=89b7047f';
 export const Z=17; // the sill of the three bronze doors, metres above sea level
 const CLEAN=[218,211,196],BROWN=[62,42,30],GRAN=[158,158,154];
 const EE=[-367.69,-20.27],WW=[-412.28,-30.78],TX=[-.22,.9756],SE=[EE[0]-TX[0]*31,EE[1]-TX[1]*31],LN=[-365.95,-27.99],LC=[-360.75,-26.79],L0=[-358.17,-37.89],PR=[-348.41,-35.61],Q0=[-345.91,-46.12],PN=[-342.58,-45.3],PS=[-338.48,-60.86],NB=[-341.24,-61.62],BN=[-339.39,-68.94],BS=[-335.98,-81.1],SS=[-334.12,-88.33],SW=[-340.23,-90.05];
