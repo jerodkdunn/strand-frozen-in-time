@@ -1,5 +1,5 @@
 // Wellington Arch, Decimus Burton 1828, moved here 1883. Set out in code from measurements of a photogrammetric survey; the bronze quadriga is the survey itself, cleaned.
-import{MAT,Frame}from'./builder.js?v=d40747f8';import{corinthian,corPilaster,lump}from'./orders.js?v=d40747f8';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=d40747f8';
+import{MAT,Frame}from'./builder.js?v=b37083e9';import{corinthian,corPilaster,lump}from'./orders.js?v=b37083e9';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=b37083e9';
 export const WA={o:[-1957.35,-807.25],X:[-.029,-.99958],z:14.32};
 const S=[186,179,162],SD=[172,165,149],IRON=[24,28,26],GILT=[176,136,58],PI=Math.PI;
 // local: x toward the south along the long side, y toward the east; the horses face west (y negative)

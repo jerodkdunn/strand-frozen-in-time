@@ -1,6 +1,6 @@
 // The Duke of York Column and Steps (Benjamin Dean Wyatt, 1831-34), King George III in Cockspur Street (Matthew Cotes Wyatt, 1836)
 // and the Royal Marines memorial in the Mall (Adrian Jones, 1903). Set out from photographs whose cameras were solved together.
-import{Frame,MAT}from'./builder.js?v=d40747f8';import{sign}from'./facade.js?v=d40747f8';
+import{Frame,MAT}from'./builder.js?v=b37083e9';import{sign}from'./facade.js?v=b37083e9';
 const PI=Math.PI,S1=1/2048,cor=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 // ---- a set-out: local u to the right and v toward whoever looks at the front, h above the base level
 function place(cx,cy,hd,G){const a=hd*PI/180,N=[Math.sin(a),Math.cos(a)],T=[-N[1],N[0]];return{cx,cy,hd,G,T,N,W:(u,v)=>[cx+u*T[0]+v*N[0],cy+u*T[1]+v*N[1]],D:(a,b)=>[a*T[0]+b*N[0],a*T[1]+b*N[1]],inv:(x,y)=>{x-=cx;y-=cy;return[x*T[0]+y*T[1],x*N[0]+y*N[1]]}}}
@@ -26,7 +26,7 @@ function kit(ctx,L){const{B,triF}=ctx,low=B.low,{W,D,G}=L;
   const frame=(a,b)=>{const F=new Frame([W(...a),W(...b)]);F.R=null;return F};
   return{B,ctx,L,G,W,low,set,kind,V,face,grid,rect,poly,disc,skin,lid,box,lathe,bar,frame,thin}}
 // ---- the steps: three flights of nine between high walls
-const ST={w:9.5,v:12.5,t:.36,l:4.5,r:.158,h:-.51,wv:3.5,we:32.5,sv:46,far:31.1,ph:-1.12},FOOT=ST.h-27*ST.r,ROOM=17.6;
+const ST={w:9.5,v:12.5,t:.36,l:4.5,r:.158,h:-.51,wv:3.5,we:32.5,sv:46,far:31.1,ph:-.35},FOOT=ST.h-27*ST.r,ROOM=17.6;
 const fc=v=>FOOT-Math.max(0,Math.min(1,(v-31)/15))*.32;
 function stepH(v){if(v<ST.v)return ST.h*Math.max(0,Math.min(1,(v-4)/(ST.v-4)));let h=ST.h,q=ST.v;for(let f=0;f<3;f++){const e=q+8*ST.t;if(v<e)return h-ST.r*(Math.floor((v-q)/ST.t)+1);h-=9*ST.r;if(f<2&&v<e+ST.l)return h;q=e+ST.l}return fc(v)}
 function level(u,v){const a=Math.abs(u);if(v<4||v>ST.sv)return null;if(a<ST.w)return stepH(v);if(v<ST.we&&a<ROOM)return .38;if(v>=ST.we-1.1&&a<ST.far)return ST.ph;return null}
@@ -134,7 +134,7 @@ function walls(K){const{B,set,kind,face,box,low,frame,ctx,W,skin,rect,lid}=K,w=S
     kind('base',s*13,18);set(MAT.GRASS,[66,84,42],true);face([[s*(w+.3),a,.38],[s*ROOM,a,.38],[s*ROOM,z-1,.38],[s*(w+.3),z-1,.38]],[0,0,1],.9);set(MAT.ASHLAR,WALL,true);face([[s*w,a,-2.2],[s*ROOM,a,-2.2],[s*ROOM,a,.42],[s*w,a,.42]],[0,-1,0],.9);face([[s*w,z-1.0,ST.ph-.1],[s*ROOM,z-1.0,ST.ph-.1],[s*ROOM,z-1.0,.42],[s*w,z-1.0,.42]],[0,1,0],.95);box(Math.min(s*(w+.3),s*ROOM),Math.max(s*(w+.3),s*ROOM),z-1.3,z-1.0,.38,.5,'nst');
     if(!low){B.bake=false;set(MAT.GRASS,[44,58,30]);for(let i=0;i<7;i++){const V0=a+1+i*3.9;box(Math.min(s*(w+.7),s*(w+1.7)),Math.max(s*(w+.7),s*(w+1.7)),V0,V0+3.5,.3,1.05+.18*Math.sin(i*2.3),'nsewt',.9)}}
     // the screen: from the pier to the Mall, and along it
-    const o=ST.ph,y=[FOOT-.75,FOOT+.0,-4.31,-3.84,-3.35,-2.86,-2.37,-1.88,-1.42,o-.02],E=ST.sv,Y=ST.far;
+    const o=ST.ph,y=[FOOT-.75,FOOT+.0,-4.31,-3.84,-3.35,-2.86,-2.37,-1.88,-1.42,-.9,o-.02],E=ST.sv,Y=ST.far;
     const scr=(F,wins,doors)=>{const L=F.L;set(MAT.ASHLAR,[146,139,126],true);B.box(F,0,L,G+y[0]-.3,G+FOOT-.08,-.2,.09,'ft');
       for(let i=1;i<y.length-1;i++){const h0=y[i]+(i>1?.035:-.1),h1=y[i+1]-.035;let at=0;const H=(h0+h1)/2,cuts=[...wins.filter(q=>H>q[2]&&H<q[3]),...doors.filter(q=>H<q[3])].sort((p,q)=>p[0]-q[0]);for(const q of[...cuts,[L,L]]){const k=1+.03*Math.sin(i*3.1+at);set(MAT.ASHLAR,[WALL[0]*k,WALL[1]*k,WALL[2]*k],true);if(q[0]-at>.02){B.mould(F,at,q[0],low?[[0,G+h0],[0,G+h1]]:[[-.05,G+h0-.035],[-.008,G+h0],[0,G+h0+.02],[0,G+h1-.02],[-.008,G+h1],[-.05,G+h1+.035]],{m0:1e-9,m1:1e-9});if(low){set(MAT.PLAIN,[70,66,60],true);B.panel(F,at,q[0],G+h1,G+h1+.07,-.03)}}at=q[1]}}
       B.bake=false;
@@ -143,8 +143,8 @@ function walls(K){const{B,set,kind,face,box,low,frame,ctx,W,skin,rect,lid}=K,w=S
     kind('hero',s*w,40);const S=X([s*w,z],[s*w,E]),m=(p,q)=>s<0?[E-q,E-p]:[p-z,q-z];
     scr(S,[[...m(41.9,43.0),-3.84,-2.40],[...m(38.1,39.2),-3.84,-2.40]],[[...m(34.3,36.0),0,-2.66]]);
     const A=s>0?frame([w,E],[Y,E]):frame([-Y,E],[-w,E]),A1=s>0?frame([w,E],[11.9,E]):frame([-11.9,E],[-w,E]);B.sel(...W(s*20,E),'hero');scr(A1,[],[]);front(K,s);
-    parapet(K,S,0,S.L,o,.66,[m(z,35.6),m(36.9,37.5),m(40.35,41.0),m(45.1,46)].sort((p,q)=>p[0]-q[0]),{back:s>0?frame([s*(w+.36),E-.3],[s*(w+.36),z]):frame([s*(w+.36),z],[s*(w+.36),E-.3])});
-    parapet(K,A,0,A.L,o,.66,[[0,2.4],...[16.5,20.15,23.8,27.45].map(c=>[c-w-.3,c-w+.3]),[A.L-.7,A.L]].map(q=>s>0?q:[A.L-q[1],A.L-q[0]]).sort((p,q)=>p[0]-q[0]));
+    parapet(K,S,0,S.L,o,.9,[m(z,35.6),m(36.9,37.5),m(40.35,41.0),m(45.1,46)].sort((p,q)=>p[0]-q[0]),{back:s>0?frame([s*(w+.36),E-.3],[s*(w+.36),z]):frame([s*(w+.36),z],[s*(w+.36),E-.3])});
+    parapet(K,A,0,A.L,o,.9,[[0,2.4],...[16.5,20.15,23.8,27.45].map(c=>[c-w-.3,c-w+.3]),[A.L-.7,A.L]].map(q=>s>0?q:[A.L-q[1],A.L-q[0]]).sort((p,q)=>p[0]-q[0]));
     // paved terrace behind the screen
     kind('base',s*20,38);set(MAT.YORK,[170,160,142],true);face([[s*w,z-1,o],[s*Y,z-1,o],[s*Y,E-.2,o],[s*w,E-.2,o]],[0,0,1],1);set(MAT.ASHLAR,WALL,true);face([[s*Y,z-1,-5.6],[s*Y,E,-5.6],[s*Y,E,o],[s*Y,z-1,o]],[s,0,0],.9);
     for(const[p,q]of[[[w,4],[w,E]],[[w,E],[Y,E]],[[Y,E],[Y,z-1]],[[w,a],[ROOM,a]]])ctx.colliders.push(['w',...W(s*p[0],p[1]),...W(s*q[0],q[1])])}}

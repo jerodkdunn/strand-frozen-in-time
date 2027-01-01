@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=d40747f8';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=d40747f8';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=d40747f8';
+import{standins}from'./landmarks.js?v=b37083e9';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=b37083e9';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=b37083e9';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=d40747f8';
-import{MAT,rng,Frame}from'./builder.js?v=d40747f8';
-import{charingPlan,charingShed}from'./charing.js?v=d40747f8';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=d40747f8';
-import{market}from'./market.js?v=d40747f8';
-import{roh}from'./roh.js?v=d40747f8';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=d40747f8';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=d40747f8';
+import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=b37083e9';
+import{MAT,rng,Frame}from'./builder.js?v=b37083e9';
+import{charingPlan,charingShed}from'./charing.js?v=b37083e9';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=b37083e9';
+import{market}from'./market.js?v=b37083e9';
+import{roh}from'./roh.js?v=b37083e9';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=b37083e9';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=b37083e9';
 
-import{inPoly}from'./core.js?v=d40747f8';
+import{inPoly}from'./core.js?v=b37083e9';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -132,7 +132,7 @@ export function heroes(ctx){
     const S=D.basin,wall=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.3)return;const F0=plane(new Frame([a,b]),8.5,6,.5);/* faces into the square */const n=Math.max(1,Math.round(L/6));for(let i=0;i<n;i++){const s0=F0.L*i/n,s1=F0.L*(i+1)/n,m=F0.at((s0+s1)/2,-1.2),h=raw(m[0],m[1]),fl=GH(...F0.at((s0+s1)/2,.6));if(h-fl<.35)continue;B.sel(m[0],m[1],'hero');B.m=MAT.ASHLAR;B.c=[186,178,164];B.bake=true;B.panel(F0,s0,s1,fl-.3,h+.05);B.bake=false;B.box(F0,s0,s1,fl-.2,fl+.35,0,.12,'ft');B.box(F0,s0,s1,h-.05,h+.2,-.5,.14,'ftb');
         balustrade(B,F0,s0,s1,h+.18,.95,-.42,-.02,{pier:6});B.c=[170,164,152];B.box(F0,s0,s1,fl,fl+.46,.12,.62,'ftlr');
         ctx.colliders.push(['w',...F0.at(s0,0).slice(0,2),...F0.at(s1,0).slice(0,2)])}};
-    for(let i=0;i<S.length;i++){if(i===3||i===4||i===5)continue;const a=S[i],b=S[(i+1)%S.length];wall(a,b)}wall(S[3],S[4]);wall(S[5],S[6]);
+    for(let i=0;i<S.length;i++){if(i===3||i===4||i===5||(i===6&&ctx.trafWall))continue;const a=S[i],b=S[(i+1)%S.length];wall(a,b)}wall(S[3],S[4]);wall(S[5],S[6]);
     {const A=D.steps[1],Bt=D.steps[0],C=D.steps[2],hi=raw(A[0]-1,A[1]+3),n=20;B.sel(-386,-163,'hero');const wx=C[0]-A[0],wy=C[1]-A[1],dx=Bt[0]-A[0],dy=Bt[1]-A[1];B.m=MAT.ASHLAR;B.c=[182,176,164];B.bake=true;for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,h=hi-(hi-9.4)*(i+1)/n+ (hi-9.4)/n;const p=t=>[A[0]+dx*t,A[1]+dy*t],a=p(t1),F=new Frame([a,[a[0]+wx,a[1]+wy]]);F.R=null;const run=Math.hypot(dx,dy)/n;B.q(F,[0,h-(hi-9.4)/n,0],[F.L,h-(hi-9.4)/n,0],[F.L,h,0],[0,h,0],[0,0,1],'f',[.6,.6,1,1]);B.q(F,[0,h,0],[F.L,h,0],[F.L,h,-run],[0,h,-run],[0,1,0],'t',[1,1,.75,.75])}
       for(const e of[A,C]){const q=[e[0]+dx,e[1]+dy],F=new Frame(e===A?[e,q]:[q,e]);F.R=null;const G=new Frame([F.p[1],F.p[0]]);G.R=null;for(const f of[F,G])B.panel(f,0,f.L,9,hi+1.05,.25);B.box(F,0,F.L,hi+.9,hi+1.1,-.3,.3,'flrtb')}B.bake=false;ctx.stepsTop=hi;
       /* the landing stone that closes the joint between the top tread and the paving of the terrace */{const q=Math.hypot(dx,dy)||1,ux=dx/q,uy=dy/q,F=new Frame([[A[0]+ux*.06,A[1]+uy*.06],[C[0]+ux*.06,C[1]+uy*.06]]);F.R=null;const s=(F.at(1,0)[4]*ux+F.at(1,0)[5]*uy)>0?-1:1,n=12,W=3.4,g=(x,d)=>{const p=F.at(x,d*s);return raw(p[0],p[1])+.018};B.m=MAT.ASHLAR;B.c=[176,172,165];for(let i=0;i<n;i++){const x0=F.L*i/n,x1=F.L*(i+1)/n,f0=Math.max(hi,g(x0,0)),f1=Math.max(hi,g(x1,0)),b0=g(x0,W),b1=g(x1,W),q=[[x0,f0,0],[x1,f1,0],[x1,b1,W*s],[x0,b0,W*s]],r=[[x0,b0,W*s],[x1,b1,W*s],[x1,g(x1,W+4)-.5,(W+4)*s],[x0,g(x0,W+4)-.5,(W+4)*s]];for(const t of[q,r])B.q(F,...(s>0?t.reverse():t),[0,1,0],'t')}}}

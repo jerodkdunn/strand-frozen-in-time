@@ -1,6 +1,6 @@
 // Mason's tools shared by the National Portrait Gallery and South Africa House: channelled stone, swept mouldings, colonnettes, brackets, railings.
-import{MAT,Frame}from'./builder.js?v=d40747f8';
-import{lump,corinthian,corPilaster}from'./orders.js?v=d40747f8';
+import{MAT,Frame}from'./builder.js?v=b37083e9';
+import{lump,corinthian,corPilaster}from'./orders.js?v=b37083e9';
 export const PORT=[212,205,190],SHADE=[196,188,170],LEAD=[158,162,164],IRON=[24,27,36],SOOT=[150,144,130],GREY=[150,150,146],GOLD=[214,168,72],WOOD=[58,40,28],BRONZE=[30,26,22],BLACK=[22,22,24];
 export const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 export const stone=(B,c=PORT)=>set(B,MAT.ASHLAR,c),plain=(B,c)=>set(B,MAT.PLAIN,c);

@@ -1,11 +1,11 @@
 // The Charing Cross Hotel (E. M. Barry, 1865), drawn from the photograph in the façade set: buff brick, triple windows stacked in the corner pavilions,
 // two paler storeys added on top, the glazed balcony over the door and the footbridge across Villiers Street. Plan and heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=d40747f8';
-import{glass,FX}from'./facade.js?v=d40747f8';
-import{lump}from'./orders.js?v=d40747f8';
-import{hood}from'./gallery.js?v=d40747f8';
-import{ring,disc}from'./stmartin.js?v=d40747f8';
-import{row,shelf,dent,quoins,guard}from'./fronts.js?v=d40747f8';
+import{MAT,Frame}from'./builder.js?v=b37083e9';
+import{glass,FX}from'./facade.js?v=b37083e9';
+import{lump}from'./orders.js?v=b37083e9';
+import{hood}from'./gallery.js?v=b37083e9';
+import{ring,disc}from'./stmartin.js?v=b37083e9';
+import{row,shelf,dent,quoins,guard}from'./fronts.js?v=b37083e9';
 const PI=Math.PI,WHITE=[236,235,229],DK=[44,46,48];
 const BUFF=[148,129,101],PALE=[186,170,130],STO=[202,188,158],GRN=[34,74,56],ROSE=[150,52,66];
 const set=(B,m,c)=>{B.m=m;B.c=c};
