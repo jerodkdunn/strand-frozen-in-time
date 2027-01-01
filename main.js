@@ -1,14 +1,14 @@
-import{drawLettering,SW}from'./brands.js?v=26b62776';
+import{drawLettering,SW}from'./brands.js?v=cbeffc3d';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=26b62776';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=26b62776';
-import*as S from'./shaders.js?v=26b62776';
-import{buildInstances}from'./instances.js?v=26b62776';
-import{statues,FIGS}from'./statues.js?v=26b62776';
-import{ui}from'./ui.js?v=26b62776';
-import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=26b62776';
-import{marksIn}from'./marks.js?v=26b62776';
-import{STANDS}from'./landmarks.js?v=26b62776';
+import{generate,heights,inPoly}from'./core.js?v=cbeffc3d';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=cbeffc3d';
+import*as S from'./shaders.js?v=cbeffc3d';
+import{buildInstances}from'./instances.js?v=cbeffc3d';
+import{statues,FIGS}from'./statues.js?v=cbeffc3d';
+import{ui}from'./ui.js?v=cbeffc3d';
+import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=cbeffc3d';
+import{marksIn}from'./marks.js?v=cbeffc3d';
+import{STANDS}from'./landmarks.js?v=cbeffc3d';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -90,7 +90,7 @@ const lodD=LOW?95:230;
 let busy=0;const want=[];function unpack(){want.sort((a,b)=>a[1]-b[1]);while(want.length&&busy<3){const m=want.shift()[0],u=m.userData;if(u.gone||u.up!==1)continue;busy++;swell(u.z).then(p=>{busy--;if(u.gone||u.up!==1)return;m.geometry.dispose();m.geometry=geo(p);u.up=2;if(!busy&&!want.length)nearC.set(1e9,0,0);unpack()},e=>{busy--;u.up=-1;console.warn('detail',e.message)})}}
 app.settle=async()=>{lod();while(busy||want.length)await new Promise(r=>setTimeout(r,20))};
 const trim=async()=>{if(!canSqueeze||KEEP)return;for(const m of groups.hi.slice()){const g=m.geometry,t=g.attributes;if(m.userData.z||m.visible||!t.position?.array)continue;const o=await squeeze({key:'hi|',pos:t.position.array,nrm:t.normal.array,col:t.aCol.array,uv:t.aUv.array,lm:t.aLm.array,mat:t.aMat.array,idx:g.index.array}).catch(()=>null);if(!o||m.visible||!t.position.array)continue;m.geometry=stub(o.s);g.dispose();m.userData.z=o;m.userData.up=0}};
-function lod(){cam.getWorldPosition(wp);const w0=want.length;for(const m of groups.hi){const c=m.geometry.boundingSphere,d=Math.max(0,wp.distanceTo(c.center)-c.radius*.7),u=m.userData;let n=d<lodD*app.q;if(u.z){if(u.up===0&&d<lodD*1.2+40){u.up=1;want.push([m,d])}else if(u.up>0&&d>lodD*1.5+110){if(u.up===2){m.geometry.dispose();m.geometry=stub(u.z.s)}u.up=0}n&&=u.up===2}m.visible=n;if(m.userData.g)m.userData.g.visible=n;if(m.userData.l)m.userData.l.visible=!n}if(want.length>w0||want.length&&!busy)unpack();for(const o of groups.marks){const c=o.geometry.boundingSphere;o.visible=wp.distanceTo(c.center)-c.radius<(LOW?160:420)}for(const o of FIGS){const v=o.userData.view;o.visible=!(o.userData.away=wp.distanceTo(v[0].center)-v[0].radius>v[1])}app.inst?.lod(wp,app.q);for(const a of app.areas||[])a.inst?.lod(wp,app.q);if(LOW){const g=app.GH?wp.y-app.GH(wp.x,-wp.z):0,off=Math.hypot(Math.max(-560-wp.x,0,wp.x-500),Math.max(-400+wp.z,0,-wp.z-340))>420;for(const o of groups.hero){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const c=o.geometry.boundingBox;if(o.visible||o.userData.hid)o.visible=!(o.userData.hid=g<14&&(c.max.y<48&&c.distanceToPoint(wp)>330||off&&c.distanceToPoint(wp)>420))}for(const o of app.lows)o.visible=g>9||wp.distanceTo(o.geometry.boundingSphere.center)<o.geometry.boundingSphere.radius*.8&&!o.isInstancedMesh}}
+function lod(){cam.getWorldPosition(wp);const w0=want.length;for(const m of groups.hi){const c=m.geometry.boundingSphere,d=Math.max(0,wp.distanceTo(c.center)-c.radius*.7),u=m.userData;let n=d<lodD*app.q;if(u.z){if(u.up===0&&d<lodD*1.2+40){u.up=1;want.push([m,d])}else if(u.up>0&&d>lodD*1.5+110){if(u.up===2){m.geometry.dispose();m.geometry=stub(u.z.s)}u.up=0}n&&=u.up===2}m.visible=n;if(m.userData.g)m.userData.g.visible=n;if(m.userData.l)m.userData.l.visible=!n}if(want.length>w0||want.length&&!busy)unpack();for(const o of groups.marks){const c=o.geometry.boundingSphere;o.visible=wp.distanceTo(c.center)-c.radius<(LOW?160:420)}for(const o of FIGS){const v=o.userData.view;o.visible=!(o.userData.away=wp.distanceTo(v[0].center)-v[0].radius>v[1])}app.inst?.lod(wp,app.q);for(const a of app.areas||[])a.inst?.lod(wp,app.q);if(LOW){const g=app.GH?wp.y-app.GH(wp.x,-wp.z):0,off=Math.hypot(Math.max(-560-wp.x,0,wp.x-500),Math.max(-400+wp.z,0,-wp.z-340))>420;for(const o of groups.hero){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const c=o.geometry.boundingBox;if(o.visible||o.userData.hid)o.visible=!(o.userData.hid=g<14&&(c.max.y<48&&c.distanceToPoint(wp)>330||off&&c.distanceToPoint(wp)>420))}for(const o of app.lows){const b=o.geometry.boundingSphere,d=wp.distanceTo(b.center);o.visible=g>9||d<b.radius*.8&&!o.isInstancedMesh;const c=o.userData.cut||o.geometry.userData.cut;if(c&&o.visible){const n=c[d-b.radius>1700?0:d-b.radius>650?1:2];if(o.isInstancedMesh)o.count=n;else o.geometry.setDrawRange(0,n)}}}}
 // ---- the city beyond comes in as you near it and goes again when it is far behind
 function areaLoader({areas,place,H,ftm}){
   let job=null;const queue=[];const NEAR=LOW?210:330,GONE=LOW?380:620,MOST=LOW?5:14;
@@ -98,11 +98,11 @@ function areaLoader({areas,place,H,ftm}){
   const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
   const away=(a,x,y)=>Math.hypot(Math.max(a.box[0]-x,0,x-a.box[2]),Math.max(a.box[1]-y,0,y-a.box[3]));
   const make=(text,low)=>new Promise(async(ok,no)=>{
-    const here=async()=>{const{generateArea}=await import('./area.js?v=26b62776');const D=JSON.parse(text),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
+    const here=async()=>{const{generateArea}=await import('./area.js?v=cbeffc3d');const D=JSON.parse(text),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
     if(EMB||!window.Worker||Q.has('noworker'))return here().then(ok,no);let w;try{w=new Worker('./worker.js'+(window.BUILD?'?v='+BUILD:''),{type:'module'})}catch{return here().then(ok,no)}
     w.onerror=e=>{w.terminate();console.warn('worker',e.message);here().then(ok,no)};w.onmessage=e=>{w.terminate();e.data.error?no(new Error(e.data.error)):ok(e.data)};w.postMessage({text,low,keep:KEEP})});
   async function load(a){a.state=1;job=a;try{const n='area-'+a.name,[text,lm,gl]=await Promise.all([getBlob(n+'.json').then(b=>b.text()),tex(n+'-lm.webp',{flip:false}),tex(n+'-glm.webp',{flip:false,cpu:im=>a.vis=visOf(im,a.box)})]);
-      const D=JSON.parse(text);a.D=D;const r=await make(text,LOW),{areaHeights}=await import('./area.js?v=26b62776');a.r=r;const h=areaHeights(D);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
+      const D=JSON.parse(text);a.D=D;const r=await make(text,LOW),{areaHeights}=await import('./area.js?v=cbeffc3d');a.r=r;const h=areaHeights(D,await marksIn(D.box));a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
       const u=a.U={...U,tLM:{value:lm||flat(150,120,20)},tGLM:{value:gl||flat(170,120,20)},uGB:{value:new THREE.Vector4(x0,y0,1/(x1-x0),1/(y1-y0))},tSign:{value:r.sign?signTex(r.sign):r.signs?.length?signAtlas(r.signs):U.tSign.value}};a.tex=[u.tLM.value,u.tGLM.value,...(u.tSign.value===U.tSign.value?[]:[u.tSign.value])];
       const mk2=mkU(u);a.M=mats(mk2);a.sh=[new V3((x0+x1)/2,14,-(y0+y1)/2),(( x1-x0)*.79+(y1-y0)*.62)/2+20,((x1-x0)*.62+(y1-y0)*.79)*.258+95];
       a.meshes=place(r.P,a.M);if(D.lake?.length){const p=[],ix=[];for(const[li,poly]of D.lake.entries()){const q=poly.map(k=>{const o=[];for(let i=0;i<k.length-2;i+=2)o.push([k[i]/100,k[i+1]/100]);return o}),all=q.flat(),b=p.length/3,z=D.lz&&D.lz[li]<1e5?D.lz[li]/100:Math.min(...q[0].map(v=>a.raw(...v)))-.25;for(const v of all)p.push(v[0],z,-v[1]);for(const t of tri(q[0],q.slice(1)))ix.push(...t.map(i=>i+b))}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex(ix);g.computeBoundingSphere();const o=new THREE.Mesh(g,a.M.lake=M.water.clone());o.material.uniforms=U;o.material.side=THREE.DoubleSide;o.matrixAutoUpdate=false;a.meshes.push(o)}
@@ -132,7 +132,7 @@ async function boot(){
     for(const k in by)if(k.startsWith('hi|')){const s=k.slice(3);by[k].userData.g=by['glass|'+s];by[k].userData.l=by['lo|'+s]}return out};
   for(const o of place(pack(G.B,LOW),M))scene.add(o);
   await makeTextures();U.tSign.value=signAtlas(G.signs);prog(.72,'The rest of London');await tick();
-  {const t=new THREE.DataTexture(new Uint8Array(256),256,1,THREE.RedFormat,THREE.UnsignedByteType);t.needsUpdate=true;U.tOn.value=t}const H=heights(D),areas=AR.map((a,i)=>({...a,i:i+1,state:a.ready?0:-1,meshes:[],far:[]}));app.areas=areas;app.text=n=>getBlob(n).then(b=>b.text());for(const g of decodeCity(cb,H.far,tri,LOW?2500:1000,LOW)){const o=new THREE.Mesh(g,M.city);o.matrixAutoUpdate=false;scene.add(o);if(LOW&&!g.userData.tall)app.lows.push(o)}
+  {const t=new THREE.DataTexture(new Uint8Array(256),256,1,THREE.RedFormat,THREE.UnsignedByteType);t.needsUpdate=true;U.tOn.value=t}const H=heights(D),areas=AR.map((a,i)=>({...a,i:i+1,state:a.ready?0:-1,meshes:[],far:[]}));app.areas=areas;app.text=n=>getBlob(n).then(b=>b.text());for(const g of decodeCity(cb,H.far,tri,LOW?1700:1000,LOW)){const o=new THREE.Mesh(g,M.city);o.matrixAutoUpdate=false;scene.add(o);if(LOW&&!g.userData.tall)app.lows.push(o)}
   app.joinStandins=()=>{for(const[i,o]of app.standins||[]){const a=areas.find(a=>a.name===STANDS[i]);if(a&&!a.far.includes(o)){a.far.push(o);o.visible=a.state!==3}}};app.joinStandins();const ftm=mk(S.FTREE_V,S.FTREE_F);for(const o of farTrees(cb,H.far,LOW)){o.material=ftm;scene.add(o);if(LOW)app.lows.push(o)}const fg=new THREE.Mesh(farGround(D.hf),M.fground);fg.frustumCulled=false;scene.add(fg);const wt=new THREE.Mesh(new THREE.PlaneGeometry(12800,8600,1,1).rotateX(-Math.PI/2),M.water);wt.position.set(-1400,.9,-300);scene.add(wt);
   const sk=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),M.sky);sk.frustumCulled=false;sk.renderOrder=10;scene.add(sk);
   const sc=await stq;if(sc[0]&&sc[1])await statues({text:sc[0],pic:sc[1],list:G.statues.filter(q=>!q.fig),scene,U,mk,LOW}).catch(e=>console.warn('statues',e));await figures(G.statues.filter(q=>q.fig),scene,U,mk);

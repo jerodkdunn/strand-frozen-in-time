@@ -1,18 +1,18 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=26b62776';
-import{archOpen}from'./arch.js?v=26b62776';
-import{marketOpen,marketIn}from'./market.js?v=26b62776';
-import{savoyOpen}from'./savoy.js?v=26b62776';
-import{courtOpen}from'./somerset.js?v=26b62776';
-import{PATH as PATH1}from'./props.js?v=26b62776';
-import{borough}from'./borough.js?v=26b62776';
-import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=26b62776';
+import{inPoly}from'./core.js?v=cbeffc3d';
+import{archOpen}from'./arch.js?v=cbeffc3d';
+import{marketOpen,marketIn}from'./market.js?v=cbeffc3d';
+import{savoyOpen}from'./savoy.js?v=cbeffc3d';
+import{courtOpen}from'./somerset.js?v=cbeffc3d';
+import{PATH as PATH1}from'./props.js?v=cbeffc3d';
+import{borough}from'./borough.js?v=cbeffc3d';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=cbeffc3d';
 const PATH=[...PATH1,...PATH2];
-import{handsUI}from'./hands.js?v=26b62776';
+import{handsUI}from'./hands.js?v=cbeffc3d';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=26b62776';
-import{embankOpen}from'./embank.js?v=26b62776';
-import{pane}from'./window.js?v=26b62776';
+import{deck}from'./bridge.js?v=cbeffc3d';
+import{embankOpen}from'./embank.js?v=cbeffc3d';
+import{pane}from'./window.js?v=cbeffc3d';
 const st={h:20};
 const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -95,7 +95,7 @@ export function ui(app){
         // slide: try headings either side of the blocked one
         let ok=false;for(const a of[.35,-.35,.7,-.7,1.05,-1.05,1.35,-1.35]){const c=Math.cos(a),q=Math.sin(a),X=dx*c-dy*q,Y=dx*q+dy*c;if(free(st.x+X*c,st.y+Y*c)){st.x+=X*c;st.y+=Y*c;ok=true;break}}if(!ok){st.vx=st.vy=0;break}}
       const g=GH(st.x,st.y)+(vr?0:EYE);st.h+=(g-st.h)*(1-Math.exp(-dt*12))}
-    else for(let n=clamp(Math.ceil(Math.hypot(st.vx,st.vy,st.vh)*dt/.6),1,14),i=0,d=dt/n;i<n;i++){const x=clamp(st.x+st.vx*d,BOX[0],BOX[2]),y=clamp(st.y+st.vy*d,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*d,0,170);const core=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>6.4&&H<13.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y)),edge=(X,Y,H)=>[[.9,0],[-.9,0],[0,.9],[0,-.9]].some(([a,b])=>H<roofAt(X+a,Y+b)),tight=edge(st.x,st.y,st.h);
+    else for(let n=clamp(Math.ceil(Math.hypot(st.vx,st.vy,st.vh)*dt/.6),1,14),i=0,d=dt/n;i<n;i++){const x=clamp(st.x+st.vx*d,BOX[0],BOX[2]),y=clamp(st.y+st.vy*d,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*d,0,170);const core=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>7.4&&H<15.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y)),edge=(X,Y,H)=>[[.9,0],[-.9,0],[0,.9],[0,-.9]].some(([a,b])=>H<roofAt(X+a,Y+b)),tight=edge(st.x,st.y,st.h);
       // keep an arm's length off the walls, unless already closer than that
       const hit=(X,Y,H)=>core(X,Y,H)||!tight&&edge(X,Y,H);
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}

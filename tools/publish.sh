@@ -13,3 +13,4 @@ json.dump(A,open('$T/areas.json','w'));print(n,'of',len(A),'pieces ready')
 P
 node $S/tools/stamp.mjs $T
 rm -rf $T/tools; cp -r tools $T/tools; find $T/tools -name __pycache__ -prune -exec rm -r {} +
+rm -rf $T/credits; cp -r credits $T/credits

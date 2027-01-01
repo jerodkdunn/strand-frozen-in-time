@@ -29,7 +29,9 @@ for s_ in(.8,1.6,3,6,12,30,90):
 E_=np.where(np.isnan(E_),H,E_);E_=gaussian_filter(E_,1.0);k_=gaussian_filter(W0,.7);N=np.where(ok,H,E_*(1-k_*.5)+H*k_*.5)
 nx,ny=(old['nx']-1)*2+1,(old['ny']-1)*2+1;gx=old['x0']+5*np.arange(nx);gy=old['y0']+5*np.arange(ny);U,V=np.meshgrid(gx,gy)
 S=lambda M,a,b,d:map_coordinates(M,[(V-b)/d,(U-a)/d],order=1,mode='nearest')
-new=S(N,xs[0],ys[0],4);was=S(OH,old['x0'],old['y0'],10)
+new=S(N,xs[0],ys[0],4)
+# Lancaster Place runs level to the bridge; the survey there sees down the underpass ramp, which underpass.js builds
+ds=(U-A[0])*t[0]+(V-A[1])*t[1];dd=(U-A[0])*n[0]+(V-A[1])*n[1];lp=(ds>-118)&(ds<-4)&(dd>-15)&(dd<15);new=np.where(lp,14.5,new);was=S(OH,old['x0'],old['y0'],10)
 # out where nothing here is drawn from this grid keep what was there, and ease between
 land=unary_union([solid,road,walk]).buffer(30).buffer(-22);k=gaussian_filter(shapely.contains_xy(land,U,V).astype(float),1.2);R=new*k+was*(1-k)
 D['hc']=dict(x0=old['x0'],y0=old['y0'],d=5,nx=nx,ny=ny,v=[int(round(v*100)) for v in R.ravel()])

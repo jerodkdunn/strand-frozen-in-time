@@ -13,9 +13,9 @@ export function decodeCity(buf,far,tri,TS=1000,low=false){
     let g=far(cx,cy);g=Math.max(g,3.2);const sq=c===4&&h<17&&m===0&&(st===1||st===2);t.b.push([p,st,h,m,g,i,sq,own,cr+cg+cb?[cr,cg,cb]:0]);t.v+=c*4+(sq?10:c);t.i+=c*6+(sq?18:(c-2)*3)}
   const out=[];
   for(const[tk,t]of tiles){
-    const P=new Float32Array(t.v*3),N=new Int8Array(t.v*4),C=new Uint8Array(t.v*4),U=new Float32Array(t.v*2),M=new Uint8Array(t.v*4),LM=new Uint16Array(t.v*2),I=new Uint32Array(t.i);let v=0,q=0,OW=0;
+    const P=new Float32Array(t.v*3),N=new Int8Array(t.v*4),C=new Uint8Array(t.v*4),U=new Float32Array(t.v*2),M=new Uint8Array(t.v*4),LM=new Uint16Array(t.v*2),I=new Uint32Array(t.i);let v=0,q=0,OW=0,q1=-1,q2=-1;if(low)t.b.sort((a,b)=>b[2]-a[2]);// tallest first, so a far tile can stop early
     const put=(x,y,h,nx,ny,nh,c,u,w,m)=>{P[v*3]=x;P[v*3+1]=h;P[v*3+2]=-y;N[v*4]=nx*127;N[v*4+1]=nh*127;N[v*4+2]=-ny*127;C[v*4]=c[0];C[v*4+1]=c[1];C[v*4+2]=c[2];C[v*4+3]=255;U[v*2]=u;U[v*2+1]=w;LM[v*2]=OW;M.set(m,v*4);return v++};
-    for(const[p,st,h,m,g,id,sq,own,cc]of t.b){OW=own;
+    for(const[p,st,h,m,g,id,sq,own,cc]of t.b){OW=own;if(h<18&&q1<0)q1=q;if(h<12&&q2<0)q2=q;
       const pal=PAL[st],c=cc||pal[(id*7919>>>3)%pal.length],n=p.length,top=g+h,bot=m>0?g+m:g-2.5,fl=Math.min(15,Math.max(1,Math.round((h-4.5)/3.5)+1)),fh=h>50?3.8:Math.max(2.9,Math.min(4.2,(h-4.9)/Math.max(1,fl-1)||3.4)),big=h>54;
       const mat=[Math.round(fh*40),st===3?72:Math.round((2.6+(id%5)*.3)*40),id&255,(big?15:fl)|(st<<4)];
       for(let j=0;j<n;j++){const a=p[j],b=p[(j+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l;
@@ -27,7 +27,7 @@ export function decodeCity(buf,far,tri,TS=1000,low=false){
         for(const[a,b,s]of[[w[1],w[2],r1]]){const i=put(...a,top,-ny*-1,nx*-1,0,c,0,0,[mat[0],mat[1],mat[2],1|(st<<4)]);put(...b,top,-ny*-1,nx*-1,0,c,1,0,mat);I.set([i,i+1,i],q);q+=3;q+=3}
       }else{const s=v,ex=p[1][0]-p[0][0],ey=p[1][1]-p[0][1],el=Math.hypot(ex,ey)||1;for(const a of p)put(...a,top,0,0,1,rc,((a[0]-p[0][0])*ex+(a[1]-p[0][1])*ey)/el,(-(a[0]-p[0][0])*ey+(a[1]-p[0][1])*ex)/el,mat);for(const f of tri(p,[])){const A=p[f[0]],B=p[f[1]],D=p[f[2]];const cr=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);I.set(cr>0?[s+f[0],s+f[1],s+f[2]]:[s+f[0],s+f[2],s+f[1]],q);q+=3}}
     }
-    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('aCol',new THREE.BufferAttribute(C,4,true));G.setAttribute('aUv',new THREE.BufferAttribute(U,2));G.setAttribute('aMat',new THREE.BufferAttribute(M,4,true));G.setAttribute('aLm',new THREE.BufferAttribute(LM,2,false));G.setIndex(new THREE.BufferAttribute(I.subarray(0,q),1));G.computeBoundingSphere();G.userData={tall:tk[0]==='t'};out.push(G)}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('aCol',new THREE.BufferAttribute(C,4,true));G.setAttribute('aUv',new THREE.BufferAttribute(U,2));G.setAttribute('aMat',new THREE.BufferAttribute(M,4,true));G.setAttribute('aLm',new THREE.BufferAttribute(LM,2,false));G.setIndex(new THREE.BufferAttribute(I.subarray(0,q),1));G.computeBoundingSphere();G.userData={tall:tk[0]==='t',cut:low?[q1<0?q:q1,q2<0?q:q2,q]:0};out.push(G)}
   return out
 }
 export function farGround(hf){
@@ -40,9 +40,9 @@ export function farGround(hf){
 
 // parks and embankments: tiny displaced crowns, one instanced draw per kilometre tile
 export function farTrees(buf,far,low){
-  const{o:o0,tot,dv}=head(buf);let o=o0+tot*4;const k=dv.getUint32(o,true);o+=4;const P=new Int16Array(buf.slice(o,o+k*8)),TS=low?2500:1000;
+  const{o:o0,tot,dv}=head(buf);let o=o0+tot*4;const k=dv.getUint32(o,true);o+=4;const P=new Int16Array(buf.slice(o,o+k*8)),TS=low?1700:1000;
   const tiles=new Map();for(let i=0;i<k;i+=low?3:1){const x=P[i*4],y=P[i*4+1],q=Math.floor(x/TS)+','+Math.floor(y/TS);(tiles.get(q)||tiles.set(q,[]).get(q)).push([x,y,P[i*4+2]/4,P[i*4+3]])}
-  const out=[],M=new THREE.Matrix4(),V=new THREE.Vector3();for(const L of tiles.values()){const g=blobGeo(0),A=new Float32Array(L.length),m=new THREE.InstancedMesh(g,null,L.length);L.forEach(([x,y,H,own],i)=>{const h=Math.abs(Math.sin(x*12.9+y*78.2)*43758.5)%1,s=Math.max(2.4,Math.min(9,H*.36))*(low?1.18:1);M.makeRotationY(h*6.28).scale(V.set(s,s*1.12,s));M.setPosition(x,Math.max(3.5,far(x,y))-.5+Math.max(0,H-s*2.6)*.6,-y);m.setMatrixAt(i,M);A[i]=own});g.setAttribute('aOwn',new THREE.InstancedBufferAttribute(A,1));m.computeBoundingSphere();m.matrixAutoUpdate=false;out.push(m)}
+  const out=[],M=new THREE.Matrix4(),V=new THREE.Vector3();for(const L of tiles.values()){if(low){const r=q=>Math.abs(Math.sin(q[0]*7.13+q[1]*3.77)*9173.1)%1;L.sort((a,b)=>r(a)-r(b))}const g=blobGeo(0),A=new Float32Array(L.length),m=new THREE.InstancedMesh(g,null,L.length);L.forEach(([x,y,H,own],i)=>{const h=Math.abs(Math.sin(x*12.9+y*78.2)*43758.5)%1,s=Math.max(2.4,Math.min(9,H*.36))*(low?1.18:1);M.makeRotationY(h*6.28).scale(V.set(s,s*1.12,s));M.setPosition(x,Math.max(3.5,far(x,y))-.5+Math.max(0,H-s*2.6)*.6,-y);m.setMatrixAt(i,M);A[i]=own});g.setAttribute('aOwn',new THREE.InstancedBufferAttribute(A,1));m.computeBoundingSphere();m.userData.cut=low?[L.length*.3|0,L.length*.6|0,L.length]:0;m.geometry.boundingSphere=m.boundingSphere;m.matrixAutoUpdate=false;out.push(m)}
   return out
 }
 export function blobGeo(d,trunk){const g=new THREE.IcosahedronGeometry(1,d),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=1+.22*Math.sin(x*5.1+z*3.3)+.16*Math.sin(y*6.7+x*4.1);p.setXYZ(i,x*d,y*d*.85+1.25,z*d);c.push(.62+.38*y)}

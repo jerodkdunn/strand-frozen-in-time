@@ -1,0 +1,31 @@
+CHURCHES: SOURCES
+
+Heights of roofs and towers sampled from: Environment Agency LIDAR Composite Digital Surface Model, 1 m.
+Contains public sector information licensed under the Open Government Licence v3.0. (c) Environment Agency copyright and/or database right.
+
+Photographs looked at, to compare form and colour. None of them, and no part of them, is in the project.
+Title | author | licence | page
+- All Souls & Langham Street.jpg | It's No Game | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:All_Souls_%26_Langham_Street.jpg
+- All Souls Church, Langham Place, London, UK - Diliff.jpg | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:All_Souls_Church,_Langham_Place,_London,_UK_-_Diliff.jpg
+- St Peter's Church, Eaton Square, London, England (U.K.) (53321803532).jpg | Charles from Port Chester, New York | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:St_Peter%27s_Church,_Eaton_Square,_London,_England_(U.K.)_(53321803532).jpg
+- St Marylebone Parish Church, London, June 2023.jpg | Gazamp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:St_Marylebone_Parish_Church,_London,_June_2023.jpg
+- St Marylebone Church - geograph.org.uk - 8317229.jpg | Anthony O'Neil | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_Marylebone_Church_-_geograph.org.uk_-_8317229.jpg
+- St john smith.jpg | Steve Cadman from London, U.K. | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_john_smith.jpg
+- St. John's Church - panoramio.jpg | Sławek Zawadzki | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:St._John%27s_Church_-_panoramio.jpg
+- St James the Less (2990782549).jpg | Steve Cadman from London, U.K. | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_James_the_Less_(2990782549).jpg
+- St James the Less Pimlico (12030405426).jpg | Images George Rex from London, England | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_James_the_Less_Pimlico_(12030405426).jpg
+- St James the Less, Westminster 2009-05-06.jpg | steve_w | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:St_James_the_Less,_Westminster_2009-05-06.jpg
+- Church of St Jamess Piccadilly 2 (5123798865).jpg | Tony Hisgett from Birmingham, UK | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Church_of_St_Jamess_Piccadilly_2_(5123798865).jpg
+- St. James's Church, Picadilly 01.jpg | Simon Burchell | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:St._James%27s_Church,_Picadilly_01.jpg
+- St George's Church, Mayfair - geograph.org.uk - 4978309.jpg | Derek Harper | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_George%27s_Church,_Mayfair_-_geograph.org.uk_-_4978309.jpg
+- St George's, Hanover Square - geograph.org.uk - 4518508.jpg | Anthony O'Neil | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_George%27s,_Hanover_Square_-_geograph.org.uk_-_4518508.jpg
+- Courtyard of All Saints, Margaret Street - geograph.org.uk - 7443696.jpg | Marathon | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Courtyard_of_All_Saints,_Margaret_Street_-_geograph.org.uk_-_7443696.jpg
+- All Saints, Margaret St.jpg | Jacqueline | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:All_Saints,_Margaret_St.jpg
+- All Saints, Margaret Street - geograph.org.uk - 7443687.jpg | Marathon | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:All_Saints,_Margaret_Street_-_geograph.org.uk_-_7443687.jpg
+- St Augustine, Kilburn seen from Randolph Gardens Open Space - geograph.org.uk - 3747694.jpg | Marathon | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_Augustine,_Kilburn_seen_from_Randolph_Gardens_Open_Space_-_geograph.org.uk_-_3747694.jpg
+- St Augustine's church, Kilburn - 2023-07-29.jpg | The wub | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:St_Augustine%27s_church,_Kilburn_-_2023-07-29.jpg
+- St Mary Magdalene Church - geograph.org.uk - 3880689.jpg | Oxfordian Kissuth | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St_Mary_Magdalene_Church_-_geograph.org.uk_-_3880689.jpg
+- London Central Mosque courtyard and car park - geograph.org.uk - 5910990.jpg | Ibn Musa | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:London_Central_Mosque_courtyard_and_car_park_-_geograph.org.uk_-_5910990.jpg
+- Minaret, Regent's Park Mosque - geograph.org.uk - 2791529.jpg | Colin Smith | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Minaret,_Regent%27s_Park_Mosque_-_geograph.org.uk_-_2791529.jpg
+- St. Mary's, Paddington Green - geograph.org.uk - 3765354.jpg | Clive Nicholson | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:St._Mary%27s,_Paddington_Green_-_geograph.org.uk_-_3765354.jpg
+- Colourful Portico - geograph.org.uk - 6124004.jpg | Anthony O'Neil | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Colourful_Portico_-_geograph.org.uk_-_6124004.jpg

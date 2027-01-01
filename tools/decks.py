@@ -111,7 +111,7 @@ for d in out:
     for K in('pl','pr'):
         m=d[K]>0
         if m.any():d[K]=np.where(maximum_filter1d(m.astype(int),7)>0,maximum_filter1d(d[K],9),0)
-# --- footbridges over water, railway or road
+# --- footbridges over water, railway or road (a long path is a bridge only where it crosses something)
 roads=unary_union([g.buffer(3) for q,g in S if q['t']=='road' and q.get('c') in W and q.get('c')!='service' and not br(q) and q.get('level',0)>=0]);shapely.prepare(roads)
 rl=unary_union([g.buffer(2.5) for q,g in S if q['t']=='rail' and q.get('level',0)>=0 and not 'is_tunnel' in q.get('flags',[])]);shapely.prepare(rl)
 for i,q,g,s,p,hit,w in own:
@@ -119,11 +119,11 @@ for i,q,g,s,p,hit,w in own:
     if hit.mean()>.6 or any(d.contains(Point(p[len(p)//2])) for d in DONE) or g.length<4:continue
     need=np.where(ra,z+5.4,np.where(wt,z+2.6,np.where(ov&(g.length<130),z+5.3,z)));cl=minimum_filter1d(maximum_filter1d(z,13),13)
     if not(wt.any() or ra.any()) and (cl-z).max()<1.2:continue
-    ch=np.interp(s,[0,s[-1]],[z[0],z[-1]]);h=np.maximum(np.maximum(ch,cl),0)
+    ch=np.interp(s,[0,s[-1]],[z[0],z[-1]]) if g.length<130 else z;h=np.maximum(np.maximum(ch,cl),0)
     if (ra|wt|(ov&(q.get('level',0)>0)&(g.length<130))).any():h=np.maximum(h,np.where(wt&~ra,np.maximum(ch,cl)+.0,need));h=gaussian_filter1d(maximum_filter1d(h,5),1.5,mode='nearest')
     if (h-z).max()<.8 and not wt.any():continue
     h=np.maximum(h,z)
-    core_=maximum_filter1d((wt|ra|(h-z>2.2)).astype(int),9)>0
+    core_=maximum_filter1d((wt|ra|(h-z>2.2)&(g.length<130)).astype(int),9)>0
     for a,b in runs(((h-z>.6)&core_)|wt):
         a=max(0,a-1);b=min(len(p)-1,b+1)
         if hit[a:b+1].mean()>.5:continue

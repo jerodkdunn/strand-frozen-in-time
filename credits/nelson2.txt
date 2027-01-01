@@ -1,0 +1,19 @@
+Nelson's Column: photographs used as reference (none is included in the model)
+
+Nelson, on his column: Whole column from the south (camera; heights of the column). Mike Peel ( www.mikepeel.net ). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:At_London_2025_200.jpg
+Nelson, on his column: Column behind Charles I, from Whitehall (camera; whole outline). Tristan Surtel CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Charing_Cross_and_Nelson%27s_Column.jpg
+Nelson, on his column: The statue, close up (pose, folds and drum). Ad Meskens You are free to use this picture for any purpose as long as you credi CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:London_Trafalgar_Square_Nelson%27s_Column_05.jpg
+Nelson, on his column: Capital and statue, close up (pose, folds and drum). Diego Delso CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Columna_de_Nelson,_Plaza_de_Trafalgar,_Londres,_Inglaterra,_2014-08-07,_DD_038.JPG
+Nelson's Column battle panels: Cape St Vincent (west face), square on (relief). Eluveitie CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nelson%27s_column_-_Battle_of_Cape_St_Vincent_relief_(Musgrave_Watson).jpg
+Nelson's Column battle panels: Cape St Vincent with its frame and stone (relief; camera). Ad Meskens You are free to use this picture for any purpose as long as you credi CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:London_Trafalgar_Square_Nelson%27s_Column_02.jpg
+Nelson's Column battle panels: Cape St Vincent on the column base (size of pedestal and panel). Joseolgon CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Trafalgar_2022_(1).jpg
+Nelson's Column battle panels: The Nile (north face), square on (relief). Eluveitie CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nelson%27s_column_-_Battle_of_the_Nile_relief_(Edward_Carew,_1850).jpg
+Nelson's Column battle panels: The Nile with its frame and stone (relief; camera). Ad Meskens You are free to use this picture for any purpose as long as you credi CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:London_Trafalgar_Square_Nelson%27s_Column_01.jpg
+Nelson's Column battle panels: Copenhagen (east face), from below (relief). Peter O'Connor aka anemoneprojectors from Stevenage, United Kingdom CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:The_Bombardment_of_Copenhagen,_Nelson%27s_Column.jpg
+Nelson's Column battle panels: Copenhagen with its frame and stone (relief; camera). Ad Meskens You are free to use this picture for any purpose as long as you credi CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:London_Trafalgar_Square_Nelson%27s_Column_04.jpg
+Nelson's Column battle panels: Trafalgar (south face), from below (relief). Peter O'Connor aka anemoneprojectors CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:GOC_London_Public_Art_102_The_Battle_of_Trafalgar,_Nelson%27s_Column_(31209663482).jpg
+Nelson's Column battle panels: Trafalgar on the column base (relief; camera; size of pedestal). Jose L. Marin CC BY 2.5. https://commons.wikimedia.org/wiki/File:Pedestal-nelson-column-trafalgar-london-uk.jpg
+
+Body used as an armature for the figure: MakeHuman base mesh and targets, CC0. http://www.makehumancommunity.org/
+
+The four battle panels are carved from these photographs, several of them CC BY-SA, so the panel models (fig_battle0-3 and mesh/battle0-3) are shared under CC BY-SA 4.0.

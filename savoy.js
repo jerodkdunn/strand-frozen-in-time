@@ -1,11 +1,11 @@
 // The Savoy and its court: the Edwardian stone blocks either side of the way in, their corner towers, the steel sign and the covered drive.
 // Levels and widths read off one photograph taken across the Strand (camera solved on the laser map); plan and roof heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=26b62776';
-import{glass,balustrade}from'./facade.js?v=26b62776';
-import{lump,swag}from'./orders.js?v=26b62776';
-import{recess}from'./gallery.js?v=26b62776';
-import{ring}from'./stmartin.js?v=26b62776';
-import{sub,inset,column}from'./arch.js?v=26b62776';
+import{MAT,Frame}from'./builder.js?v=cbeffc3d';
+import{glass,balustrade}from'./facade.js?v=cbeffc3d';
+import{lump,swag}from'./orders.js?v=cbeffc3d';
+import{recess}from'./gallery.js?v=cbeffc3d';
+import{ring}from'./stmartin.js?v=cbeffc3d';
+import{sub,inset,column}from'./arch.js?v=cbeffc3d';
 // c runs across the court to the east from the theatre corner, a runs into it from the sign
 const O=[122.51,51.56],C=[.87704,.48042],A=[.48042,-.87704],P=(c,a)=>[O[0]+C[0]*c+A[0]*a,O[1]+C[1]*c+A[1]*a],L=(x,y)=>[(x-O[0])*C[0]+(y-O[1])*C[1],(x-O[0])*A[0]+(y-O[1])*A[1]];
 const ST=[222,216,206],SOOT=[178,171,158],GREEN=[58,84,76],SLATE=[84,88,94],WHITE=[232,231,226],BRN=[78,58,46],STEEL=[128,133,138],LIT=[255,214,130];
@@ -14,8 +14,8 @@ const GR=14.36,R0=20.9;
 export function savoyPlan(D){const big=D.b.find(b=>b.i===563),w=D.b.find(b=>b.i===565);if(!big)return;const q=big.p,at=i=>[q[i*2],q[i*2+1]],X=(c,a)=>P(c,a).map(v=>Math.round(v*100)),e=big.e;
   const mk=(i,pts,es,o)=>({...big,i,p:pts.flat(),e:es,nh:es.map(v=>v?0:99),up:null,...o}),r=(a,b)=>[...Array(b-a+1)].map((_,k)=>a+k);
   const front=mk(2901,[at(13),X(11.9,-30.95),X(10.35,-30.05),X(9.6,-28.6),at(17),X(10.74,2),X(22.5,2),X(40.2,2),...[9,10,11,12].map(at)],[2,2,2,2,0,0,0,1,0,0,0,0],{f:1,top:18.75,h:24,rf:'flat',sty:{bal:false,order:false,cor:.2,gf:4.3}});
-  const main=mk(563,[at(19),X(-.3,31.6),...[1,2,3,4,5,6,7,8].map(at),X(40.2,2),X(22.5,2),X(22.5,16.6)],[1,0,...e.slice(1,8),1,0,0,0],{top:43.1,h:33,sg:[],rf:'none'});
-  const river=mk(2902,[...r(20,29).map(at),at(0),at(1),X(-.3,31.6)],[...e.slice(20,30),e[0],0,0],{sg:[]});
+  const main=mk(563,[at(19),X(-.3,31.6),...[1,2,3,4,5,6,7,8].map(at),X(40.2,2),X(22.5,2),X(22.5,16.6)],[1,0,...e.slice(1,8),1,0,0,0],{nh:[0,99,...big.nh.slice(1,8),0,99,99,99],top:43.1,h:33,sg:[],rf:'none'});
+  const river=mk(2902,[...r(20,29).map(at),at(0),at(1),X(-.3,31.6)],[...e.slice(20,25),2,2,2,...e.slice(28,30),e[0],0,0],{sg:[],nh:[...big.nh.slice(20,30),0,99,99]});
   D.b.splice(D.b.indexOf(big),1,main,front,river);if(w)Object.assign(w,{top:18.95,f:1,rf:'flat',sty:{bal:false,order:false,vert:false,cor:.2,gf:4.5,roof:'flat',col:ST,mat:MAT.ASHLAR}});const t=D.b.find(b=>b.i===564);if(t)t.sty={mat:MAT.ASHLAR,gmat:MAT.ASHLAR,col:ST,trim:null,win:'hood',bal:true,order:false,roof:'flat',bands:false,quoin:false,bayw:false,cor:.9,frame:[70,74,72]}}
 // the drive is level right under the hotel; the laser could not see beneath the roof
 export const savoyGround=(x,y,raw)=>{if(Math.abs(x-130)<30&&Math.abs(y-48)<26){const[c,a]=L(x,y);if(c>-.25&&c<22.8&&a>-4&&a<17)return Math.max(14.34,raw)}return raw};

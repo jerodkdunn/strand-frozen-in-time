@@ -1,31 +1,32 @@
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{PATH2}from'./westminster.js?v=26b62776';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=26b62776';
-import{building,ground,inPoly}from'./core.js?v=26b62776';
-import{lettering}from'./brands.js?v=26b62776';
-import{LANDMARKS}from'./landmarks.js?v=26b62776';
-import{nameplates,nearestWall}from'./plates.js?v=26b62776';
-import{bikes}from'./cycle.js?v=26b62776';
-import{deckIndex,decks}from'./deck.js?v=26b62776';
+import{ramps}from'./ramps.js?v=cbeffc3d';
+import{PATH2}from'./westminster.js?v=cbeffc3d';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=cbeffc3d';
+import{building,ground,inPoly}from'./core.js?v=cbeffc3d';
+import{lettering}from'./brands.js?v=cbeffc3d';
+import{LANDMARKS}from'./landmarks.js?v=cbeffc3d';
+import{nameplates,nearestWall}from'./plates.js?v=cbeffc3d';
+import{bikes}from'./cycle.js?v=cbeffc3d';
+import{deckIndex,decks}from'./deck.js?v=cbeffc3d';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
-export function areaHeights(D){
+export function areaHeights(D,marks=[]){
   const g=D.hc,raw=(x,y)=>{const u=Math.max(0,Math.min(g.nx-1.001,(x-g.x0)/g.d)),v=Math.max(0,Math.min(g.ny-1.001,(y-g.y0)/g.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*g.nx+i;return((g.v[o]*(1-a)+g.v[o+1]*a)*(1-b)+(g.v[o+g.nx]*(1-a)+g.v[o+g.nx+1]*a)*b)/100};
-  const L=LANDMARKS[D.name]||{},dk=deckIndex(D.deck),base=(x,y)=>L.deck?.(x,y,raw)??raw(x,y),up=new Set((D.up||[]).map(q=>q[0]+','+q[1])),GH=dk?(x,y,h)=>dk(x,y,h)??base(x,y):base;return{GH,raw,deckAt:dk,iGH:dk?(x,y)=>up.has(x+','+y)?GH(x,y):base(x,y):base}
+  const L=LANDMARKS[D.name]||{},dk=deckIndex(D.deck),RP=ramps(D,raw),MD=marks.filter(m=>m.deck).map(m=>m.deck),md=MD.length?(x,y)=>{let h;for(const d of MD)if((h=d(x,y,raw))!=null)return h}:null,base=(x,y)=>RP?.at(x,y)??md?.(x,y)??L.deck?.(x,y,raw)??raw(x,y),up=new Set((D.up||[]).map(q=>q[0]+','+q[1])),GH=dk?(x,y,h)=>dk(x,y,h)??base(x,y):base;return{GH,raw,deckAt:dk,iGH:dk?(x,y)=>up.has(x+','+y)?GH(x,y):base(x,y):base,RP}
 }
 export function generateArea(D,triF,opt={}){
-  const B=new Builder(),{GH:dGH,raw,iGH:GH}=areaHeights(D),T0=Date.now(),L=LANDMARKS[D.name]||{},LT=lettering();B.bakeCol=[];B.low=!!opt.low;
+  const B=new Builder(),{GH:dGH,raw,iGH:GH,RP}=areaHeights(D,opt.marks),T0=Date.now(),L=LANDMARKS[D.name]||{},LT=lettering();B.bakeCol=[];B.low=!!opt.low;
   const O=structuredClone(D.inst);
-  const ctx={B,D,GH,raw,raw0:raw,floor:raw,triF,signs:LT.list,colliders:[],shopEm:[],un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[],statues:[],glow:[],inst:O};
+  const ctx={B,D,GH,raw,ramps:RP,raw0:raw,floor:raw,triF,signs:LT.list,colliders:[],shopEm:[],un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[],statues:[],glow:[],inst:O};
   // the tour's line stays clear of people and traffic wherever it runs low
   {const N=PATH2.map(q=>[q[0],q[1],q[2]-raw(q[0],q[1])]),near=(x,y)=>{let d=99;for(let i=1;i<N.length;i++){const a=N[i-1],b=N[i];if(Math.min(a[2],b[2])>7)continue;const u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v)));d=Math.min(d,Math.hypot(x-a[0]-u*t,y-a[1]-v*t))}return d};
     for(const k in O)if(Array.isArray(O[k])&&k!=='tree'){const v=k==='bus'||k==='cab'||k==='car';O[k]=O[k].filter(q=>{if(!v)return near(q[0],q[1])>(k==='lamp'?1.4:1.1);const a=q[2]*Math.PI/180,l=k==='bus'?4:1.6;return[-1,0,1].every(e=>near(q[0]+Math.sin(a)*l*e,q[1]+Math.cos(a)*l*e)>(k==='bus'?2.7:2.2))})}}
-  L.plan?.(ctx);for(const m of opt.marks||[])m.plan?.(ctx);
+  RP?.plan(D,O);L.plan?.(ctx);for(const m of opt.marks||[])m.plan?.(ctx);
   for(const[nm,,,pc]of D.pl||[]){for(const w of nm.toUpperCase().replace(/'/g,'’').split(' '))LT.plate(w);LT.plate(pc||'')}LT.plate('CITY OF WESTMINSTER');
   for(const b of D.b){if(b.hero)continue;building(ctx,b)}
   if(D.pl?.length)nameplates(ctx,nearestWall(ctx));
   const hedge=D.fence.filter(f=>f[0]===2);ctx.D={...D,fence:D.fence.filter(f=>f[0]!==2)};ground(ctx);ctx.D=D;
-  bikes(ctx,D.bike);quay(ctx);decks(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
+  bikes(ctx,D.bike);quay(ctx);RP?.build(ctx);decks(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
   L.build?.(ctx);for(const m of opt.marks||[]){B.tag=127;m.build(ctx);B.tag=0;B.flag=0;B.emis=0;B.p2=0;B.bake=false;B.R=null;B.ao=1}
   // beside a wall the survey reads the wall's height, not the tree's
   const TB=D.b.map(b=>{const p=un(b.p),X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return{p,h:b.h,x0:Math.min(...X)-5,x1:Math.max(...X)+5,y0:Math.min(...Y)-5,y1:Math.max(...Y)+5}}),wall=(x,y,H)=>TB.some(b=>b.h>H*.8&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1&&b.p.some((a,i)=>{const c=b.p[(i+1)%b.p.length],u=c[0]-a[0],v=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v||1)));return Math.hypot(x-a[0]-u*t,y-a[1]-v*t)<5}));

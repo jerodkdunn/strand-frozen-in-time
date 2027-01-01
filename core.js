@@ -1,23 +1,25 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=26b62776';
-import{bikes}from'./cycle.js?v=26b62776';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=26b62776';
-import{frontsPlan,fronts}from'./fronts.js?v=26b62776';
-import{embank,embankGround,embankDeck}from'./embank.js?v=26b62776';
-import{lawns}from'./lawns.js?v=26b62776';
-import{drink}from'./drink.js?v=26b62776';
-import{coutts,couttsPlan}from'./coutts.js?v=26b62776';
-import{lamps}from'./lamps.js?v=26b62776';
-import{charing}from'./charing.js?v=26b62776';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=26b62776';
-import{heroes,preHero}from'./heroes.js?v=26b62776';
-import{props}from'./props.js?v=26b62776';
-import{arch,archPlan}from'./arch.js?v=26b62776';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=26b62776';
-import{marketGround,marketIn,marketPit}from'./market.js?v=26b62776';
-import{rohPlan}from'./roh.js?v=26b62776';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=26b62776';
-import{places}from'./places.js?v=26b62776';
-import{lettering}from'./brands.js?v=26b62776';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=cbeffc3d';
+import{bikes}from'./cycle.js?v=cbeffc3d';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=cbeffc3d';
+import{frontsPlan,fronts}from'./fronts.js?v=cbeffc3d';
+import{embank,embankGround,embankDeck}from'./embank.js?v=cbeffc3d';
+import{lawns}from'./lawns.js?v=cbeffc3d';
+import{drink}from'./drink.js?v=cbeffc3d';
+import{coutts,couttsPlan}from'./coutts.js?v=cbeffc3d';
+import{lamps}from'./lamps.js?v=cbeffc3d';
+import{charing}from'./charing.js?v=cbeffc3d';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=cbeffc3d';
+import{heroes,preHero}from'./heroes.js?v=cbeffc3d';
+import{props}from'./props.js?v=cbeffc3d';
+import{arch,archPlan}from'./arch.js?v=cbeffc3d';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=cbeffc3d';
+import{marketGround,marketIn,marketPit}from'./market.js?v=cbeffc3d';
+import{rohPlan}from'./roh.js?v=cbeffc3d';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=cbeffc3d';
+import{places}from'./places.js?v=cbeffc3d';
+import{lettering}from'./brands.js?v=cbeffc3d';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=cbeffc3d';
+import{church,isChurch}from'./church.js?v=cbeffc3d';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -31,21 +33,21 @@ export function heights(D){
   const GH=(x,y,e=0)=>{if(x>-440&&x<-318&&y<-150&&y>-248){
       if(inPoly(st,x,y)){const t=Math.min(1,Math.max(0,((x-A[0])*dx+(y-A[1])*dy)/l2));return raw(A[0]-1,A[1]+3)*(1-t)+BASIN*t}
       if(inPoly(bs,x,y))return floor(x,y)}
-    const q=deck(x,y,raw);return q?q.h:embankDeck(x,y)??raw(x,y)};
+    const r=rampAt(x,y);if(r!==null)return r;const q=deck(x,y,raw);return q?q.h:embankDeck(x,y)??raw(x,y)};
   return{GH,raw,raw0,far,floor}
 }
 export function generate(D,triF,opt={}){
   const B=new Builder(),{GH,raw,raw0,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
   const ctx={B,D,GH,raw,raw0,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
-  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rohPlan(D);frontsPlan(D);couttsPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642||b.i===549)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
+  if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rampPlan(D);rohPlan(D);frontsPlan(D);couttsPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642||b.i===549)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
   for(const m of opt.marks||[])m.plan?.(ctx);
   for(const b of D.b){if(b.hero&&!preHero(b,un))continue;building(ctx,b)}
   ground(ctx);bikes(ctx,D.bike);
   ctx.mark=Object.fromEntries([...B.chunks].map(([k,m])=>[k,m.nv]));
-  heroes(ctx);charing(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);
+  heroes(ctx);charing(ctx);arch(B,ctx,GH);somerset(B,ctx,GH);savoy(B,ctx,GH);bridge(ctx);underpass(ctx);
   const rp=D.road.map(p=>p.map(q=>un(q)));ctx.inRoad=([x,y])=>rp.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));places(ctx);
-  ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);
+  ctx.inst=props(ctx);bridgeProps(ctx,ctx.inst);rampPlan(D,ctx.inst);
   fronts(ctx);lamps(ctx);embank(ctx);lawns(ctx);drink(B,ctx);coutts(B,ctx);for(const m of opt.marks||[]){B.tag=127;m.build(ctx);B.tag=0;B.flag=0;B.emis=0;B.p2=0;B.bake=false;B.R=null;B.ao=1}
   return{B,signs,colliders,shopEm,GH,raw,fount:ctx.fount,statues:ctx.statues||[],glow:ctx.glow||[],inst:ctx.inst,ms:Date.now()-T0}
 }
@@ -77,6 +79,7 @@ function chimney(B,x,y,dx,dy,h0,h1,L,col,r){
   pots(B,x,y,h1,dx,dy,Math.min(7,Math.max(2,Math.floor(L/.45))),r)
 }
 export function building(ctx,b){
+  if(isChurch(b)&&church(ctx,b))return;
   const{B,GH,triF,un}=ctx,r=rng(b.i+17),p=un(b.p),n=p.length,st=styleOf(b.s,r);if(n<3)return;if(b.rf)st.roof=b.rf;if(b.kc)st.col=b.kc;if(b.sty)Object.assign(st,b.sty);
   const E=[];for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];E.push({a,c,l:Math.hypot(c[0]-a[0],c[1]-a[1]),e:b.e[i]===0&&st.back&&b.h-b.nh[i]>7&&Math.hypot(c[0]-a[0],c[1]-a[1])>5?1:b.e[i],g:GH((a[0]+c[0])/2,(a[1]+c[1])/2),nh:b.nh[i]})}
   const turn=i=>{const e=E[(i+n-1)%n],f=E[i],x=((e.c[0]-e.a[0])*(f.c[1]-f.a[1])-(e.c[1]-e.a[1])*(f.c[0]-f.a[0]))/(e.l*f.l),d=((e.c[0]-e.a[0])*(f.c[0]-f.a[0])+(e.c[1]-e.a[1])*(f.c[1]-f.a[1]))/(e.l*f.l);return Math.atan2(x,d)};
@@ -146,7 +149,7 @@ function gable(B,F,c,w,top,st,seed){
 }
 // ---------------------------------------------------------------- ground
 export function ground(ctx){
-  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE,MAT.ASPHALT,MAT.ASPHALT,MAT.GRASS,MAT.ASPHALT,MAT.ASPHALT],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147],[214,190,150],[84,88,96],[96,74,48],[150,142,128],[92,84,74]];
+  const{B,D,GH,un,area}=ctx,g=D.g,V=g.v,I=g.i,GM=[MAT.YORK,MAT.ASPHALT,MAT.SETT,MAT.GRANITE,MAT.GRASS,MAT.GRANITE,MAT.ASPHALT,MAT.ASPHALT,MAT.GRASS,MAT.ASPHALT,MAT.ASPHALT,MAT.ASPHALT],GC=[[172,164,150],[78,79,82],[112,106,100],[160,157,150],[74,92,44],[156,153,147],[214,190,150],[84,88,96],[96,74,48],[150,142,128],[92,84,74],[126,92,83]];
   B.flag=1;B.ao=1;const map=new Map(),ez=1/50;
   // the ground opens over the market's sunken courtyards
   const cut=(q,id,n)=>{if(!marketPit(...q[0],...q[1],...q[2]))return B.tri(...id);if(!n)return;const m=[[0,1],[1,2],[2,0]].map(([a,b])=>[(q[a][0]+q[b][0])/2,(q[a][1]+q[b][1])/2]),v=m.map(p=>B.v(p[0],p[1],ctx.raw0(...p)-.3,0,0,1,p[0],p[1],0,0,1));for(const[a,b,c]of[[0,3,5],[3,1,4],[5,4,2],[3,4,5]]){const Q=[...q,...m],J=[...id,...v];cut([Q[a],Q[b],Q[c]],[J[a],J[b],J[c]],n-1)}};
@@ -155,16 +158,20 @@ export function ground(ctx){
     B.bake=true;
     for(let k=0;k<3;k++){const v=I[i+k],key=B.M.key+v;let q=map.get(key);if(q===undefined){const X=V[v*3]/100,Y=V[v*3+1]/100,m=V[v*3+2];B.m=GM[m];B.c=GC[m];
         const cxm=(V[I[i]*3]+V[I[i+1]*3]+V[I[i+2]*3])/300,cym=(V[I[i]*3+1]+V[I[i+1]*3+1]+V[I[i+2]*3+1])/300;
-        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1||m===7?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
-    const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(marketPit(...q[0],...q[1],...q[2])){cut(q,id,4);continue}
+        const inB=m===5,h=courtSink(X,Y)?8.2:(inB?ctx.floor(X,Y):ctx.raw0(X,Y))-(m===1||m===7||m===11?.11:marketIn(X,Y,5)?.3:0);q=B.v(X,Y,h,0,0,1,X,Y,0,0,1);map.set(key,q)}id.push(q)}
+    const q=[0,1,2].map(k=>[V[I[i+k]*3]/100,V[I[i+k]*3+1]/100]);if(ctx.ramps?.near(q)){const P=ctx.ramps.cut(q);if(P.length!==1||P[0]!==q){B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'ground');const ty=V[I[i]*3+2],dz=ty===1||ty===7||ty===11?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
+    if(marketPit(...q[0],...q[1],...q[2])){cut(q,id,4);continue}
+    if(rampNear(q)){const k=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]),P=rampCut(q);if(P.length!==1||P[0].length!==3||P[0].some((p,i)=>p!==q[i])){const ty=V[I[i]*3+2],dz=ty===1||ty===7||ty===11?.11:0;B.m=GM[ty];B.c=GC[ty];for(const p of P){const v=p.map(a=>B.v(a[0],a[1],ctx.raw0(...a)-dz,0,0,1,a[0],a[1],0,0,1));for(let j=2;j<v.length;j++)B.tri(v[0],v[j-1],v[j])}continue}}
     B.tri(id[0],id[1],id[2])}
   B.bake=false;
   // kerbs
   const flat=(a,b,nx,ny,d0,d1,h0,h1,nn)=>{ // strip along edge between offsets
     const P=[[a,d0,h0],[b,d0,h0],[b,d1,h1],[a,d1,h1]].map(([p,d,h])=>{const x=p[0]+nx*d,y=p[1]+ny*d;return B.v(x,y,ctx.raw(p[0],p[1])+h,nn[0],nn[1],nn[2],p[0]*-ny+p[1]*nx,d+h,0,0,1)});
     B.tri(P[0],P[1],P[2]);B.tri(P[0],P[2],P[3])};
+  // (none where the road only runs on into the next piece of the city)
+  const bx=D.box||[-560,-400,500,340],onEdge=(a,b)=>[0,1].some(k=>[bx[k],bx[k+2]].some(v=>Math.abs(a[k]-v)<.04&&Math.abs(b[k]-v)<.04));
   for(const poly of D.road)poly.forEach((r,k)=>{let p=un(r);p.pop();const A=area(p);if((A>0)!==(k===0))p.reverse();
-    for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.03)continue;const nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L,m=Math.max(1,Math.ceil(L/10));
+    for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.03||onEdge(a,b)||ctx.ramps?.hole((a[0]+b[0])/2,(a[1]+b[1])/2)||rampHole((a[0]+b[0])/2,(a[1]+b[1])/2))continue;const nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L,m=Math.max(1,Math.ceil(L/10));
       for(let s=0;s<m;s++){const q=[a[0]+(b[0]-a[0])*s/m,a[1]+(b[1]-a[1])*s/m],w=[a[0]+(b[0]-a[0])*(s+1)/m,a[1]+(b[1]-a[1])*(s+1)/m];B.sel(q[0],q[1],'ground');B.sel(Math.floor(q[0]/160)*160+80,Math.floor(q[1]/160)*160+80,'ground');B.m=MAT.PLAIN;B.c=[150,148,144];
         flat(q,w,nx,ny,0,0,-.13,.012,[-nx,-ny,0]);flat(q,w,nx,ny,0,.3,.012,.008,[0,0,1])}}});
   // markings

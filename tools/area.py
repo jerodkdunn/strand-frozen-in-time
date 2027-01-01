@@ -17,6 +17,8 @@ def uncut(A):
     return o
 for k_ in('road','drive','cyc','foot','steps','ped'):setattr(C,k_,uncut(getattr(C,k_)))
 rd,trk,isl=layout(C)
+for p_ in CFG.get('carriageway',[]):rd=rd.union(Polygon(p_).buffer(.01).intersection(REG)).buffer(0)
+RDX=[Polygon(p_).intersection(REG) for p_ in CFG.get('carriageway',[])]
 def sides(d):
     P=np.array(d['p']);T=np.gradient(P,axis=0);T/=np.maximum(np.hypot(*T.T),1e-9)[:,None];return P,np.stack([-T[:,1],T[:,0]],1),T
 DKS=[];DKR=[];LOWR=[] # decks of this piece, their footprints where they stand clear of the ground, and the ends that lie on it
@@ -63,6 +65,15 @@ if CFG.get('tile'):
     for s_ in(.8,1.6,3,6,12,30,90):
         w_=gaussian_filter(W0,s_);v_=gaussian_filter(F0,s_)/np.maximum(w_,1e-9);E_=np.where(np.isnan(E_)&(w_>.12),v_,E_)
     E_=np.where(np.isnan(E_),H,E_);E_=gaussian_filter(E_,1.0);k_=gaussian_filter(ok.astype(float),.7);H=np.where(ok,H,E_*(1-k_*.5)+H*k_*.5)
+# ramps into tunnels (data/ramps.json): the survey looks down into them, so the street beside is carried across
+RAMP=[r for r in json.load(open('data/ramps.json')) if Polygon(r['L']+r['R'][::-1]).buffer(6).intersects(REG)] if os.path.exists('data/ramps.json') else []
+if RAMP:
+    from scipy.spatial import cKDTree
+    RX,RY=np.meshgrid(xs,ys)
+    for r in RAMP:
+        g=Polygon(r['L']+r['R'][::-1]);a_=shapely.contains_xy(g.buffer(5.5),RX,RY);b_=~a_&shapely.contains_xy(g.buffer(17).difference(C.solid.buffer(2)),RX,RY)
+        if not b_.any():continue
+        t_=cKDTree(np.c_[RX[b_],RY[b_]]);d_,i_=t_.query(np.c_[RX[a_],RY[a_]],k=min(12,int(b_.sum())));w_=1/np.maximum(d_,2)**2;H[a_]=np.sum(H[b_][i_]*w_,1)/np.sum(w_,1)
 # ---- buildings
 CORE=[Polygon(np.array(b['p']).reshape(-1,2)/100).buffer(0) for b in json.load(open('dist/core.json'))['b']];ct=STRtree(CORE)
 def incore(g):return sum(CORE[k].intersection(g).area for k in ct.query(g))>.4*g.area
@@ -229,8 +240,10 @@ def take(k,z):
     global rest
     only=lambda g:MultiPolygon(polys(g)) if polys(g) else Polygon()
     z=only(z);G[k]=only(rest.intersection(z));rest=only(rest.difference(z))
-take('cycle',trk);take('road',rd);take('ballast',ballast if CFG.get('tile') else Polygon());take('beds',beds.difference(lawn));take('gravel',gravel);take('path',paths.intersection(green.difference(lawn)));take('grass',green.union(lawn));take('plaza',plz);take('sett',sett);G['pave']=rest
-MAT=dict(pave=0,road=1,sett=2,plaza=3,grass=4,basin=5,gravel=6,cycle=7,beds=8,path=9,ballast=10);gv=[];gi=[];vm={}
+# the ceremonial roads to the palace are laid in red
+RD_={'The Mall','Constitution Hill','Spur Road','Queens Gardens','Marlborough Road'};rr_=unary_union(RDX+[g.buffer(13) for q,g in C.road if q.get('n') in RD_]+[Polygon()]);nr_=unary_union([g.buffer(13) for q,g in C.road if q.get('n') not in RD_ and q['c'] in('trunk','primary','secondary','tertiary','unclassified')]+[Polygon()]).difference(unary_union([g.buffer(7) for q,g in C.road if q.get('n') in RD_]+[Polygon()]))
+take('cycle',trk);take('redroad',rd.intersection(rr_).difference(nr_));take('road',rd);take('ballast',ballast if CFG.get('tile') else Polygon());take('beds',beds.difference(lawn));take('gravel',gravel);take('path',paths.intersection(green.difference(lawn)));take('grass',green.union(lawn));take('plaza',plz);take('sett',sett);G['pave']=rest
+MAT=dict(pave=0,road=1,sett=2,plaza=3,grass=4,basin=5,gravel=6,cycle=7,beds=8,path=9,ballast=10,redroad=11);gv=[];gi=[];vm={}
 def vid(x,y,m):
     k=(round(x*50),round(y*50),m)
     if k not in vm:vm[k]=len(gv);gv.append(k)
@@ -481,7 +494,7 @@ for g in CFG.get('grade',[]):
         for b,x in enumerate(xs):
             if g['x'][0]<=x<=g['x'][1] and g['y'][0]<=y<=g['y'][1]:
                 t=(x-g['x'][0])/(g['x'][1]-g['x'][0]);H[a,b]=max(H[a,b],g['h'][0]+(g['h'][1]-g['h'][0])*t)
-out=dict(name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[],g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
+out=dict(ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[],g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
  mk=[[t,rnd2(l.coords)] for t,l in mk if len(l.coords)>1],bike=bike,pt=P,th=TH,fence=fen,gates=gates,fo=[],basin=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],steps=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],
  stairs=[[rnd2(g.coords),q.get('width') or 2.4] for q,g in C.steps if REG.contains(g) and not solid.contains(g.centroid)],walk=r2(wk),
  lake=[r2(p) for p in polys(lake.intersection(REG))],lz=[int(round(100*(lambda c:c[0][1] if c else 1e4)(sorted((Point(w[0]).distance(p) if w[3]<3e5 else 0,w[1]) for w in WTR if any(a_.intersects(p) for a_ in w[4]))))) for p in polys(lake.intersection(REG))],

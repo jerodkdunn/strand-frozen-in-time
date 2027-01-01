@@ -1,11 +1,11 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=26b62776';
-import{sign,glass,column,pediment}from'./facade.js?v=26b62776';
-import{human,stamp}from'./sdf.js?v=26b62776';
-import{PATH}from'./props.js?v=26b62776';
-import{SW,SH}from'./brands.js?v=26b62776';
-import{nameplates}from'./plates.js?v=26b62776';
+import{MAT,Frame,rng}from'./builder.js?v=cbeffc3d';
+import{sign,glass,column,pediment}from'./facade.js?v=cbeffc3d';
+import{human,stamp}from'./sdf.js?v=cbeffc3d';
+import{PATH}from'./props.js?v=cbeffc3d';
+import{SW,SH}from'./brands.js?v=cbeffc3d';
+import{nameplates}from'./plates.js?v=cbeffc3d';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -113,8 +113,12 @@ export function places(ctx){
         for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;for(let s=st-acc;s<l;s+=st){const x=a[0]+(b[0]-a[0])*s/l-(b[1]-a[1])/l*sg*.62,y=a[1]+(b[1]-a[1])*s/l+(b[0]-a[0])/l*sg*.62;if(pathD(x,y)>1&&!ctx.bol.some(o=>Math.hypot(o[0]-x,o[1]-y)<1.3))ctx.bol.push([x,y])}acc=(acc+l)%st}
         // lit keep-left posts at the two far tips of the long islands
         if(!big&&L>14){let D0=0,E=null;for(const a of q)for(const b of q){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>D0){D0=d;E=[a,b]}}for(const[a,b]of[E,[E[1],E[0]]]){const ux=(b[0]-a[0])/D0,uy=(b[1]-a[1])/D0,x=a[0]+ux*1.5,y=a[1]+uy*1.5,g=GH(x,y);B.sel(x,y,'hero');ctx.bol=ctx.bol.filter(o=>Math.hypot(o[0]-x,o[1]-y)>1.1);set(MAT.PLAIN,[236,234,224],0,60);const F=new Frame([[x-uy*.26,y+ux*.26],[x+uy*.26,y-ux*.26]]),Fb=new Frame([F.p[1],F.p[0]]);const f=F.nx*-ux+F.ny*-uy>0?F:Fb;for(const k of[F,Fb])B.box(k,0,.52,g,g+1.15,-.02,.13,'flrt');set(MAT.PLAIN,[240,200,20],0,60);B.panel(f,.03,.49,g+.06,g+.42,.14);B.emis=90;sign(B,f,.03,.49,g+.56,g+1.02,.14,glyph('disc',64),[20,70,170]);sign(B,f,.06,.46,g+.59,g+.99,.146,glyph('left',64),W);B.emis=0;colliders.push([x,y,.4])}}}
-    // Charles I: worn stone apron, setts, low railing, and the plaque all distances are measured from
-    {const x=-350,y=-276,g=GH(x,y),n=16,r=4.3,P=i=>[x+Math.cos(i/n*6.2832+.2)*r,y+Math.sin(i/n*6.2832+.2)*r];B.sel(x,y,'hero');for(let i=0;i<n;i++){const a=P(i),b=P(i+1);set(MAT.PLAIN,K);B.lathe(a[0],a[1],[[.055,g-.1],[.055,g+.85],[.09,g+.9],[0,g+1.02]],6);for(const h of[.42,.8])rod([a[0],a[1],g+h],[b[0],b[1],g+h],.018)}set(MAT.SETT,[128,122,116],1);B.sel(-320,-240,'ground');const id=[B.v(x,y,g+.05,0,0,1,x,y,0,0,1)];for(let i=0;i<=n;i++){const p=[x+Math.cos(i/n*6.2832+.2)*(r+.5),y+Math.sin(i/n*6.2832+.2)*(r+.5)];id.push(B.v(p[0],p[1],GH(...p)+.02,0,0,1,p[0],p[1],0,0,1))}for(let i=1;i<=n;i++)B.tri(id[0],id[i],id[i+1]);B.sel(x,y,'hero');set(MAT.PLAIN,[150,110,60],12);const p=[x+.2,y+5.6];B.lathe(p[0],p[1],[[.62,GH(...p)+.01],[.62,GH(...p)+.04],[0,GH(...p)+.05]],14);colliders.push([x,y,4.5]);ctx.bol=ctx.bol.filter(o=>Math.hypot(o[0]-x,o[1]-y)>5)}
+    // Charles I: two rings of red setts, the inner one a step up behind a granite kerb, six tapered bollards, and the plaque all distances are measured from
+    {const x=-350,y=-276,n=B.low?20:48,at=(r,i)=>{const t=i/n*Math.PI*2;return[x+Math.sin(t)*r,y+Math.cos(t)*r]},ring=(r0,r1,h0,h1,m,c,f)=>{set(m,c,f);for(let i=0;i<n;i++){const q=[at(r0,i),at(r1,i),at(r1,i+1),at(r0,i+1)],id=q.map((p,k)=>B.v(p[0],p[1],GH(...p)+(k===0||k===3?h0:h1),0,0,1,p[0],p[1],0,0,1));B.tri(id[0],id[2],id[1]);B.tri(id[0],id[3],id[2])}},side=(r,h)=>{for(let i=0;i<n;i++){const a=at(r,i),b=at(r,i+1),t=(i+.5)/n*Math.PI*2,id=[[a,-.05],[b,-.05],[b,h],[a,h]].map(([p,k])=>B.v(p[0],p[1],GH(...p)+k,Math.sin(t),Math.cos(t),0,i*r*6.283/n,k,0,0,1));B.tri(id[0],id[2],id[1]);B.tri(id[0],id[3],id[2])}};
+      B.sel(-320,-240,'ground');ring(3.2,5.1,.03,.03,MAT.SETT,[138,98,86],1);ring(5.1,5.42,.035,.03,MAT.GRANITE,[176,164,142]);ring(0,3.2,.17,.17,MAT.SETT,[142,102,90],1);ring(3.2,3.55,.18,.175,MAT.GRANITE,[172,162,142]);side(3.55,.175);
+      B.sel(x,y,'hero');for(let i=0;i<6;i++){const t=(146.6+180+i*60)*Math.PI/180,q=[x+Math.sin(t)*5.75,y+Math.cos(t)*5.75],g=GH(...q),c=Math.cos(t),s=Math.sin(t),P=(w,h)=>[[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v])=>[q[0]+u*c+v*s,q[1]-u*s+v*c,g+h]),L=[P(.17,0),P(.165,.08),P(.145,.1),P(.105,1.0),P(.115,1.02),P(.115,1.06),P(.01,1.12)];set(MAT.PLAIN,K);for(let j=0;j<L.length-1;j++)for(let k=0;k<4;k++){const e=(k+1)%4,a=L[j][k],b=L[j][e],m=[(a[0]+b[0])/2-q[0],(a[1]+b[1])/2-q[1]],l=Math.hypot(...m)||1,nz=j===L.length-2?.8:0,id=[a,b,L[j+1][e],L[j+1][k]].map(p=>B.v(p[0],p[1],p[2],m[0]/l,m[1]/l,nz,0,p[2],0,0,1));B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])}colliders.push([q[0],q[1],.25])}
+      const t=146.6*Math.PI/180,T=[Math.sin(t),Math.cos(t)],N=[T[1],-T[0]],o=[x-T[0]*11.6,y-T[1]*11.6],slab=(u,v,h,m,c)=>{set(m,c);const id=[[-u,-v],[u,-v],[u,v],[-u,v]].map(([e,f])=>{const p=[o[0]+N[0]*e+T[0]*f,o[1]+N[1]*e+T[1]*f];return B.v(p[0],p[1],GH(...p)+h,0,0,1,p[0],p[1],0,0,1)});B.tri(id[0],id[1],id[2]);B.tri(id[0],id[2],id[3])};slab(.8,.48,.035,MAT.GRANITE,[120,120,122]);slab(.56,.32,.05,MAT.PLAIN,[120,84,56]);
+      colliders.push([x,y,1.7]);ctx.bol=ctx.bol.filter(o=>Math.hypot(o[0]-x,o[1]-y)>6.6)}
   }
   // ================= Bull Inn Court: the passage beside the Adelphi, and the Nell Gwynne halfway along the alley
   const passage=(a,b,D0,hgt,n,fr,title,ext=0)=>{const F=new Frame([a,b]);F.R=null;const w=F.L,P=(s,d)=>F.at(s,d),q0=P(w/2,.5),q1=P(w/2,-D0-.5),g=GH(q0[0],q0[1]),g1=GH(q1[0],q1[1]),H=Math.max(g,g1)+3.1,top=Math.max(g,g1)+hgt;B.sel(a[0],a[1],'hero');

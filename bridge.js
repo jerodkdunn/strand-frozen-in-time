@@ -1,7 +1,7 @@
-import{bikes}from'./cycle.js?v=26b62776';
+import{bikes}from'./cycle.js?v=cbeffc3d';
 // Waterloo Bridge, joined to Lancaster Place, and the boats and piers moored beside it.
-import{MAT,Frame,rng}from'./builder.js?v=26b62776';
-const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=12.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
+import{MAT,Frame,rng}from'./builder.js?v=cbeffc3d';
+const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=14.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
 export const bridgePt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 // height of the deck at a point, or null when it is not on the bridge
@@ -12,7 +12,7 @@ export function bridge(ctx){
   const ST=[206,203,194],DK=[176,173,164],H=(s,d)=>{const p=bridgePt(s,d);return deck(p[0],p[1],raw).h};
   const cell=s=>{const p=bridgePt(s,0);B.sel(p[0],p[1],'hero')};
   // roadway and footways; the approach is gridded because it blends into Lancaster Place
-  const strip=(d0,d1,m,c)=>{for(let s=S0;s<S1;){const e=s<-16?s+3:Math.min(S1,s<380?s+36.5:S1);cell((s+e)/2);set(m,c);const y=(q,d)=>H(q,d===d0?d0+.01:d1-.01)+(s<-16?.02:0);B.q(F,[s,y(s,d1),d1],[e,y(e,d1),d1],[e,y(e,d0),d0],[s,y(s,d0),d0],[0,1,0],'t');s=e}};
+  const lt=s=>.62+.38*ease((s+34)/40),strip=(d0,d1,m,c)=>{for(let s=S0;s<S1;){const e=s<-16?s+3:Math.min(S1,s<380?s+36.5:S1);cell((s+e)/2);set(m,c);const y=(q,d)=>H(q,d===d0?d0+.01:d1-.01)+(s<-16?.02:0);B.q(F,[s,y(s,d1),d1],[e,y(e,d1),d1],[e,y(e,d0),d0],[s,y(s,d0),d0],[0,1,0],'t',[lt(s),lt(e),lt(e),lt(s)]);s=e}};
   for(const[a,b]of[[-8.9,-4.5],[-4.5,0],[0,4.5],[4.5,8.9]])strip(a,b,MAT.ASPHALT,[80,81,84]);strip(8.9,12.2,MAT.YORK,[172,164,150]);strip(-12.2,-8.9,MAT.YORK,[172,164,150]);
   const len=(s0,s1,f)=>{for(let s=s0;s<s1-.01;){const e=Math.min(s1,s+73);cell((s+e)/2);f(s,e);s=e}};
   len(-18,S1,(s,e)=>{for(const k of[-1,1]){const d=(a,b)=>k>0?[a,b]:[-b,-a];set(MAT.PLAIN,[150,148,144]);B.box(F,s,e,TOP-.02,TOP+.13,...d(8.75,8.95),k>0?'tb':'ft');if(k>0)B.q(F,[s,TOP-.02,8.75],[e,TOP-.02,8.75],[e,TOP+.13,8.75],[s,TOP+.13,8.75],[0,0,-1])}});
@@ -25,13 +25,13 @@ export function bridge(ctx){
   // north abutment, five shallow river spans, then the South Bank viaduct
   const S=[14,87,160,233,306,379];cell(0);set(MAT.ASHLAR,[190,186,176]);B.box(F,-24,S[0],-1,TOP-.3,-12.4,12.4,'fr');back(-24,S[0],-1,TOP-.3,-12.4);
   cell(400);B.box(F,S[5],S1,2,TOP-.3,-12.4,12.4,'fl');back(S[5],S1,2,TOP-.3,-12.4);
-  const N=B.low?10:18,crown=TOP-1.25,ar=t=>crown-5.4*Math.pow(Math.abs(t*2-1),2.3);
+  const N=B.low?10:18,crown=TOP-1.25,ar=t=>crown-6.6*Math.pow(Math.abs(t*2-1),2.3);
   for(let i=0;i<5;i++){const a=S[i],l=S[i+1]-a;for(let j=0;j<N;j++){const t0=j/N,t1=(j+1)/N,s0=a+l*t0,s1=a+l*t1,h0=ar(t0),h1=ar(t1);cell(a+l/2);set(MAT.PLAIN,ST);
       B.q(F,[s0,h0,12.4],[s1,h1,12.4],[s1,TOP-.5,12.4],[s0,TOP-.5,12.4],[0,0,1]);B.q(F,[s0,h0,-12.4],[s1,h1,-12.4],[s1,TOP-.5,-12.4],[s0,TOP-.5,-12.4],[0,0,-1]);
       // twin box beams with a gap between, dark under the deck
       const n=[(h1-h0),-(s1-s0),0],q=Math.hypot(n[0],n[1]);n[0]/=q;n[1]/=q;set(MAT.PLAIN,DK);for(const[u,v]of[[-12.4,-4.6],[4.6,12.4]])B.q(F,[s0,h0,u],[s1,h1,u],[s1,h1,v],[s0,h0,v],n,'t',[.55,.55,.55,.55]);
       set(MAT.PLAIN,[120,118,112]);B.q(F,[s0,TOP-.9,-4.6],[s1,TOP-.9,-4.6],[s1,TOP-.9,4.6],[s0,TOP-.9,4.6],[0,-1,0],'t',[.3,.3,.3,.3]);for(const k of[-1,1])B.q(F,[s0,h0,4.6*k],[s1,h1,4.6*k],[s1,TOP-.9,4.6*k],[s0,TOP-.9,4.6*k],[0,0,-k],'f',[.4,.4,.3,.3])}}
-  for(let i=1;i<5;i++){cell(S[i]);set(MAT.ASHLAR,[176,172,164]);B.box(F,S[i]-1.7,S[i]+1.7,-1,crown-5.2,-12.9,12.9,'flrt');back(S[i]-1.7,S[i]+1.7,-1,crown-5.2,-12.9);set(MAT.PLAIN,[150,147,140]);B.box(F,S[i]-3,S[i]+3,-1,2.1,-15,15,'flrt');back(S[i]-3,S[i]+3,-1,2.1,-15)}
+  for(let i=1;i<5;i++){cell(S[i]);set(MAT.ASHLAR,[176,172,164]);B.box(F,S[i]-1.7,S[i]+1.7,-1,crown-6.4,-12.9,12.9,'flrt');back(S[i]-1.7,S[i]+1.7,-1,crown-6.4,-12.9);set(MAT.PLAIN,[150,147,140]);B.box(F,S[i]-3,S[i]+3,-1,2.1,-15,15,'flrt');back(S[i]-3,S[i]+3,-1,2.1,-15)}
   // lane lines
   const line=(d,w,on,off,c)=>{for(let s=-14;s<S1-4;s+=on+off){const p=bridgePt(s,0);if(s>390)break;B.sel(p[0],p[1],'marks');set(MAT.PLAIN,c);B.q(F,[s,TOP+.012,d+w],[s+on,TOP+.012,d+w],[s+on,TOP+.012,d-w],[s,TOP+.012,d-w],[0,1,0],'t')}};
   const w=[214,214,206];line(.16,.05,24,0,w);line(-.16,.05,24,0,w);line(3.35,.06,2,4,w);line(-3.35,.06,2,4,w);line(6.72,.12,24,0,w);line(-6.72,.12,24,0,w);{const L=[];for(let s=6;s<380;s+=30)for(const k of[-1,1]){const p=bridgePt(s,k*7.7);L.push([p[0],p[1],151+(k>0?180:0)])}bikes(ctx,L,()=>TOP+.014)}line(8.45,.05,24,0,[206,164,52]);line(-8.45,.05,24,0,[206,164,52]);

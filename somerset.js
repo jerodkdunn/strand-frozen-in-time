@@ -1,18 +1,18 @@
 // Somerset House. Plan from the map, roofs and court level from the laser survey, every level and width of the Strand block from one photograph taken
 // in the court (camera solved on eight pilasters, 2.2 px over 19 points), the ranges from a second one down the court.
-import{MAT,Frame}from'./builder.js?v=26b62776';
-import{cornice,balustrade,glass}from'./facade.js?v=26b62776';
-import{corinthian,corPilaster,lump,swag}from'./orders.js?v=26b62776';
-import{gablet,recess,hood}from'./gallery.js?v=26b62776';
-import{archHole,ring}from'./stmartin.js?v=26b62776';
-import{sub,inset,column}from'./arch.js?v=26b62776';
+import{MAT,Frame}from'./builder.js?v=cbeffc3d';
+import{cornice,balustrade,glass}from'./facade.js?v=cbeffc3d';
+import{corinthian,corPilaster,lump,swag}from'./orders.js?v=cbeffc3d';
+import{gablet,recess,hood}from'./gallery.js?v=cbeffc3d';
+import{archHole,ring}from'./stmartin.js?v=cbeffc3d';
+import{sub,inset,column}from'./arch.js?v=cbeffc3d';
 const O=[352.04,198.56],P=(s,v)=>[O[0]+.9104*s-.4137*v,O[1]+.4137*s+.9104*v],L=(x,y)=>[.9104*(x-O[0])+.4137*(y-O[1]),-.4137*(x-O[0])+.9104*(y-O[1])];
 const ST=[196,192,181],SOOT=[134,131,122],LEAD=[126,130,132],SLATE=[80,82,87],WHITE=[230,229,223],DARK=[124,120,110],BR=[116,152,132];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,ST),rw=B=>set(B,MAT.RUSTIC,ST);
 // ---- the lie of the court: high by the Strand, falling to the river side
 const LV=[[-119,13.4],[-100,13.8],[-70,14],[-52,14.35],[-34,14.8],[-25,15.2],[-16,15.3],[24,15.2]];
 const level=v=>{for(let i=1;i<LV.length;i++)if(v<=LV[i][0]){const a=LV[i-1],b=LV[i],t=Math.max(0,(v-a[0])/(b[0]-a[0]));return a[1]+(b[1]-a[1])*t}return 15.2};
-export function courtGround(x,y,raw){if(x<235||x>480||y<40||y>250)return raw;const[s,v]=L(x,y);if(v<-119.4||v>26||s<-116||s>66)return raw;const e=q=>Math.max(0,Math.min(1,q)),w=e((v+119.4)/.1)*e((26-v)/6)*e((s+116)/8)*e((66-s)/8);return raw*(1-w)+level(v)*w}
+export function courtGround(x,y,raw){if(x<235||x>480||y<40||y>250)return raw;const[s,v]=L(x,y);if(v<-119.4||v>26||s<-108||s>66)return raw;const e=q=>Math.max(0,Math.min(1,q)),w=e((v+119.4)/.1)*e((26-v)/6)*e((s+108)/1.6)*e((66-s)/8);return raw*(1-w)+level(v)*w}
 export const inCourt=(x,y)=>{const[s,v]=L(x,y);return s>-40&&s<40&&v>-110&&v<8};
 const nearCourt=(x,y)=>{const[s,v]=L(x,y);return s>-34&&s<34&&v>-104&&v<1};export{nearCourt};
 export const courtSink=(x,y)=>{if(x<290||x>420||y<60||y>240)return false;const[s,v]=L(x,y);return Math.abs(s)<33&&v>-103&&v<.4||v>-23&&v<-12.4&&s>-61&&s<48.5};
