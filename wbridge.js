@@ -1,8 +1,8 @@
 // Westminster Bridge: seven iron arches on granite piers. Pier centres from the map, deck widths from the mapped lanes, profile from the river photograph.
-import{MAT,Frame,rng}from'./builder.js?v=a9f69add';
-import{ring}from'./stmartin.js?v=a9f69add';
-import{lump}from'./orders.js?v=a9f69add';
-import{set,pan,plain}from'./gothic.js?v=a9f69add';
+import{MAT,Frame,rng}from'./builder.js?v=f46f5df8';
+import{ring}from'./stmartin.js?v=f46f5df8';
+import{lump}from'./orders.js?v=f46f5df8';
+import{set,pan,plain}from'./gothic.js?v=f46f5df8';
 const K=Math.hypot(1,.0471),TX=1/K,TY=-.0471/K,NX=TY,NY=-TX,A=[-67,-990.36]; // s runs east from the Westminster quay, d is + to the south (upstream)
 export const S=[0,30.5,65.8,103.9,143.5,181.6,216.8,247.8],L=S[7],E=L+78,W=12.75;
 export const wpt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];

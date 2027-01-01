@@ -1,5 +1,5 @@
 // Low carving and lettering laid on any flat face of a stone: ridges, raised shapes, roads and hills drawn as lines. Points are metres on the face (along, up).
-import{add}from'./lm_hydecorner_kit.js?v=a9f69add';import{MAT}from'./builder.js?v=a9f69add';import{SW,SH}from'./brands.js?v=a9f69add';
+import{add}from'./lm_hydecorner_kit.js?v=f46f5df8';import{MAT}from'./builder.js?v=f46f5df8';import{SW,SH}from'./brands.js?v=f46f5df8';
 const len=a=>Math.hypot(...a),hash=x=>{const f=Math.sin(x*12.9898)*43758.5453;return f-Math.floor(f)};
 export class Face{
   // c = point on the face, R = reading direction, U = up the face

@@ -1,7 +1,7 @@
 // The National Gallery, measured. Heights come from one photograph whose camera was solved against the eight mapped columns, and agree with the aerial laser survey.
-import{MAT,Frame}from'./builder.js?v=a9f69add';
-import{cornice,balustrade,glass}from'./facade.js?v=a9f69add';
-import{corinthian,corPilaster}from'./orders.js?v=a9f69add';
+import{MAT,Frame}from'./builder.js?v=f46f5df8';
+import{cornice,balustrade,glass}from'./facade.js?v=f46f5df8';
+import{corinthian,corPilaster}from'./orders.js?v=f46f5df8';
 export const FOOT=16.15,TOP=FOOT+11; // foot of the columns, top of the main cornice (metres above sea level)
 const PORT=[212,205,190],DARK=[196,188,170],LEAD=[158,162,164],SCALE=[78,78,75],IRON=[24,25,27],WHITE=[228,226,218];
 const set=(B,m,c)=>{B.m=m;B.c=c};
@@ -119,4 +119,23 @@ export function galleryLights(B,ctx,id){
     set(B,MAT.PLAIN,[142,164,176]);const l=Math.hypot(w,h),ny=w/l,nd=h/l;for(const s of[1,-1])B.q(F,[-.12,k,s*(w+.12)],[L+.12,k,s*(w+.12)],[L-e,t,0],[e,t,0],[0,ny,nd*s]);for(const[s,a,n]of[[-.12,e,-1],[L+.12,L-e,1]])B.q(F,[s,k,w+.12],[s,k,-w-.12],[a,t,0],[a,t,0],[n*h/Math.hypot(e,h),e/Math.hypot(e,h),0]);
     if(!B.low){set(B,MAT.LEAD,[214,218,216]);for(let s=1.1;s<L-.5;s+=1.5){const q=Math.min(1,s/e,(L-s)/e);for(const d of[1,-1])B.q(F,[s-.04,k+.03,d*(w+.13)],[s+.04,k+.03,d*(w+.13)],[s+.04,k+h*q+.03,d*w*(1-q)],[s-.04,k+h*q+.03,d*w*(1-q)],[0,ny,nd*d])}B.box(F,e,L-e,t-.02,t+.1,-.09,.09,'flrt')}};
   for(let v=16;v<100;v+=11.5)for(let a=-110,st=null;a<=90;a+=1){const w=3.1,g=[-w-2.4,0,w+2.4].every(d=>ok(a,v+d)&&ok(a-2,v+d)&&ok(a+2,v+d))&&!(st!==null&&a-st>24);if(g&&st===null)st=a;else if(!g&&st!==null){if(a-st>7)one(st+.8,a-1.4,v,w,2.1);st=null}}
+  B.bake=bk;B.R=R}
+// the belvedere over the eastern galleries: a square stone lantern, three open arches a side between corner piers, and a pinnacled parapet. Set out from the photograph taken across St Martin's Place
+export function belvedere(B,ctx,[x,y],y0){
+  const ax=Math.hypot(1,.262),u=[1/ax,.262/ax],v=[-u[1],u[0]],S=2.65,P=(a,b)=>[x+u[0]*a+v[0]*b,y+u[1]*a+v[1]*b],c=[[-S,-S],[S,-S],[S,S],[-S,S]].map(q=>P(...q)),bk=B.bake,R=B.R,n=B.low?4:8;B.bake=false;B.R=null;B.sel(x,y,'hero');
+  const A0=39.0,SP=41.1,CO=42.75,w=.62,pw=.95,bays=3,L=S*2,bw=(L-2*pw)/bays;
+  for(let i=0;i<4;i++){const F=new Frame([c[i],c[(i+1)%4]],0,0);F.R=null;set(B,MAT.ASHLAR,PORT);
+    B.q(F,[0,y0-.3,0],[L,y0-.3,0],[L,A0,0],[0,A0,0],[0,0,1]);B.mould(F,-.06,L+.06,[[0,A0-.5],[.12,A0-.42],[.12,A0-.2],[.05,A0-.12],[0,A0]]);
+    for(const[a,z]of[[0,pw],[L-pw,L]])B.box(F,a,z,A0,CO,-pw,.03,'flr');B.box(F,0,L,A0-.1,A0,-w,0,'tk');
+    for(let b=0;b<bays;b++){const m=pw+bw*(b+.5),r=bw/2-.13,hh=SP+r; // arch: voussoir face, soffit, and the wall above it
+      if(b)B.lathe(...F.at(pw+bw*b,-w/2).slice(0,2),[[.17,A0],[.17,A0+.12],[.12,A0+.18],[.11,SP-.25],[.17,SP-.12],[.19,SP]],B.low?5:8);
+      for(const[d,nz]of[[0,1],[-w,-1]])for(let k=0;k<n;k++){const t0=Math.PI*(1-k/n),t1=Math.PI*(1-(k+1)/n),a=[m+Math.cos(t0)*r,SP+Math.sin(t0)*r],z=[m+Math.cos(t1)*r,SP+Math.sin(t1)*r],q=[[a[0],a[1],d],[z[0],z[1],d],[z[0],CO,d],[a[0],CO,d]];B.q(F,...(nz>0?q:[q[1],q[0],q[3],q[2]]),[0,0,nz],'f',nz>0?[1,1,1,1]:[.5,.5,.5,.5])}
+      for(const e of[-1,1]){const p0=Math.min(m+e*bw/2,m+e*r),p1=Math.max(m+e*bw/2,m+e*r);B.q(F,[p0,SP,0],[p1,SP,0],[p1,CO,0],[p0,CO,0],[0,0,1]);B.q(F,[p1,SP,-w],[p0,SP,-w],[p0,CO,-w],[p1,CO,-w],[0,0,-1],'f',[.5,.5,.5,.5])}
+      for(let k=0;k<n;k++){const t0=Math.PI*(1-k/n),t1=Math.PI*(1-(k+1)/n),tm=(t0+t1)/2;B.q(F,[m+Math.cos(t0)*r,SP+Math.sin(t0)*r,-w],[m+Math.cos(t1)*r,SP+Math.sin(t1)*r,-w],[m+Math.cos(t1)*r,SP+Math.sin(t1)*r,0],[m+Math.cos(t0)*r,SP+Math.sin(t0)*r,0],[-Math.cos(tm),-Math.sin(tm),0],'t',[.5,.5,.8,.8])}}
+    B.mould(F,-.5,L+.5,[[0,CO-.1],[.1,CO],[.14,CO+.16],[.42,CO+.3],[.5,CO+.5],[.02,CO+.58]]);
+    if(B.low)B.box(F,pw,L-pw,CO+.55,CO+1.45,-.35,-.05,'ftk');else balustrade(B,F,pw-.1,L-pw+.1,CO+.55,1.0,-.38,-.06,{});
+    const Q=F.at(.42,-.42);set(B,MAT.ASHLAR,PORT);
+    const G=new Frame([F.at(-.02,-.02),F.at(.86,-.02)],0,0);G.R=null;B.box(G,0,.88,CO+.5,CO+3.1,-.88,0,'flr');B.q(G,[.88,CO+.5,-.88],[0,CO+.5,-.88],[0,CO+3.1,-.88],[.88,CO+3.1,-.88],[0,0,-1]);B.box(G,-.12,1.0,CO+3.1,CO+3.42,-1.0,.12,'flrtb');B.q(G,[1,CO+3.1,-1],[-.12,CO+3.1,-1],[-.12,CO+3.42,-1],[1,CO+3.42,-1],[0,0,-1]);B.lathe(Q[0],Q[1],[[.34,CO+3.4],[.30,CO+3.62],[.12,CO+3.8],[0,CO+3.92]],B.low?5:8)}
+  set(B,MAT.LEAD,LEAD);const t=(z,o)=>{const k=o.map(q=>P(...q)),F=new Frame([k[0],k[1]],0,0),l=F.L;B.q(F,[0,z,0],[l,z,0],[l,z,-S*2+.1],[0,z,-S*2+.1],[0,1,0],'t')};t(CO+.56,[[-S+.05,-S+.05],[S-.05,-S+.05]]);t(A0+.01,[[-S+.05,-S+.05],[S-.05,-S+.05]]);
+  {const k=[P(-S+.05,S-.05),P(S-.05,S-.05)],F=new Frame(k,0,0);B.q(F,[0,CO-.05,2*S-.1],[F.L,CO-.05,2*S-.1],[F.L,CO-.05,0],[0,CO-.05,0],[0,-1,0],'t',[.4,.4,.4,.4])}
   B.bake=bk;B.R=R}

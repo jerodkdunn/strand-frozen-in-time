@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=a9f69add';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=a9f69add';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=a9f69add';
+import{standins}from'./landmarks.js?v=f46f5df8';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=f46f5df8';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=f46f5df8';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,galleryLights,TOP as NG_TOP}from'./gallery.js?v=a9f69add';
-import{MAT,rng,Frame}from'./builder.js?v=a9f69add';
-import{charingPlan,charingShed}from'./charing.js?v=a9f69add';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=a9f69add';
-import{market}from'./market.js?v=a9f69add';
-import{roh}from'./roh.js?v=a9f69add';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=a9f69add';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=a9f69add';
+import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=f46f5df8';
+import{MAT,rng,Frame}from'./builder.js?v=f46f5df8';
+import{charingPlan,charingShed}from'./charing.js?v=f46f5df8';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=f46f5df8';
+import{market}from'./market.js?v=f46f5df8';
+import{roh}from'./roh.js?v=f46f5df8';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=f46f5df8';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=f46f5df8';
 
-import{inPoly}from'./core.js?v=a9f69add';
+import{inPoly}from'./core.js?v=f46f5df8';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -84,7 +84,7 @@ export function heroes(ctx){
   const plane=(F,hb,H,res=.5)=>{F.R=B.rect(F.L,H,res);F.R.y0=hb;F.R.pts=F.p;return F};
   // ================= National Gallery
   {const col=hp.ng.filter(q=>q.h===13).map(q=>cen(un(q.p))),at=c=>col.filter(p=>Math.abs(p[0]-c)<8).sort((a,b)=>a[0]-b[0]);
-    const s=col.filter(p=>p[0]>-405&&p[0]<-383&&(p[1]+138)-(p[0]+403)*.262<1.2).sort((a,b)=>a[0]-b[0]);ngHero(B,ctx,s,[at(-426),at(-365)],GH);galleryLights(B,ctx,502)}
+    const s=col.filter(p=>p[0]>-405&&p[0]<-383&&(p[1]+138)-(p[0]+403)*.262<1.2).sort((a,b)=>a[0]-b[0]);ngHero(B,ctx,s,[at(-426),at(-365)],GH);galleryLights(B,ctx,502);belvedere(B,ctx,[-359.3,-69.6],33)}
   // floodlights at dusk, as in the night photographs: along the gallery front, round the church and its tower
   {const f=(x,y,h,k)=>(ctx.glow??=[]).push([x,y,h,k]);for(let x=-472;x<-330;x+=8){const y=-138+(x+403)*.262-9;f(x,y,GH(x,y)+.8,5)}for(const y of[-117,-111,-104,-98])f(-309,y,GH(-309,y)+.6,4);for(let x=-292;x<-262;x+=9)f(x,-126,GH(x,-126)+.8,4);for(const[x,y]of[[-297,-114],[-297,-101],[-285,-114],[-285,-101]])f(x,y,34,6)}
   // ================= St Martin-in-the-Fields
