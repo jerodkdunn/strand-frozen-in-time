@@ -1,10 +1,10 @@
 // Buckingham Palace. Plan from the survey outlines, bays and storey levels from eight photographs whose cameras were solved together (typical miss 3-6 cm).
 // Everything is set out in the palace's own frame: s metres north along the east front from its south corner, d metres out toward the Mall, h metres above the forecourt (Z0).
-import{MAT,Frame,rng}from'./builder.js?v=cbeffc3d';
-import{pediment,pilaster,column}from'./facade.js?v=cbeffc3d';
-import{corinthian,corPilaster,ionic,lump,swag}from'./orders.js?v=cbeffc3d';
-import{surround,hood,recess,gablet}from'./gallery.js?v=cbeffc3d';
-import{flag}from'./palace.js?v=cbeffc3d';
+import{MAT,Frame,rng}from'./builder.js?v=36aefd18';
+import{pediment,pilaster,column}from'./facade.js?v=36aefd18';
+import{corinthian,corPilaster,ionic,lump,swag}from'./orders.js?v=36aefd18';
+import{surround,hood,recess,gablet}from'./gallery.js?v=36aefd18';
+import{flag}from'./palace.js?v=36aefd18';
 const A=[-1300.15,-983.08],U=[-.55018819,.83504069],N=[.83504069,.55018819],Z0=6.1,L=107.6,C=53.46;
 export const P=(s,d)=>[A[0]+U[0]*s+N[0]*d,A[1]+U[1]*s+N[1]*d];
 const Z=h=>Z0+h,HE=(x,y)=>Math.atan2(x*U[0]+y*N[0],x*U[1]+y*N[1])*180/Math.PI; // compass heading of a direction given in (s,d)
@@ -16,7 +16,7 @@ const LP=(B,F,s,h,rs,rh,d,x=0,t=0)=>{if(!far)return lump(B,F,s,h,rs,rh,d,x,t);co
 const E=1e-9;
 // every wall plane gets its own patch of baked light (sky seen from under cornices, in the loggia, behind the balustrades)
 let RC=new Map(),TOP=29.5;
-const fr=(s0,d0,s1,d1)=>{const F=new Frame([P(s0,d0),P(s1,d1)]);F.R=null;if(F.L<1.2)return F;const k=[s0,d0,s1,d1].map(v=>v.toFixed(2)).join();let R=RC.get(k);if(!R){R=B.rect(F.L,TOP+.7,low?.8:.5);R.y0=Z(-.7);R.pts=F.p;RC.set(k,R)}F.R=R;return F};
+const fr=(s0,d0,s1,d1)=>{const F=new Frame([P(s0,d0),P(s1,d1)]);F.R=null;if(F.L<1.2)return F;const k=[s0,d0,s1,d1].map(v=>v.toFixed(2)).join();let R=RC.get(k);if(!R){R=B.rect(F.L,TOP+.7,.5);R.y0=Z(-.7);R.pts=F.p;RC.set(k,R)}F.R=R;return F};
 let B,ctx,low,tint=PORT,stone=MAT.ASHLAR;
 const st=()=>set(B,stone,tint),dk=(k=.86)=>set(B,stone,tint.map((v,i)=>v*k*[1,.985,.955][i]));
 const bake=(v,f)=>{const b=B.bake;B.bake=v;f();B.bake=b};
