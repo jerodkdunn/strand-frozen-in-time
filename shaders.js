@@ -1,4 +1,4 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=563ccca5';
+import{VEH_F,VEH_G}from'./vehicles.js?v=a9792950';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -35,7 +35,7 @@ float M(vec2 u,out vec3 a,out float r){
   else if(uL==6){vec2 p=u*2.4;float x=mod(p.x,.6);h=.03*smoothstep(.035,0.,abs(x-.3))+fbm(u,8.)*.006;float n=fbm(u,16.);a=vec3(.5)*(.8+.4*n);r=.55;}
   else if(uL==7){ // asphalt
     vec3 v=vor(u*256.,256.);float st=smoothstep(.55,.2,v.x);float n=fbm(u,6.),n2=fbm(u+.2,30.);vec3 k=vor(u*5.+.35*vec2(fbm(u,9.),fbm(u+.5,9.)),5.);float cr=smoothstep(.018,.0,k.y-k.x)*smoothstep(.5,.62,n);
-    h=st*.0035+n2*.003-cr*.01;a=vec3(.5)*(.62+.55*v.z*st+.2*st)*(.75+.5*n);a*=1.-.55*cr;r=.86-.12*smoothstep(.45,.7,n);}
+    h=st*.0035+n2*.003-cr*.01;a=vec3(.5)*(.62+.55*v.z*st+.2*st)*(.87+.25*n);a*=1.-.42*cr;r=.87-.05*smoothstep(.3,.8,n);}
   else if(uL==8){ // York stone
     vec2 p=u*6.;float c=floor(p.y/.6);float o=h11(c*3.1+1.)*.7;float x=p.x+o;float k=floor(x/.75);float j0=(h21(vec2(mod(k,8.),c))-.5)*.34,j1=(h21(vec2(mod(k+1.,8.),c))-.5)*.34;float l=x-k*.75-j0;float w=.75+j1-j0;float id=mod(k,8.);if(l<0.){id=mod(k-1.,8.);float jm=(h21(vec2(id,c))-.5)*.34;w=.75+j0-jm;l+=w;}else if(l>w){l-=w;id=mod(k+1.,8.);}
     float e=edge(vec2(l,mod(p.y,.6)),vec2(w,.6),.011);float t=h21(vec2(id,c)+2.),t2=h21(vec2(id,c)+12.);float n=fbm(u+t*.3,18.),lay=fbm(vec2(u.x+n*.02,u.y*3.)+t,9.),gr=vn(u*420.,vec2(420.));float gum=smoothstep(.06,.03,vor(u*22.,22.).x*.9)*step(.72,vor(u*22.,22.).z);
@@ -147,7 +147,7 @@ void main(){
   if(vM.w==11){vec2 q=vUv,w=fwidth(q)*.6+.001;float b=max(smoothstep(.028+w.x,.028,abs(fract(q.x/.62)-.5)*.62),smoothstep(.05+w.y,.05,abs(fract(q.y/2.4)-.5)*2.4));b=mix(b,.14,smoothstep(.06,.25,w.x));vec3 up=vec3(0,1,0);bool below=dot(V,Ng)*Ng.y<0.;vec3 R=reflect(-V,Ng);R.y=abs(R.y);vec3 g=below?skyS(-V,1.5)*.82+uNight*vec3(.10,.06,.03):vec3(.05,.06,.065)*uSkyH+uNight*vec3(.9,.55,.26)*.35+env(vW,R,.1)*(.08+.9*pow(1.-abs(dot(V,Ng)),4.));vec3 f=vec3(.55,.56,.54)*(below?uSkyH*.42+uLamp*.12:amb(Ng)*.8+uSunC*max(dot(Ng,uSun),0.)*.6);o=fin(mix(g,f,clamp(b,0.,1.)),vW,1.);return;}
   if(gr){lm=glm(vW);
     float g=texture(tAlb,vec3(vW.xz*.031,0.)).r;float g2=texture(tAlb,vec3(vW.xz*.0071+.3,7.)).r;alb*=.72+.32*g+.24*g2;
-    if(L==7){alb*=.9+.2*texture(tAlb,vec3(vW.xz*.05,4.)).r;}
+    if(L==7){alb*=(.9+.2*texture(tAlb,vec3(vW.xz*.05,4.)).r)*vec3(1.05,1.,.92);}
   }else if(vM.w==5){lm=glm(vW);lm.r=mix(lm.r,1.,clamp((vW.y-14.)*.02,0.,.5));}
   else{vec3 t=texture(tLM,vLm).rgb;lm=t*t*2.;lm.b/=1.+.7*lm.b;lm.r=sqrt(lm.r*lm.r+.01);
     float st=texture(tNrm,vec3(vUv.x*.35,vUv.y*.018,1.)).z;float soot=smoothstep(.95,.35,ao)*.45+smoothstep(.62,.25,lm.r)*.16;

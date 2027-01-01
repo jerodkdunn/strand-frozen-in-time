@@ -500,6 +500,19 @@ out=dict(ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,
  lake=[r2(p) for p in polys(lake.intersection(REG))],lz=[int(round(100*(lambda c:c[0][1] if c else 1e4)(sorted((Point(w[0]).distance(p) if w[3]<3e5 else 0,w[1]) for w in WTR if any(a_.intersects(p) for a_ in w[4]))))) for p in polys(lake.intersection(REG))],
  deck=[dict(k=d['k'],n=d['n'],c=d['c'],nl=d['nl'],one=d['one'],s=s.tolist(),il=d['il'],ir=d['ir'],p=[int(round(v)) for k in range(len(P_)) for v in(P_[k][0]*100,P_[k][1]*100,d['h'][k]*100+2,d['l'][k]*100,d['r'][k]*100,d['pl'][k]*100,d['pr'][k]*100)]) for d,P_,N_,T_,s,rise in DKS if s.any()],up=UP,track=TRK,hc=dict(x0=float(xs[0]),y0=float(ys[0]),d=4,nx=H.shape[1],ny=H.shape[0],v=[int(round(v*100)) for v in H.ravel()]))
 names=sorted({(q.get('n'),q['c']) for q,g in main if q.get('n')})
+# the shopping streets: every front there has shop windows, whether or not the map names the shop
+RET_=set('''Oxford Street|Regent Street|Piccadilly|New Bond Street|Old Bond Street|Jermyn Street|South Molton Street|Marylebone High Street|Queensway|Edgware Road|Carnaby Street|Shaftesbury Avenue|Charing Cross Road|Old Compton Street|Coventry Street|Haymarket|Leicester Square|Knightsbridge|Brompton Road|Sloane Street|Victoria Street|Strand|Praed Street|St John's Wood High Street|Westbourne Grove|Mount Street|Wardour Street|Tottenham Court Road|Long Acre|Neal Street|James Street|Baker Street|Wigmore Street|Chiltern Street|Motcomb Street|Berwick Street|Brewer Street|Rupert Street|Gerrard Street|Lisle Street|Cranbourn Street|Clifton Road|Warwick Way|Wilton Road|Strutton Ground|Conduit Street|Savile Row|Burlington Gardens|Henrietta Street|King Street|Bedford Street|St Martin's Lane|Villiers Street|Irving Street|Church Street|Dean Street|Frith Street|Greek Street|Poland Street|Beak Street|Kingly Street|Great Marlborough Street|Argyll Street|Duke Street|Davies Street|Floral Street|Garrick Street|New Row|Monmouth Street|Earlham Street|Connaught Street|Elizabeth Street|Porchester Road|Glasshouse Street|Air Street|Sackville Street|Swallow Street|Heddon Street|Foubert's Place|Ganton Street|Marshall Street|Newport Court|Little Newport Street|Panton Street|St Christopher's Place|Thayer Street|Paddington Street|Blandford Street|Great Castle Street|Market Place|Eastcastle Street|Great Titchfield Street'''.split('|'))
+_rs=[(g,q['n']) for q,g in C.road+C.ped if q.get('n')];_rt=STRtree([g for g,_ in _rs]) if _rs else None
+def retail(b):
+    o=[];R=b['r'];n=len(R)
+    for k in range(n):
+        if b['e'][k]!=2:continue
+        a,c=R[k],R[(k+1)%n];l=math.dist(a,c)
+        if l<.4:continue
+        m=Point((a[0]+c[0])/2+(c[1]-a[1])/l*5,(a[1]+c[1])/2-(c[0]-a[0])/l*5)
+        d=sorted((_rs[i][0].distance(m),_rs[i][1]) for i in _rt.query(m.buffer(15)))
+        if d and d[0][0]<15 and d[0][1] in RET_:o.append(k)
+    return o
 for b in B:
     o=dict(i=b['i'],o=b['own'],p=rnd2(b['r']),s=b['s'],f=b['F'],h=b['H'],e=b['e'],nh=[round(float(x),1) for x in b['nh']])
     if b['roof']:o['rf']=b['roof']
@@ -508,7 +521,9 @@ for b in B:
     if b['kc']:o['kc']=b['kc']
     if b.get('sg'):o['sg']=b['sg']
     if b['cl'] in('church','chapel','cathedral','mosque','synagogue','train_station','school','garages','garage'):o['cl']=b['cl']
-    if CFG.get('tile'):o['fm']=2
+    if CFG.get('tile'):
+        o['fm']=2;rs=retail(b) if _rt else []
+        if rs:o['rs']=rs
     out['b'].append(o)
 json.dump(out,open(f'data/area_{NAME}.json','w'),separators=(',',':'))
 print('out',os.path.getsize(f'data/area_{NAME}.json')//1024,'KB gz',len(gzip.compress(open(f'data/area_{NAME}.json','rb').read()))//1024,'front m',round(sum(math.dist(a,q) for b in B for a,q,e in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if e==2)),{k:len(v) for k,v in P.items()},'mk',len(mk),'bike',len(bike),'fence',len(fen),'boats',boats)
