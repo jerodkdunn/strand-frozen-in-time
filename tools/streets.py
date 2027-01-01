@@ -37,6 +37,10 @@ class City:
         S=SG();s.st=[(q,g) for q,g in S if inb(g) and not('is_tunnel' in q.get('flags',[]) or q.get('level',0)<0)]
         s.road=[(q,g) for q,g in s.st if q['t']=='road' and q.get('c') in W and q.get('sub') not in('driveway','parking_aisle')];s.drive=[(q,g) for q,g in s.st if q.get('sub') in('driveway','parking_aisle')]
         s.cyc=[(q,g) for q,g in s.st if q.get('c')=='cycleway'];s.foot=[(q,g) for q,g in s.st if q.get('c') in('footway','path')];s.steps=[(q,g) for q,g in s.st if q.get('c')=='steps'];s.ped=[(q,g) for q,g in s.st if q.get('c')=='pedestrian'];s.rail=[(q,g) for q,g in s.st if q['t']=='rail' and q.get('c')!='subway']
+        # streets closed to motors but still laid as a street (tarmac between kerbs) keep their carriageway
+        rn={q.get('n') for q,_ in s.road if q.get('n')}
+        cl=[(q,g) for q,g in s.ped if q.get('surface')=='paved' and q.get('n') in rn|{'Oxford Street'} and g.length>12]
+        s.ped=[z for z in s.ped if not any(z[0] is c[0] for c in cl)];s.road+=[(dict(q,c='living_street',width=q.get('width') or 8),g) for q,g in cl]
         E=[(q,LineString(xy(q['p']))) for q in L('edges') if len(q['p'])>3];s.edge=[(q,g) for q,g in E if inb(g)]
         s.kerb=[g for q,g in s.edge if q['c']=='kerb'];s.wall=[g for q,g in s.edge if q['c'] in('fence','wall','retaining_wall','hedge')]
         s.B=[b for b in BG() if inb(b[2])]

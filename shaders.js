@@ -1,4 +1,4 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=cb00e8fb';
+import{VEH_F,VEH_G}from'./vehicles.js?v=7c93db72';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -316,6 +316,7 @@ export const PROP_F=`
 in vec3 vW,vN,vL,vLN,vC;in vec2 vUv;in float vA;flat in ivec4 vM;flat in float vI;flat in vec3 vCm,vS;out vec4 o;
 float rr(vec2 p,vec2 a,vec2 b,float r){vec2 c=(a+b)*.5,h=(b-a)*.5-r;vec2 q=abs(p-c)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;float w=fwidth(d)*.7+.002;return smoothstep(w,-w,d);}
 vec3 pal(float t){int i=int(t*12.);if(i==0)return vec3(.03,.035,.06);if(i==1)return vec3(.25,.24,.22);if(i==2)return vec3(.07,.09,.16);if(i==3)return vec3(.42,.38,.31);if(i==4)return vec3(.05,.05,.05);if(i==5)return vec3(.28,.06,.05);if(i==6)return vec3(.10,.15,.11);if(i==7)return vec3(.55,.54,.51);if(i==8)return vec3(.16,.12,.09);if(i==9)return vec3(.12,.18,.30);if(i==10)return vec3(.38,.27,.11);return vec3(.10,.10,.11);}
+float v2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}
 ${VEH_G}void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vW),Ln=normalize(vLN);int k=vM.x;vec3 a=vC;float rough=.7,gl=0.,em=0.,al=1.;vec3 E0=vec3(0);vec3 p=vec3(vL.x,vL.y,-vL.z); // p: right, up, forward
   float night=uNight,lmS=clamp(glm(vW).r*1.3,.2,1.);vec3 IN=vec3(0);
@@ -327,6 +328,12 @@ ${VEH_G}void main(){
   else if(k==7){ // phone box glazing
     vec2 q=abs(Ln.x)>.5?vec2(p.z,p.y):vec2(p.x,p.y);if(abs(Ln.y)<.5){float g=rr(q,vec2(-.30,.45),vec2(.30,2.08),.01);vec2 c=vec2(q.x/.6+.5,(q.y-.45)/1.63*8.);float fr=smoothstep(.06,.04,abs(fract(c.y+.5)-.5))+smoothstep(.022,.012,min(abs(c.x-.2),abs(c.x-.8)));gl=g*(1.-min(1.,fr));E0+=vec3(1.,.85,.6)*gl*night*.5;}rough=.3;}
   else if(k==8){a*=.75+.5*h21(vec2(floor(p.x*3.),floor(p.y*60.+p.z*60.)));}
+  else if(k==12){ // plane bark: olive-grey plates flaking away to cream and green, rougher and darker low on the trunk
+    rough=.9;float px=length(fwidth(vL)),near=smoothstep(.12,.02,px);vec2 cs=vec2(cos(vUv.x*6.2832),sin(vUv.x*6.2832))*1.3;vec3 q3=vec3(cs*1.4,p.y*1.15)+vI*9.;
+    float n1=v2(q3.xy*1.7+vec2(q3.z*2.1,q3.z*1.3))*.6+v2(q3.yx*3.9-vec2(q3.z*4.3,q3.z*2.9))*.4,n2=v2(q3.xy*2.3+vec2(-q3.z*3.1,q3.z*2.6)+17.)*.6+v2(q3.yx*5.1+vec2(q3.z*5.7,-q3.z*3.3))*.4,fi=v2(vec2(cs.x*14.+cs.y*9.,p.y*16.));
+    float up=smoothstep(.6,3.6,p.y),e1=mix(.10,.03,near);vec3 old=mix(vec3(.085,.072,.052),vec3(.150,.138,.104),up),mid=vec3(.155,.158,.098),pale=vec3(.335,.315,.215);
+    a=mix(old,mid,smoothstep(.5-e1,.5+e1,n1+up*.06));a=mix(a,pale,smoothstep(.66-e1,.66+e1,n2+up*.10-.05)*(.35+.65*up));a*=mix(1.,.72+.56*fi,near);a*=1.-.25*near*smoothstep(.05,.0,abs(n1+up*.06-.5));
+    vec3 t=normalize(cross(N,vec3(0,1,0))+1e-4);N=normalize(N+(t*(n1-.5)+vec3(0,1,0)*(n2-.5))*.5*near);a*=mix(.55,1.,smoothstep(-.1,.5,p.y));}
   else if(k==10){gl=1.;al=.32;}
   vec3 lm=glm(vW);lm.r=mix(lm.r,1.,clamp((vW.y-glH())*.02,0.,.35));float ao=vA*(.72+.28*smoothstep(-1.,1.,N.y));
   float nl=max(dot(N,uSun),0.),s=nl>0.?shadow(k>0&&k<4||k==11?vW+N*.05:vW,N):0.;
@@ -350,9 +357,9 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vW);bool wood=vO<.2;
   float tr=pow(max(dot(-V,uSun),0.),4.)*.5+.16;
   o=fin(a*(amb(N)*oc+uSunC*uShOn*(max(0.,dot(N,uSun))*.9+(wood?0.:tr*.9))*(.35+.65*oc)),vW,1.);}`;
 export const LEAF_F=`uniform sampler2D tLeaf;in vec3 vW,vN,vL,vLN,vC;in vec2 vUv;in float vA;flat in ivec4 vM;flat in float vI;out vec4 o;
-void main(){vec4 t=texture(tLeaf,vUv);float lod=length(fwidth(vUv))*512.;float al=t.a*(1.+max(0.,log2(max(lod,1.)))*.28);if(al<.42)discard;vec3 N=normalize(vN),V=normalize(cameraPosition-vW);vec3 a=vC*t.rgb*t.rgb*(.8+.4*vI)*1.15;
+void main(){vec4 t=texture(tLeaf,vUv);float lod=length(fwidth(vUv))*512.;float al=t.a*(1.+max(0.,log2(max(lod,1.)))*.28);vec3 V=normalize(cameraPosition-vW);al*=smoothstep(.04,.26,abs(dot(normalize(cross(dFdx(vW),dFdy(vW))),V)));if(al<.42)discard;vec3 N=normalize(vN);vec3 a=vC*t.rgb*t.rgb*(.8+.4*vI)*1.15;
   float nl=dot(N,uSun),s=shadow(vW+uSun*.35,uSun);float tr=pow(max(dot(-V,uSun),0.),4.)*.9+.42;
-  vec3 g=glm(vW);vec3 c=a*(amb(N)*vA*.85+vec3(g.b)*uLamp*1.1*smoothstep(12.,0.,vL.y)+uSunC*s*max(nl,0.)*.85)+a*vec3(1.25,1.35,.45)*uSunC*s*tr*.42*vA;
+  vec3 g=glm(vW);vec3 c=a*(amb(N)*vA*.85+vec3(g.b)*uLamp*1.1*smoothstep(12.,0.,vL.y)+uSunC*s*max(nl,0.)*.85)+a*vec3(.98,1.34,.42)*uSunC*s*tr*.42*vA;
   o=fin(c,vW,smoothstep(.36,.6,al));}`;
 export const DROP_V=`in float aS;uniform float uPx;out float vS;out vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;vec4 p=viewMatrix*vec4(vW,1.);gl_Position=projectionMatrix*p;float s=.030*aS*uPx*projectionMatrix[1][1]*.5/gl_Position.w;vS=min(1.,s/1.6);gl_PointSize=max(1.6,s);}`;
 export const DROP_F=`in float vS;in vec3 vW;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;vec3 V=normalize(cameraPosition-vW);vec3 c=uSkyH*.75*(.6+.6*smoothstep(.2,1.,r))+uSunC*(.25+1.3*smoothstep(.12,.0,length(q-vec2(-.3,-.35))))*shadow(vW,uSun)+uLamp*.12+uNight*vec3(.22,.85,.80)*1.1;o=fin(c,vW,.62*vS*smoothstep(1.,.75,r));}`;

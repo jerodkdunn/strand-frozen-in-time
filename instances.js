@@ -1,8 +1,8 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=cb00e8fb';
-import{fleet}from'./vehicles.js?v=cb00e8fb';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=cb00e8fb';
-const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10};
+import{Builder,MAT,Frame,rng}from'./builder.js?v=7c93db72';
+import{fleet}from'./vehicles.js?v=7c93db72';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=7c93db72';
+const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
 let LQ=false,LEAF=null,GEO=null;const PG={},once=(k,f)=>{if(!PG[k]){const v=PG[k]=f();for(const q of Array.isArray(v)?v:[v])q.name=k}return PG[k]};
@@ -30,19 +30,36 @@ const G={
 };
 const PV=[{walk:1},{walk:.75,bag:1,f:1,long:1},{walk:.9,coat:1},{walk:.85,f:1,skirt:1,bag:-1,long:1},{walk:.8,pack:1},{phone:1},{f:1,long:1,fold:1,coat:1},{pack:1,hat:1}];
 function person(i,LOW){return local(B=>{B.m=K.PERSON;const cols=c=>[c*20+10,0,0],o={...PV[i],cell:LOW?.05:.036,cols:(c)=>[c*20+10,0,0]};stamp(B,human(o),0,0,0,0,1.02,null,(x,y,z,ny)=>.6+.4*Math.max(0,ny*.5+.5)*Math.min(1,.5+y))})}
-function tree(seed,LOW){ // London plane: recursive limbs + leaf cards with crown-shaped normals
-  const r=rng(seed*31+5),B=new Builder(),L=new Builder();B.sel(0,0,'p');L.sel(0,0,'p');B.m=K.PLAIN;B.c=[122,114,96];const tips=[];
-  const limb=(p,d,l,ra,dep)=>{const n=dep===0?4:3,sg=dep===0?9:dep===1?6:4;let q=[...p],rows=[],D=[...d];for(let i=0;i<=n;i++){const rr=ra*(1-.45*i/n)*(dep===0&&i===0?1.5:1);const N=Math.abs(D[2])>.9?[1,0,0]:[0,0,1];let u=[D[1]*N[2]-D[2]*N[1],D[2]*N[0]-D[0]*N[2],D[0]*N[1]-D[1]*N[0]];const ul=Math.hypot(...u);u=u.map(v=>v/ul);const v=[D[1]*u[2]-D[2]*u[1],D[2]*u[0]-D[0]*u[2],D[0]*u[1]-D[1]*u[0]];const row=[];for(let k=0;k<=sg;k++){const a=k*2*Math.PI/sg,c=Math.cos(a),s=Math.sin(a),nn=[0,1,2].map(j=>u[j]*c+v[j]*s);row.push(B.v(q[0]+nn[0]*rr,q[1]+nn[1]*rr,q[2]+nn[2]*rr,nn[0],nn[1],nn[2],k/sg,q[2],0,0,.75))}rows.push(row);
-      if(i<n){if(dep>=1&&i>0)tips.push([...q,dep]);q=q.map((x,j)=>x+D[j]*l/n);D=D.map((x,j)=>x+(r()-.5)*.28+(j===2?.05:0));const m=Math.hypot(...D);D=D.map(x=>x/m)}}
+// London plane: a trunk with a root flare, recursive limbs, and sprigs of leaves whose normals follow the clump and the crown they belong to
+function tree(seed,LOW){
+  const r=rng(seed*31+5),B=new Builder(),L=new Builder();B.sel(0,0,'p');L.sel(0,0,'p');B.m=K.BARK;B.c=[122,114,96];const tips=[];
+  const limb=(p,d,l,ra,dep)=>{const n=dep===0?(LOW?5:9):dep===1?(LOW?3:5):3,sg=dep===0?(LOW?8:12):dep===1?(LOW?5:8):4;let q=[...p],rows=[],D=[...d];const ts=dep===0&&!LOW?[0,.03,.08,.16,.28,.43,.58,.73,.87,1]:dep===0?[0,.05,.16,.42,.72,1]:Array.from({length:n+1},(_,i)=>i/n);
+    for(let i=0;i<=n;i++){const t=ts[i],rr=ra*(1-.42*t)*(dep===0?1+.75*Math.exp(-t*l/.28):1);const N=Math.abs(D[2])>.9?[1,0,0]:[0,0,1];let u=[D[1]*N[2]-D[2]*N[1],D[2]*N[0]-D[0]*N[2],D[0]*N[1]-D[1]*N[0]];const ul=Math.hypot(...u);u=u.map(v=>v/ul);const v=[D[1]*u[2]-D[2]*u[1],D[2]*u[0]-D[0]*u[2],D[0]*u[1]-D[1]*u[0]];const row=[];
+      for(let k=0;k<=sg;k++){const a=k*2*Math.PI/sg,c=Math.cos(a),s=Math.sin(a),nn=[0,1,2].map(j=>u[j]*c+v[j]*s),f=dep===0?rr*(1+(.16*Math.exp(-t*l/.45)+.05)*Math.sin(a*(3+seed%2)+seed*2+t*1.5)):rr;row.push(B.v(q[0]+nn[0]*f,q[1]+nn[1]*f,q[2]+nn[2]*f,nn[0],nn[1],nn[2],k/sg,q[2],0,0,dep===0?.85:.7-dep*.06))}rows.push(row);
+      if(i<n){if(dep>=1&&i>0)tips.push([...q,dep]);const dt=ts[i+1]-t;q=q.map((x,j)=>x+D[j]*l*dt);const wb=dep===0?.14:.3;D=D.map((x,j)=>x+(r()-.5)*wb+(j===2?(dep===0?.02:.07):0));const m=Math.hypot(...D);D=D.map(x=>x/m)}}
     for(let j=0;j<n;j++)for(let k=0;k<sg;k++){B.tri(rows[j][k],rows[j][k+1],rows[j+1][k+1]);B.tri(rows[j][k],rows[j+1][k+1],rows[j+1][k])}
-    if(dep<(LOW?2:3)){const c=dep===0?5:3;for(let i=0;i<c;i++){const a=i*2*Math.PI/c+r()*1.2,sp=dep===0?.75:.7,nd=[D[0]*.7+Math.cos(a)*sp,D[1]*.7+Math.sin(a)*sp,D[2]*.75+.12+r()*.2],m=Math.hypot(...nd);limb(q,nd.map(x=>x/m),l*(dep===0?.62:.68)*(.8+r()*.4),ra*.5,dep+1)}}else tips.push([...q,dep]);if(dep>=1)tips.push([...q,dep])};
-  limb([0,0,0],[0,0,1],4.6,.27,0);
+    if(dep<(LOW?2:3)){const c=dep===0?5:3;for(let i=0;i<c;i++){const a=i*2*Math.PI/c+r()*1.2,sp=dep===0?.75:.7,nd=[D[0]*.7+Math.cos(a)*sp,D[1]*.7+Math.sin(a)*sp,D[2]*.75+.12+r()*.2],m=Math.hypot(...nd);limb(q,nd.map(x=>x/m),l*(dep===0?.62:.68)*(.8+r()*.4),ra*(dep===0?.44:.5),dep+1)}}else tips.push([...q,dep]);if(dep>=1)tips.push([...q,dep])};
+  limb([0,0,-.15],[0,0,1],4.7,.27,0);
   let cx=0,cy=0,cz=0;for(const t of tips){cx+=t[0]/tips.length;cy+=t[1]/tips.length;cz+=t[2]/tips.length}
-  const want=LOW?230:620;for(let i=0;i<want;i++){const t=tips[Math.floor(r()*tips.length)],s=(LOW?.85:.58)*(.75+r()*.6),c=[t[0]+(r()-.5)*1.5,t[1]+(r()-.5)*1.5,t[2]+(r()-.5)*1.2+.1];const o=[c[0]-cx,c[1]-cy,(c[2]-cz)*1.1],ol=Math.hypot(...o)||1,n0=o.map(v=>v/ol);
-    let u=[r()-.5,r()-.5,(r()-.5)*.7],w=[r()-.5,r()-.5,(r()-.5)*.7];const un=Math.hypot(...u);u=u.map(v=>v/un);const dt=u[0]*w[0]+u[1]*w[1]+u[2]*w[2];w=w.map((v,j)=>v-u[j]*dt);const wn=Math.hypot(...w);w=w.map(v=>v/wn);L.m=K.LEAF;const g=.8+r()*.4,dep=Math.min(1,ol/4.6);L.c=[84*g*(1+r()*.2),104*g,50*g];const id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const P=[0,1,2].map(j=>c[j]+(u[j]*a+w[j]*b)*s);const n=[0,1,2].map(j=>n0[j]*.8+(P[j]-c[j])*.5+(j===2?.25:0)),nl=Math.hypot(...n);return L.v(...P,n[0]/nl,n[1]/nl,n[2]/nl,(a+1)/2,(b+1)/2,0,0,.35+.65*dep)});L.tri(id[0],id[1],id[2]);L.tri(id[0],id[2],id[3])}
+  const g3=()=>(r()+r()+r()-1.5)*.9,want=LOW?340:1050;
+  for(let i=0;i<want;i++){const t=tips[Math.floor(r()*tips.length)],s=(LOW?.72:.5)*(.75+r()*.55),off=(v=>{const m=Math.hypot(...v),k=m>1.25?1.25/m:1;return v.map(x=>x*k)})([g3()*1.15,g3()*1.15,g3()*.9+.1]),c=[t[0]+off[0],t[1]+off[1],t[2]+off[2]];const o=[c[0]-cx,c[1]-cy,(c[2]-cz)*1.1],ol=Math.hypot(...o)||1,fl=Math.hypot(...off)||1;
+    // the clump's own roundness first, the crown's second
+    const n0=[0,1,2].map(j=>o[j]/ol*.75+off[j]/fl*.55);
+    // sprigs hang outwards and a little down
+    let u=[o[0]/ol+(r()-.5)*1.3,o[1]/ol+(r()-.5)*1.3,(r()-.62)*1.1],w=[r()-.5,r()-.5,(r()-.5)*.6];const un=Math.hypot(...u);u=u.map(v=>v/un);const dt=u[0]*w[0]+u[1]*w[1]+u[2]*w[2];w=w.map((v,j)=>v-u[j]*dt);const wn=Math.hypot(...w);w=w.map(v=>v/wn);
+    L.m=K.LEAF;const g=.82+r()*.32,y=r(),dep=Math.min(1,ol/4.4),inn=Math.min(1,fl/1.1),hi=Math.max(0,Math.min(1,.5+off[2]*.45));L.c=[(LOW?112:106)*g*(1+y*.16),(LOW?152:146)*g,70*g*(1-y*.15)];const A=.3+.7*dep*(.5+.28*inn+.22*hi),q4=Math.floor(r()*4),U0=(q4&1)*.5,V0=(q4>>1)*.5,fx=r()<.5;
+    const id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const P=[0,1,2].map(j=>c[j]+(w[j]*a+u[j]*b)*s-(j===2&&b>0?s*.18:0));const n=[0,1,2].map(j=>n0[j]+(P[j]-c[j])*.45+(j===2?.22:0)),nl=Math.hypot(...n);return L.v(...P,n[0]/nl,n[1]/nl,n[2]/nl,U0+.5*(.01+.98*((fx?-a:a)+1)/2),V0+.5*(.01+.98*(b+1)/2),0,0,A)});L.tri(id[0],id[1],id[2]);L.tri(id[0],id[2],id[3])}
   return[B.M,L.M]
 }
-function leafTex(THREE){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),r=rng(3);x.clearRect(0,0,512,512);for(let i=0;i<58;i++){const a=r()*6.283,d=Math.sqrt(r())*205,s=34+r()*30,g=150+r()*105;x.save();x.translate(256+Math.cos(a)*d,256+Math.sin(a)*d);x.rotate(r()*6.283);x.fillStyle=`rgb(${g*.98|0},${g|0},${g*.92|0})`;x.beginPath();const P=[[0,-1],[.22,-.45],[.7,-.62],[.52,-.12],[.95,.22],[.4,.32],[.3,.72],[0,.5],[-.3,.72],[-.4,.32],[-.95,.22],[-.52,-.12],[-.7,-.62],[-.22,-.45]];P.forEach((p,k)=>k?x.lineTo(p[0]*s,p[1]*s):x.moveTo(p[0]*s,p[1]*s));x.closePath();x.fill();x.strokeStyle='rgba(60,70,40,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(0,-s);x.lineTo(0,s*.6);x.moveTo(0,0);x.lineTo(s*.7,-s*.55);x.moveTo(0,0);x.lineTo(-s*.7,-s*.55);x.stroke();x.restore()}const t=new THREE.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;return t}
+// four sprigs of plane leaves, each a twig with its leaves set out along it: inner ones darker, a few turned to show their pale undersides
+function leafTex(THREE){const Z=1024,H=Z/2,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),r=rng(3);
+  const P=[[0,-1],[.13,-.62],[.2,-.5],[.42,-.62],[.78,-.68],[.62,-.38],[.6,-.16],[.98,.14],[.66,.2],[.44,.34],[.42,.62],[.18,.5],[0,.56]],leaf=(px,py,a,s,g,y)=>{x.save();x.translate(px,py);x.rotate(a);x.scale(.72+r()*.3,1);x.fillStyle=`rgb(${Math.min(255,g*(.96+y*.14))|0},${g|0},${g*(.9-y*.1)|0})`;x.beginPath();P.forEach((p,k)=>k?x.lineTo(p[0]*s,p[1]*s):x.moveTo(p[0]*s,p[1]*s));for(let k=P.length-2;k>0;k--)x.lineTo(-P[k][0]*s,P[k][1]*s);x.closePath();x.fill();
+    x.strokeStyle=`rgba(${g*.55|0},${g*.6|0},${g*.4|0},.5)`;x.lineWidth=Math.max(1,s*.035);x.beginPath();x.moveTo(0,s*.55);x.lineTo(0,-s*.85);for(const e of[-1,1]){x.moveTo(0,s*.35);x.lineTo(e*s*.62,-s*.52);x.moveTo(0,s*.38);x.lineTo(e*s*.8,s*.13)}x.stroke();x.restore()};
+  for(let q=0;q<4;q++){x.save();x.beginPath();x.rect((q&1)*H,(q>>1)*H,H,H);x.clip();x.translate((q&1)*H+H/2,(q>>1)*H+H);
+    const L=[],tw=[[0,-10,-1.57,H*.86]];for(const e of[-1,1]){tw.push([0,-H*(.2+r()*.1),-1.57+e*(.75+r()*.25),H*.42]);tw.push([0,-H*(.45+r()*.1),-1.57+e*(.65+r()*.3),H*.36])}
+    x.strokeStyle='rgb(92,84,60)';for(const[a,b,d,l]of tw){const ex=a+Math.cos(d)*l,ey=b+Math.sin(d)*l;x.lineWidth=5;x.beginPath();x.moveTo(a,b);x.lineTo(ex,ey);x.stroke();const n=Math.round(l/26);for(let i=1;i<=n;i++){const t=i/n,e=i%2?1:-1,s=H*(.052+.03*r())*(1.12-.35*t),sa=d+e*(.9-.5*t)+(r()-.5)*.5,dd=s*(t>.97?.4:1.05);L.push([a+Math.cos(d)*l*t+Math.cos(sa)*dd,b+Math.sin(d)*l*t+Math.sin(sa)*dd,sa+1.57,s,t])}}
+    L.sort(()=>r()-.5);const N=L.length;L.forEach(([a,b,an,s],i)=>{const k=i/N,under=r()<.1;leaf(Math.max(-H/2+s,Math.min(H/2-s,a)),Math.max(-H+s,Math.min(-s*.6,b)),an,s,(under?215:118+k*92+r()*40),r())});x.restore()}
+  const t=new THREE.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;return t}
 export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LOW;
   U.tLeaf=(LEAF??={value:leafTex(THREE)});
   const mat=mk(S.PROP_V,S.PROP_F),glassy=mk(S.PROP_V,S.PROP_F,{p:{transparent:true,depthWrite:false}}),leaf=mk(S.PROP_V,S.LEAF_F,{side:THREE.DoubleSide,p:LOW?{}:{alphaToCoverage:true}});

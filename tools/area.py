@@ -171,7 +171,7 @@ if CFG.get('tile') or CFG.get('names'):
     from streets import BG as BGN_
     GOV=re.compile(r'Ministry of|Scotland Yard|Treasury|Cabinet Office|Foreign|Parliament|Portcullis|Church|Chapel|Barracks|Embassy|High Commission|Crime Agency|Horse Guards|Banqueting|Richmond House|Supreme Court|Abbey|Cathedral|School|Library|Magistrates|Crown Court|Synagogue|Mosque|Palace of|St\.? James.s Palace')
     gov={i for i,q_,_ in BGN_() if GOV.search(q_.get('n') or '')}
-    ED=[(b,a,q) for b in B if not b['hero'] and b['i'] not in gov and b.get('o') not in gov for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
+    ED=[(b,a,q) for b in B if not b['hero'] and b['i'] not in gov and b['own'] not in gov for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
     for r in pin:
         n=(r.get('n') or '').strip();cat=r.get('c') or '';k=bool(KEEP.match(n));cf=r.get('conf') or 0
         if not n or len(n)>34 or ord(max(n))>0x2122:continue
@@ -235,7 +235,7 @@ for b in B:
 # ---- ground partition
 S=10;green=C.area('grass','park','garden','wood','grassland','village_green').buffer(0);beds=C.area('flowerbed').buffer(0);plz=C.area('plaza').union(unary_union([Polygon(p) for p in CFG.get('plaza',[])]+[Polygon()]))
 gravel=unary_union([Polygon(p) for p in CFG.get('gravel',[])]+[Polygon()]);paths=unary_union([g.buffer((q.get('width') or 3)/2) for q,g in C.foot if g.intersects(green.buffer(-1.5))]+[Polygon()])
-sett=unary_union([g.buffer(4) for q,g in C.ped]+[Polygon(p) for p in CFG.get('sett',[])]+[Polygon()])
+sett=unary_union([Polygon(p) for p in CFG.get('sett',[])]+[Polygon()]) # the map says no street of the borough is cobbled, so only where a photograph shows it
 lawn=unary_union([Polygon(p) for p in CFG.get('lawn',[])]+[Polygon()])
 free=REG.difference(river.buffer(.02)).difference(lake).difference(unary_union([b['g'].buffer(-.25) for b in B]))
 drv=unary_union([g.buffer(1.7) for q,g in C.drive]+[Polygon()]).difference(solid.buffer(.4))
