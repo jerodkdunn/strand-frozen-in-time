@@ -2,6 +2,8 @@
 
 A 3D model of the City of Westminster that you can walk, fly or tour, in a browser or in VR. The tour runs from St Mary le Strand to Trafalgar Square and the National Gallery, then down Whitehall to Parliament Square, Westminster Abbey and Westminster Bridge. The rest of the borough is being added piece by piece: open **All of Westminster** on the small map, or press M, to see how far it has got and go anywhere in it. Pieces still to come show as plain blocks.
 
+Modelled from photographs so far: Nelson's Column and the Trafalgar Square fountains, the National Gallery, St Martin-in-the-Fields, Admiralty Arch, the Palace of Westminster, the Abbey, the Cathedral, Buckingham Palace and the Victoria Memorial, Piccadilly Circus, Hyde Park Corner, Marble Arch, the Nash terraces, the Albert Hall and Memorial, Boudicca, Covent Garden Market, Somerset House, the Savoy and St Mary le Strand.
+
 Street levels, kerbs, pavement widths, cycle tracks, building heights and roof shapes come from open survey data. Shops, bus stops, trees and street furniture stand where the data puts them. Fronts away from the main landmarks are generated in a style that fits the building, so they are likenesses.
 
 **Open it:** https://jerodkdunn.github.io/strand-frozen-in-time/

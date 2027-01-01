@@ -1,7 +1,7 @@
 // The Coutts block: Nash's four round corners with their "pepperpot" domes, and the tall glass front let into the Strand side.
 // Corner circles come from the map outline, dome heights and the glazed gap from the laser survey.
-import{MAT,Frame}from'./builder.js?v=ee271ea1';
-import{glass,sign}from'./facade.js?v=ee271ea1';
+import{MAT,Frame}from'./builder.js?v=480ad80f';
+import{glass,sign}from'./facade.js?v=480ad80f';
 const ST=[230,225,212],LEAD=[132,137,138],BRZ=[62,52,42],PI=Math.PI;
 export function couttsPlan(D){const b=D.b.find(b=>b.i===418);if(!b||b.pots)return;b.pots=1;if(b.up?.[1])b.up[1][1]=b.up[1][1].slice(0,-2);
   // the gap for the glass front: one straight wall three metres back, in place of the jogs between points 4 and 11

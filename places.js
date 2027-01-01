@@ -1,11 +1,11 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=ee271ea1';
-import{sign,glass,column,pediment}from'./facade.js?v=ee271ea1';
-import{human,stamp}from'./sdf.js?v=ee271ea1';
-import{PATH}from'./props.js?v=ee271ea1';
-import{SW,SH}from'./brands.js?v=ee271ea1';
-import{nameplates}from'./plates.js?v=ee271ea1';
+import{MAT,Frame,rng}from'./builder.js?v=480ad80f';
+import{sign,glass,column,pediment}from'./facade.js?v=480ad80f';
+import{human,stamp}from'./sdf.js?v=480ad80f';
+import{PATH}from'./props.js?v=480ad80f';
+import{SW,SH}from'./brands.js?v=480ad80f';
+import{nameplates}from'./plates.js?v=480ad80f';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
