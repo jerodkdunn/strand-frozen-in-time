@@ -1,8 +1,8 @@
 // Piccadilly Circus: the Shaftesbury Memorial, the lit screen, and the fronts round about, with Regent Street's Quadrant.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass,sign,column}from'./facade.js?v=ae43ef97';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=ae43ef97';
-import{gablet}from'./gallery.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass,sign,column}from'./facade.js?v=dd270d3e';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=dd270d3e';
+import{gablet}from'./gallery.js?v=dd270d3e';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const TN=Math.tan(Math.PI/8),RAD=Math.PI/180;
 // ---- the memorial. Its axis, and the compass bearing of one face of the octagon.
@@ -46,7 +46,7 @@ function wall(a,b,g,top,k0=EP,k1=EP){const F=new Frame([a,b],k0||EP,k1||EP);F.g=
 // a turned shape with sharp arrises
 const lathe=(x,y,P,n)=>{for(let i=0;i<P.length-1;i++)B.lathe(x,y,[P[i],P[i+1]],n)};
 // paving laid where a building of the map has been moved or opened
-function pave(P,dh=.02){set(B,MAT.YORK,[172,164,150]);B.sel(P[0][0],P[0][1],'hero');bake(()=>B.poly(P,[],(x,y)=>ctx.GH(x,y)+dh,1,ctx.triF))}
+function pave(P,dh=.02){set(B,MAT.YORK,[142,137,129]);B.sel(P[0][0],P[0][1],'hero');bake(()=>B.poly(P,[],(x,y)=>ctx.GH(x,y)+dh,1,ctx.triF))}
 function slab(F,pts,d0,d1){const T=ctx.triF(pts,[]),id=pts.map(p=>B.fv(F,p[0],p[1],d1,0,0,1,p[0],p[1],1));for(const[a,b,c]of T)B.tri(id[a],id[b],id[c]);let ar=0;const n=pts.length;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}const g=ar>0?1:-1;
   for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);if(l<.004)continue;const m=[y/l*g,-x/l*g,0];B.q(F,[a[0],a[1],d0],[b[0],b[1],d0],[b[0],b[1],d1],[a[0],a[1],d1],m,Math.abs(m[1])>.7?'t':'s',m[1]<-.5?[.35,.35,.6,.6]:[.6,.6,.95,.95])}}
 // wall with upright rows of openings: cols [[centre, half width, [[y0,y1]..]]..]
@@ -326,4 +326,4 @@ const GONE=new Set([24948,24934,24930,24951,24944]),EDGE={24931:[0,1,2,3,4,5],24
 export function plan(ctx){const{D,inst:O}=ctx;for(const b of D.b){const i=b.i;if(GONE.has(i)||GONE.has(b.o)){b.hero='circus';continue}const e=EDGE[i];if(!e)continue;if(i===24952&&!b.moved){b.moved=1;for(let k=4;k<11;k++)b.p[2*k]+=550}for(const k of e){b.e[k]=0;b.nh[k]=99}b.top=TOPS[i]??HC;b.rf='flat';b.up=null;b.sg=null;b.sty={...b.sty,noShop:1,noPlant:1}}
   O.tree=O.tree?.filter(q=>![[-904.86,5.66],[-914.92,2.92],[-918.95,2.02],[-800.97,3.01]].some(t=>Math.hypot(q[0]-t[0],q[1]-t[1])<2.5));
   for(const k in O)if(Array.isArray(O[k])&&k!=='tree')O[k]=O[k].filter(q=>Math.hypot(q[0]-AX[0],q[1]-AX[1])>(k==='person'?9.7:10))}
-export function build(c){ctx=c;B=c.B;low=B.low;stone=PORT;memorial(c);quadrant();corners();screen();pavilionFront();criterion();B.ao=1}
+export function build(c){ctx=c;B=c.B;low=B.low;stone=PORT;memorial(c);corners();screen();pavilionFront();criterion();B.ao=1}

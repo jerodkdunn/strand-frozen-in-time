@@ -84,7 +84,21 @@ def translate(l,d):return LineString(np.array(l.coords)+d)
 _a=lambda cx,cy,rx,ry,a,b,n=7:[(cx+rx*math.sin(math.radians(a+(b-a)*i/(n-1))),cy+ry*math.cos(math.radians(a+(b-a)*i/(n-1)))) for i in range(n)]
 GLY={'B':[[(0,0),(0,1),(.6,1)]+_a(.6,.77,.33,.23,0,180,5)+[(0,.54)],[(.6,.54)]+_a(.6,.27,.4,.27,0,180,5)+[(0,0)]],'U':[[(0,1),(0,.3)]+_a(.5,.3,.5,.3,270,90,7)+[(1,.3),(1,1)]],
  'S':[_a(.5,.76,.48,.24,75,-90,6)+_a(.5,.76,.5,.24,-90,-180,4)+_a(.5,.26,.5,.26,0,90,4)+_a(.5,.26,.5,.26,90,255,6)],'L':[[(0,1),(0,0),(.9,0)]],'A':[[(0,0),(.5,1),(1,0)],[(.2,.36),(.8,.36)]],'N':[[(0,0),(0,1),(1,0),(1,1)]],
- 'E':[[(.9,1),(0,1),(0,0),(.9,0)],[(0,.52),(.75,.52)]],'T':[[(0,1),(1,1)],[(.5,1),(.5,0)]],'O':[_a(.5,.5,.5,.5,0,360,13)],'P':[[(0,0),(0,1),(.55,1)]+_a(.55,.73,.42,.27,0,180,6)+[(0,.46)]]}
+ 'E':[[(.9,1),(0,1),(0,0),(.9,0)],[(0,.52),(.75,.52)]],'T':[[(0,1),(1,1)],[(.5,1),(.5,0)]],'O':[_a(.5,.5,.5,.5,0,360,13)],'P':[[(0,0),(0,1),(.55,1)]+_a(.55,.73,.42,.27,0,180,6)+[(0,.46)]],
+ 'R':[[(0,0),(0,1),(.55,1)]+_a(.55,.75,.4,.25,0,180,6)+[(0,.5)],[(.5,.5),(1,0)]],'I':[[(.5,0),(.5,1)]],'G':[_a(.5,.5,.5,.5,60,-180,9)+_a(.5,.5,.5,.5,180,90,4)+[(.55,.5)]],'H':[[(0,0),(0,1)],[(1,0),(1,1)],[(0,.52),(1,.52)]],'F':[[(0,0),(0,1),(.9,1)],[(0,.54),(.7,.54)]],'K':[[(0,0),(0,1)],[(.95,1),(0,.42)],[(.3,.6),(1,0)]],
+ 'X':[[(0,0),(1,1)],[(0,1),(1,0)]],'W':[[(0,1),(.25,0),(.5,.75),(.75,0),(1,1)]],'2':[_a(.5,.74,.48,.26,-80,110,7)+[(0,0),(1,0)]],'3':[_a(.48,.77,.46,.23,-75,180,6),_a(.48,.27,.5,.27,0,255,7)],'4':[[(.75,0),(.75,1),(0,.3),(1,.3)]],'5':[[(.9,1),(.1,1),(.05,.56)]+_a(.45,.3,.52,.3,-20,250,7)],'0':[_a(.5,.5,.48,.5,0,360,13)]}
+GLY.update({'C':[_a(.52,.5,.5,.5,50,-180,8)+_a(.52,.5,.5,.5,180,130,3)],'D':[[(0,0),(0,1),(.4,1)]+_a(.4,.5,.6,.5,0,180,9)+[(0,0)]],'J':[[(.9,1),(.9,.28)]+_a(.45,.28,.45,.28,90,250,6)],'M':[[(0,0),(0,1),(.5,.35),(1,1),(1,0)]],'V':[[(0,1),(.5,0),(1,1)]],'Y':[[(0,1),(.5,.48),(1,1)],[(.5,.48),(.5,0)]],'Z':[[(0,1),(1,1),(0,0),(1,0)]],
+ 'Q':[_a(.5,.5,.5,.5,0,360,13),[(.6,.28),(1,0)]],'1':[[(.2,.8),(.55,1),(.55,0)]],'6':[_a(.5,.3,.48,.3,0,360,11),[(.03,.36),(.1,.62),(.45,.95),(.75,1)]],'7':[[(0,1),(1,1),(.35,0)]],'8':[_a(.5,.76,.42,.24,0,360,10),_a(.5,.26,.5,.26,0,360,10)],'9':[_a(.5,.7,.48,.3,0,360,11),[(.97,.64),(.9,.38),(.55,.05),(.25,0)]],
+ '/':[[(.1,0),(.9,1)]],'-':[[(.2,.48),(.8,.48)]],'&':[[(1,0),(.2,.78)]+_a(.48,.8,.28,.2,-90,120,7)+[(.1,.3)]+_a(.42,.24,.4,.24,-90,-240,6)+[(1,.45)]],'.':[[(.45,0),(.55,0)]],"'":[[(.5,1),(.45,.8)]],'>':[[(0,.5),(1,.5)],[(.6,.75),(1,.5),(.6,.25)]],'<':[[(1,.5),(0,.5)],[(.4,.75),(0,.5),(.4,.25)]]})
+NARROW={'I':.3,'1':.6,' ':.55,'.':.3,"'":.3,'/':.7}
+def line_(txt,c,u,t,along,high):
+    """one line of lettering filling a measured box: c its middle, u the way the tops of the letters point"""
+    u=np.asarray(u,float);r=np.array([u[1],-u[0]]);W_=[NARROW.get(z,1.) for z in txt];g=.34;k=along/(sum(W_)+g*(len(txt)-1));x=-along/2;o=[]
+    for z,w in zip(txt,W_):
+        for q in GLY.get(z,[]):
+            f=(lambda a:.5+(a-.5)*.3/w if 0 else a);o.append((t,LineString([np.asarray(c)+r*(x+a*w*k)+u*((h-.5)*high) for a,h in q])))
+        x+=(w+g)*k
+    return o
 def word(txt,p,u,t,H=1.6,w=.42,gap=.2,lead=.9):
     """two or more words stacked along the lane, the first furthest away; u = the way the reader travels"""
     u=np.asarray(u,float);r=np.array([u[1],-u[0]]);o=[];L=txt.split()
@@ -139,3 +153,34 @@ def buses(C,REG,rd,cz,stops,mk,bike):
 def shapely_sub(l,a,b):
     from shapely.ops import substring
     return substring(l,a,b)
+def uncross(mk,C):
+    """where two mapped versions of one crossing lie over each other, keep the one that stands squarer to the road"""
+    I=[i for i,(t,l) in enumerate(mk) if t in(2,3,8,9,14,19,20) and 2<l.length<40]
+    if not I:return mk
+    L=[mk[i][1] for i in I];T=STRtree(L);RD=[LineString(p[1]) for p in C.prof if len(p[1])>1];RT=STRtree(RD) if RD else None
+    dr=lambda l:(lambda v:v/max(np.hypot(*v),1e-9))(np.subtract(l.coords[-1],l.coords[0]))
+    def sq(l):
+        m=l.interpolate(.5,normalized=True);b=(99,0)
+        for k in RT.query(m.buffer(14)):
+            g=RD[k];s=g.project(m);u=np.subtract(g.interpolate(min(g.length,s+1)).coords[0],g.interpolate(max(0,s-1)).coords[0]);u=u/max(np.hypot(*u),1e-9);a=abs(float(u@dr(l)));d=g.distance(m)+6*a
+            if d<b[0]:b=(d,a)
+        return b[1]
+    G=list(range(len(L)))
+    def root(i):
+        while G[i]!=i:i=G[i]
+        return i
+    bad=[]
+    for i,l in enumerate(L):
+        for j in T.query(l.buffer(6)):
+            if j<=i:continue
+            c=abs(float(dr(l)@dr(L[j])));d=l.distance(L[j])
+            if c>.993 and d<5.2 and L[j].intersection(l.buffer(6,cap_style=2)).length>.6*min(l.length,L[j].length):G[root(j)]=root(i)
+            elif .5<c<.985 and l.intersects(L[j]):bad.append((i,j))
+    S={};out=set()
+    for i in range(len(L)):S.setdefault(root(i),[]).append(i)
+    for i,j in bad:
+        a,b=root(i),root(j)
+        if a==b or a in out or b in out:continue
+        v=[np.mean([sq(L[k]) for k in S[r]]) for r in(a,b)];out.add(a if v[0]>v[1] else b)
+    dead={I[k] for r in out for k in S[r]}
+    return [q for i,q in enumerate(mk) if i not in dead]

@@ -260,6 +260,29 @@ def diana(go):
     v,f,_=raw(30);print('size',v.min(0).round(2),v.max(0).round(2),'open',gaps(f));q=v[v[:,1]<v[:,1].min()+.25];m=(q.min(0)+q.max(0))/2;print('block',(q.max(0)-q.min(0)).round(3));k=1.35/6.62
     v=(v-[m[0],v[:,1].min()+.02,m[2]])*k;print('ext',v.min(0).round(3),v.max(0).round(3));h=v[(v[:,1]>1.62)&(abs(v[:,0])<.14)];e=(h.min(0)+h.max(0))/2;print('head',e.round(3));c=clay(v,f,.0052);del v,f;print('grid',c.F.shape,flush=True);hd=(e[0],1.79,e[2])
     deepen(c,np.float32(1),4.,.6);deepen(c,ball3(c,hd,.13),1.6,.55);cut(c,.004);done('diana',c,60000,focus=(hd,.14,2.4));unseen('diana',lambda p:p[...,1]<.006)
+def dancer(go):
+    # Enzo Plazzotta's Young Dancer with the wicker seat of her stool, 1.66 m from slab to hair knot. y=0 on the slab, x and z from its middle. The stool's canes are drawn in scans_a.js: the scan leaves out their arches and cross
+    v,f,_=raw(34);print('size',v.min(0).round(2),v.max(0).round(2),'open',gaps(f));v=(v-[(v[:,0].min()+v[:,0].max())/2,v[:,1].min()+.4907,(v[:,2].min()+v[:,2].max())/2]);U=.1742;v=v*U;t=v[f][:,:,1].max(1)>.002;f=f[t];hd=v[v[:,1]>1.45];e=(hd.min(0)+hd.max(0))/2;print('head',e.round(3))
+    # her head is bowed some nine degrees deeper in the photographs, and the tip of the nose shorter
+    V=lambda *a:np.array(a,float);d=V(.50,-.42,.76);d/=np.linalg.norm(d);nb=v[(v[:,1]>1.40)&(v[:,1]<1.52)];tip=nb[(nb@d).argmax()];q=v[v[:,1]>1.585];bun=(q.min(0)+q.max(0))/2;print('nose',tip.round(3),'bun',bun.round(3))
+    w=np.exp(-((v-tip)**2).sum(1)/(2*.016**2))[:,None];v=v+w*(V(0,.0045,0)-d*.0055)
+    pv=V(.105,1.405,-.015);fx=d*[1,0,1];fx/=np.linalg.norm(fx);r_=np.cross(V(0,1,0),fx);p=v-pv;u=p@fx;h=p[:,1];w=np.clip((u*.6+h*.8+.015)/.055,0,1)*(v[:,1]>1.29)*(np.linalg.norm(v-V(.17,1.47,.05),axis=1)<.22);w=w*w*(3-2*w);an=np.radians(9)*w;side=p@r_;u,h=u*np.cos(an)+h*np.sin(an),h*np.cos(an)-u*np.sin(an);v=pv+np.outer(u,fx)+np.outer(h,V(0,1,0))+np.outer(side,r_)
+    q=v[v[:,1]>1.585];hd=v[v[:,1]>1.43];bun=(q.min(0)+q.max(0))/2;e=(hd.min(0)+hd.max(0))/2;print('bun',bun.round(3),'head',e.round(3),hd.min(0).round(3),hd.max(0).round(3))
+    # only what stands above the slab is laid into the clay, so the slab's faces go first
+    c=clay(v,f,.0036,lo=(-.44,-.02,-.44),hi=(.50,1.70,.70));del v,f;print('grid',c.F.shape,flush=True)
+    x,y,z=grid(c);L=[((-1.65,-.47),(-1.525,-.53)),((-.39,-1.955),(-.48,-1.72)),((-.28,.55),(-.262,.415)),((.865,-.86),(.655,-.70))];top=(4.69-.4907)*U
+    for (a,b),(p,q) in L:
+        t=np.clip(y/top,0,1);d_=np.hypot(x-(a+(p-a)*t)*U,z-(b+(q-b)*t)*U);w=y<top;c.F=np.where(w,np.maximum(c.F,.034-d_),c.F).astype(np.float32)
+    d_=np.hypot(np.hypot(x+.37*U,z+.69*U)-1.28*U,y-1.27*U);c.F=np.where((z<.60*U)&(y<.5),np.maximum(c.F,.032-d_),c.F).astype(np.float32);del d_,w,t
+    from scipy.ndimage import label
+    l,n=label(c.F<0);k=np.bincount(l.ravel());print('pieces',sorted(k[1:])[::-1][:6]);c.F[(l>0)&(l!=k[1:].argmax()+1)]=.01;del l
+    h=(e[0],1.515,e[2]+.03);deepen(c,np.float32(1),4.,.5);deepen(c,ball3(c,h,.13),1.6,.4)
+    # combed hair: fine grooves running back from the brow into the knot, which the scan has smoothed away
+    i0=[int((a-b)/c.c) for a,b in zip(V(.0,1.44,-.13),c.lo)];s_=tuple(slice(i,i+int(n_/c.c)) for i,n_ in zip(i0,(.33,.26,.33)));X=np.stack([np.broadcast_to(o,c.F.shape)[s_] for o in(x,y,z)],-1)
+    hc=V(e[0],1.52,e[2]);A=bun-hc;A/=np.linalg.norm(A);P=X-hc;ax=P@A;r1=np.cross(A,d);r1/=np.linalg.norm(r1);r2=np.cross(r1,A);a1=P@r1;a2=P@r2;rad=np.hypot(a1,a2);ph=np.arctan2(a1,a2);print('axis',A.round(2))
+    S_=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1));hair=S_((ax-HL)/.010+.5)*np.where(ax>.055,S_((rad-.046)/.015),1)*S_((.16-np.linalg.norm(X-hc,axis=-1))/.02);ph=ph+.05*np.sin(ax*60+ph*3);g=np.minimum(np.abs(np.sin(ph*17+.6*np.sin(ph*5)))*1.4,1)*.6+.4*np.minimum(np.abs(np.sin(ph*9.5+1.3+ax*12))*1.6,1);ear=np.minimum(np.linalg.norm(X-hc-.083*r1+.01*A,axis=-1),np.linalg.norm(X-hc+.083*r1+.01*A,axis=-1));hair*=S_((ear-.030)/.012);c.F[s_]+=(.0045*hair*(1-g)).astype(np.float32);print('hair cells',int((hair>.5).sum()))
+    cut(c,.002);done('dancer',c,90000,focus=(h,.13,3.4))
+HL=-.014
 def caryatid(go):
     # own sculpture after refs/diana/3.jpg: one of the four bronze terms under the bowl of the Huntress fountain. y=0 under its plate, top of the capital 1.24; measured at 962 px to the metre
     from dress import Man,hands,V;Y=lambda p:(1250-p)/962

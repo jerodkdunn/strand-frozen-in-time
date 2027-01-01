@@ -1,11 +1,11 @@
 // Nobel House (Imperial Chemical House), Millbank, Sir Frank Baines, 1927-29: Portland stone over a granite ground storey, keystone heads of chemists and founders by W. B. Fagan
 // over the second-floor windows, seated figures on the corners of the cornice by C. S. Jagger, and the tall nickel-copper doors of the main entrance.
 // Plan from the survey outline; bays and levels solved with the cameras of three photographs. Heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{archFill}from'./facade.js?v=ae43ef97';
-import{lump,swag}from'./orders.js?v=ae43ef97';
-import{lit,bare,flat,inPoly,clear}from'./lm_parklane_kit.js?v=ae43ef97';
-import{set,ring,STN,PALE,GRN,GRN2,IRON,here,pane,storey,O,flare,string,corn,cap,mask,iron,col,inset,ribbed,doors,flag}from'./lm_millbankkit.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{archFill}from'./facade.js?v=dd270d3e';
+import{lump,swag}from'./orders.js?v=dd270d3e';
+import{lit,bare,flat,inPoly,clear}from'./lm_parklane_kit.js?v=dd270d3e';
+import{set,ring,STN,PALE,GRN,GRN2,IRON,here,pane,storey,O,flare,string,corn,cap,mask,iron,col,inset,ribbed,doors,flag}from'./lm_millbankkit.js?v=dd270d3e';
 export const NUM=[23285],AT=[-216,-1606],RADIUS=65;
 const K0=[-231.0,-1658.52],K1=[-210.62,-1659.81],K2=[-188.75,-1637.19],K3=[-202.12,-1550.63],K4=[-215.24,-1551.7],K5=[-214.84,-1554.48],K6=[-233.01,-1556.53],K7=[-232.75,-1562.48],K8=[-230.95,-1607.9],K9=[-235.34,-1608.49],K10=[-230.3,-1642.73],K11=[-231.97,-1642.97],K12=[-232.49,-1657.62],K13=[-231.3,-1657.65];
 const ALL=[K0,K1,K2,K3,K4,K5,K6,K7,K8,K9,K10,K11,K12,K13],UP=[K0,K1,K2,K3,K4,K6];

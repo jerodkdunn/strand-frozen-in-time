@@ -2,9 +2,9 @@
 // fourteen Corinthian columns and a sharp fourteen-sided spire, set at an angle before a plain galleried nave.
 // Measured from matched street panoramas and the survey outline. Local axes: the middle of the porch is the origin, u runs back along
 // the nave, v to the left of it (north-west). Angles are degrees from u. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{kit,claim,inset}from'./lm_picc_kit.js?v=ae43ef97';
-import{corinthian,lump}from'./orders.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{kit,claim,inset}from'./lm_picc_kit.js?v=dd270d3e';
+import{corinthian,lump}from'./orders.js?v=dd270d3e';
 const PI=Math.PI,RAD=PI/180,AX=[-1425.19,915.10],CA=Math.cos(60.6*RAD),SA=Math.sin(60.6*RAD);
 const P=(u,v)=>[AX[0]+u*CA-v*SA,AX[1]+u*SA+v*CA],inv=(x,y)=>{const a=x-AX[0],b=y-AX[1];return[a*CA+b*SA,-a*SA+b*CA]},Q=(r,a)=>P(r*Math.cos(a*RAD),r*Math.sin(a*RAD));
 const BATH=[197,170,141],PALE=[207,183,155],DARK=[46,46,48],SLATE=[92,98,106],LEAD=[128,132,134],GOLD=[224,176,78];
@@ -36,7 +36,7 @@ export function build(ctx){
     if(low){B.panel(F,0,F.L,lo,h,0)}else rm(F,[[-.03,lo],[-.03,h-.05],[0,h-.04],[0,h-.01],[-.02,h]]);if(i)annulus(nx-.04,r-.01,a,360-a,h,1,64)});
   {const a=aw(8.2),p=[];for(let i=0;i<=(low?24:48);i++)p.push(Q(8.19,a+(360-2*a)*i/(low?24:48)));set(MAT.YORK,[186,170,146]);poly(p,FL)}
   {const a0=aw(RS)-.5,n=low?30:60,m=low?3:6,rs=[];for(let j=0;j<=m;j++){const r=RS-.05+(RG+.14-RS)*j/m,row=[];for(let i=0;i<=n;i++){const p=Q(r,a0+(360-2*a0)*i/n);row.push([p,pave(r,ctx.raw(...p))-(j===m?.03:0)])}rs.push(row)}
-    set(MAT.YORK,[172,164,150]);B.flag=1;for(let j=0;j<m;j++)for(let i=0;i<n;i++){const V=([p,h])=>B.v(p[0],p[1],h,0,0,1,p[0],p[1],1/2048,1/2048,1),a=V(rs[j][i]),b=V(rs[j+1][i]),c=V(rs[j+1][i+1]),d=V(rs[j][i+1]);B.tri(a,b,c);B.tri(a,c,d)}B.flag=0}
+    set(MAT.YORK,[142,137,129]);B.flag=1;for(let j=0;j<m;j++)for(let i=0;i<n;i++){const V=([p,h])=>B.v(p[0],p[1],h,0,0,1,p[0],p[1],1/2048,1/2048,1),a=V(rs[j][i]),b=V(rs[j+1][i]),c=V(rs[j+1][i+1]),d=V(rs[j][i+1]);B.tri(a,b,c);B.tri(a,c,d)}B.flag=0}
   B.bake=false;
   // ---- the cella: a plain drum with the great west door, round windows, small sashes and two bands
   const RC=4.38,CE=37.65,CF=circ(RC,32,328,64,FL-.1,CE,.5),ang=a=>CF.S_(a),hole=(a,w,y0,y1,r=0)=>op(ang(a),w*2,y0,y1,r);

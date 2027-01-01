@@ -2,10 +2,10 @@
 // Cream render dressed with Portland stone: an eight-column Corinthian portico (six across, two behind), short wings each with a pair of columns,
 // five-bay sides, a parapet of balusters, and over the entrance a clock storey, a round colonnade and a ribbed dome carried by eight gilded maidens.
 // Measured from matched street photographs and the survey outline. Local axes: u runs south along the nave, v to the east. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{kit,claim}from'./lm_picc_kit.js?v=ae43ef97';
-import{corinthian,corPilaster,lump}from'./orders.js?v=ae43ef97';
-import{kit as stj}from'./lm_stjames_kit.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{kit,claim}from'./lm_picc_kit.js?v=dd270d3e';
+import{corinthian,corPilaster,lump}from'./orders.js?v=dd270d3e';
+import{kit as stj}from'./lm_stjames_kit.js?v=dd270d3e';
 const PI=Math.PI,RAD=PI/180,AX=[-2060.59,1427.95],CA=Math.cos(-74.49*RAD),SA=Math.sin(-74.49*RAD),V0=.23;
 const P=(u,v)=>[AX[0]+u*CA-v*SA,AX[1]+u*SA+v*CA],inv=(x,y)=>{const a=x-AX[0],b=y-AX[1];return[a*CA+b*SA,-a*SA+b*CA]},m=v=>2*V0-v;
 const CREAM=[226,216,196],STONE=[205,197,180],PORT=[218,211,196],SLATE=[98,102,110],LEAD=[134,137,138],IRON=[34,36,38],BLUE=[22,33,74],TAN=[203,190,166],OLDB=[74,62,50],GOLD=[214,164,62];
@@ -188,7 +188,7 @@ export function build(ctx){
       if(pi){const T=(u0,v0,u1,v1)=>poly([[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q=>P(...q)),s.h);T(s.u0,V0-s.w,pi.u0+.03,V0+s.w);T(pi.u0+.03,V0-s.w,-19.4,V0-pi.w+.03);T(pi.u0+.03,V0+pi.w-.03,-19.4,V0+s.w)}}
     set(MAT.YORK,[190,184,172]);B.poly([[-23,V0-10.43],[-19.4,V0-10.43],[-19.4,V0-9.9],[UW,V0-9.9],[UW,V0+9.9],[-19.4,V0+9.9],[-19.4,V0+10.43],[-23,V0+10.43]].map(q=>P(...q)),[],FL,1,ctx.triF);
     // paving re-laid down to the foot of the steps
-    set(MAT.YORK,[172,164,150]);B.flag=1;const nu=low?4:8,nv=low?8:17,U=[...Array(nu+1).keys()].map(i=>-29.1+4.3*i/nu),W=[...Array(nv+1).keys()].map(i=>V0-17.1+34.2*i/nv),g=(u,v)=>{const q=P(u,v),e=u<-29||Math.abs(v-V0)>17;return B.v(q[0],q[1],pave(u,v,ctx.raw(...q))-(e?.03:0),0,0,1,q[0],q[1],1/2048,1/2048,1)},grid=(U,W)=>{const G=U.map(u=>W.map(v=>g(u,v)));for(let i=0;i<U.length-1;i++)for(let j=0;j<W.length-1;j++){B.tri(G[i][j],G[i+1][j],G[i+1][j+1]);B.tri(G[i][j],G[i+1][j+1],G[i][j+1])}};grid(U,W);for(const e of[-1,1]){const a=[11.9,13.6,15.3,17.1].map(w=>V0+e*w).sort((p,q)=>p-q);grid([-24.9,-22,-19.4],a)}B.flag=0;B.bake=false;
+    set(MAT.YORK,[142,137,129]);B.flag=1;const nu=low?4:8,nv=low?8:17,U=[...Array(nu+1).keys()].map(i=>-29.1+4.3*i/nu),W=[...Array(nv+1).keys()].map(i=>V0-17.1+34.2*i/nv),g=(u,v)=>{const q=P(u,v),e=u<-29||Math.abs(v-V0)>17;return B.v(q[0],q[1],pave(u,v,ctx.raw(...q))-(e?.03:0),0,0,1,q[0],q[1],1/2048,1/2048,1)},grid=(U,W)=>{const G=U.map(u=>W.map(v=>g(u,v)));for(let i=0;i<U.length-1;i++)for(let j=0;j<W.length-1;j++){B.tri(G[i][j],G[i+1][j],G[i+1][j+1]);B.tri(G[i][j],G[i+1][j+1],G[i][j+1])}};grid(U,W);for(const e of[-1,1]){const a=[11.9,13.6,15.3,17.1].map(w=>V0+e*w).sort((p,q)=>p-q);grid([-24.9,-22,-19.4],a)}B.flag=0;B.bake=false;
     // the raised terrace each side: a rendered wall with railings above, and a lamp on a stone pier where the steps end
     for(const e of[1,-1]){const q=(u,v)=>[u,e>0?v:m(v)],w=V0-10.3,a=q(-19.4,w),b=q(-19.4,-17.0),F=e>0?fr(a,b,0,0):fr(b,a,0,0);sel(-19.4,e>0?-13:m(-13));rend();bake(true,()=>box(F,0,F.L,26.6,FL+.02,-.3,0,'flrt'));K.iron(F,.1,F.L-.1,FL+.02,1.1,-.15,IRON);K.post(P(...a),P(...b));
       const B2=q(8.5,-17.0),g2=e>0?fr(b,B2,0,0):fr(B2,b,0,0);if(e>0){const k=6;for(let i=0;i<k;i++){const u0=-19.4+27.9*i/k,u1=-19.4+27.9*(i+1)/k,f=fr([u0,-17],[u1,-17]),h=Math.min(ctx.GH(...P(u0,-16.8)),ctx.GH(...P(u1,-16.8)),FL)+.3;sel(u0+2,-17);rend(.95);bake(true,()=>box(f,0,f.L,26,h,-.3,0,'flrt'));K.iron(f,0,f.L,h,1.1,-.15,IRON);K.post(P(u0,-17),P(u1,-17))}}void g2;

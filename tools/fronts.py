@@ -135,19 +135,19 @@ def load():
             except Exception:continue
             if isinstance(q.get('k'),int) and q['k'] in F:sp.setdefault(q['k'],{})[q.get('part','')]=q
     return F,sp
-def third():
+def third(Z='3',K0=30000):
     # houses read at an angle from ordinary street photographs, each in its own metres from its left end
-    out=[];R=json.load(open(S+'rows3_final.json')) if os.path.exists(S+'rows3_final.json') else [];sp={}
-    for fn in sorted(glob.glob(S+'spec3/*.jsonl')):
+    out=[];R=json.load(open(S+'rows%s_final.json'%Z)) if os.path.exists(S+'rows%s_final.json'%Z) else [];sp={}
+    for fn in sorted(glob.glob(S+'spec%s/*.jsonl'%Z)):
         for l in open(fn):
             try:q=json.loads(l)
             except Exception:continue
-            if not isinstance(q.get('k'),int) or not 0<=q['k']-30000<len(R):continue
+            if not isinstance(q.get('k'),int) or not 0<=q['k']-K0<len(R):continue
             for p in str(q.get('part') or 'a').replace(' ','').split(','):
                 i='abcdefghi'.find(p)
-                if 0<=i<len(R[q['k']-30000]['h']):sp.setdefault(q['k'],{})[p]={**q,'part':p,'e':[0,R[q['k']-30000]['h'][i]['W']]}
+                if 0<=i<len(R[q['k']-K0]['h']):sp.setdefault(q['k'],{})[p]={**q,'part':p,'e':[0,R[q['k']-K0]['h'][i]['W']]}
     for k,ps in sp.items():
-        r=R[k-30000]
+        r=R[k-K0]
         for p,q in like(ps).items():
             if not q.get('q'):continue
             h=r['h']['abcdefghi'.index(p)];f=dict(left=h['left'],right=h['right'],z0=0,z1=h['h']+9,roof_z=h['h']+.6,trust=0,photo=r['photo'],by=r['by'])
@@ -227,7 +227,7 @@ def main():
             p=np.array([x0+(x1-x0)*t,y0+(y1-y0)*t]);r=p-W_[:,0:2];s=np.clip((r*D_).sum(1),0,W_[:,4]);e=np.hypot(*(r-D_*s[:,None]).T);e[~al]=99;k=int(e.argmin())
             if e[k]<3.4:c[ids[I_[k]]]=c.get(ids[I_[k]],0)+1+(ids[I_[k]]==str(b))*.6
         return max(c,key=c.get) if c else None
-    R3=third()
+    R3=third()+third('4',40000)+third('5',50000)
     for k,ps in sp.items():
         if len(ps)>1 and '' in ps:ps={p:q for p,q in ps.items() if p}
         ps=like(ps)

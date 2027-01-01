@@ -46,6 +46,10 @@ for q in CFG.get('flush',[]):
         for h in g.interiors:
             z=Polygon(h)
             if z.contains(Point(q)):FL.append(z);rd=rd.union(z.buffer(.02));break
+# the kerbs as the street photographs show them
+SVY=None
+if CFG.get('tile') and os.path.exists('data/survey.json'):
+    import survey;SVY=survey.Survey(REG);rd,trk,isl=SVY.roads(rd,trk,C)
 rnd2=lambda r:[int(round(float(v)*100)) for p in r for v in p]
 # ---- ground heights
 G4=L('ground');GV=np.frombuffer(gzip.decompress(base64.b64decode(G4['data'])),'<i2').reshape(G4['ny'],G4['nx'])/100.
@@ -311,11 +315,24 @@ def take(k,z):
 # the ceremonial roads to the palace are laid in red
 RD_={'The Mall','Constitution Hill','Spur Road','Queens Gardens','Marlborough Road'};rr_=unary_union(RDX+[g.buffer(13) for q,g in C.road if q.get('n') in RD_]+[Polygon()]);nr_=unary_union([g.buffer(13) for q,g in C.road if q.get('n') not in RD_ and q['c'] in('trunk','primary','secondary','tertiary','unclassified')]+[Polygon()]).difference(unary_union([g.buffer(7) for q,g in C.road if q.get('n') in RD_]+[Polygon()]))
 # what each street is laid with, from the map's own notes: cobbles in the mews (unless it says tarmac), granite blocks in the small streets of the West End, tarmac elsewhere
+_sf={}
+def surf(q,R):
+    # the map's own note; what the photographs show; for a mews without a note, what the rest of it is noted as
+    n=q.get('n') or '';i=q.get('_i')
+    if not _sf:
+        P=json.load(open('data/paving.json'));_sf.update(ids=P['ids'],ph={m:k for k in('sett','paving_stones','asphalt') for m in P[k]},mw={})
+        for r in R.values():
+            t=(r.get('tags') or {}).get('surface')
+            if t and 'Mews' in (r.get('n') or ''):_sf['mw'].setdefault(r['n'],t)
+    t=((R.get(i) or {}).get('tags') or {}).get('surface')
+    if str(i) in _sf['ids']:return _sf['ids'][str(i)]
+    if n in _sf['ph'] and (not t or _sf['ph'][n]!='paving_stones'):return _sf['ph'][n]
+    return t or _sf['mw'].get(n)
 def paved():
     from streets import prof
     R=prof();o=([],[]);oth=[]
     for q,g in C.road:
-        sf=((R.get(q.get('_i')) or {}).get('tags') or {}).get('surface');mw=bool(re.search(r'\bMews\b',q.get('n') or ''))
+        sf=surf(q,R);mw=bool(re.search(r'\bMews\b',q.get('n') or ''))
         if q['c'] in('trunk','primary','secondary'):k=None
         elif sf in('sett','cobblestone','unhewn_cobblestone','pebblestone') or mw and sf not in('asphalt','concrete','paving_stones'):k=0
         elif sf in('paving_stones','paved','bricks'):k=0 if mw else 1
@@ -324,7 +341,7 @@ def paved():
         else:o[k].append(g)
     keep=unary_union([g.buffer((q.get('width') or 2*W[q['c']])/2+1.2,cap_style=2) for q,g in oth]+[Polygon()])
     # a mews without kerbs is cobbled from wall to wall
-    mw=[g.difference(rd.buffer(.5)) for q,g in SG() if q['t']=='road' and re.search(r'\bMews\b',q.get('n') or '') and q.get('c') in(*W,'pedestrian') and q.get('level',0)>=0 and ((R.get(q.get('_i')) or {}).get('tags') or {}).get('surface')!='asphalt' and g.intersects(REG)]
+    mw=[g.difference(rd.buffer(.5)) for q,g in SG() if q['t']=='road' and re.search(r'\bMews\b',q.get('n') or '') and q.get('c') in(*W,'pedestrian') and q.get('level',0)>=0 and surf(q,R)!='asphalt' and g.intersects(REG)]
     global MEWS;MEWS=unary_union([g.buffer(6.5,cap_style=2) for g in mw if g.length>1]+[Polygon()]).difference(unary_union([g.buffer((q.get('width') or 2*W[q['c']])/2+3.2,cap_style=2) for q,g in C.road if 'Mews' not in (q.get('n') or '')]+[Polygon()]))
     a,b=[unary_union([g.buffer(8,cap_style=2) for g in v]+[Polygon()]).difference(keep) for v in o];return a,b.difference(a)
 take('cycle',trk);take('redroad',rd.intersection(rr_).difference(nr_));SF_=paved();take('settroad',rd.intersection(SF_[0]));take('blockroad',rd.intersection(SF_[1]));take('road',rd);take('ballast',ballast if CFG.get('tile') else Polygon());take('beds',beds.difference(lawn));take('gravel',gravel);take('path',paths.intersection(green.difference(lawn)));take('grass',green.union(lawn));take('plaza',plz);take('sett',sett.union(MEWS));G['pave']=rest
@@ -406,26 +423,62 @@ for q,g in C.cyc:
         for sg,z in(((-1,0),(1,180)) if two else ((0,0),)):
             c=a+n*w/4*sg
             if trk.contains(Point(c)) and REG.contains(Point(c)):bike.append([round(c[0],2),round(c[1],2),round(an+z,1)])
+PP=[]
+if SVY:
+    mk,bike,F_=SVY.marks(mk,bike,rd,trk,redz,cz);n_=len(mk);mk=paint.uncross(mk,C);print('uncrossed',n_-len(mk));_or=lambda c:c if sum((b[0]-a_[0])*(b[1]+a_[1]) for a_,b in zip(c,c[1:]+c[:1]))<0 else c[::-1]
+    PP=[[0,0,rnd2(_or([tuple(p) for p in c]))] for _,c in F_]
+    for x,y,h,l_,w_,k in SVY.pt['cover']:
+        p=Point(x,y)
+        if not REG.contains(p) or solid.buffer(.3).contains(p) or C.area('grass','park','garden').contains(p):continue
+        u_=survey.U(h);v_=np.array([u_[1],-u_[0]]);c=np.array((x,y));PP.append([1+(k==1),0 if low.contains(p) else 1,rnd2(_or([tuple(c+u_*a_*l_/2+v_*b_*w_/2) for a_,b_ in((-1,-1),(-1,1),(1,1),(1,-1))]))])
 # ---- things in the street
 inR=REG.buffer(-.5);P={};fur=lambda k:[f for f in C.F.get(k,[]) if inR.contains(Point(f['at'])) and not solid.contains(Point(f['at']))]
 for k in('street_lamp','bollard','traffic_signals','bench','bus_stop','post_box','waste_basket','bicycle_rental','bicycle_parking'):P[k]=[[round(v,2) for v in f['at']]+([round(float(f['direction']))] if str(f.get('direction','')).replace('.','').isdigit() else []) for f in fur(k)]
 tree=[];TH=[];trkz=unary_union([LineString(np.array(t)[:,:2]).buffer(2.4) for t in DK['tracks'] if len(t)>1]+[Polygon()]);shapely.prepare(trkz)
-gz=green.union(paths).buffer(2)
-for x,y,g,h,mp,sp in C.T:
+# a listed trunk stands where the council put it, but never in the carriageway or inside a wall: one a step out is brought to the kerb or the wall's foot
+def settle(p,ls):
+    if solid.contains(p) or solid.distance(p)<.35:
+        b=shapely.ops.nearest_points(solid.boundary,p)[0];d=b.distance(p);ins=solid.contains(p)
+        if ins and d>(3.5 if ls else 1.2):return None
+        u=((b.x-p.x),(b.y-p.y)) if ins else ((p.x-b.x),(p.y-b.y));m=math.hypot(*u) or 1;p=Point(b.x+u[0]/m*.6,b.y+u[1]/m*.6)
+        if solid.contains(p):return None
+    if low.contains(p):
+        b=shapely.ops.nearest_points(low.boundary,p)[0];d=b.distance(p)
+        if d>(3.5 if ls else 1.5):return None
+        m=d or 1;p=Point(b.x+(b.x-p.x)/m*.55,b.y+(b.y-p.y)/m*.55)
+        if low.contains(p) or solid.contains(p):return None
+    return p
+nT=[0,0,0]
+for x,y,kd,w,h,src in C.T:
     p=Point(x,y)
-    if not inR.contains(p) or solid.buffer(.8).contains(p) or low.contains(p) or lake.contains(p) or river.contains(p):continue
-    if not mp and (not h or h<5 or h>32 or solid.distance(p)<3):continue
-    if any(abs(t[0]-x)<3.2 and abs(t[1]-y)<3.2 for t in tree):continue
+    if not inR.contains(p) or lake.contains(p) or river.contains(p):continue
+    if not src and (solid.distance(p)<2.2 or low.contains(p)):continue
+    p0=p;p=settle(p,src==1)
+    if p is None:nT[1]+=1;continue
+    if p is not p0:nT[2]+=1
+    if any(abs(t[0]-p.x)<1.5 and abs(t[1]-p.y)<1.5 for t in tree):continue
     if OVERH.contains(p) or trkz.contains(p):continue
-    tree.append([round(x,2),round(y,2)]);TH.append(round((h or 0)*10) if h and h>=4 else 0)
+    tree.append([round(p.x,2),round(p.y,2)]);TH.append(int(round(h*10))+1000*kd+100000*int(round(w*10)));nT[0]+=1
+print('trees',nT[0],'left out',nT[1],'moved',nT[2])
 P['tree']=tree
 fen=[[{'wall':1,'retaining_wall':1,'hedge':2}.get(q['c'],0),[[round(x,2),round(y,2)] for x,y in g.simplify(.1).coords]] for q,g in C.edge if q['c'] in('wall','fence','retaining_wall','hedge') and g.length>1.5 and REG.intersects(g)]
+import garden;fen=garden.merge(fen,REG,low,solid)
 for x,y,r in FIX().get('cut',[]):
-    fen=[[k,[[round(u,2),round(v,2)] for u,v in l.coords]] for k,c in fen for l in lines(LineString(c).difference(Point(x,y).buffer(r)))]
+    fen=[[f[0],[[round(u,2),round(v,2)] for u,v in l.coords],*f[2:]] for f in fen for l in lines(LineString(f[1]).difference(Point(x,y).buffer(r)))]
 for x,y,r in FIX().get('rail',[]):
     for f in fen:
         if f[0]==1 and math.hypot(sum(p[0] for p in f[1])/len(f[1])-x,sum(p[1] for p in f[1])/len(f[1])-y)<r:f[0]=0
 gates=[[round(v,2) for v in f['at']] for f in fur('gate')]
+# clipped hedges inside the railings of the garden squares, where the street photographs show them (data/hedges.json: height, line); paths and gates go through
+_hg=unary_union([g.buffer(1.5) for q,g in C.foot if not q.get('level')]+[Point(p).buffer(1.7) for p in gates]+[low.buffer(.6),solid.buffer(.9)])
+_mh=[(f,LineString(f[1])) for f in fen if f[0]==2];_hg=_hg.union(unary_union([g.buffer(2.6) for _,g in _mh]+[Polygon()]))
+for h,c in json.load(open('data/hedges.json')):
+    l=LineString(c)
+    if not l.intersects(REG):continue
+    for f,g in _mh:
+        if g.distance(l)<2.6 and len(f)<3:f.append(round(h*10))
+    for k in lines(l.intersection(REG).difference(_hg)):
+        if k.length>1.5:fen.append([2,[[round(x,2),round(y,2)] for x,y in k.segmentize(6).coords],round(h*10)])
 walk=REG.difference(river.buffer(.6)).difference(lake.buffer(.4)).difference(solid.buffer(.3)).difference(shut).difference(unary_union([g.buffer(.25) for g in C.wall]+[Polygon()]).difference(unary_union([Point(p).buffer(1.6) for p in gates]+[Polygon()])))
 wk=[p for p in polys(walk.buffer(-.15)) if p.area>400];print('walkable',[round(p.area) for p in wk][:8])
 wk=max(wk,key=lambda p:p.area).simplify(.1)
@@ -460,6 +513,7 @@ for x,y,*_ in P['bus_stop']:
     k=kerb(x,y,9)
     if k and pave.contains(Point(k[0]+k[2]*2.2,k[1]+k[3]*2.2)):O['shelter'].append([round(k[0]+k[2]*1.5,2),round(k[1]+k[3]*1.5,2),hd(-k[2],-k[3]),1])
 for x,y in CFG.get('phones',[]):k=kerb(x,y,14);O['phone'].append([round(k[0]+k[2]*1.4,2),round(k[1]+k[3]*1.4,2),hd(k[2],k[3]),1])
+DOCKS=SVY.things(O,P,kerb,pave,low,isl,solid,np.random.default_rng(5)) if SVY else []
 # ---- traffic: line direction is the direction of travel on a one-way road; two-way roads keep left of the middle
 rg_=np.random.default_rng(CFG.get('seed',7));ONE=set(CFG.get('oneway',[]));inn=rd.buffer(-.95)
 def fits(x,y,a,L_,W_=1.0):
@@ -510,6 +564,8 @@ if CFG.get('tile'):
         for l in lines(bz.buffer(.02).boundary.intersection(rd.buffer(-.5))):
             if l.length>1:mk.append((6 if 0 else 14,l.simplify(.05)))
     print('parked',PK,'cycle marks',len(ln_mk),'bicycles',len(bike),'advanced stops',len(ASL))
+if DOCKS:
+    for k_,r_ in(('car',4.2),('cab',4.2),('bus',6)):O[k_]=[v for v in O[k_] if not any(math.dist(v[:2],d)<r_ for d in DOCKS)]
 # nothing on wheels stands on a central strip
 if C.res.area>1:
     for k_,l_,w_ in(('bus',10.5,2.5),('cab',4.6,1.8),('car',4.6,1.8)):
@@ -518,7 +574,7 @@ if C.res.area>1:
 stand=opn.intersection(REG).difference(C.res.buffer(.3)).difference(low.buffer(.5)).difference(solid.buffer(.7)).difference(lake.buffer(1)).difference(green.difference(paths)).difference(unary_union([g.buffer(.6) for g in C.wall]+[Polygon()]));shapely.prepare(stand)
 crowd=[(1,None)]+[(c['n'],Polygon(c['p'])) for c in CFG.get('crowd',[])];npe=CFG.get('people',300)
 def person(x,y,h):
-    if not stand.contains(Point(x,y)) or any(abs(o[0]-x)<.62 and abs(o[1]-y)<.62 for o in O['person']) or any(math.dist(t[:2],(x,y))<.8 for t in tree) or any(math.dist(t[:2],(x,y))<.7 for t in O['lamp']+O['bollard']+O['signal']):return 0
+    if not stand.contains(Point(x,y)) or any(abs(o[0]-x)<.62 and abs(o[1]-y)<.62 for o in O['person']) or any(math.dist(t[:2],(x,y))<.8 for t in tree) or any(math.dist(t[:2],(x,y))<.7 for t in O['lamp']+O['bollard']+O['signal']+O.get('hoop',[])+O.get('bike',[])+O.get('signP',[])+O.get('dock',[])+O.get('hire',[])):return 0
     O['person'].append([round(x,2),round(y,2),round(h,1),round(.93+rg_.random()*.12,3),int(rg_.integers(0,8))]);return 1
 n=0
 pkl=[g for q,g in C.foot if g.length>8 and g.intersects(green)] if CFG.get('tile') else [];npk=len(pkl)
@@ -607,7 +663,7 @@ for g in CFG.get('grade',[]):
         for b,x in enumerate(xs):
             if g['x'][0]<=x<=g['x'][1] and g['y'][0]<=y<=g['y'][1]:
                 t=(x-g['x'][0])/(g['x'][1]-g['x'][0]);H[a,b]=max(H[a,b],g['h'][0]+(g['h'][1]-g['h'][0])*t)
-out=dict(ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[z[:6] for z in HOLE_],tube=TUBE,g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
+out=dict(tn=survey.tint(CFG['box']) if SVY else None,pp=PP,ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[z[:6] for z in HOLE_],tube=TUBE,g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
  mk=[[t,rnd2(l.coords)] for t,l in mk if len(l.coords)>1],bike=bike,pt=P,th=TH,fence=fen,gates=gates,fo=[],basin=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],steps=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],
  stairs=[[rnd2(g.coords),q.get('width') or 2.4] for q,g in C.steps if REG.contains(g) and not solid.contains(g.centroid)],walk=r2(wk),
  lake=[r2(p) for p in polys(lake.intersection(REG))],lz=[int(round(100*(lambda c:c[0][1] if c else 1e4)(sorted((Point(w[0]).distance(p) if w[3]<3e5 else 0,w[1]) for w in WTR if any(a_.intersects(p) for a_ in w[4]))))) for p in polys(lake.intersection(REG))],
@@ -643,6 +699,7 @@ for b in B:
         o['fm']=2;rs=retail(b) if _rt and b['i'] not in GOV_ and b['own'] not in GOV_ else []
         if rs:o['rs']=rs
     out['b'].append(o)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from open_party import open_party;print('half-hidden walls opened',*open_party(out['b']))
 json.dump(out,open(f'data/area_{NAME}.json','w'),separators=(',',':'))
 print('out',os.path.getsize(f'data/area_{NAME}.json')//1024,'KB gz',len(gzip.compress(open(f'data/area_{NAME}.json','rb').read()))//1024,'front m',round(sum(math.dist(a,q) for b in B for a,q,e in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if e==2)),{k:len(v) for k,v in P.items()},'mk',len(mk),'bike',len(bike),'fence',len(fen),'boats',boats)
 print(names)

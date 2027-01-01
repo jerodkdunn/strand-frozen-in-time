@@ -1,6 +1,6 @@
 // Tools shared by the buildings of Langham Place: walls with rows of openings, sloping roofs, mouldings that follow a plan.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass}from'./facade.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass}from'./facade.js?v=dd270d3e';
 export const LM0=1/2048;
 export class Kit{
   constructor(ctx){this.ctx=ctx;this.B=ctx.B;this.low=!!ctx.B.low;this.seed=7}

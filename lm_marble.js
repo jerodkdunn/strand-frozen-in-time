@@ -1,10 +1,10 @@
 // Marble Arch (John Nash, 1827, moved here in 1851) and, at Brook Gate, David Backhouse's Animals in War memorial (2004).
 // The arch: every level and width was solved together from five photographs (north, south and the narrow east end) and pinned to the survey;
 // heights are metres above the paving, x runs east along the arch and n north from its middle.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{sign}from'./facade.js?v=ae43ef97';
-import{corinthian,lump}from'./orders.js?v=ae43ef97';
-import{ring,disc}from'./stmartin.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{sign}from'./facade.js?v=dd270d3e';
+import{corinthian,lump}from'./orders.js?v=dd270d3e';
+import{ring,disc}from'./stmartin.js?v=dd270d3e';
 const D2=Math.PI/180,set=(B,m,c)=>{B.m=m;B.c=c},add=(p,g)=>p.map(q=>[q[0],q[1]+g]);
 const MB=[222,221,219],MD=[206,204,200],IRON=[22,23,25],GLOW=[150,150,140];
 export const AT=[-2517.86,376.48],A0=11.65*D2,EX=[Math.cos(A0),Math.sin(A0)],NX=[-Math.sin(A0),Math.cos(A0)],W2=(x,n)=>[AT[0]+EX[0]*x+NX[0]*n,AT[1]+EX[1]*x+NX[1]*n];
@@ -170,7 +170,7 @@ const Z3=-1.06,Z2=-1.27,Z1=-1.48,PV=-1.71;
 function curve(P,n=4,k0=1){const o=P.slice(0,k0);for(let i=k0;i<P.length-1;i++){const a=P[Math.max(k0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,q=t*t,w=q*t;o.push([0,1].map(e=>.5*(2*b[e]+(c[e]-a[e])*t+(2*a[e]-5*b[e]+4*c[e]-d[e])*q+(3*b[e]-a[e]-3*c[e]+d[e])*w)))}}o.push(P.at(-1));return o}
 function animalsPlan(ctx){const{D,inst}=ctx,T=D.pt.tree,near=(q,x,y,r)=>{const p=L2(q[0],q[1]);return Math.hypot(p[0]-x,p[1]-y)<r},site=q=>near(q,-2.7,3,12.2)||near(q,2,14,4.5);
   const keep=T.map(t=>!near(t,-2.7,3,9.5)&&!near(t,2,14,3));D.pt.tree=T.filter((_,i)=>keep[i]);D.th=D.th.filter((_,i)=>keep[i]);for(const k of['person','bench','signal','bin','lamp','cab','car','bus'])if(inst[k])inst[k]=inst[k].filter(q=>!site(q));
-  D.fence=D.fence.map(([t,l])=>{const o=[];let c=[];for(const p of l){if(site(p)||near(p,-16,3,7)||near(p,9,2,5)){if(c.length>1)o.push([t,c]);c=[]}else c.push(p)}if(c.length>1)o.push([t,c]);return o}).flat();D.gates=(D.gates||[]).filter(g=>!site(g));
+  D.fence=D.fence.map(([t,l,...z])=>{const o=[];let c=[];for(const p of l){if(site(p)||near(p,-16,3,7)||near(p,9,2,5)){if(c.length>1)o.push([t,c,...z]);c=[]}else c.push(p)}if(c.length>1)o.push([t,c,...z]);return o}).flat();D.gates=(D.gates||[]).filter(g=>!site(g));
   // the ground opens for the monument's own paving and bank
   const g=D.g,V=g.v,I=[],RG=region(-.3).map(p=>T2(...p));const add=(p,c)=>{V.push(Math.round(p[0]*100),Math.round(p[1]*100),c);return V.length/3-1};
   for(let i=0;i<g.i.length;i+=3){const id=[g.i[i],g.i[i+1],g.i[i+2]];let P=id.map(k=>[V[k*3]/100,V[k*3+1]/100]);const c=V[id[0]*3+2],m=[(P[0][0]+P[1][0]+P[2][0])/3+2418,(P[0][1]+P[1][1]+P[2][1])/3-137];if(Math.hypot(...m)>32){I.push(...id);continue}

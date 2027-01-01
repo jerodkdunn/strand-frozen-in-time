@@ -1,5 +1,5 @@
 // The smaller memorials of the Corner: Wellington on Copenhagen, the Machine Gun Corps, Australia, New Zealand. Places from the survey where it has them; forms from general knowledge.
-import{MAT}from'./builder.js?v=ae43ef97';import{Kit,rect,inset,ngon}from'./lm_hydecorner_kit.js?v=ae43ef97';
+import{MAT}from'./builder.js?v=dd270d3e';import{Kit,rect,inset,ngon}from'./lm_hydecorner_kit.js?v=dd270d3e';
 export const WE={o:[-2000.12,-763.05],X:[.956,.2925]},MG={o:[-2039,-771.5],X:[.82,.572]},NZ={o:[-1913,-750],X:[.95,-.31]};
 const PINK=[116,90,82],GREY=[124,124,120],BR=[.050,.047,.041,.4],LK=[BR,[.085,.11,.098,.4],0,110];
 const run=(K,P,pr)=>{for(let i=0;i<pr.length-1;i++)K.loft(inset(P,-pr[i][0]),pr[i][1],inset(P,-pr[i+1][0]),pr[i+1][1],{top:0,ao:.9})};

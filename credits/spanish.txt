@@ -1,0 +1,11 @@
+Photographs matched for St James's, Spanish Place. All are street photographs from Mapillary, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+The sheets out/final_*.jpg show crops of them, reprojected to a flat view, beside the model, and are under the same licence.
+
+s2: Mapillary image 223938957301665, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=223938957301665
+s3: Mapillary image 1009267026626760, Stefdegreef, 2022, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1009267026626760
+s4: Mapillary image 259242160297695, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=259242160297695
+s5: Mapillary image 1025199928830380, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1025199928830380
+n6: Mapillary image 861407924839522, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=861407924839522
+n7: Mapillary image 2001316320227582, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=2001316320227582
+n8: Mapillary image 1305410223399966, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1305410223399966
+n9: Mapillary image 1482033712607843, asturksever, 2023, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1482033712607843

@@ -1,0 +1,41 @@
+North side of Leicester Square: Empire, Queen's House, Victory House Hotel, Bella Italia and the shop beside it, Vue West End
+
+Street photographs used for measuring and comparison (Mapillary, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/).
+None of them is built into the model; they appear, cropped and redrawn, only in the comparison sheets out/final_*.jpg, which are therefore also CC BY-SA 4.0.
+
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=990085049058489
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=772990780623154
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=784009579487456
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=755493458866978
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=417150370562480
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=1117616692458103
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=1086405831993557
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=177535061463409
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=1126285634962589
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=128959253218608
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=2114254035414962
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=186922940452681
+richlv, 2022-09-12, https://www.mapillary.com/app/?pKey=174090481817968
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=2938993636433026
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1725570002131703
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=991482710024151
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1446437027496283
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1555345062683210
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1541268384233187
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=27031050043194802
+southglos, 2026-05-20, https://www.mapillary.com/app/?pKey=974031252040607
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1671742494068571
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=27858783663723743
+southglos, 2026-05-20, https://www.mapillary.com/app/?pKey=4206060736313188
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=865635189192838
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1516278269901992
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1664626261440299
+southglos, 2026-05-19, https://www.mapillary.com/app/?pKey=1666346961099988
+asturksever, 2022-03-14, https://www.mapillary.com/app/?pKey=695418695061410
+asturksever, 2022-03-14, https://www.mapillary.com/app/?pKey=1250711032123458
+asturksever, 2022-03-14, https://www.mapillary.com/app/?pKey=1577498882626302
+asturksever, 2022-03-14, https://www.mapillary.com/app/?pKey=1018264735709391
+
+Outlines and heights: the map data and laser heights already credited by the project.
+The two flying figures on the Vue follow the 1938 carvings by Edward Bainbridge Copnall; modelled by hand from the photographs above.
+The film on the big screen, "The Last Keeper", is invented. Shop, hotel and cinema names belong to their owners.

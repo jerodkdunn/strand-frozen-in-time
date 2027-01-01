@@ -1,8 +1,10 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=ae43ef97';
-import{fleet}from'./vehicles.js?v=ae43ef97';
-import{crowd}from'./crowd.js?v=ae43ef97';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=ae43ef97';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=dd270d3e';
+import{fleet}from'./vehicles.js?v=dd270d3e';
+import{crowd}from'./crowd.js?v=dd270d3e';
+import{tree,MODELS,crown,LIFT}from'./trees.js?v=dd270d3e';
+import{KIT,KITS}from'./street_kit.js?v=dd270d3e';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=dd270d3e';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12,STOP:13};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
@@ -21,6 +23,27 @@ const G={
     B.lathe(0,0,[[.30,0],[.30,.10],[.25,.16],[.22,1.28],[.24,1.34]],8);B.c=GD;B.lathe(0,0,[[.235,1.34],[.255,1.38],[.235,1.43],[.16,1.47]],n);B.c=BK;B.lathe(0,0,[[.145,1.47],[.13,1.56],[.13,1.84]],n);B.c=GD;B.lathe(0,0,[[.145,1.84],[.155,1.88],[.145,1.92]],n);B.c=BK;B.lathe(0,0,[[.12,1.92],[.078,8.55],[.11,8.62],[.11,8.70],[.06,8.76]],n);
     for(const s of[-1,1]){const P=[[0,8.72],[s*.2,8.80],[s*.37,8.96],[s*.40,9.2],[s*.37,9.52]];for(let i=0;i<4;i++){const[a,h]=P[i],[b,k]=P[i+1];for(const[e,f]of[[-.028,-1],[.028,1]]){const q=[[a,h-.03],[b,k-.03],[b,k+.03],[a,h+.03]].map(p=>B.v(p[0],e,p[1],0,f,0,0,0,0,0,1));B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])}for(const o of[-.03,.03]){const q=[[a+(i>1?o:0),-.028,h+(i>1?0:o)],[b+(i>1?o:0),-.028,k+(i>1?0:o)],[b+(i>1?o:0),.028,k+(i>1?0:o)],[a+(i>1?o:0),.028,h+(i>1?0:o)]].map(p=>B.v(p[0],p[1],p[2],i>1?Math.sign(o):0,0,i>1?0:Math.sign(o),0,0,0,0,1));B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])}}}
     B.c=GD;B.lathe(0,0,[[.03,8.76],[.07,8.80],[.03,8.86]],n);B.m=K.EM;B.c=[255,232,196];B.lathe(0,0,[[.02,8.86],[.15,8.93],[.25,9.10],[.28,9.32],[.27,9.44]],n);B.m=K.METAL;B.c=BK;B.lathe(0,0,[[.40,9.42],[.44,9.46],[.43,9.52],[.36,9.68],[.24,9.84],[.14,9.92]],n);B.c=[150,112,78];B.lathe(0,0,[[.15,9.90],[.15,10.0],[.19,10.04],[.12,10.08]],n);B.c=GD;B.lathe(0,0,[[.10,10.08],[.13,10.18],[.16,10.30],[.06,10.36],[.05,10.42],[.03,10.5],[0,10.54]],8)}),
+  // The Strand's middle island: St Martin-in-the-Fields pedestal with its red and gilt badge, a leafed vase, a tall column, two domed lanterns hung at different heights across the street (x). Proportions off the 2025 street photographs
+  lampStrand:()=>local(B=>{const BK=[22,24,25],GD=[168,130,66],RD=[176,40,26],n=LQ?8:14,M=c=>{B.m=K.METAL;B.c=c};M(BK);
+    bx(B,0,0,0,.62,.62,.16);bx(B,0,0,.16,.54,.54,.06);bx(B,0,0,.28,.45,.45,1.36);bx(B,0,0,1.64,.52,.52,.05);bx(B,0,0,1.69,.62,.62,.05);bx(B,0,0,1.74,.5,.5,.05);M(GD);bx(B,0,0,.22,.5,.5,.06);
+    for(const s of[-1,1]){const X=s*.226,bar=(y,h,w,H,c=GD,e=.008)=>{M(c);bx(B,X+s*e/2,y,h,e,w,H)};
+      for(const[h,w]of[[.36,.3],[.78,.3]])bar(0,h,w,.014);for(const y of[-.143,.143])bar(y,.37,.014,.42);for(const y of[-.075,.075])bar(y,.43,.01,.29);bar(0,.43,.15,.01);bar(0,.71,.15,.01);bar(0,.9,.3,.035,[120,112,88],.005);bar(0,.97,.26,.035,[120,112,88],.005);
+      // the badge: oval red frame with scrolled corners, a gilt figure in relief, a crown over it
+      const ov=(a,b,d0,d1,c,h0=1.27,a2=0,b2=0)=>{M(c);const N=LQ?10:20,P=(i,a,b,d)=>{const t=i/N*6.2832,k=1+.05*Math.cos(4*t);return[X+s*d,Math.cos(t)*a*k,h0+Math.sin(t)*b*k]};for(let i=0;i<N;i++){const q=(A,B_,C,D,f)=>{const v=[A,B_,C,D].map(p=>B.v(...p,...f,0,0,0,0,1));B.tri(v[0],v[1],v[2]);B.tri(v[0],v[2],v[3])},t=(i+.5)/N*6.2832;if(a2)q(P(i,a,b,d1),P(i+1,a,b,d1),P(i+1,a2,b2,d1),P(i,a2,b2,d1),[s*.8,-Math.cos(t)*.6,-Math.sin(t)*.6]);else{const o=B.v(X+s*d1,0,h0,s,0,0,0,0,0,0,1),u=B.v(...P(i,a,b,d1),s,0,0,0,0,0,0,1),w=B.v(...P(i+1,a,b,d1),s,0,0,0,0,0,0,1);B.tri(o,u,w)}q(P(i,a,b,d0),P(i+1,a,b,d0),P(i+1,a,b,d1),P(i,a,b,d1),[0,Math.cos(t),Math.sin(t)])}};
+      ov(.115,.2,0,.012,[58,50,34]);ov(.168,.262,0,.05,RD,1.27,.108,.19);
+      M(RD);for(const[y,h]of[[-.13,1.5],[.13,1.5],[-.15,1.08],[.15,1.08],[0,1.01]])rounded(B,X+s*.03,y,h,.05,.075,.08,.02,2);
+      M(GD);rounded(B,X+s*.022,-.025,1.24,.03,.06,.2,.014,2);rounded(B,X+s*.022,-.025,1.365,.032,.042,.05,.016,2);rounded(B,X+s*.02,.045,1.2,.028,.05,.14,.013,2);rounded(B,X+s*.02,.045,1.29,.03,.036,.042,.014,2);
+      rounded(B,X+s*.03,0,1.545,.05,.17,.03,.012,2);M([150,54,40]);rounded(B,X+s*.028,0,1.585,.05,.15,.055,.024,2)}
+    M(BK);B.lathe(0,0,[[.2,1.79],[.19,1.84],[.13,1.9],[.15,1.97],[.2,2.1],[.215,2.24],[.2,2.42],[.165,2.66],[.135,2.9],[.115,3.06],[.145,3.1],[.15,3.14],[.12,3.19],[.105,3.26],[.1,3.5],[.088,5.9],[.085,6.0],[.135,6.04],[.14,6.1],[.1,6.15],[.06,6.24],[.05,7.9],[.045,8.5],[.075,8.53],[.04,8.6],[.03,8.72],[0,8.86]],n);
+    M(RD);B.lathe(0,0,[[.12,3.19],[.155,3.215],[.155,3.25],[.11,3.29]],n);
+    // gilt leaves up the vase
+    const R=h=>{const q=[[.15,1.97],[.2,2.1],[.215,2.24],[.2,2.42],[.165,2.66],[.135,2.9],[.115,3.06]];for(let i=0;i<6;i++)if(h<=q[i+1][1])return q[i][0]+(q[i+1][0]-q[i][0])*(h-q[i][1])/(q[i+1][1]-q[i][1]);return .115};
+    M(GD);for(let k=0;k<(LQ?4:8);k++){const a=k*6.2832/(LQ?4:8),hs=k%2?[2.02,2.16,2.34,2.52,2.62]:[2.14,2.34,2.56,2.78,2.96],w=[.012,.05,.058,.034,.004];let p=null;hs.forEach((h,i)=>{const r=R(h)+.012+(i===3?.014:0),z=[-1,1].map(e=>{const b=a+e*w[i]/r;return B.v(Math.cos(b)*r,Math.sin(b)*r,h,Math.cos(a),Math.sin(a),.1,0,0,0,0,1)});if(p){B.tri(p[0],p[1],z[1]);B.tri(p[0],z[1],z[0])}p=z})}
+    // a round bar swept along a bent line in the plane of the arms
+    const rod=(P,r,m=LQ?4:6)=>{let q=null;P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],id=[];for(let k=0;k<m;k++){const u=k/m*6.2832,c=Math.cos(u),e=Math.sin(u);id.push(B.v(p[0]-t[1]*c*r,e*r,p[1]+t[0]*c*r,-t[1]*c,e,t[0]*c,0,0,0,0,1))}if(q)for(let k=0;k<m;k++){const j=(k+1)%m;B.tri(q[k],q[j],id[j]);B.tri(q[k],id[j],id[k])}q=id})};
+    for(const[s,z]of[[1,7.86],[-1,6.66]]){M(BK);const X=s*.85,A=[],nA=LQ?5:10;for(let i=0;i<=nA;i++){const t=i/nA*Math.PI*.94;A.push([s*(.44-.41*Math.cos(t)),z+.16+.74*Math.sin(t)*(1-.16*Math.cos(t))])}A.push([X,z+.2]);rod(A,.024);
+      if(!LQ){const S=(cx,ch,r,d,a0)=>{const P=[];for(let i=0;i<=12;i++){const a=a0+d*i*.5,k=r*(1-i/15);P.push([cx+s*Math.cos(a)*k,ch+Math.sin(a)*k])}rod(P,.011,4)};S(.19*s,z+.3,.15,1,3.4);S(.34*s,z+.62,.11,-1,2.6);S(.1*s,z+.02,.09,-1,1.2)}
+      B.lathe(X,0,[[.03,z+.24],[.05,z+.19],[.09,z+.16],[.1,z+.08],[.17,z+.04],[.27,z-.03],[.325,z-.1],[.325,z-.13],[.28,z-.125]],n);B.m=K.EM;B.c=[255,228,184];B.lathe(X,0,[[0,z-.36],[.09,z-.34],[.16,z-.27],[.19,z-.17],[.19,z-.11]],n)}}),
   bollard:()=>local(B=>{B.m=K.METAL;B.c=[24,25,27];B.lathe(0,0,[[.13,0],[.13,.1],[.09,.16],[.075,.72],[.1,.76],[.1,.8],[.075,.84],[.09,.92],[.06,1.0],[0,1.02]],10);B.c=[206,202,190];B.lathe(0,0,[[.078,.6],[.078,.68]],10)}),
   bench:()=>local(B=>{B.m=K.WOOD;B.c=[120,88,58];for(let i=0;i<5;i++)bx(B,0,-.18+i*.1,.44,1.8,.08,.035);for(let i=0;i<4;i++)bx(B,0,-.27-i*.02,.56+i*.11,1.8,.03,.085);B.m=K.METAL;B.c=[30,32,32];for(const x of[-.82,.82]){bx(B,x,.2,0,.06,.06,.64);bx(B,x,-.24,0,.06,.06,.95);bx(B,x,0,.62,.07,.52,.05)}}),
   signal:()=>local(B=>{B.m=K.METAL;B.c=[30,31,33];B.lathe(0,0,[[.09,0],[.075,.2],[.057,.25],[.057,3.6],[0,3.62]],8);rounded(B,0,.16,2.95,.3,.24,.95,.05,2);B.c=[20,21,22];bx(B,0,.12,2.4,.44,.02,1.1);const c=[[255,40,26],[70,44,8],[8,50,30]];for(let i=0;i<3;i++){B.m=i?K.PLAIN:K.EM;B.c=c[i];const id=[],z=3.24-i*.29,o=B.v(0,.293,z,0,1,0,0,0,0,0,1);for(let k=0;k<=12;k++){const a=k*Math.PI/6;id.push(B.v(Math.cos(a)*.095,.292,z+Math.sin(a)*.095,0,1,0,0,0,0,0,1))}for(let k=0;k<12;k++){B.tri(o,id[k+1],id[k])}B.m=K.METAL;B.c=[22,23,24];bx(B,0,.35,z+.1,.24,.14,.015)}B.c=[214,180,30];bx(B,0,.1,1.05,.12,.1,.2)}),
@@ -38,27 +61,7 @@ const G={
   pigeon:()=>local(B=>{const m=sculpt([ell([0,.12,0],[.055,.06,.12]),cap([0,.16,.09],[0,.22,.12],.035,.028),ell([0,.235,.13],[.026,.028,.034]),cap([0,.12,-.1],[0,.10,-.22],.035,.02),cap([.025,.06,0],[.025,.0,.01],.008),cap([-.025,.06,0],[-.025,0,.01],.008)],.022,.03,(c,x,y,z)=>y>.17?[60,72,74]:z<-.12?[52,54,60]:[126,130,138]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1)}),
   flyer:()=>local(B=>{const m=sculpt([ell([0,0,0],[.05,.05,.13]),ell([0,.03,.14],[.027,.027,.035]),cap([0,0,-.1],[0,0,-.24],.03,.05)],.026,.03,()=>[120,124,132]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1);B.c=[132,136,144];B.raw=1;for(const s of[-1,1]){const q=[[0,.08,.02],[s*.2,.07,.14],[s*.36,-.03,.22],[s*.16,-.1,.09],[0,-.07,.01]].map(p=>B.v(p[0],p[1],p[2],-s*.4,0,.9,0,0,0,0,1));for(let i=1;i<4;i++){B.tri(q[0],q[i],q[i+1]);B.tri(q[0],q[i+1],q[i])}}})
 };
-// London plane: a trunk with a root flare, recursive limbs, and sprigs of leaves whose normals follow the clump and the crown they belong to
-function tree(seed,LOW){
-  const r=rng(seed*31+5),B=new Builder(),L=new Builder();B.sel(0,0,'p');L.sel(0,0,'p');B.m=K.BARK;B.c=[122,114,96];const tips=[];
-  const limb=(p,d,l,ra,dep)=>{const n=dep===0?(LOW?5:9):dep===1?(LOW?3:5):3,sg=dep===0?(LOW?8:12):dep===1?(LOW?5:8):4;let q=[...p],rows=[],D=[...d];const ts=dep===0&&!LOW?[0,.03,.08,.16,.28,.43,.58,.73,.87,1]:dep===0?[0,.05,.16,.42,.72,1]:Array.from({length:n+1},(_,i)=>i/n);
-    for(let i=0;i<=n;i++){const t=ts[i],rr=ra*(1-.42*t)*(dep===0?1+.75*Math.exp(-t*l/.28):1);const N=Math.abs(D[2])>.9?[1,0,0]:[0,0,1];let u=[D[1]*N[2]-D[2]*N[1],D[2]*N[0]-D[0]*N[2],D[0]*N[1]-D[1]*N[0]];const ul=Math.hypot(...u);u=u.map(v=>v/ul);const v=[D[1]*u[2]-D[2]*u[1],D[2]*u[0]-D[0]*u[2],D[0]*u[1]-D[1]*u[0]];const row=[];
-      for(let k=0;k<=sg;k++){const a=k*2*Math.PI/sg,c=Math.cos(a),s=Math.sin(a),nn=[0,1,2].map(j=>u[j]*c+v[j]*s),f=dep===0?rr*(1+(.16*Math.exp(-t*l/.45)+.05)*Math.sin(a*(3+seed%2)+seed*2+t*1.5)):rr;row.push(B.v(q[0]+nn[0]*f,q[1]+nn[1]*f,q[2]+nn[2]*f,nn[0],nn[1],nn[2],k/sg,q[2],0,0,dep===0?.85:.7-dep*.06))}rows.push(row);
-      if(i<n){if(dep>=1&&i>0)tips.push([...q,dep]);const dt=ts[i+1]-t;q=q.map((x,j)=>x+D[j]*l*dt);const wb=dep===0?.14:.3;D=D.map((x,j)=>x+(r()-.5)*wb+(j===2?(dep===0?.02:.07):0));const m=Math.hypot(...D);D=D.map(x=>x/m)}}
-    for(let j=0;j<n;j++)for(let k=0;k<sg;k++){B.tri(rows[j][k],rows[j][k+1],rows[j+1][k+1]);B.tri(rows[j][k],rows[j+1][k+1],rows[j+1][k])}
-    if(dep<(LOW?2:3)){const c=dep===0?5:3;for(let i=0;i<c;i++){const a=i*2*Math.PI/c+r()*1.2,sp=dep===0?.75:.7,nd=[D[0]*.7+Math.cos(a)*sp,D[1]*.7+Math.sin(a)*sp,D[2]*.75+.12+r()*.2],m=Math.hypot(...nd);limb(q,nd.map(x=>x/m),l*(dep===0?.62:.68)*(.8+r()*.4),ra*(dep===0?.44:.5),dep+1)}}else tips.push([...q,dep]);if(dep>=1)tips.push([...q,dep])};
-  limb([0,0,-.15],[0,0,1],4.7,.27,0);
-  let cx=0,cy=0,cz=0;for(const t of tips){cx+=t[0]/tips.length;cy+=t[1]/tips.length;cz+=t[2]/tips.length}
-  const g3=()=>(r()+r()+r()-1.5)*.9,want=LOW?340:1050;
-  for(let i=0;i<want;i++){const t=tips[Math.floor(r()*tips.length)],s=(LOW?.72:.5)*(.75+r()*.55),off=(v=>{const m=Math.hypot(...v),k=m>1.25?1.25/m:1;return v.map(x=>x*k)})([g3()*1.15,g3()*1.15,g3()*.9+.1]),c=[t[0]+off[0],t[1]+off[1],t[2]+off[2]];const o=[c[0]-cx,c[1]-cy,(c[2]-cz)*1.1],ol=Math.hypot(...o)||1,fl=Math.hypot(...off)||1;
-    // the clump's own roundness first, the crown's second
-    const n0=[0,1,2].map(j=>o[j]/ol*.75+off[j]/fl*.55);
-    // sprigs hang outwards and a little down
-    let u=[o[0]/ol+(r()-.5)*1.3,o[1]/ol+(r()-.5)*1.3,(r()-.62)*1.1],w=[r()-.5,r()-.5,(r()-.5)*.6];const un=Math.hypot(...u);u=u.map(v=>v/un);const dt=u[0]*w[0]+u[1]*w[1]+u[2]*w[2];w=w.map((v,j)=>v-u[j]*dt);const wn=Math.hypot(...w);w=w.map(v=>v/wn);
-    L.m=K.LEAF;const g=.82+r()*.32,y=r(),dep=Math.min(1,ol/4.4),inn=Math.min(1,fl/1.1),hi=Math.max(0,Math.min(1,.5+off[2]*.45));L.c=[(LOW?112:106)*g*(1+y*.16),(LOW?152:146)*g,70*g*(1-y*.15)];const A=.3+.7*dep*(.5+.28*inn+.22*hi),q4=Math.floor(r()*4),U0=(q4&1)*.5,V0=(q4>>1)*.5,fx=r()<.5;
-    const id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const P=[0,1,2].map(j=>c[j]+(w[j]*a+u[j]*b)*s-(j===2&&b>0?s*.18:0));const n=[0,1,2].map(j=>n0[j]+(P[j]-c[j])*.45+(j===2?.22:0)),nl=Math.hypot(...n);return L.v(...P,n[0]/nl,n[1]/nl,n[2]/nl,U0+.5*(.01+.98*((fx?-a:a)+1)/2),V0+.5*(.01+.98*(b+1)/2),0,0,A)});L.tri(id[0],id[1],id[2]);L.tri(id[0],id[2],id[3])}
-  return[B.M,L.M]
-}
+Object.assign(G,KIT({local,bx,K,low:()=>LQ}));
 // four sprigs of plane leaves, each a twig with its leaves set out along it: inner ones darker, a few turned to show their pale undersides
 function leafTex(THREE){const Z=1024,H=Z/2,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),r=rng(3);
   const P=[[0,-1],[.13,-.62],[.2,-.5],[.42,-.62],[.78,-.68],[.62,-.38],[.6,-.16],[.98,.14],[.66,.2],[.44,.34],[.42,.62],[.18,.5],[0,.56]],leaf=(px,py,a,s,g,y)=>{x.save();x.translate(px,py);x.rotate(a);x.scale(.72+r()*.3,1);x.fillStyle=`rgb(${Math.min(255,g*(.96+y*.14))|0},${g|0},${g*(.9-y*.1)|0})`;x.beginPath();P.forEach((p,k)=>k?x.lineTo(p[0]*s,p[1]*s):x.moveTo(p[0]*s,p[1]*s));for(let k=P.length-2;k>0;k--)x.lineTo(-P[k][0]*s,P[k][1]*s);x.closePath();x.fill();
@@ -71,23 +74,24 @@ function leafTex(THREE){const Z=1024,H=Z/2,c=document.createElement('canvas');c.
 export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LOW;
   U.tLeaf=(LEAF??={value:leafTex(THREE)});
   const mat=mk(S.PROP_V,S.PROP_F),glassy=mk(S.PROP_V,S.PROP_F,{p:{transparent:true,depthWrite:false}}),leaf=mk(S.PROP_V,S.LEAF_F,{side:THREE.DoubleSide,p:LOW?{}:{alphaToCoverage:true}});
-  const leafD=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:U,side:THREE.DoubleSide,colorWrite:false,vertexShader:`in vec2 aUv;out vec2 vUv;void main(){vUv=aUv;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}`,fragmentShader:`precision mediump float;uniform sampler2D tLeaf;in vec2 vUv;out vec4 o;void main(){if(texture(tLeaf,vUv).a<.45)discard;o=vec4(1);}`});
+  const leafD=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:U,side:THREE.DoubleSide,colorWrite:false,vertexShader:`in vec2 aUv;in vec4 aMat;out vec2 vUv;${LIFT}void main(){vUv=aUv;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(lift(position,instanceMatrix,aMat),1.);}`,fragmentShader:`precision mediump float;uniform sampler2D tLeaf;in vec2 vUv;out vec4 o;void main(){if(texture(tLeaf,vUv).a<.45)discard;o=vec4(1);}`});
   const geo=m=>{const g=new THREE.BufferGeometry(),A=(a,n,z)=>new THREE.BufferAttribute(a,n,z);g.setAttribute('position',A(m.pos.done(),3));g.setAttribute('normal',A(m.nrm.done(),4,true));g.setAttribute('aCol',A(m.col.done(),4,true));g.setAttribute('aUv',A(m.uv.done(),2));g.setAttribute('aMat',A(m.mat.done(),4,true));g.setIndex(A(m.idx.done(),1));return g};
   const O=GG.inst,GH=GG.GH,M4=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),all=[];
   // instances are binned into spatial cells so frustum culling and distance LOD work per cell
   const add=(g,m,list,o={})=>{if(!list.length)return;const cells=new Map(),C=LOW&&!o.own?Math.max(260,(o.cell||0)*2):o.cell||140;for(const p of list){const k=Math.floor(p[0]/C)+','+Math.floor(p[1]/C);(cells.get(k)||cells.set(k,[]).get(k)).push(p)}
-    for(const L of cells.values()){const im=new THREE.InstancedMesh(g,m,L.length);L.forEach((p,i)=>{q.setFromAxisAngle(Y,-p[2]*Math.PI/180);const s=p[3]||1;M4.compose(new THREE.Vector3(p[0],GH(p[0],p[1])+(p[5]||0)+(o.dy||0),-p[1]),q,new THREE.Vector3(s,s,s));im.setMatrixAt(i,M4)});im.userData.cast=o.cast!==false;if(o.depth)im.userData.depth=o.depth;im.computeBoundingSphere();im.userData.far=o.far||0;im.userData.near=o.near||0;im.matrixAutoUpdate=false;scene.add(im);all.push(im)}};
+    for(const L of cells.values()){const im=new THREE.InstancedMesh(g,m,L.length);L.forEach((p,i)=>{q.setFromAxisAngle(Y,-p[2]*Math.PI/180);const s=p[3]||1,w=p[6]||s;M4.compose(new THREE.Vector3(p[0],GH(p[0],p[1])+(p[5]||0)+(o.dy||0),-p[1]),q,new THREE.Vector3(w,s,w));im.setMatrixAt(i,M4)});im.userData.cast=o.cast!==false;if(o.depth)im.userData.depth=o.depth;im.computeBoundingSphere();im.userData.far=o.far||0;im.userData.near=o.near||0;im.matrixAutoUpdate=false;scene.add(im);all.push(im)}};
   const g=GEO??=Object.fromEntries(Object.keys(G).map(k=>{const q=geo(G[k]());q.name=k;return[k,q]}));
   const far=LOW?90:260;
-  {const o={far:LOW?300:1200};add(g.lampStreet,mat,O.lamp.filter(l=>!l[3]).map(l=>[l[0],l[1],l[2],1]),o);add(g.lampHeritage,mat,O.lamp.filter(l=>l[3]===1).map(l=>[l[0],l[1],l[2],1]),o);const ml=O.lamp.filter(l=>l[3]===2);if(ml.length)add(g.lampMall,mat,ml.map(l=>[l[0],l[1],l[2],1]),o)}
+  {const o={far:LOW?300:1200};add(g.lampStreet,mat,O.lamp.filter(l=>!l[3]).map(l=>[l[0],l[1],l[2],1]),o);add(g.lampHeritage,mat,O.lamp.filter(l=>l[3]===1).map(l=>[l[0],l[1],l[2],1]),o);const ml=O.lamp.filter(l=>l[3]===2);if(ml.length)add(g.lampMall,mat,ml.map(l=>[l[0],l[1],l[2],1]),o);const sl=O.lamp.filter(l=>l[3]===3);if(sl.length)add(g.lampStrand,mat,sl.map(l=>[l[0],l[1],l[2],1]),o)}
   for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,mat,O.shelter,{cast:true});add(g.shelterGlass,glassy,O.shelter,{far:LOW?90:260});
+  for(const k in KITS){const L=O[k]||[],V=KITS[k],H=p=>Math.abs(Math.round(p[0]*7.3+p[1]*3.1))%V.length;V.forEach((v,i)=>{if(V.indexOf(v)===i)add(g[v],mat,L.filter(p=>V[H(p)]===v).map(p=>[p[0],p[1],p[2],1]),{far:k[0]==='s'?LOW?110:320:LOW?70:220,cast:k!=='hoop'})})}
   // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
   const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});
   const folk=crowd({THREE,O,GH,mat,LOW,put:m=>{scene.add(m);all.push(m)}});
   add(g.pigeon,mat,O.pigeon.filter(p=>!p[4]),{far:LOW?40:110});add(g.flyer,mat,O.pigeon.filter(p=>p[4]),{far:LOW?60:150});
-  for(let v=0;v<3;v++){const L=O.tree.filter(t=>t[4]===v).map(t=>[t[0],t[1],t[2],t[3]*.98]);const[a,b]=once('t'+v,()=>tree(v+1,LOW).map(geo));const D0=LOW?0:120;
-    if(LOW){add(a,mat,L,{far:110,cell:60});add(b,leaf,L,{depth:leafD,far:110,cell:60});add(blob,blobM,L.map(t=>[t[0],t[1],t[2],t[3]*4.6,0,3.2*t[3]]),{near:110,cell:60,cast:false})}
-    else{const[c,d]=once('u'+v,()=>tree(v+1,true).map(geo));add(a,mat,L,{far:D0,cell:70});add(b,leaf,L,{depth:leafD,far:D0,cell:70});add(c,mat,L,{near:D0,cell:70,cast:false});add(d,leaf,L,{near:D0,cell:70,depth:leafD,cast:false})}}
+  for(let v=0;v<MODELS;v++){const L=O.tree.filter(t=>t[4]===v);if(!L.length)continue;const[a,b]=once('t'+v,()=>tree(v,LOW).map(geo));const D0=LOW?0:120;
+    if(LOW){add(a,mat,L,{far:110,cell:60});add(b,leaf,L,{depth:leafD,far:110,cell:60});add(blob,blobM,L.map(t=>{const c=crown(t);return[t[0],t[1],t[2],c.v,0,c.z,c.r]}),{near:110,cell:60,cast:false})}
+    else{const[c,d]=once('u'+v,()=>tree(v,true).map(geo));add(a,mat,L,{far:D0,cell:70});add(b,leaf,L,{depth:leafD,far:D0,cell:70});add(c,mat,L,{near:D0,cell:70,cast:false});add(d,leaf,L,{near:D0,cell:70,depth:leafD,cast:false})}}
   // droplets hanging in the air above the fountains
   if(ctxF(GG).length){const P=[],r=rng(12);for(const[x,y,h,J]of ctxF(GG))for(let i=0;i<(LOW?1700:6000);i++){let px,py,pz,s;const k=r();if(k<.42){const a=r()*6.283,sp=r()*.55,t=r()*2.0,v0=9.2;px=x+Math.cos(a)*sp*t;py=y+Math.sin(a)*sp*t;pz=h+5.2+v0*.42*t-4.9*t*t*.42;if(pz<h+(Math.hypot(px-x,py-y)<2.4?4.9:2.4))continue;s=.5+r()}
       else if(k<.62&&J){const[u,v,z,du,dv,up,dp]=J[Math.floor(r()*J.length)],t=r(),w=.05+.15*t;px=u+du*t+(r()-.5)*w;py=v+dv*t+(r()-.5)*w;pz=z+up*t-dp*t*t+(r()-.5)*w;if(pz<h+.44)continue;s=.4+r()*.7}    // from the dolphins' mouths: where, which way, how far, rise, drop

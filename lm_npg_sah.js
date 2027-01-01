@@ -1,9 +1,9 @@
 // South Africa House (Herbert Baker, 1933) and Golden Cross House, which carries its design on along the Strand and Duncannon Street.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass,sign}from'./facade.js?v=ae43ef97';
-import{surround,recess,gablet}from'./gallery.js?v=ae43ef97';
-import{PORT,LEAD,IRON,GOLD,BLACK,GREY,set,stone,plain,lit,wall,off,courses,sweep,arc,legs,archWall,hole,console,line,slope,rail,fine,giant,shaft,disc,ringPath}from'./lm_npg_kit.js?v=ae43ef97';
-import{relief,arms,BEAST,gemsbok,shipCross}from'./lm_npg_carve.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass,sign}from'./facade.js?v=dd270d3e';
+import{surround,recess,gablet}from'./gallery.js?v=dd270d3e';
+import{PORT,LEAD,IRON,GOLD,BLACK,GREY,set,stone,plain,lit,wall,off,courses,sweep,arc,legs,archWall,hole,console,line,slope,rail,fine,giant,shaft,disc,ringPath}from'./lm_npg_kit.js?v=dd270d3e';
+import{relief,arms,BEAST,gemsbok,shipCross}from'./lm_npg_carve.js?v=dd270d3e';
 const NW=[-297.98,-145.23],SW=[-299.48,-190.85],SS=[-293.18,-195.64],SE=[-277.95,-188.03],NE=[-277.97,-144.64],C=[-294.55,-190.84],R0=4.9,BA=235.2*Math.PI/180;
 const T=[211,203,190],FR=[46,46,46],RED=[66,40,36],BR=[104,46,26];
 // levels above the sea, solved from five photographs together

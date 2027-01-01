@@ -1,11 +1,11 @@
 // The Savoy and its court: the Edwardian stone blocks either side of the way in, their corner towers, the steel sign and the covered drive.
 // Levels and widths read off one photograph taken across the Strand (camera solved on the laser map); plan and roof heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass,balustrade}from'./facade.js?v=ae43ef97';
-import{lump,swag}from'./orders.js?v=ae43ef97';
-import{recess}from'./gallery.js?v=ae43ef97';
-import{ring}from'./stmartin.js?v=ae43ef97';
-import{sub,inset,column}from'./arch.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass,balustrade}from'./facade.js?v=dd270d3e';
+import{lump,swag}from'./orders.js?v=dd270d3e';
+import{recess}from'./gallery.js?v=dd270d3e';
+import{ring}from'./stmartin.js?v=dd270d3e';
+import{sub,inset,column}from'./arch.js?v=dd270d3e';
 // c runs across the court to the east from the theatre corner, a runs into it from the sign
 const O=[122.51,51.56],C=[.87704,.48042],A=[.48042,-.87704],P=(c,a)=>[O[0]+C[0]*c+A[0]*a,O[1]+C[1]*c+A[1]*a],L=(x,y)=>[(x-O[0])*C[0]+(y-O[1])*C[1],(x-O[0])*A[0]+(y-O[1])*A[1]];
 const ST=[222,216,206],SOOT=[178,171,158],GREEN=[58,84,76],SLATE=[84,88,94],WHITE=[232,231,226],BRN=[78,58,46],STEEL=[128,133,138],LIT=[255,214,130];
@@ -66,7 +66,7 @@ export function savoy(B,ctx,GH){const{triF}=ctx;ctx.statues??=[];B.ao=1;B.flag=0
   {const q=P(12.35,-28.15),a0=Math.atan2(P(12.35,-30)[1]-q[1],P(12.35,-30)[0]-q[0])-.42-Math.PI/5,mid=i=>{const t=a0+(i+.5)*2*Math.PI/15,[c,a]=L(q[0]+Math.cos(t)*2.85,q[1]+Math.sin(t)*2.85);return c>12.9&&a>-30||a>-26.4||c>14.6};
     tower(B,ctx,lit,q,2.85,{y0:14.2,sp:42,apex:46.6,lev:tl,swags:sw,strings:[18.6,20.75],crowns:[[COR,.75],[36.5,.35]],a0,sd:5,free:34.3,hide:mid});
     // the way in at the foot of it, and the round balcony with the theatre's bill on it
-    const N=[P(11.4,-30),P(12.35,-28.15)],d=Math.atan2(P(10.05,-30.05)[1]-q[1],P(10.05,-30.05)[0]-q[0]),K=(w,r)=>new Frame([[q[0]+Math.cos(d)*r+Math.sin(d)*w,q[1]+Math.sin(d)*r-Math.cos(d)*w],[q[0]+Math.cos(d)*r-Math.sin(d)*w,q[1]+Math.sin(d)*r+Math.cos(d)*w]]),F=K(1.15,2.9);F.R=null;B.sel(...q,'hi');set(B,MAT.ASHLAR,[172,164,150]);F.R=null;B.box(F,-.25,0,14.2,17.3,-.3,.3,'flrt');B.box(F,2.3,2.55,14.2,17.3,-.3,.3,'flrt');B.box(F,0,2.3,16.9,17.3,-.3,.24,'fb');B.mould(F,-.35,2.65,[[.2,17.3],[.34,17.4],[.52,17.5],[.54,17.64],[0,17.72]],{m0:1,m1:1});set(B,MAT.PLAIN,[52,36,26]);B.panel(F,0,2.3,14.2,16.9,.05);glass(B,F,.1,1.1,14.7,16.2,.07,5,9,[60,44,30]);glass(B,F,1.2,2.2,14.7,16.2,.07,5,19,[60,44,30]);glass(B,F,.1,2.2,16.3,16.85,.07,3,29,[60,44,30]);
+    const N=[P(11.4,-30),P(12.35,-28.15)],d=Math.atan2(P(10.05,-30.05)[1]-q[1],P(10.05,-30.05)[0]-q[0]),K=(w,r)=>new Frame([[q[0]+Math.cos(d)*r+Math.sin(d)*w,q[1]+Math.sin(d)*r-Math.cos(d)*w],[q[0]+Math.cos(d)*r-Math.sin(d)*w,q[1]+Math.sin(d)*r+Math.cos(d)*w]]),F=K(1.15,2.9);F.R=null;B.sel(...q,'hi');set(B,MAT.ASHLAR,[142,137,129]);F.R=null;B.box(F,-.25,0,14.2,17.3,-.3,.3,'flrt');B.box(F,2.3,2.55,14.2,17.3,-.3,.3,'flrt');B.box(F,0,2.3,16.9,17.3,-.3,.24,'fb');B.mould(F,-.35,2.65,[[.2,17.3],[.34,17.4],[.52,17.5],[.54,17.64],[0,17.72]],{m0:1,m1:1});set(B,MAT.PLAIN,[52,36,26]);B.panel(F,0,2.3,14.2,16.9,.05);glass(B,F,.1,1.1,14.7,16.2,.07,5,9,[60,44,30]);glass(B,F,1.2,2.2,14.7,16.2,.07,5,19,[60,44,30]);glass(B,F,.1,2.2,16.3,16.85,.07,3,29,[60,44,30]);
     const Z=[...Array(9)].map((_,i)=>{const t=d-1.05+i*2.1/8;return[q[0]+Math.cos(t)*2.9,q[1]+Math.sin(t)*2.9]}),J=lit(new Frame(Z,0,0),3,20,.5);B.bake=true;cw(B);B.mould(J,0,J.L,[[0,20.2],[.12,20.3],[.2,20.55],[.6,20.68],[.82,20.74],[.86,20.98],[.92,21.05],[0,21.07]],{m0:0,m1:0});B.bake=false;balustrade(B,J,0,J.L,21.05,.9,.46,.74,{pier:2.2});for(let i=0;i<5;i++)lump(B,J,(i+.5)*J.L/5,20.2,.14,.34,.4,.1);ctx.savoyBill=K(1.5,3.62)}
   {const q=P(12.9,-2.6),a0=Math.atan2(-A[1],-A[0])-.3;tower(B,ctx,lit,q,2.2,{y0:34.3,sp:41.6,apex:44.7,lev:[{w:[34.6,35.7]},{w:[36.8,38.3]},{w:[39.4,40.6]}],swags:[[38.5,39.1]],crowns:[[36.5,.3]],a0,sd:8,free:0})}
   // ---- west block over the Coal Hole side

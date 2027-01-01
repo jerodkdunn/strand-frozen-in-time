@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=ae43ef97';
-import{MAT,rng,Frame}from'./builder.js?v=ae43ef97';
-import{ngWall}from'./gallery.js?v=ae43ef97';
-import{smWall}from'./stmartin.js?v=ae43ef97';
-import{myWall}from'./stmary.js?v=ae43ef97';
+import{brand,SW,SH,putMark,wide}from'./brands.js?v=dd270d3e';
+import{MAT,rng,Frame}from'./builder.js?v=dd270d3e';
+import{ngWall}from'./gallery.js?v=dd270d3e';
+import{smWall}from'./stmartin.js?v=dd270d3e';
+import{myWall}from'./stmary.js?v=dd270d3e';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -33,7 +33,7 @@ export function glass(B,F,s0,s1,h0,h1,d,type,seed,frame,o={}){(F.win||=[]).push(
   const w=s1-s0,h=h1-h0;B.m=Math.min(255,Math.round(w*12));B.emis=Math.min(255,Math.round(h*12));B.p2=seed&255;B.flag=type;B.c=frame;
   const ap=o.arch||0,cx=(s0+s1)/2,hy=(h0+h1)/2,V=(s,y,ao)=>B.fv(F,s,y,d,0,0,1,(s-s0)/w,(y-h0)/h,ao);
   if(!ap){const a=V(s0,h0,.8),b=V(s1,h0,.8),q=V(s1,h1,.62),r=V(s0,h1,.62);B.tri(a,b,q);B.tri(a,q,r)}
-  else{const sp=h1-ap,z=V(cx,hy,.8),pts=[[s0,h0],[s1,h0]];const n=8;for(let i=0;i<=n;i++){const t=Math.PI*i/n;pts.push([cx+Math.cos(t)*w/2,sp+Math.sin(t)*ap])}
+  else{const sp=h1-ap,z=V(cx,hy,.8),pts=[[s0,h0],[s1,h0]];const n=B.low?5:8;for(let i=0;i<=n;i++){const t=Math.PI*i/n;pts.push([cx+Math.cos(t)*w/2,sp+Math.sin(t)*ap])}
     const ids=pts.map(p=>V(p[0],p[1],p[1]>sp?.62:.8));for(let i=0;i<ids.length;i++)B.tri(z,ids[i],ids[(i+1)%ids.length])}
   B.M=M0;B.m=m;B.c=c;B.emis=e;B.p2=p2;B.flag=f
 }
@@ -44,17 +44,17 @@ export function reveal(B,F,a,b,c,d,dep,arch){
   B.q(F,[b,c,0],[b,c,-dep],[b,sp,-dep],[b,sp,0],[-1,0,0],'s',[.8,.5,.5,.85]);
   B.q(F,[a,c,0],[b,c,0],[b,c,-dep],[a,c,-dep],[0,1,0],'t',[1,1,.6,.6]);
   if(!arch)B.q(F,[a,d,0],[b,d,0],[b,d,-dep],[a,d,-dep],[0,-1,0],'t',[.6,.6,.35,.35]);
-  else{const n=8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*i/n,u=Math.PI*(i+1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch],tm=(t+u)/2;
+  else{const n=B.low?5:8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*i/n,u=Math.PI*(i+1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch],tm=(t+u)/2;
     B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],-dep],[p[0],p[1],-dep],[-Math.cos(tm),-Math.sin(tm),0],'s',[.75,.75,.4,.4])}}
 }
 export function archFill(B,F,a,b,sp,arch,top){ // wall between arch curve and flat line `top`
-  const n=8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*(n-i)/n,u=Math.PI*(n-i-1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch];
+  const n=B.low?5:8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*(n-i)/n,u=Math.PI*(n-i-1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch];
     B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],top,0],[p[0],top,0],[0,0,1])}
 }
 const prof=(d,h,x)=>[[d,h],[d+x*.12,h+x*.05],[d+x*.22,h+x*.2],[d+x*.55,h+x*.34],[d+x*.6,h+x*.5],[d+x*.95,h+x*.56],[d+x*.95,h+x*.78],[d+x,h+x*.95],[d,h+x]];
 export function cornice(B,F,s0,s1,h,x,d=0,o={}){
   const b=B.bake;B.bake=true;B.mould(F,s0,s1,prof(d,h,x),o);B.bake=b;
-  if(o.dent!==false&&x>.55){const n=Math.floor((s1-s0)/(x*.42)),st=(s1-s0)/n;for(let i=0;i<n;i++){const c=s0+(i+.5)*st;B.box(F,c-st*.26,c+st*.26,h+x*.2,h+x*.42,d,d+x*.5,'flrb',.8)}}
+  if(o.dent!==false&&x>.55&&!B.low){const n=Math.floor((s1-s0)/(x*.42)),st=(s1-s0)/n;for(let i=0;i<n;i++){const c=s0+(i+.5)*st;B.box(F,c-st*.26,c+st*.26,h+x*.2,h+x*.42,d,d+x*.5,'flrb',.8)}}
 }
 export const band=(B,F,s0,s1,h,t,x,o)=>B.mould(F,s0,s1,[[0,h],[x*.7,h],[x,h+t*.3],[x,h+t*.8],[x*.5,h+t],[0,h+t]],o);
 export function pediment(B,F,a,b,h,x,d=0,seg=false,rise=null){
@@ -76,6 +76,7 @@ export function balustrade(B,F,s0,s1,h,ht=1.05,d0=-.32,d1=0,o={}){
     for(let k=0;k<n;k++){const c=a+(k+.5)*(b-a)/n,dm=(d0+d1)/2,r=.075;
       // tapered 4-sided baluster, two stages
       const y0=h+.2,y1=h+.2+(ht-.4)*.42,y2=h+ht-.2;
+      if(B.low){if(k&1)continue;B.q(F,[c-.1,y0,dm],[c+.1,y0,dm],[c+.06,y2,dm],[c-.06,y2,dm],[0,0,1]);continue}
       for(const[A,Bb,ra,rb]of[[y0,y1,r*.7,r*1.35],[y1,y2,r*1.35,r*.6]]){
         B.q(F,[c-ra,A,dm+ra],[c+ra,A,dm+ra],[c+rb,Bb,dm+rb],[c-rb,Bb,dm+rb],[0,0,1]);
         B.q(F,[c-ra,A,dm-ra],[c-ra,A,dm+ra],[c-rb,Bb,dm+rb],[c-rb,Bb,dm-rb],[-1,0,0],'s');
@@ -138,6 +139,8 @@ export function facade(B,F,b,st,o){
       if(o.lod)continue;
       set(st.trim?MAT.STUCCO:st.mat===2?MAT.STUCCO:st.mat,trim);
       if(st.modern||st.chk)continue;
+      // the headset draws the trim round a window as flat bands
+      if(B.low&&!st.vert&&st.win!=='brut'){const t=.17;B.box(F,a-.14,z+.14,ys-.16,ys,0,.12,'ft');if(st.win==='gauged'){set(MAT.STUCCO,fr(st.col,1.12));B.panel(F,a-.12,z+.12,yT,yT+.26,.012);continue}if(arch){B.panel(F,a-t,a,ys,sp,.02);B.panel(F,z,z+t,ys,sp,.02);const n=5,R=ww/2;for(let k=0;k<n;k++){const P=(u,q)=>[c+Math.cos(u)*q,sp+Math.sin(u)*q*arch/R,.02],t0=Math.PI*k/n,t1=Math.PI*(k+1)/n;B.q(F,P(t0,R),P(t0,R+t),P(t1,R+t),P(t1,R),[0,0,1])}continue}B.panel(F,a-t,a,ys,yT+t,.02);B.panel(F,z,z+t,ys,yT+t,.02);B.panel(F,a,z,yT,yT+t,.02);if(mn||i===1&&nf>3){const y=yT+t;if(st.win==='ped'&&mn)pediment(B,F,a-t-.12,z+t+.12,y+.12,.24,0,(j&1)===1&&st.order);else B.box(F,a-t-.08,z+t+.08,y+.06,y+.27,0,.18,'ftb')}continue}
       if(st.vert){B.box(F,a-.02,z+.02,yT,Math.min(y1+(y1-y0)*.2,yT+(y1-y0)*.34),0,.03,'f',.9);continue}
       B.box(F,a-.14,z+.14,ys-.16,ys,-.02,.16,'flrtb');// sill
       if(st.win==='brut'){B.box(F,a-.3,a-.05,y0,y1,0,.45,'flr');continue}
@@ -171,7 +174,7 @@ export function facade(B,F,b,st,o){
     if(st.order){const a=lv[0][0]+.05,z=corH-.35;const pw=Math.min(.62,w*.2);for(let j=0;j<=nb;j++){if(nb>5&&j>1&&j<nb-1&&o.seed%3===0&&j%2)continue;pilaster(B,F,Math.min(L-pw/2-.02,Math.max(pw/2+.02,X(j))),pw,a,z,.2,1)}
       B.mould(F,0,L,[[0,corH-.42],[.1,corH-.4],[.1,corH-.22],[.14,corH-.18],[.14,corH-.02],[0,corH]])}
     if(st.vert)for(let j=0;j<=nb;j++){const c=Math.min(L-.25,Math.max(.25,X(j)));B.box(F,c-.24,c+.24,lv[0][0],lv[nf-1][0]+fh*.9,0,.16,'flrt')}
-    if(st.quoin){const n=Math.floor((corH-lv[0][0])/.42);for(let k=0;k<n;k++){const y=lv[0][0]+k*.42,q=k&1?.62:.4;B.box(F,0,q,y+.02,y+.4,0,.05,'frtb');B.box(F,L-q,L,y+.02,y+.4,0,.05,'fltb')}}
+    if(st.quoin){const n=Math.floor((corH-lv[0][0])/.42);for(let k=0;k<n;k++){const y=lv[0][0]+k*.42,q=k&1?.62:.4;if(B.low){B.panel(F,0,q,y+.02,y+.4,.03);B.panel(F,L-q,L,y+.02,y+.4,.03)}else{B.box(F,0,q,y+.02,y+.4,0,.05,'frtb');B.box(F,L-q,L,y+.02,y+.4,0,.05,'fltb')}}}
     // projecting timber/stone oriel bays on Victorian fronts
     if(st.bayw&&nb>=2&&nf>=3){for(let j=o.seed%2;j<nb;j+=2){const c=X(j)+w/2,hw=w*.42,y0=lv[0][0]+.3,y1=lv[Math.min(1,nf-2)][1]-.15;set(MAT.STUCCO,trim);oriel(B,F,c,hw,y0,y1,fh,st,o.seed+j)}}
   }
@@ -298,7 +301,10 @@ export function ground(B,F,b,st,o){
     set(MAT.PLAIN,col);B.box(F,a1,z1,fy,py,-.1,.1,'ftb');
     if(S&&o.txt){B.emis=70;const c=(a1+z1)/2,fc=br.f||(lt?[24,26,30]:pickS(o.seed+k)),my=(fy+py)/2;
       if(br.stripe){B.emis=0;set(MAT.PLAIN,br.stripe);for(let q=a1+.1;q<z1-.3;q+=.62)B.box(F,q,Math.min(z1-.05,q+.44),fy+.05,fy+.11,.1,.112,'f');B.emis=70}
-      if(S.main||(k&1)&&br.w>2){if(br.parts){const cs=br.parts.map(p=>[o.txt(p[0],p[2]),p]);let tw=cs.reduce((s,[e,p])=>s+(e?e.w/64*p[3]:0),0),q=Math.min(1,W*.94/tw),x=c-tw*q/2;for(const[e,p]of cs)if(e){const h=p[3]*q,ww=e.w/64*h;sign(B,F,x,x+ww,my+.03-h/2,my+.03+h/2,.114,e,p[1]);x+=ww}}
+      if(br.L&&!br.pub&&o.ctx?.logo&&(S.main||(k&1)&&br.w>2)){const w=br.L.w>=0?br.L.w:br.L.s,ar=wide(w),H=.6;B.emis=0;
+          if(br.L.w>=0)putMark(B,F,o.ctx,sign,w,c,my,W*.94,H,.114,col,fc,!br.b);
+          else{const e=o.txt(br.t.replace(/[★●]\s*|^M  /g,''),br.y),h=.5,g=ar*H,t=e?Math.min(1,(W*.94-g-.18)/(e.w/64*h)):0,ww=e?e.w/64*h*t:0,x=c-(g+.16+ww)/2;putMark(B,F,o.ctx,sign,w,x+g/2,my,g+.01,H,.114,col,fc);if(e&&ww>.3){B.emis=70;sign(B,F,x+g+.16,x+g+.16+ww,my-h*t/2,my+h*t/2,.114,e,fc);B.emis=0}}}
+      else if(S.main||(k&1)&&br.w>2){if(br.parts){const cs=br.parts.map(p=>[o.txt(p[0],p[2]),p]);let tw=cs.reduce((s,[e,p])=>s+(e?e.w/64*p[3]:0),0),q=Math.min(1,W*.94/tw),x=c-tw*q/2;for(const[e,p]of cs)if(e){const h=p[3]*q,ww=e.w/64*h;sign(B,F,x,x+ww,my+.03-h/2,my+.03+h/2,.114,e,p[1]);x+=ww}}
         else if(!br.coal){const e=o.txt(br.t,br.y);if(e){const h=Math.min(.66,W*.94/(e.w/64)),ww=e.w/64*h;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,.114,e,fc)}}}
       B.emis=0;if(S.main&&(br.cafe||br.pub))(o.front||[]).push({F,s0:a1,s1:z1,h0,br})}
     if(!o.lod){set(MAT.PLAIN,fr(col,.92));B.mould(F,a1,z1,[[.1,py-.06],[.2,py],[.24,py+.07],[0,py+.12]],{m0:0,m1:0})}
@@ -316,8 +322,8 @@ export function ground(B,F,b,st,o){
       const c=br?.a||AWN[(o.seed+k)%AWN.length];set(MAT.PLAIN,c);const y=fy+.02,D=1.25,e=.55;B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,.91,.42],'t');B.q(F,[a1,y,.12],[z1,y,.12],[z1,y-e,D],[a1,y-e,D],[0,-.91,-.42],'t',[.5,.5,.8,.8]);
       B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,1]);B.q(F,[a1,y-e-.22,D],[z1,y-e-.22,D],[z1,y-e,D],[a1,y-e,D],[0,0,-1],'f',[.6,.6,.6,.6])}
     if(S?.main&&!o.lod){ // projecting sign with the shop's initial or emblem, readable from along the street
-      const s=side===0?z1-.12:a1+.12,R=br.pub?.42:.3,y=br.pub?py+.35:fy+.05,bc=br.gb||col,g=o.txt?.(br.g,br.pub?'pub':'heavy');set(MAT.PLAIN,[26,26,28]);B.box(F,s-.015,s+.015,y+R*2+.03,y+R*2+.06,0,.18+R*2,'flrtb');if(br.pub)B.box(F,s-.045,s+.045,y-.05,y+R*2+.05,.12,.2+R*2,'flrtb');set(MAT.PLAIN,bc);B.box(F,s-.055,s+.055,y,y+R*2,.16,.16+R*2,'flrtb');
-      if(g){const p=F.at(s,.16),q=F.at(s,.16+R*2),tx=p[2],ty=p[3];B.emis=70;for(const e of[1,-1]){const G=new Frame(e>0?[[p[0]-tx*.058,p[1]-ty*.058],[q[0]-tx*.058,q[1]-ty*.058]]:[[q[0]+tx*.058,q[1]+ty*.058],[p[0]+tx*.058,p[1]+ty*.058]]);const w=Math.min(1.9,g.w/64);sign(B,G,R-R*w*.8/1,R+R*w*.8/1,y+R*.2,y+R*1.8,0,g,br.gb?[244,243,238]:br.f||(lt?[24,26,30]:[236,226,196]))}B.emis=0}}
+      const LS=!br.pub&&br.L&&o.ctx?.logo?br.L.s>=0?br.L.s:wide(br.L.w)<3.4?br.L.w:-1:-1,s=side===0?z1-.12:a1+.12,R=br.pub?.42:.3,y=br.pub?py+.35:fy+.05,bc=LS>=0?[242,241,237]:br.gb||col,g=LS>=0?{w:64}:o.txt?.(br.g,br.pub?'pub':'heavy');set(MAT.PLAIN,[26,26,28]);B.box(F,s-.015,s+.015,y+R*2+.03,y+R*2+.06,0,.18+R*2,'flrtb');if(br.pub)B.box(F,s-.045,s+.045,y-.05,y+R*2+.05,.12,.2+R*2,'flrtb');set(MAT.PLAIN,bc);B.box(F,s-.055,s+.055,y,y+R*2,.16,.16+R*2,'flrtb');
+      if(g){const p=F.at(s,.16),q=F.at(s,.16+R*2),tx=p[2],ty=p[3];B.emis=70;for(const e of[1,-1]){const G=new Frame(e>0?[[p[0]-tx*.058,p[1]-ty*.058],[q[0]-tx*.058,q[1]-ty*.058]]:[[q[0]+tx*.058,q[1]+ty*.058],[p[0]+tx*.058,p[1]+ty*.058]]);if(LS>=0){putMark(B,G,o.ctx,sign,LS,R,y+R,R*1.75,R*1.75,0,[242,241,237],[26,26,28]);continue}const w=Math.min(1.9,g.w/64);sign(B,G,R-R*w*.8/1,R+R*w*.8/1,y+R*.2,y+R*1.8,0,g,br.gb?[244,243,238]:br.f||(lt?[24,26,30]:[236,226,196]))}B.emis=0}}
   }
   set(st.mat===2?MAT.STUCCO:st.mat,trim);if(!o.lod)B.mould(F,0,L,[[0,y1-.3],[.1,y1-.26],[.16,y1-.1],[.34,y1-.05],[.34,y1+.05],[0,y1+.1]])
 }

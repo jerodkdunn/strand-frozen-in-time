@@ -1,8 +1,8 @@
 // Fronts built from measurements taken off square-on photographs (tools/fronts.py writes b.fs): every storey, window, bay, balcony, cornice, gable and shopfront stands where it was read.
 // A measured front: w ends [x,y,x,y] on the map (dm), W its width, then heights in metres above the pavement. Stretches of wall nobody photographed carry on the same rhythm.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=ae43ef97';
-import{brand}from'./brands.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=dd270d3e';
+import{brand,putMark,wide}from'./brands.js?v=dd270d3e';
 const PL=MAT.PLAIN,IRON=[30,32,34],fr=(c,k)=>c.map(v=>Math.min(255,v*k)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MT={b:MAT.BRICK,s:MAT.ASHLAR,u:MAT.STUCCO,p:MAT.BRICK,t:MAT.ASHLAR,l:PL,c:MAT.CONCRETE,m:PL,g:PL};
 const BARS=[3,0,1,3,3];
@@ -20,7 +20,9 @@ const pitch=x=>{if(x.length<2)return 0;const d=[];for(let i=1;i<x.length;i++)d.p
 // the same rhythm for a wall without a photograph: windows at the measured spacing, doors and shop windows left out
 function echo(q,g){const st=(q.st||[]).map(s=>{const p=Math.max(1.2,Math.min(pitch(s.x)||2.8,7)),n=Math.max(1,Math.floor((g-.5)/p)),v=s.w.map(v=>v||1).sort((a,b)=>a-b),w=Math.min(v.length?v[v.length>>1]:1.1,p*.9);return{...s,x:[...Array(n)].map((_,i)=>g/2+(i-(n-1)/2)*p),w:[w]}});
   const o0=(q.gr?.o||[]).find(o=>o[2]==='w'||o[2]==='a'),p=st[0]?Math.max(1.2,pitch(st[0].x)||2.8):2.8,n=Math.max(1,Math.floor((g-.5)/p)),gh=q.gr?.h||4,o=[];for(let i=0;i<n;i++){const c=g/2+(i-(n-1)/2)*p,w=o0?Math.min(o0[1]-o0[0],p*.8):Math.min(1.2,p*.5);o.push([c-w/2,c+w/2,o0?o0[2]:'w',o0?o0[3]:1,o0?o0[4]:Math.min(gh-.5,2.9)])}
-  return{...q,W:g,st,gr:{h:gh,m:q.gr?.m,c:q.gr?.c,ru:q.gr?.ru,o},by:0,ba:0,ga:0,pi:q.pi?.map(r=>[...r.slice(0,4),(k=>[...Array(k+1)].map((_,i)=>r[2]/2+.05+(g-r[2]-.1)*i/k))(Math.max(1,Math.round(g/Math.max(2,pitch(r[4])||4))))]),eco:1}}
+  // a painted shopfront keeps to the front it was seen on; round the corner the plain wall comes down to the pavement
+  const gc=q.gr?.c,sf=q.c&&(q.gr?.o||[]).some(o=>o[2]==='s')&&(q.gr?.m==='p'||gc&&gc[0]+gc[1]+gc[2]<480);
+  return{...q,W:g,st,gr:{h:gh,...(sf?{m:q.m,c:q.c}:{m:q.gr?.m,c:q.gr?.c,ru:q.gr?.ru}),o},by:0,ba:0,ga:0,pi:q.pi?.map(r=>[...r.slice(0,4),(k=>[...Array(k+1)].map((_,i)=>r[2]/2+.05+(g-r[2]-.1)*i/k))(Math.max(1,Math.round(g/Math.max(2,pitch(r[4])||4))))]),eco:1}}
 // a second wall material (brick above, stone below; a rendered bay on a brick house): parts of a panel take the colour of the zone they lie in
 let ZO=null;
 function pan(B,F,s0,s1,h0,h1,d=0,k=0){if(s1-s0<.01||h1-h0<.01)return;if(!ZO)return B.panel(F,s0,s1,h0,h1,d);
@@ -29,6 +31,8 @@ function pan(B,F,s0,s1,h0,h1,d=0,k=0){if(s1-s0<.01||h1-h0<.01)return;if(!ZO)retu
   B.panel(F,s0,s1,h0,h1,d)}
 // open places in a wall: panels round them, one column at a time. O: [x0,x1,y0,y1,arch rise] sorted
 function around(B,F,a,b,y0,y1,O,d=0){let c=a;const P=(s0,s1,h0,h1)=>pan(B,F,s0,s1,h0,h1,d);
+  // a row of equal windows: one strip under, one over, and the piers between
+  if(O.length>1&&!F.curved&&O.every((o,i)=>Math.abs(o[2]-O[0][2])<.015&&Math.abs(o[3]-O[0][3])<.015&&(!i||o[0]>=O[i-1][1]-.001)&&o[2]>y0&&o[3]<y1)){const u=O[0][2],v=O[0][3];P(a,b,y0,u);P(a,b,v,y1);for(const o of O){P(c,o[0],u,v);if(o[4])archFill(B,F,o[0],o[1],o[3]-o[4],o[4],o[3]);c=o[1]}P(c,b,u,v);return}
   for(const o of O){P(c,o[0],y0,y1);P(o[0],o[1],y0,Math.max(y0,o[2]));P(o[0],o[1],o[3],y1);if(o[4])archFill(B,F,o[0],o[1],o[3]-o[4],o[4],o[3]);c=Math.max(c,o[1])}P(c,b,y0,y1)}
 const fit=(O,a,b)=>{O=O.map(o=>[Math.max(o[0],a+.05),Math.min(o[1],b-.05),...o.slice(2)]).filter(o=>o[1]-o[0]>.25).sort((p,q)=>p[0]-q[0]);for(let i=1;i<O.length;i++)if(O[i][0]<O[i-1][1]+.06){const m=(O[i][0]+O[i-1][1])/2;O[i-1][1]=m-.03;O[i][0]=m+.03}return O.filter(o=>o[1]-o[0]>.2)};
 function rail(B,F,s0,s1,y,H,d,ends=d){const m=B.m,c=B.c,f=B.flag,R=F.R;B.m=PL;B.c=IRON;B.flag=10;F.R=null;const sh=(p,q,n)=>{for(const g of[1,-1]){const l=Math.hypot(q[0]-p[0],q[1]-p[1]),i=[[p,0,0],[q,l,0],[q,l,1],[p,0,1]].map(([r,u,h])=>B.v(r[0],r[1],y+h*H,n[0]*g,n[1]*g,0,u,h*1.16,1/2048,1/2048,1));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3])}},br=F.breaks(s0,s1);
@@ -48,6 +52,8 @@ export function measured(B,F,b,st,o,S){
 function piece(B,F,b,st,o,A,Z,q,K){
   const{h0,hb,top,lo,set}=K,kx=(Z-A)/Math.max(.5,q.W),X=x=>A+x*kx,Y=h=>h0+h,W=Z-A,M=MT[q.m]??st.mat,C=q.c||st.col,TM=q.t?MT[q.t]:(q.tc?MAT.STUCCO:M===MAT.BRICK?MAT.STUCCO:M),TC=q.tc||(M===MAT.BRICK?[214,206,190]:fr(C,1.03)),FR=q.f||st.frame,sd=o.seed+Math.round(A*3);
   const wall=()=>set(M,C),trim=()=>set(TM,TC),jog=W<.5;
+  // where the trim is rubbed brick it stays round the windows: doorcases and balconies under it are stone or stucco, as the ground storey is
+  const gm=q.gr?.m?MT[q.gr.m]:M,gc=q.gr?.c,red=TM===MAT.BRICK&&M===MAT.BRICK,pl=red?()=>set(gm!==MAT.BRICK&&gc&&gc[0]+gc[1]+gc[2]>360?gm:MAT.STUCCO,gm!==MAT.BRICK&&gc&&gc[0]+gc[1]+gc[2]>360?fr(gc,1.03):[214,206,190]):trim;
   const H=top-h0,gh=clamp(q.gr?.h??Math.min(4.4,H*.4),1.6,H),pa=q.pa?.[0],bay=(q.by||[]).map(r=>({x0:X(r[0]),x1:X(r[1]),y0:Math.max(hb,r[2]<.5?hb:Y(r[2])),y1:Math.min(Y(r[3]),top+6),k:r[4]})).filter(r=>r.x1-r.x0>.9&&r.y1-r.y0>1&&r.x0>A-.3&&r.x1<Z+.3).map(r=>({...r,x0:Math.max(r.x0,A+.02),x1:Math.min(r.x1,Z-.02)}));
   const inBay=(x,y)=>bay.find(r=>x>r.x0&&x<r.x1&&y>r.y0-.1&&y<r.y1+.1);
   // storeys with their windows, in wall metres
@@ -55,7 +61,7 @@ function piece(B,F,b,st,o,A,Z,q,K){
   ZO=q.zo?.length?q.zo.map(r=>[X(r[0]),X(r[1]),Y(r[2]),Y(r[3]),MT[r[4]]??M,r[5]]):null;
   const wallTop=top+.04,low=ST.filter(s=>s.r1<wallTop-.05),high=ST.filter(s=>s.r1>=wallTop-.05);
   // ---- ground storey
-  const y1=Y(gh);ground(B,F,b,st,o,A,Z,q,K,{X,Y,y1,wall,trim,C,M,TC,TM,FR,sd,bay,inBay,kx});
+  const y1=Y(gh);ground(B,F,b,st,o,A,Z,q,K,{X,Y,y1,wall,trim:gm===MAT.BRICK?trim:pl,C,M,TC,TM,FR,sd,bay,inBay,kx});
   // ---- upper storeys
   let y=y1;const win=(G,a,z,w0,w1,s,d=0,seed=0,e=0)=>{const ar=arcs(s.s,z-a),cw=M===PL&&s.g===4,dep=e?.07:s.g===0||s.g===4?.14:M===MAT.BRICK?.15:.24;reveal(B,G,a,z,w0,w1,dep,ar);glass(B,G,a,z,w0,w1,-dep+d,BARS[s.g]??0,seed,FR,{arch:ar});
     if(lo||e&&s.d==='n')return;const k=s.d,t=clamp((z-a)*.15,.1,.22),c=(a+z)/2;
@@ -80,7 +86,7 @@ function piece(B,F,b,st,o,A,Z,q,K){
   if(!lo){trim();for(const[h,t,k]of q.bd||[]){const v=Y(h);if(v>top-.1)continue;k>1?band(B,F,A,Z,v,clamp(t,.12,.6),.16,{m0:0,m1:0}):B.box(F,A,Z,v,v+clamp(t,.1,.9),0,.05,'ftb')}
     for(const[p0,p1,w,k,xs]of q.pi||[])for(const x of xs){const c=clamp(X(x),A+w/2+.02,Z-w/2-.02),a=Math.max(Y(p0),hb),z=Math.min(Y(p1),top+.5);if(z-a<1.2||inBay(c,(a+z)/2))continue;trim();if(k==='c'&&w>.25){column(B,F,c,w*.32,w/2,a,z,{order:'ion'})}else pilaster(B,F,c,clamp(w,.2,1.6),a,z,.14,w<1.2?1:0)}
     if(q.qu){const n=Math.floor((top-.5-y1)/.42);for(let k=0;k<n;k++){const v=y1+k*.42,g=k&1?.62:.4;if(K.first)B.box(F,A,A+g,v+.02,v+.4,0,.05,'frtb');if(K.last)B.box(F,Z-g,Z,v+.02,v+.4,0,.05,'fltb')}}
-    for(const[x0,x1,h,k]of q.ba||[]){const a=clamp(X(x0),A,Z),z=clamp(X(x1),A,Z),v=Y(h),d=k==='g'?1.25:.72;if(z-a<.5||v>top+1)continue;trim();B.box(F,a,z,v-.16,v,0,d,'flrtb',.95);if(k!=='g')for(let c=a+.2;c<z;c+=Math.max(1.2,(z-a)/Math.max(1,Math.round((z-a)/2))-.01))B.box(F,c-.09,c+.09,v-.55,v-.16,0,d*.55,'flrb');
+    for(const[x0,x1,h,k]of q.ba||[]){const a=clamp(X(x0),A,Z),z=clamp(X(x1),A,Z),v=Y(h),d=k==='g'?1.25:.72;if(z-a<.5||v>top+1)continue;pl();B.box(F,a,z,v-.16,v,0,d,'flrtb',.95);if(k!=='g')for(let c=a+.2;c<z;c+=Math.max(1.2,(z-a)/Math.max(1,Math.round((z-a)/2))-.01))B.box(F,c-.09,c+.09,v-.55,v-.16,0,d*.55,'flrb');
       if(k==='i')rail(B,F,a+.03,z-.03,v,1.02,d-.05);else if(k==='s')balustrade(B,F,a,z,v,.98,d-.26,d);else{set(PL,[168,178,180]);for(const g of[1,-1]){const P=g>0?d-.02:d-.06;B.q(F,[a,v+.02,P],[z,v+.02,P],[z,v+1.02,P],[a,v+1.02,P],[0,0,g])}B.box(F,a,a+.03,v,v+1.02,0,d,'lr');B.box(F,z-.03,z,v,v+1.02,0,d,'lr');B.box(F,a,z,v+1.0,v+1.05,d-.07,d,'flrtb')}}}
   // ---- cornice, parapet
   const co=q.co,cy=co?clamp(Y(co[0]),y1,top+.1):top-.2;trim();
@@ -132,13 +138,16 @@ function ground(B,F,b,st,o,A,Z,q,K,V){
     else if(k==='g'){const dp=.5;reveal(B,F,a,z,u-.3,v,dp,ar);set(PL,[44,46,48]);B.panel(F,a,z,u-.3,v,-dp,[.5,.5,.35,.35]);if(!lo&&w>1.6){set(PL,[62,64,66]);for(let h=u+.3;h<v-.1;h+=.42)B.box(F,a,z,h,h+.03,-dp,-dp+.03,'f')}}
     else if(k==='d'||k==='ad'){const dp=.3,dw=w>1.5&&!anyShop?Math.min(w,1.25):w,c=(a+z)/2;K.drs?.push([c,w]);reveal(B,F,a,z,u,v,dp,ar);const col=anyShop?FC:[[26,28,30],[22,40,34],[30,38,62],[96,24,28],[48,44,40]][(sd+i)%5];
       if(v-u>2.75&&!ar){const t=u+2.3;glass(B,F,a,z,u,t,-dp,anyShop?5:6,seed,col);set(PL,FR);B.box(F,a,z,t,t+.07,-dp-.02,-dp+.06,'ftb');glass(B,F,a,z,t+.07,v,-dp,0,seed,FR)}else glass(B,F,a,z,u,v,-dp,anyShop?5:6,seed,col,{arch:ar});
-      if(!lo&&!anyShop){V.trim();B.box(F,a-.2,a-.02,h0,v-ar+.05,0,.1,'flr');B.box(F,z+.02,z+.2,h0,v-ar+.05,0,.1,'flr');if(!ar)B.mould(F,a-.34,z+.34,[[0,v+.04],[.16,v+.1],[.26,v+.24],[.26,v+.32],[0,v+.36]],{m0:0,m1:0})}}
+      if(!lo&&!anyShop){V.trim();const e=ar?0:.02,y=ar?v-ar:v+.05;B.box(F,a-.2,a-e,h0,y,0,.1,'flr');B.box(F,z+e,z+.2,h0,y,0,.1,'flr');if(ar){ring(B,F,(a+z)/2,(z-a)/2,v-ar,ar,.2,.1,B.c);B.box(F,(a+z)/2-.1,(a+z)/2+.1,v-.03,v+.3,0,.16,'flrtb')}if(!ar)B.mould(F,a-.34,z+.34,[[0,v+.04],[.16,v+.1],[.26,v+.24],[.26,v+.32],[0,v+.36]],{m0:0,m1:0})}}
     else{const dp=GM===MAT.BRICK?.15:.28;reveal(B,F,a,z,u,v,dp,ar);glass(B,F,a,z,u,v,-dp,q.st?.[0]?BARS[q.st[0].g]??0:0,seed,FR,{arch:ar});if(!lo){V.trim();B.box(F,a-.1,z+.1,u-.13,u,-.02,.13,'flrtb');if(ar)B.box(F,(a+z)/2-.12,(a+z)/2+.12,v-.04,v+.34,0,.12,'flrtb')}}});
   if(K.first||K.last||W>1){if(!lo&&W>.6){gw();let c=A;set(GM===MAT.RUSTIC?MAT.ASHLAR:GM,fr(GC,.93));for(const p of[...O,...cut].filter(p=>p[2]<h0+.5)){if(p[0]-c>.05)B.box(F,c,p[0],hb,h0+.45,0,.06,'ftlr');c=p[1]}if(Z-c>.05)B.box(F,c,Z,hb,h0+.45,0,.06,'ftlr')}}
   // ---- fascia, name, awnings
   if(fy&&W>.8){const sh=O.filter(p=>p[5]==='s'||p[5]==='d'),a=A+.03,z=Z-.03;set(PL,FC);B.box(F,a,z,fy[0],fy[1],0,.12,'flrtb');if(!lo){B.mould(F,a,z,[[.12,fy[1]-.06],[.22,fy[1]],[.26,fy[1]+.06],[0,fy[1]+.11]],{m0:0,m1:0})}}
-  const N=(g.n||(O.some(p=>p[5]==='s')?(o.shops||[]).filter(s=>s.s>=A&&s.s<=Z).map(s=>[s.n,(s.s-A)/kx]):[])),my=fy?(fy[0]+fy[1])/2:Math.min(y1-.5,h0+3.6),fh=fy?fy[1]-fy[0]:.8;
-  if(o.txt)N.forEach((n,i)=>{const br=brand(n[0]),lt=FC[0]+FC[1]>330,col=n[2]||g.nc||(lt?[24,26,30]:[240,236,222]),e=o.txt(n[0],br.y||'sans');if(!e)return;const c=clamp(X(n[1]??q.W*(i+.5)/N.length),A+.4,Z-.4),mw=Math.min(W*.94,2*Math.min(c-A,Z-c)*.96,N.length>1?W/N.length*.95:99),h=Math.min(fh*.72,.95,mw/(e.w/64)),ww=e.w/64*h;B.emis=70;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,(fy?.12:.02)+.014,e,col);B.emis=0;if(br.cafe||br.pub)(o.front||[]).push({F,s0:A,s1:Z,h0,br})});
+  // a known shop behind a front without shop windows still has its name over the door, if there is wall to put it on
+  const sill=Math.max(...O.map(p=>p[3]),h0+2),room=y1-sill,late=!g.n&&!fy&&O.length&&room>.5&&!O.some(p=>p[5]==='s')&&W>2.5?(o.shops||[]).filter(s=>s.s>=A&&s.s<=Z).filter(s=>{const b=brand(s.n);return b.L||b.pub}).slice(0,1):[];
+  const N=(g.n||(late.length?late.map(s=>[s.n,(s.s-A)/kx]):O.some(p=>p[5]==='s')?(o.shops||[]).filter(s=>s.s>=A&&s.s<=Z).map(s=>[s.n,(s.s-A)/kx]):[])),my=fy?(fy[0]+fy[1])/2:late.length?sill+room*.5:Math.min(y1-.5,h0+3.6),fh=fy?fy[1]-fy[0]:late.length?Math.min(.9,room*.8):.8;
+  if(o.txt)N.forEach((n,i)=>{const br=brand(n[0]),lt=FC[0]+FC[1]>330,col=n[2]||g.nc||(lt?[24,26,30]:[240,236,222]),L=!br.pub&&o.ctx?.logo&&br.L,w=L?L.w>=0?L.w:L.s:-1,e=w>=0?{w:64*wide(w)}:o.txt(n[0],br.y||'sans');if(!e)return;const c=clamp(X(n[1]??q.W*(i+.5)/N.length),A+.4,Z-.4),mw=Math.min(W*.94,2*Math.min(c-A,Z-c)*.96,N.length>1?W/N.length*.95:99),h=Math.min(fh*.72,.95,mw/(e.w/64)),ww=e.w/64*h;if(w>=0){const ar=wide(w),gl=!fy&&O.some(p=>c>p[0]&&c<p[1]&&my<p[3]&&my>p[2]),H=fy?Math.min(fh*.84,1.2):ar>1.9?.95:1.35,D=(fy?.12:.02)+.014,on=fy?FC:gl?[52,56,62]:C;if(L.w>=0||mw<H*ar+1)putMark(B,F,o.ctx,sign,w,c,my,fy?mw:Math.min(mw,4.2),H,D,on,fy||n[2]?col:gl?[240,238,230]:C[0]+C[1]>300?[30,30,32]:[240,238,230],!n[2]&&!g.nc);else{const t=o.txt(br.t.replace(/[★●]\s*|^M  /g,''),br.y||'sans'),h1=H*.72,tw=t?Math.min(t.w/64*h1,mw-H*ar-.15):0,x=c-(H*ar+.15+tw)/2;putMark(B,F,o.ctx,sign,w,x+H*ar/2,my,H*ar+.01,H,D,on,col);if(tw>.3){const k=tw/(t.w/64*h1)*h1;B.emis=70;sign(B,F,x+H*ar+.15,x+H*ar+.15+tw,my-k/2,my+k/2,D,t,col);B.emis=0}}}
+    else{B.emis=70;sign(B,F,c-ww/2,c+ww/2,my-h/2,my+h/2,(fy?.12:.02)+.014,e,col);B.emis=0}if(br.cafe||br.pub)(o.front||[]).push({F,s0:A,s1:Z,h0,br})});
   if(!lo)for(const[x0,x1,h,c]of g.aw||[]){const a=clamp(X(x0),A,Z),z=clamp(X(x1),A,Z),y=Math.min(Y(h),y1),D=1.2,e=.6;if(z-a<.6)continue;set(PL,c||[40,44,40]);for(const k of[1,-1]){B.q(F,[a,y,.12],[z,y,.12],[z,y-e,D],[a,y-e,D],[0,.9*k,.43*k],'t');B.q(F,[a,y-e-.22,D],[z,y-e-.22,D],[z,y-e,D],[a,y-e,D],[0,0,k])}}
   if(!lo&&g.ra&&!anyShop){let c=A+.1;const d=1.15;for(const p of O.filter(p=>p[5]==='d'||p[5]==='ad').concat([[Z-.1,Z]])){if(p[0]-.15-c>.6){const p0=F.at(c,d);rail(B,F,c,p[0]-.15,h0+.02,1.12,d,d)}c=p[1]+.15}}
   for(const[x0,x1,h]of g.po||[]){const a=clamp(X(x0),A,Z),z=clamp(X(x1),A,Z),y=clamp(Y(h),h0+2.4,y1+1.2),d=1.5,r=clamp((z-a)*.06,.13,.3);if(z-a<1.2)continue;V.trim();const ec=Math.min(.7,(y-h0)*.14);B.box(F,a,z,y-ec,y,0,d,'flrtb');B.mould(F,a-.02,z+.02,[[d,y-.3],[d+.1,y-.22],[d+.18,y-.1],[d+.18,y],[0,y+.02]],{m0:0,m1:0});for(const s of[a+r+.06,z-r-.06])column(B,F,s,d-r-.06,r,h0,y-ec,{});if(!lo)rail(B,F,a+.05,z-.05,y+.02,.8,d-.08,d-.1)}

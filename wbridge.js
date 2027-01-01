@@ -1,8 +1,8 @@
 // Westminster Bridge: seven iron arches on granite piers. Pier centres from the map, deck widths from the mapped lanes, profile from the river photograph.
-import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
-import{ring}from'./stmartin.js?v=ae43ef97';
-import{lump}from'./orders.js?v=ae43ef97';
-import{set,pan,plain}from'./gothic.js?v=ae43ef97';
+import{MAT,Frame,rng}from'./builder.js?v=dd270d3e';
+import{ring}from'./stmartin.js?v=dd270d3e';
+import{lump}from'./orders.js?v=dd270d3e';
+import{set,pan,plain}from'./gothic.js?v=dd270d3e';
 const K=Math.hypot(1,.0471),TX=1/K,TY=-.0471/K,NX=TY,NY=-TX,A=[-67,-990.36]; // s runs east from the Westminster quay, d is + to the south (upstream)
 export const S=[0,30.5,65.8,103.9,143.5,181.6,216.8,247.8],L=S[7],E=L+78,W=12.75;
 export const wpt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
@@ -20,7 +20,7 @@ const GR=[98,124,104],GL=[126,150,128],GRN=[158,154,142];
 export function wbridge(ctx){const{B,raw}=ctx,low=B.low,at=(s,k='hero')=>B.sel(...wpt(s,0),k),F=new Frame([wpt(0,0),wpt(1,0)]);F.R=null;F.L=E;B.bake=false;B.ao=1;B.flag=0;B.emis=0;
   const H=(s,o=0)=>{const p=wpt(s,0);return mix(raw(...p),top(s),Math.min(1,s/3))+o},step=[];for(let s=0;s<E-.1;s+=s<21?3:low?12:6)step.push(s);step.push(E);
   const strip=(i,j,m,c,o,a=0,b=0,z=1)=>{for(let k=0;k<step.length-1;k++){const s=step[k],e=step[k+1];at((s+e)/2,z?'base':'marks');set(B,m,c);const f=(q,l,x)=>ln(l,q)+x;B.q(F,[s,H(s,o),f(s,j,b)],[e,H(e,o),f(e,j,b)],[e,H(e,o),f(e,i,a)],[s,H(s,o),f(s,i,a)],[0,1,0],'t')}};
-  strip(0,1,MAT.YORK,[172,164,150],0);strip(1,2,MAT.ASPHALT,[84,88,96],-.11);strip(2,3,MAT.ASPHALT,[78,79,82],-.11);strip(3,4,MAT.ASPHALT,[84,88,96],-.11);strip(4,5,MAT.YORK,[172,164,150],0);
+  strip(0,1,MAT.YORK,[142,137,129],0);strip(1,2,MAT.ASPHALT,[94,98,105],-.11);strip(2,3,MAT.ASPHALT,[92,92,93],-.11);strip(3,4,MAT.ASPHALT,[94,98,105],-.11);strip(4,5,MAT.YORK,[142,137,129],0);
   // upstands: footway kerbs and the kerb that keeps the traffic out of the cycle tracks
   const up=(i,x,sg,o0,o1)=>{for(let k=0;k<step.length-1;k++){const s=step[k],e=step[k+1];at((s+e)/2,'base');set(B,MAT.PLAIN,[150,148,144]);const d=q=>ln(i,q)+x;B.q(F,[s,H(s,o0),d(s)],[e,H(e,o0),d(e)],[e,H(e,o1),d(e)],[s,H(s,o1),d(s)],[0,0,sg])}};
   up(1,0,1,-.12,.002);up(4,0,-1,-.12,.002);for(const[i,g]of[[2,-1],[3,1]]){const k=step.findIndex(s=>s>=20);const sv=step.splice(0,k);up(i,g*.3,g,-.12,.0);up(i,0,-g,-.12,0);strip(i,i,MAT.PLAIN,[156,154,148],0,g<0?-.3:0,g<0?0:.3);step.unshift(...sv)}

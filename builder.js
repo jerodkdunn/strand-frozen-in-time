@@ -1,6 +1,6 @@
 // Geometry builder. Map space is x=east, y=north, h=up; world space is (x, h, -y).
 // Every vertex carries a lightmap coordinate so one uber-material can draw a whole city block in one call.
-export const MAT={ASHLAR:0,STUCCO:1,BRICK:2,RUSTIC:3,CONCRETE:4,SLATE:5,LEAD:6,ASPHALT:7,YORK:8,SETT:9,PLAIN:10,GRASS:11,BARK:12,GRANITE:13,BLOCK:14};
+export const MAT={ASHLAR:0,STUCCO:1,BRICK:2,RUSTIC:3,CONCRETE:4,SLATE:5,LEAD:6,ASPHALT:7,YORK:8,SETT:9,PLAIN:10,GRASS:11,BARK:12,GRANITE:13,BLOCK:14,FLAGS:15,TARMAC:16,PAVER:17,DIMPLE:18,SLABS:19,LIGHTS:20,METAL:21};
 export function rng(seed){let a=(seed*2654435761+1013904223)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 class Buf{
   constructor(T,n){this.T=T;this.a=new T(n);this.n=0}

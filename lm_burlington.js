@@ -1,10 +1,10 @@
 // Burlington House, Piccadilly: the gatehouse range and side wings (Banks & Barry, 1868-73), the old house across the court (Campbell, c. 1717, with
 // Smirke's third storey of 1873). Burlington Arcade is lm_arcades.js. Survey building 25158.
 // Levels are metres above the sea, measured from eleven photographs whose cameras were solved together (tools/burl_measure.py, burl_court.py, burl_main.py).
-import{MAT}from'./builder.js?v=ae43ef97';
-import{kit,claim,E}from'./lm_picc_kit.js?v=ae43ef97';
-import{sign}from'./facade.js?v=ae43ef97';
-import{flag}from'./palace.js?v=ae43ef97';
+import{MAT}from'./builder.js?v=dd270d3e';
+import{kit,claim,E}from'./lm_picc_kit.js?v=dd270d3e';
+import{sign}from'./facade.js?v=dd270d3e';
+import{flag}from'./palace.js?v=dd270d3e';
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;P.inv=(x,y)=>[(x-a[0])*t[0]+(y-a[1])*t[1],(x-a[0])*t[1]-(y-a[1])*t[0]];P.hd=Math.atan2(t[1],-t[0])*57.2958;return P};
 // S: along Piccadilly from the west corner, d out into the street. M: along the old house, d out into the court
 const S=line([-1165.12,-160.29],[-1101.61,-126.99]),M=line(S(10.6,-64.3),S(52.3,-66.4));
@@ -241,7 +241,7 @@ export function build(ctx){
     {const P=[S(C+7.5,-.5),S(66,-.3),S(66.1,-17.4),S(66,-24.9),S(70.2,-26),S(70.2,-38.4),S(66.4,-45),S(64,-58),S(WE[1]+.1,WN+.1),S(WE[0]+.1,DW),S(CC+7.15,DW-.1)];body(P.slice().reverse(),35.28,LEAD,[0,1,2,8,9,10].map(i=>i));const V=[S(WE[1]+4,WN),S(64,-58)];const Z=fr(V[1],V[0],18.5,35.3,{res:1.6});at(Z,2);bake(true,()=>{br();wall(Z,0,Z.L,18,36.2,[],0)})}
     // the old house's back and the galleries of 1867 with their roof lights
     const R=[S(-4.5,-69),S(-4.5,-64.6),S(2,-64.6),S(2,-82),S(60,-82),S(60,-66.8),S(63.8,-67),S(63.5,-91),S(60.7,-119),S(60.5,-127.3),S(-8.3,-123.8)];body([S(-8.3,-123.8),S(60.5,-127.3),S(61,-83),S(-5.5,-82)].reverse(),30.4);body([S(4,-82.2),S(52.6,-82.7),S(52.3,-72),S(4,-70)].reverse(),38.9);body([S(-5.4,-82),S(10.5,-82),S(10.2,-65.1),S(-4.5,-64.8)].reverse(),31.6);body([S(52.4,-82),S(62.9,-82.4),S(63.8,-66.8),S(52.4,-66.6)].reverse(),31.6);
-    for(let i=0;i<5;i++)for(const j of[0,1]){const s0=-3+i*12.6,d0=-87-j*19,A=[[s0,d0],[s0+10,d0],[s0+10,d0-15],[s0,d0-15]],I=[[s0+2,d0-2],[s0+8,d0-2],[s0+8,d0-13],[s0+2,d0-13]],cw=q=>q.map(p=>S(...p)).reverse();B.sel(...S(s0+5,d0-7),'hero');set(MAT.SLATE,SLATE);K.slope(cw(A),cw(I),30.4,32.2);set(MAT.PLAIN,[126,140,148]);K.slope(cw(I),cw([[s0+4.8,d0-5],[s0+5.2,d0-5],[s0+5.2,d0-10],[s0+4.8,d0-10]]),32.2,34)}
+    for(let i=0;i<5;i++)for(const j of[0,1]){const s0=-3+i*12.6,d0=-87-j*19,A=[[s0,d0],[s0+10,d0],[s0+10,d0-15],[s0,d0-15]],I=[[s0+2,d0-2],[s0+8,d0-2],[s0+8,d0-13],[s0+2,d0-13]],cw=q=>q.map(p=>S(...p));B.sel(...S(s0+5,d0-7),'hero');set(MAT.SLATE,SLATE);K.slope(cw(A),cw(I),30.4,32.2);set(MAT.PLAIN,[126,140,148]);K.slope(cw(I),cw([[s0+4.8,d0-5],[s0+5.2,d0-5],[s0+5.2,d0-10],[s0+4.8,d0-10]]),32.2,34)}
     STC=ST}
   // the two-storey bay at the east end, with the Geological Society's door
   {const F=fr(S(66.1,.02),S(71.71,.02),18.8,31.5,{res:.85}),c=68.72-66.1;at(F,c);st();const d=rustArch(F,c,.92,18.8,23.72);d.door=1;const o=op(c,1.24,26.15,28.5,0),w1=op(c-1.42,.6,26.15,28.45),w2=op(c+1.42,.6,26.15,28.45);bake(true,()=>{rus();wall(F,0,F.L,18.8,24.2,[d],0);st();wall(F,0,F.L,24.2,31.4,[o,w1,w2],0)});st();jamb(F,d,-.5,0);oak(F,op(c,1.84,18.8,22.3),-.5);set(MAT.PLAIN,[62,40,26]);box(F,d.a,d.z,22.3,22.5,-.5,-.38,'ftb');pane(F,op(c,1.84,22.5,23.72,.92),-.49,4,DARK);st();sign(B,F,c-1.15,c+1.15,24.46,24.68,.115,ctx.txt('GEOLOGICAL SOCIETY','serif'),[92,82,64]);for(const q of[o,w1,w2]){st();jamb(F,q,-.2,0);pane(F,q,-.2,0,FR)}st();for(const s of[-1.86,-.9,.9,1.86])pil(F,c+s,.24,26.05,28.5,.24,.12,{nb:1});mld(F,c-2.05,c+2.05,[[0,28.5],[.12,28.52],[.12,28.74],[.2,28.8],[.34,28.86],[.36,28.96],[0,29]],{m0:1,m1:1});pedi(F,c,1.35,29.14,.66,.46,false);box(F,c-2.05,c+2.05,25.9,26.08,0,.34,'flrtb');balusters(F,c-1.75,c+1.75,25.14,25.9,.17,.23,.075);for(const s of[-1.9,-.72,.72,1.9])box(F,c+s-.16,c+s+.16,25.1,25.9,0,.3,'flr');mld(F,0,F.L,STRING,{m1:1});mld(F,0,F.L,MAIN,{m1:1});for(const s of[.3,F.L-.34]){pil(F,s,.56,25.1,30.57,.5,.12);res(F,s,.66,MAIN,.13)}bake(true,()=>box(F,0,F.L,31.36,31.72,-.5,-.04,'ft'));balustrade(F,0,F.L,31.72,1.0,-.1,.3,[[1.1,.24],[c+.2,.3],[F.L-.4,.35]],.27);for(const s of[1.1,c+.2,F.L-.4])ball(F.at(s,-.25),32.76,.3);set(MAT.YORK,[168,162,148]);for(let i=0;i<3;i++)box(F,c-1.5,c+1.5,18.7,19.1+.16*(2-i),0,.35+i*.32,'flrt');

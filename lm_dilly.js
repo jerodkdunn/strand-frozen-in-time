@@ -1,10 +1,10 @@
 // The Dilly, formerly the Piccadilly Hotel (Norman Shaw, 1905-08), survey buildings 24993 and 24994: the Piccadilly front with its open screen of
 // columns, the gabled pavilion, the return to Piccadilly Place, the range behind the terrace, the Air Street end and the arch over Air Street.
 // Measured from street photographs whose cameras were solved together with the front itself.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{ionic,lump}from'./orders.js?v=ae43ef97';
-import{sign,column}from'./facade.js?v=ae43ef97';
-import{kit,claim,E}from'./lm_picc_kit.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{ionic,lump}from'./orders.js?v=dd270d3e';
+import{sign,column}from'./facade.js?v=dd270d3e';
+import{kit,claim,E}from'./lm_picc_kit.js?v=dd270d3e';
 // S: along Piccadilly from the Piccadilly Place corner, d out into the street. W: down Piccadilly Place to that corner. N: Air Street, northwards
 const A=[-988.53,-69.49],B0=[-937.14,-43.95],W0=[-1004.68,-38.69],N0=[-928.77,-28.24],N1=[-933.51,-16.42];
 const LT=Math.hypot(B0[0]-A[0],B0[1]-A[1]),T=[(B0[0]-A[0])/LT,(B0[1]-A[1])/LT],P=(s,d)=>[A[0]+T[0]*s+T[1]*d,A[1]+T[1]*s-T[0]*d];
@@ -220,7 +220,7 @@ export function build(ctx){
     stack(69.7,-11.7,1.45,.75,47.5,53.9,[196,193,184],MAT.STUCCO,5)}
   // ---- the arch over Air Street, seen from Piccadilly: a rusticated arch, a screen of two columns, and the blind lunette above them
   {const a=[-935.25,-12.5],z=[-927.95,-11.94],F=fr(a,z,18.4,50),L=F.L,c=L*.45,g=GH(...F.at(c,.5)),r=2.75,sp=22.35,dep=.9;hero(F);const O=op(c,2*r,g-.3,sp+r,r);
-    bake(true,()=>{st();wall(F,0,L,g-.5,27.6,[O]);jamb(F,O,-dep,0,{sill:0});sm(.95);wall(F,0,L,27.6,49.3,[op(L/2,L-1.3,28.2,37.0),op(c-1.45,.72,39.95,41.6),op(c,1.5,39.95,41.6),op(c+1.45,.72,39.95,41.6),op(.45,.28,39.95,41.5),op(L-.55,.28,39.95,41.5)]);jamb(F,op(L/2,L-1.3,28.2,37.0),-1.5,0);sm(.9);{const Z=-8.2;for(const[s,e]of[[.65,1],[L-.65,-1]])B.q(F,[s,28.2,-1.5],[s,28.2,Z],[s,37.3,Z],[s,37.3,-1.5],[e,0,0],'s',[.7,.6,.45,.6]);B.q(F,[0,37.3,-1.5],[L,37.3,-1.5],[L,37.3,Z],[0,37.3,Z],[0,-1,0],'t',[.5,.5,.5,.5]);B.q(F,[0,28.15,-1.0],[L,28.15,-1.0],[L,28.15,Z],[0,28.15,Z],[0,1,0],'t')}
+    bake(true,()=>{st();wall(F,0,L,g-.5,27.6,[O]);jamb(F,O,-dep,0,{sill:0});sm(.95);wall(F,0,L,27.6,49.3,[op(L/2,L-1.3,28.2,37.0),op(c-1.45,.72,39.95,41.6),op(c,1.5,39.95,41.6),op(c+1.45,.72,39.95,41.6),op(.45,.28,39.95,41.5),op(L-.55,.28,39.95,41.5)]);jamb(F,op(L/2,L-1.3,28.2,37.0),-1.5,0);sm(.9);{const Z=-3.2;for(const[s,e]of[[.65,1],[L-.65,-1]])B.q(F,[s,28.2,-1.5],[s,28.2,Z],[s,37.3,Z],[s,37.3,-1.5],[e,0,0],'s',[.7,.6,.45,.6]);B.q(F,[0,37.3,-1.5],[L,37.3,-1.5],[L,37.3,Z],[0,37.3,Z],[0,-1,0],'t',[.5,.5,.5,.5]);B.q(F,[0,28.15,-1.0],[L,28.15,-1.0],[L,28.15,Z],[0,28.15,Z],[0,1,0],'t')}
       st();mld(F,0,L,[[0,27.3],[.12,27.38],[.12,27.55],[.26,27.64],[.26,27.8],[0,27.86]]);mld(F,0,L,[[0,37],[.05,37.05],[.05,37.6],[.12,37.66],[.12,38.5],[.3,38.66],[.34,38.85],[.72,38.9],[.72,39.14],[.86,39.36],[0,39.46]]);mld(F,0,L,[[0,42.5],[.1,42.54],[.1,42.66],[0,42.7]]);mld(F,0,L,[[0,48.9],[.16,49.0],[.3,49.3],[.4,49.34],[.4,49.5],[-1.2,49.56]])});
     set(MAT.PLAIN,[52,56,60]);for(const p of[op(c-1.45,.72,39.95,41.6),op(c,1.5,39.95,41.6),op(c+1.45,.72,39.95,41.6),op(.45,.28,39.95,41.5),op(L-.55,.28,39.95,41.5)]){if(!low){st();jamb(F,p,-.2,0)}cas(F,p,low?.02:-.2)}
     for(const e of[-1,1]){st();hero(F,c);if(low)column(B,F,L/2+e*(L/2-1.55),-.7,.42,28.6,37,{seg:8});else{ionic(B,F,L/2+e*(L/2-1.55),-.7,.42,28.6,37,{cap:.6});B.bake=false}}
@@ -228,7 +228,7 @@ export function build(ctx){
     cas(F,op(L*.46,1.38,43.91,45.29,.69),.02);
     // the wedges of the arch
     if(!low){const M=15;for(let k=0;k<M;k++){const t0=PI*k/M+.008,t1=PI*(k+1)/M-.008,Q=(t,R)=>[c+cos(t)*R,sp+sin(t)*R];const R=Math.min(27.2,9);slab(F,[Q(t0,r),...[t0,t1].map(t=>{const u=Math.min(4.6/Math.max(.05,sin(t)),(cos(t)>0?L-c:c)/Math.max(.05,Math.abs(cos(t))),4.9);return Q(t,u)}),Q(t1,r)],0,k===7?.3:k%2?.12:.06)}crs(F,0,c-r,g-.2,sp,0,{p:.5,x:.1,m1:1});crs(F,c+r,L,g-.2,sp,0,{p:.5,x:.1,m0:1})}
-    const q=[a,z,[-931.6,-3.4],[-938.4,-4]];roofy(q,49.5);const R=fr([-931.9,-4.6],[-938.3,-5.2]);hero(R);bake(true,()=>{sm(.9);B.panel(R,0,R.L,41.6,49.5,0)})}
+    }
   // ---- the other side of Air Street, from the bridge down to Piccadilly (the flank of the corner block, in step with its Piccadilly front)
   {const F=fr([-931.31,-3.17],[-918.92,-34.41],17.4,47),L=F.L,s0=8.9,g=GH(...F.at(20,.6)),C=L-4.8,top=39.75,ST=[204,198,186],s1=(m=MAT.ASHLAR,k=1)=>set(m,ST.map(v=>v*k)),X=[10.9,13.9,16.9,19.9,22.5],rw=[[29.95,32.75],[34.1,36.3],[37.45,39.05]],o=X.flatMap(c=>rw.map(([a,b])=>op(c,1.3,a,b))),T=op(C,2.2,29.55,36.1,.6),T2=op(C,2.2,37.72,39.38);hero(F,20);
     const shops=[[9.4,14.9],[15.7,21.2]],O=op(C,4.6,g-.3,27.5,2.3),dr=op(22.75,1.5,g-.3,g+3);

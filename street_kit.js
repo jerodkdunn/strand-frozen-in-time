@@ -1,0 +1,30 @@
+// the small iron of a London pavement: cycle stands and the bicycles left at them, hire docks, sign posts, cabinets. Local space: x right, y forward, h up.
+export const KIT=({local,bx,K,low})=>{
+  const tube=(B,a,b,r,n=low()?4:5,r1=r)=>{const d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d)||1,D=d.map(v=>v/l),N=Math.abs(D[2])>.9?[1,0,0]:[0,0,1];let u=[D[1]*N[2]-D[2]*N[1],D[2]*N[0]-D[0]*N[2],D[0]*N[1]-D[1]*N[0]];const m=Math.hypot(...u);u=u.map(v=>v/m);const v=[D[1]*u[2]-D[2]*u[1],D[2]*u[0]-D[0]*u[2],D[0]*u[1]-D[1]*u[0]],R=[];
+    for(let k=0;k<=n;k++){const t=k/n*6.2832,c=Math.cos(t),s=Math.sin(t),q=[0,1,2].map(j=>u[j]*c+v[j]*s);R.push([B.v(a[0]+q[0]*r,a[1]+q[1]*r,a[2]+q[2]*r,...q,0,0,0,0,1),B.v(b[0]+q[0]*r1,b[1]+q[1]*r1,b[2]+q[2]*r1,...q,0,0,0,0,1)])}
+    for(let k=0;k<n;k++){B.tri(R[k][0],R[k+1][0],R[k+1][1]);B.tri(R[k][0],R[k+1][1],R[k][1])}};
+  const path=(B,P,r,n)=>{for(let i=1;i<P.length;i++)tube(B,P[i-1],P[i],r,n)};
+  // a wheel in the y-h plane: tyre, rim and hub, a few spokes
+  const wheel=(B,y,r=.34,dark=[22,22,24])=>{const n=low()?10:18;B.m=K.PLAIN;B.c=dark;const ring=(r0,r1,x)=>{for(const s of[-1,1])for(let k=0;k<n;k++){const a=k/n*6.2832,b=(k+1)/n*6.2832,q=[[r0,a],[r1,a],[r1,b],[r0,b]].map(([q,t])=>B.v(s*x,y+Math.cos(t)*q,r+Math.sin(t)*q,s*.8,Math.cos(t)*.6,Math.sin(t)*.6,0,0,0,0,1));s>0?(B.tri(q[0],q[1],q[2]),B.tri(q[0],q[2],q[3])):(B.tri(q[0],q[2],q[1]),B.tri(q[0],q[3],q[2]))}};
+    ring(r-.045,r,.016);if(!low()){B.c=[150,152,156];ring(r-.065,r-.045,.01);for(let k=0;k<7;k++){const a=k/7*6.2832;tube(B,[0,y,r],[0,y+Math.cos(a)*(r-.05),r+Math.sin(a)*(r-.05)],.004,3)}}B.c=[70,72,76];tube(B,[-.05,y,r],[.05,y,r],.022,low()?4:6)};
+  const bike=(col,step)=>local(B=>{wheel(B,-.53);wheel(B,.53);B.m=K.METAL;B.c=col;const r=.34,bb=[0,-.1,.29],st=[0,-.26,.80],hd=[0,.36,.84],ax=[0,-.53,r],fx=[0,.53,r],hl=[0,.40,.62],T=step?.036:.018;
+      if(step){path(B,[hl,[0,.22,.42],[0,.0,.36],bb],T);tube(B,bb,st,.024)}else{tube(B,[0,-.24,.74],[0,.37,.78],T);tube(B,hl,bb,T+.003);tube(B,bb,st,T)}
+      for(const s of[-.05,.05]){tube(B,[s,ax[1],ax[2]],[s*.5,bb[1],bb[2]],.010,4);tube(B,[s,ax[1],ax[2]],[s*.5,-.235,.70],.009,4);tube(B,[s,fx[1],fx[2]],[s*.6,.415,.60],.012,4)}tube(B,hl,[0,.345,.93],.02);
+      B.c=[40,41,44];path(B,[[-.28,.24,1.0],[-.10,.35,1.0],[.10,.35,1.0],[.28,.24,1.0]],.013);B.c=[26,26,28];tube(B,[0,-.275,.84],st,.013);bx(B,0,-.30,.84,.14,.26,.055);tube(B,[-.09,-.1,.29],[.09,-.1,.29],.03);bx(B,-.14,-.16,.18,.07,.05,.02);bx(B,.14,-.04,.38,.07,.05,.02);
+      if(step){B.c=step;for(const[y0,a0,a1]of[[-.53,.35,2.9],[.53,.5,2.4]])for(let k=0;k<5;k++){const q=t=>[0,y0+Math.cos(t)*.375,r+Math.sin(t)*.375],a=a0+(a1-a0)*k/5,b=a0+(a1-a0)*(k+1)/5;tube(B,q(a),q(b),.028,4)}B.c=[46,48,52];bx(B,0,.60,.78,.34,.26,.05);bx(B,0,.72,.80,.34,.03,.16)}});
+  const disc=(B,h,r,y,c,n=low()?12:20)=>{for(const s of[1,-1]){B.c=s>0?c:[126,128,130];const o=B.v(0,y+s*.004,h,0,s,0,0,0,0,0,1),id=[];for(let k=0;k<=n;k++){const a=k/n*6.2832;id.push(B.v(Math.cos(a)*r,y+s*.004,h+Math.sin(a)*r,0,s,0,0,0,0,0,1))}for(let k=0;k<n;k++)s>0?B.tri(o,id[k+1],id[k]):B.tri(o,id[k],id[k+1])}};
+  const plate=(B,h,w,H,y,c)=>{B.m=K.PLAIN;B.c=c;bx(B,0,y,h,w,.008,H)},post=(B,H)=>{B.m=K.METAL;B.c=[96,99,102];tube(B,[0,0,0],[0,0,H],.038,low()?6:9);B.c=[40,42,44];bx(B,0,0,H,.06,.06,.012)};
+  return{
+    hoop:()=>local(B=>{B.m=K.METAL;B.c=[148,152,156];const q=[[0,-.36,0],[0,-.36,.62]];for(let k=1;k<=4;k++){const a=k/4*Math.PI/2;q.push([0,-.36+.14*(1-Math.cos(a)),.62+.14*Math.sin(a)])}const m=q.slice().reverse().map(p=>[p[0],-p[1],p[2]]);path(B,[...q,...m],.025,low()?5:8)}),
+    bikeDark:()=>bike([30,32,36]),bikeBlue:()=>bike([38,66,104]),bikeLime:()=>bike([92,196,60],[238,240,236]),bikeHire:()=>bike([190,26,34],[176,24,32]),
+    dock:()=>local(B=>{B.m=K.METAL;B.c=[58,62,66];bx(B,0,0,0,.30,.44,.03);bx(B,0,.06,.03,.17,.16,.74);B.c=[74,78,84];bx(B,0,-.02,.66,.21,.26,.16);B.m=K.PLAIN;B.c=[196,30,38];bx(B,0,-.152,.70,.12,.006,.07)}),
+    terminal:()=>local(B=>{B.m=K.METAL;B.c=[44,48,54];bx(B,0,0,0,.62,.22,2.35);B.m=K.PLAIN;for(const s of[-1,1]){B.c=[20,44,120];bx(B,0,s*.113,1.72,.54,.006,.52);B.c=[196,30,38];bx(B,0,s*.113,2.26,.54,.006,.05);B.c=[226,228,224];bx(B,0,s*.113,.86,.44,.006,.62)}}),
+    signPlate:()=>local(B=>{post(B,2.72);plate(B,2.12,.28,.42,.045,[232,232,226]);B.c=[30,60,140];bx(B,-.055,.05,2.36,.11,.006,.12);B.c=[40,42,44];for(const h of[2.30,2.25,2.20])bx(B,0,.05,h,.2,.006,.016)}),
+    signYellow:()=>local(B=>{post(B,2.5);plate(B,2.1,.22,.3,.045,[236,190,40]);B.m=K.PLAIN;B.c=[30,30,30];for(const h of[2.32,2.26,2.20])bx(B,0,.05,h,.16,.006,.022)}),
+    signNoEntry:()=>local(B=>{post(B,2.9);B.m=K.PLAIN;disc(B,2.55,.30,.05,[186,24,30]);B.c=[238,238,234];bx(B,0,.058,2.505,.42,.006,.09)}),
+    signKeepLeft:()=>local(B=>{post(B,2.2);B.m=K.PLAIN;disc(B,1.85,.30,.05,[26,74,160]);B.c=[238,238,234];const q=(P)=>{const id=P.map(([x,h])=>B.v(x,.0585,h,0,1,0,0,0,0,0,1));for(let i=1;i<id.length-1;i++)B.tri(id[0],id[i+1],id[i])};q([[-.03,2.02],[.05,2.02+.03],[-.0,1.84],[-.07,1.80]].map(([x,h])=>[-x+.06,h]));q([[.20,1.70],[.02,1.72],[.18,1.90]])}),
+    signRing:()=>local(B=>{post(B,2.9);B.m=K.PLAIN;disc(B,2.55,.30,.05,[186,24,30]);const o=B.v(0,.058,2.55,0,1,0,0,0,0,0,1);B.c=[238,238,234];const id=[],n=low()?12:20,c=B.v(0,.058,2.55,0,1,0,0,0,0,0,1);for(let k=0;k<=n;k++){const a=k/n*6.2832;id.push(B.v(Math.cos(a)*.235,.058,2.55+Math.sin(a)*.235,0,1,0,0,0,0,0,1))}for(let k=0;k<n;k++)B.tri(c,id[k+1],id[k]);B.c=[24,24,26];bx(B,0,.062,2.42,.05,.004,.22);plate(B,2.0,.5,.18,.045,[232,232,226])}),
+    cabinet:()=>local(B=>{B.m=K.METAL;B.c=[40,62,50];bx(B,0,0,0,.84,.42,.06);bx(B,0,0,.06,.78,.36,1.16);B.c=[46,70,57];bx(B,0,0,1.22,.84,.42,.05);B.c=[26,40,33];for(const x of[-.19,.19])bx(B,x,.182,.14,.35,.008,1.02)})
+  }};
+// what goes where: [list in the data, models it is dealt between, how far off it is still drawn]
+export const KITS={hoop:['hoop'],bike:['bikeDark','bikeBlue','bikeDark','bikeLime'],hire:['bikeHire'],dock:['dock'],terminal:['terminal'],signP:['signPlate','signPlate','signYellow'],signN:['signNoEntry'],signK:['signKeepLeft'],signR:['signRing'],cabinet:['cabinet']};

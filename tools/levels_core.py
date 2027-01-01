@@ -22,7 +22,9 @@ solid=unary_union([pg(b['p']) for b in D['b']]);road=unary_union([pg(p) for p in
 # the bridge stands over the ground, and Somerset House's court over a cellar: neither says where the ground is
 A=np.array([306.7,26.1]);t=np.array([np.sin(np.radians(150.91)),np.cos(np.radians(150.91))]);n=np.array([t[1],-t[0]]);deck=Polygon([A+t*a+n*b for a,b in((-14,-14),(-14,14),(540,14),(540,-14))])
 O=np.array([352.04,198.56]);som=Polygon([O+np.array([.9104*s-.4137*v,.4137*s+.9104*v]) for s,v in((-110,-119),(60,-119),(60,12),(-110,12))])
-ok=shapely.contains_xy(unary_union([road.buffer(2),walk]).buffer(0),X,Y)&~shapely.contains_xy(unary_union([solid.buffer(2.2),deck,som,river.buffer(6)]),X,Y)
+from streets import City,box
+C_=City(box(-640,-60,240,440));plz=unary_union([g.buffer(3) for q,g in C_.ped+C_.foot if not q.get('level')]+[C_.area('plaza','pedestrian','park','garden','grass')]).intersection(box(-640,-60,240,440)) # squares, gardens and streets for walkers only
+ok=shapely.contains_xy(unary_union([road.buffer(2),walk,plz]).buffer(0),X,Y)&~shapely.contains_xy(unary_union([solid.buffer(2.2),deck,som,river.buffer(6)]),X,Y)
 F0=np.where(ok,H,0);W0=ok.astype(float);E_=np.full(H.shape,np.nan)
 for s_ in(.8,1.6,3,6,12,30,90):
     w_=gaussian_filter(W0,s_);v_=gaussian_filter(F0,s_)/np.maximum(w_,1e-9);E_=np.where(np.isnan(E_)&(w_>.12),v_,E_)
@@ -33,6 +35,7 @@ new=S(N,xs[0],ys[0],4)
 # Lancaster Place runs level to the bridge; the survey there sees down the underpass ramp, which underpass.js builds
 ds=(U-A[0])*t[0]+(V-A[1])*t[1];dd=(U-A[0])*n[0]+(V-A[1])*n[1];lp=(ds>-118)&(ds<-4)&(dd>-15)&(dd<15);new=np.where(lp,14.5,new);was=S(OH,old['x0'],old['y0'],10)
 # out where nothing here is drawn from this grid keep what was there, and ease between
-land=unary_union([solid,road,walk]).buffer(30).buffer(-22);k=gaussian_filter(shapely.contains_xy(land,U,V).astype(float),1.2);R=new*k+was*(1-k)
+land=unary_union([solid,road,walk]).buffer(30).buffer(-22);k=gaussian_filter(shapely.contains_xy(land,U,V).astype(float),1.2);wetz=shapely.contains_xy(unary_union([river.buffer(14),deck.buffer(12),som.buffer(12)]),U,V);k=np.maximum(k,gaussian_filter((~wetz).astype(float),1.2)*(~wetz)*((V>-50)&(U<210)));R=new*k+was*(1-k)
 D['hc']=dict(x0=old['x0'],y0=old['y0'],d=5,nx=nx,ny=ny,v=[int(round(v*100)) for v in R.ravel()])
 json.dump(D,open(os.environ.get('OUT','dist/core.json'),'w'),separators=(',',':'));print('levels',nx,ny,'open readings',int(ok.sum()),'changed by',np.percentile(np.abs(R-was)[k>.9],[50,90,99]).round(2))
+# NOTE: east of x 200 and south of y -45 the levels now in dist/core.json were joined to the neighbouring pieces afterwards; keep those (see the merge in the log) when running this again.

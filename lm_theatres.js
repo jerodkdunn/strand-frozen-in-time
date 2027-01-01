@@ -1,9 +1,9 @@
 // The Palace Theatre, Cambridge Circus (T. E. Collcutt and G. H. Holloway, 1888-91, built as the Royal English Opera House). Survey building 27453.
 // Levels are metres above the sea. Plan, storeys and openings were measured on pictures of the four walls drawn flat from street photographs with solved
 // cameras; roofs come from the national laser survey. The front is a hollow curve struck from a point on the circus, 21.98 m away.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{kit,claim,E}from'./lm_picc_kit.js?v=ae43ef97';
-import{sign}from'./facade.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{kit,claim,E}from'./lm_picc_kit.js?v=dd270d3e';
+import{sign}from'./facade.js?v=dd270d3e';
 export const NUM=[27453];
 const PI=Math.PI,rad=a=>a*PI/180,cos=Math.cos,sin=Math.sin;
 // ---- plan
@@ -299,7 +299,7 @@ export function build(ctx){
     const COL=[[-471.2,379.4],[-473.7,382.2],[-474.8,383.7],[-476.5,386.8],[-477.1,388.5],[-477.9,392.1]];for(const[x,y]of COL){const g=ctx.GH(x,y);B.sel(x,y,'hero');pl(IRON);B.lathe(x,y,[[.16,g-.1],[.16,g+.12],[.13,g+.16],[.13,g+.5],[.1,g+.56],[.075,g+.7],[.07,25.2],[.1,25.24],[.07,25.3],[.07,25.55],[.13,25.7],[.15,25.84]],8);ctx.colliders.push([x,y,.16]);if(!low){B.sel(x,y,'hi');const a=Math.atan2(y-C0[1],x-C0[0]);for(const e of[1,-1]){const t=[-sin(a)*e,cos(a)*e];let p0=[x+t[0]*.06,y+t[1]*.06,25.2];for(let k=1;k<5;k++){const g=k*PI/8,p1=[x+t[0]*(.06+.5*(1-cos(g))),y+t[1]*(.06+.5*(1-cos(g))),25.2+.6*sin(g)];rod(p0,p1,.022);p0=p1}}}}
     // three barrel lights running back to the wall, the widest over the middle doors
     const bar=(p,q,ky,fan,dd)=>{const F=fr(p,q),c=F.L/2,m=lerp(p,q,.5),d=Math.hypot(m[0]-C0[0],m[1]-C0[1]);barrel(F,c,F.L/2+.02,26.15,-(R0-d)+.1,dd,ky,{fan});return F};bar(COL[1],COL[2],1.0,1,.05);bar(COL[3],COL[4],1.0,1,.05);const F=bar(COL[2],COL[3],.95,0,.12),L=F.L,c=L/2;
-    at(F,c);pl([16,15,15]);box(F,-.05,L+.05,25.82,26.24,.05,.22,'flrtb');sign(B,F,.15,L-.15,25.88,26.18,.225,ctx.txt('AND THE CURSED CHILD','serif'),[224,214,170]);pl([22,20,20]);slab(F,[...Array(13)].map((_,i)=>[c+cos(PI*i/12)*L*.5,26.2+sin(PI*i/12)*L*.475]),0,.1,{edge:false});sign(B,F,c-2.1,c+2.1,26.28,27.8,.34,ctx.txt('HARRY POTTER','serif'),[236,206,140]);if(!low)sign(B,F,c-2.13,c+2.07,26.25,27.77,.31,ctx.txt('HARRY POTTER','serif'),[96,66,30]);
+    at(F,c);pl([16,15,15]);box(F,-.05,L+.05,25.82,26.24,.05,.22,'flrtb');sign(B,F,.15,L-.15,25.88,26.18,.225,ctx.txt('A NEW PLAY IN TWO PARTS','serif'),[224,214,170]);pl([22,20,20]);slab(F,[...Array(13)].map((_,i)=>[c+cos(PI*i/12)*L*.5,26.2+sin(PI*i/12)*L*.475]),0,.1,{edge:false});sign(B,F,c-2.1,c+2.1,26.28,27.8,.34,ctx.txt('SILVER STAG','serif'),[236,206,140]);if(!low)sign(B,F,c-2.13,c+2.07,26.25,27.77,.31,ctx.txt('SILVER STAG','serif'),[96,66,30]);
     for(const s of[3,6.6,9.7,12.6,16]){const p=arcAt(s,2.6);ctx.glow.push([p[0],p[1],25.9,2.0])}
     // the nest with its two dark wings
     const N=[-476.45,385.15,28.85],n0=[F.nx,F.ny],t0=[F.tx,F.ty],U=low?10:22,Wd=low?5:8;B.sel(N[0],N[1],'hero');set(MAT.BARK,[78,62,48]);const rr=k=>{let s=Math.sin(k*127.1+3.3)*43758.5;return s-Math.floor(s)},G=[...Array(U)].map((_,i)=>{const a=i*2*PI/U;return[...Array(Wd)].map((_,j)=>{const b=j*2*PI/Wd,k=rr(i*Wd+j)*.12-.06,r=.62+(.27+k)*cos(b),w=(.5+k)*sin(b),e=cos(b),f=sin(b);return B.v(N[0]+t0[0]*r*cos(a)+n0[0]*w,N[1]+t0[1]*r*cos(a)+n0[1]*w,N[2]+r*sin(a),t0[0]*cos(a)*e+n0[0]*f,t0[1]*cos(a)*e+n0[1]*f,sin(a)*e,0,0,0,0,.55+rr(i+j*9)*.45)})});for(let i=0;i<U;i++)for(let j=0;j<Wd;j++){const a=(i+1)%U,b=(j+1)%Wd;B.tri(G[i][j],G[a][j],G[a][b]);B.tri(G[i][j],G[a][b],G[i][b])}

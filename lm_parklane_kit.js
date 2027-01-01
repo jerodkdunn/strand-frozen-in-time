@@ -1,5 +1,5 @@
 // Shared mason's kit for the Park Lane fronts: walls pierced by rows of windows, all built the same cheap way.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';import{glass}from'./facade.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';import{glass}from'./facade.js?v=dd270d3e';
 export const set=(B,m,c)=>{B.m=m;B.c=c};
 // wall path with its own patch of baked light
 export function lit(B,pts,h0,h1,res=.9,k0=0,k1=0){const F=new Frame(pts,k0,k1);F.R=B.rect(F.L,h1-h0,res);F.R.y0=h0;F.R.pts=F.p;return F}

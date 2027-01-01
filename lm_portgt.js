@@ -1,9 +1,9 @@
 // Great Portland Street Station (C. W. Clark, 1930), survey building 28908, with its three canopies (28906, 28907, 28909).
 // An island of cream faience: two round ends, three flat fronts standing a little forward, shops in the round parts, a low slate roof.
 // Plan, openings and heights measured on street photographs with solved cameras. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{openRing}from'./lm_picc_kit.js?v=ae43ef97';
-import{ug,claim,NAVY,IVORY,BLACK,IRON,E}from'./lm_ug_kit.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{openRing}from'./lm_picc_kit.js?v=dd270d3e';
+import{ug,claim,NAVY,IVORY,BLACK,IRON,E}from'./lm_ug_kit.js?v=dd270d3e';
 export const NUM=[28908,28906,28907,28909];
 const C=-1477.87,R=10.05,YS=1546.5,YN=1552.7,PI=Math.PI,rad=a=>a*PI/180;
 const P0=(y,a,r=R)=>[C+Math.cos(a)*r,y+Math.sin(a)*r];

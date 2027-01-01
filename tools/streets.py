@@ -20,6 +20,8 @@ NEW='/tmp/s/wm/new/'
 @functools.lru_cache(None)
 def LN(n):return json.load(open(NEW+n+'.json'))
 @functools.lru_cache(None)
+def TR():return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/trees.json')))
+@functools.lru_cache(None)
 def prof():return {r['i']:r for r in LN('roads')}
 @functools.lru_cache(None)
 def SG():
@@ -51,7 +53,7 @@ class City:
         s.B=[b for b in BG() if inb(b[2])]
         s.F={k:[f for f in v if R.contains(Point(f['at']))] for k,v in L('furniture').items()}
         s.A=[(q,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0)) for q in L('areas') if len(q['p'][0])>5];s.A=[a for a in s.A if inb(a[1])]
-        s.T=[t for t in L('trees')['rows'] if R.contains(Point(t[0],t[1])) and not any(math.hypot(t[0]-x,t[1]-y)<r for x,y,r in FIX().get('notree',[]))]
+        s.T=[t for t in TR() if R.contains(Point(t[0],t[1]))]
     def area(s,*c):return unary_union([g for q,g in s.A if q['c'] in c])
 def layout(C,step=3.0,verbose=True):
     solid=unary_union([b[2] for b in C.B if not b[1].get('part_of')]);C.solid=solid

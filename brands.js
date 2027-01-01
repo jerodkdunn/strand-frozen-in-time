@@ -1,3 +1,4 @@
+import{MARK,WHO}from'./logos.js?v=dd270d3e';
 // How each real shop dresses its front: b fascia, f lettering, t text, y typeface, w bays wide, g projecting-sign glyph.
 const W=[244,243,238],K=[20,20,22],GO=[214,176,92],CRM=[238,228,200];
 const T=[
@@ -62,20 +63,26 @@ const T=[
 [/^The Coal Hole/,{pub:1,b:[26,22,20],f:GO,coal:1,t:' ',y:'pub',w:1,g:'♛'}],
 [/Harp|Chandos|Arms\b|Tavern|Wellington|Marquis|Sherlock|Halfway|Admiralty|Horse and|Chequers|Nell Gw|Savoy Tap|Old Shades|Retro Bar|Curmudgeon|Porterhouse|Beaufort/,{pub:1,f:GO,y:'pub',w:2,g:'♛'}],
 ];
+// the boards other well-known shops hang over their doors, where no photograph shows this one: board, lettering
+const D0=[[/^muji/i,[127,0,25]],[/^uniqlo|^hmv|^tk ?maxx|^(jd|jd sports)$|^post office|^iceland$|^kfc|^cex$|^amplifon|^vans$|^metro bank|^levi/i,[196,16,36]],[/^hsbc|^h\.? ?samuel|^three\b/i,[236,236,236],K],[/^pizza hut/i,[200,16,40]],[/^waitrose/i,[84,110,52]],[/^domino/i,[0,92,150]],[/^screwfix|^wh ?smith|^tsb\b|^vision express|^gap$|^odeon/i,[0,64,150]],[/^oxfam/i,[78,148,44]],[/^papa john/i,[0,90,62]],[/^taco bell/i,[92,36,130]],[/^sports ?direct|^europcar/i,[24,40,96]],[/^lego/i,[250,206,10],K],[/^ben ?(&|and) ?jerry/i,[88,164,214]],[/^chipotle/i,[92,24,10]],[/^lululemon/i,[236,236,234],[190,16,36]],[/^paul smith/i,[30,30,34]],
+[/^(abercrombie|swarovski|hackett|breitling|boss$|hugo|pandora|sunglass hut|kiko|foot ?locker|rituals|barbour|sotheby|louis vuitton|dr\.? ?martens|carluccio|river island|stradivarius|massimo dutti|belstaff|moleskine|nike|skechers|asics|adidas|lacoste|camper|bottega|dolce|valentino|peak performance|arc.?teryx|lanvin|chanel|rimowa|mango$|urban outfitters|converse|diesel|banana republic|bershka|all ?saints|puma|hollister|the north face|superdry|timberland|fred perry|ben sherman|ralph lauren|polo ralph|nespresso|tumi|sony|new balance|under armour|michael kors|dyson|leica|emporio armani|prada|dior|gucci|versace|hublot|panerai)/i,[24,24,27]],[/^(cartier)/i,[110,14,28],GO],[/^tiffany/i,[120,200,196],K],[/^(mulberry|herm|l.occitane)/i,[60,44,34],CRM]];
 const PC=[[22,46,36],[24,24,28],[92,22,26],[26,34,66],[62,30,20]];
 const hash=n=>[...n].reduce((a,b)=>a*31+b.charCodeAt(0)|0,7)>>>0;
-export function brand(n){
+const mark=n=>{const m=n.trim().replace(/[’‘`]/g,"'");for(const[r,w,s]of WHO)if(r.test(m))return{w,s};return null};
+export function brand(n){const q=look(n);q.L=mark(n);return q}
+function look(n){
   for(const[r,b]of T)if(r.test(n)){const q={n,t:n,...b};if(q.pub){q.b=b.b||PC[hash(n)%PC.length];q.t=n.toUpperCase()}return q}
+  for(const[r,b,f]of D0)if(r.test(n))return{n,t:n.toUpperCase(),b,f:f||W,y:'sans',w:2,g:n.replace(/^The /,'')[0].toUpperCase()};
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=ae43ef97';
-export const SW=4096,SH=4096;
+import{SIGN}from'./signs.js?v=dd270d3e';
+export const SW=4096,SH=4096; // SH is the unit of the v coordinate; a busy piece may use two such sheets, one over the other
 export function lettering(){
-  const L=[],M=new Map(),F=new Uint16Array(SH/64);L.lost=0;
+  const L=[],M=new Map(),F=new Uint16Array(SH*2/64);L.lost=0;
   const put=(k,w,o)=>{let c=M.get(k);if(c)return c;const r=F.findIndex(f=>f+w<=SW);if(r<0){if(!L.lost++)console.warn('lettering atlas full',k);return null}c={x:F[r],y:r*64,w,...o};F[r]+=w;M.set(k,c);L.push(c);return c};
   const AW={I:278,' ':278,'’':278,'.':278,J:556,M:833,W:944,L:611,T:611,F:611,Z:611,E:667,P:667,S:667,V:667,X:667,Y:667,G:778,O:778,Q:778},plate=t=>{const k='plate|'+t;let w=0;for(const c of t)w+=AW[c]??722;w=Math.ceil(w*.0535*.8);return put(k,w+8,{t,f:'plate',pw:w})};
-  return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),fit:(t,f,w)=>put(f+'!'+t,Math.min(1024,w),{t,f,pw:Math.min(1024,w)-6}),glyph:(g,w=128)=>put('#'+g,w,{g})}
+  return{list:L,plate,txt:(t,f='sans')=>put(f+'|'+t,Math.min(1024,Math.max(64,Math.ceil(([...t].length*(f==='heavy'?33:f==='serif'||f==='pub'?31:29)+20)/32)*32)),{t,f}),fit:(t,f,w)=>put(f+'!'+t,Math.min(1024,w),{t,f,pw:Math.min(1024,w)-6}),glyph:(g,w=128)=>put('#'+g,w,{g}),logo:(i,j)=>put('$'+i+'.'+j,Math.min(1024,Math.ceil(MARK[i][0]/MARK[i][1]*60)+4),{g:'$'+i+'.'+j})}
 }
 const FONT={thin:'300 46px "Gill Sans","Century Gothic","Helvetica Neue","Liberation Sans",sans-serif',plate:'700 56px "Helvetica Neue",Arial,"Liberation Sans",sans-serif',sans:'700 44px "Helvetica Neue",Arial,sans-serif',heavy:'900 50px "Arial Black","Helvetica Neue",Arial,sans-serif',serif:'600 46px Georgia,"Times New Roman",serif',times:'700 44px "Times New Roman",serif',script:'italic 700 50px Georgia,serif',hum:'500 46px "Gill Sans","Trebuchet MS",sans-serif',round:'700 46px "Avenir Next Rounded","Nunito","Trebuchet MS",Arial,sans-serif',pub:'700 46px "Copperplate","Palatino Linotype",Palatino,Georgia,serif',deco:'600 50px Futura,"Century Gothic","Avenir Next",Arial,sans-serif'};
 const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
@@ -95,8 +102,15 @@ const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
   speck(c,w){let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<w*2.3;i++){const k=.8+r()*r()*1.9;c.beginPath();c.ellipse(r()*w,r()*64,k*(.8+r()*.8),k,r()*3,0,7);c.fill()}},
   rail(c){c.lineWidth=7;c.beginPath();c.moveTo(4,24);c.lineTo(60,24);c.moveTo(4,40);c.lineTo(60,40);c.moveTo(20,8);c.lineTo(44,24);c.lineTo(20,40);c.lineTo(44,56);c.stroke()},
 };
+// A mark laid flat on a board: one sheet of lettering for each of its colours. `on` is the board's colour, `ink` the colour its letters take where the mark's own would vanish into it.
+const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+export const wide=i=>i>=0?MARK[i][0]/MARK[i][1]:0;
+export function putMark(B,F,ctx,sign,i,c,y,W,H,d,on,ink,own=1){
+  const M=MARK[i],h=Math.min(H,W*M[1]/M[0]),w=h*M[0]/M[1],one=M[2].length===1;B.emis=70;const gone=q=>q[3]>.25&&on&&(one&&!own||far(q,on)<95),turn=M[2].some(([q])=>gone(q));
+  M[2].forEach(([q],j)=>{const e=ctx.logo(i,j);if(!e)return;const px=h/(M[1]*Math.min(60/M[1],(e.w-4)/M[0])),ow=e.w*px,oh=64*px;const col=gone(q)?ink:turn&&far(q,ink)<95?on:q;sign(B,F,c-ow/2,c+ow/2,y-oh/2,y+oh/2,d+j*.004,e,col.slice(0,3))});B.emis=0;return w}
 export function drawLettering(list){
-  const H=Math.min(SH,Math.ceil((list.reduce((m,q)=>Math.max(m,q.y),0)+64)/256)*256),c=document.createElement('canvas');c.width=SW;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,SW,H);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  for(const q of list){x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g?.[0]==='@'){const g=SIGN[q.g.slice(1)],k=Math.min(60/g[1],(q.w-4)/g[0]);x.translate((q.w-g[0]*k)/2,(64-g[1]*k)/2);x.scale(k,k);x.fill(new Path2D(g[3]),'evenodd')}else if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
-  const o=new Uint8Array(SW*H);for(let y=0;y<H;y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=y*SW;i<SW*256;i++)o[k+i]=d[i*4]}c.width=c.height=1;return o
+  const H=Math.min(SH*2,Math.ceil((list.reduce((m,q)=>Math.max(m,q.y),0)+64)/256)*256),PH=Math.min(H,2048),c=document.createElement('canvas'),o=new Uint8Array(SW*H);c.width=SW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});
+  for(let top=0;top<H;top+=PH){x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,SW,PH);x.translate(0,-top);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  for(const q of list){if(q.y<top||q.y>=top+PH)continue;x.save();x.beginPath();x.rect(q.x+1,q.y+1,q.w-2,62);x.clip();x.translate(q.x,q.y);if(q.g?.[0]==='@'){const g=SIGN[q.g.slice(1)],k=Math.min(60/g[1],(q.w-4)/g[0]);x.translate((q.w-g[0]*k)/2,(64-g[1]*k)/2);x.scale(k,k);x.fill(new Path2D(g[3]),'evenodd')}else if(q.g?.[0]==='$'){const[i,j]=q.g.slice(1).split('.'),M=MARK[i],k=Math.min(60/M[1],(q.w-4)/M[0]);x.translate((q.w-M[0]*k)/2,(64-M[1]*k)/2);x.scale(k,k);x.fill(new Path2D(M[2][j][1]),'evenodd')}else if(q.g)G[q.g](x,q.w);else{x.font=FONT[q.f]||FONT.sans;const w=x.measureText(q.t).width;x.translate(q.w/2,34);x.scale(q.pw?q.pw/Math.max(1,w):Math.min(1.12,(q.w-10)/Math.max(1,w)),1);x.fillText(q.t,0,0)}x.restore()}
+  for(let y=0;y<Math.min(PH,H-top);y+=256){const d=x.getImageData(0,y,SW,256).data;for(let i=0,k=(top+y)*SW;i<SW*256;i++)o[k+i]=d[i*4]}}c.width=c.height=1;return o
 }

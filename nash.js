@@ -1,9 +1,9 @@
 // The stucco palace-terraces round Regent's Park, by building number: isNash(b) says whether this building is one, nash(ctx,b) draws it.
 // A terrace is its real outline cut into parts (centre, wings, end pavilions, screens, bows, flanks, backs). Three rings are laid round that outline: P the outer face
 // (podium, arcade, entablature of a giant order), W the wall behind the columns, C the line of the main cornice. The table in nashes.js gives each terrace its rhythm.
-import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
-import{glass}from'./facade.js?v=ae43ef97';
-import{NT}from'./nashes.js?v=ae43ef97';
+import{MAT,Frame,rng}from'./builder.js?v=dd270d3e';
+import{glass}from'./facade.js?v=dd270d3e';
+import{NT}from'./nashes.js?v=dd270d3e';
 const ST=MAT.STUCCO,RU=MAT.RUSTIC,BK=MAT.BRICK,PL=MAT.PLAIN,LD=MAT.LEAD,SL=MAT.SLATE,LM=[1/2048,1/2048];
 const CREAM=[238,232,214],BRICK=[136,116,90],SLATE=[88,94,104],LEAD=[124,126,126],IRON=[26,28,30],SASH=[242,240,234],BLUE=[108,134,158],DOOR=[[24,26,30],[22,34,52],[70,20,22],[24,44,36],[26,26,28]];
 const set=(B,m,c)=>{B.m=m;B.c=c},mul=(c,k)=>c.map(v=>Math.min(255,v*k)),hyp=Math.hypot;
@@ -105,7 +105,7 @@ export function nash(ctx,b){const N=NT[b.i],{B,GH,triF,un}=ctx,lw=B.low,C=N.c||C
   // corners carry their survey number; straight fronts are cut where the survey misses a break, and crescents are smoothed
   let E=p.map((q,i)=>({id:i,p:q,e:b.e[i],nh:b.nh[i]}));const nrm=i=>{const a=E[i].p,c=E[(i+1)%E.length].p,l=hyp(c[0]-a[0],c[1]-a[1]);return[(c[1]-a[1])/l,-(c[0]-a[0])/l,(c[0]-a[0])/l,(c[1]-a[1])/l,l]};
   if(N.del)E=E.filter(q=>!N.del.includes(q.id));
-  for(const[id,S]of N.seg||[]){const i=E.findIndex(q=>q.id===id),[nx,ny,tx,ty,l]=nrm(i),a=E[i].p,c=E[(i+1)%E.length],out=[],tot=S.reduce((s,q)=>s+q[0],0),k=l/tot;let s=0;S.forEach(([w,d,bow],j)=>{const P=(u,v)=>[a[0]+tx*u+nx*v,a[1]+ty*u+ny*v],w_=w*k,m=bow?(lw?3:5):1;for(let g=0;g<m;g++){const t=g/m,v=bow?d+bow*(Math.sin(Math.PI*(.12+.76*t))-Math.sin(.12*Math.PI))/(1-Math.sin(.12*Math.PI)):d;out.push({id:id+j/100+g/10000,p:P(s+w_*t,v),e:2,nh:0})}s+=w_;if(j<S.length-1&&S[j+1][1]!==d)out.push({id:id+j/100+.005,p:P(s,d),e:2,nh:0})});const dl=S[S.length-1][1];if(dl)c.p=[c.p[0]+nx*dl,c.p[1]+ny*dl];E.splice(i,1,...out)}
+  for(const[id,S]of N.seg||[]){const i=E.findIndex(q=>q.id===id),[nx,ny,tx,ty,l]=nrm(i),a=E[i].p,c=E[(i+1)%E.length],out=[],tot=S.reduce((s,q)=>s+q[0],0),k=l/tot;let s=0;S.forEach(([w,d,bow],j)=>{const P=(u,v)=>[a[0]+tx*u+nx*v,a[1]+ty*u+ny*v],w_=w*k,m=bow?5:1;for(let g=0;g<m;g++){const t=g/m,v=bow?d+bow*(Math.sin(Math.PI*(.12+.76*t))-Math.sin(.12*Math.PI))/(1-Math.sin(.12*Math.PI)):d;out.push({id:id+j/100+g/10000,p:P(s+w_*t,v),e:2,nh:0})}s+=w_;if(j<S.length-1&&S[j+1][1]!==d)out.push({id:id+j/100+.005,p:P(s,d),e:2,nh:0})});const dl=S[S.length-1][1];if(dl)c.p=[c.p[0]+nx*dl,c.p[1]+ny*dl];E.splice(i,1,...out)}
   const idx=v=>{const i=E.findIndex(q=>Math.abs(q.id-v)<1e-6);return i};
   for(const[i0,i1]of N.smooth||[]){let a=idx(i0),z=idx(i1);const ch=[];for(let i=a;;i=(i+1)%E.length){ch.push(E[i]);if(i===z)break}const q=smooth(ch.map(c=>c.p),lw?9:5);let t=0;const ins=q.slice(1,-1).map((v,k)=>({id:1000+i0*100+k,p:v,e:2,nh:0}));const keep=new Set(ch.slice(1,-1));E=E.filter(c=>!keep.has(c));const at=E.indexOf(ch[0]);E.splice(at+1,0,...ins)}
   const n=E.length,nx_=i=>(i+1)%n,pv=i=>(i+n-1)%n;let gs=0,gl=0;for(let i=0;i<n;i++)if(E[i].e===2||!b.e.includes(2)){const q=E[i].p,r=E[nx_(i)].p,l=hyp(r[0]-q[0],r[1]-q[1]);gs+=GH((q[0]+r[0])/2,(q[1]+r[1])/2)*l;gl+=l}const g=N.g??(gs/(gl||1));

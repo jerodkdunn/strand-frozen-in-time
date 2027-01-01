@@ -1,5 +1,5 @@
 // see scanned.js. Plinths are drawn here from the measurements of the scans; u runs to the figure's right, v the way it faces.
-import{Frame,MAT,rng}from'./builder.js?v=ae43ef97';import{sign}from'./facade.js?v=ae43ef97';
+import{Frame,MAT,rng}from'./builder.js?v=dd270d3e';import{sign}from'./facade.js?v=dd270d3e';
 const R=Math.PI/180;
 const face=(x,y,hd)=>{const a=hd*R,f=[Math.sin(a),Math.cos(a)];return(u,v)=>[x+f[1]*u+f[0]*v,y-f[0]*u+f[1]*v]};
 const rect=(W,w,d,u=0,v=0)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(p=>W(p[0]+u,p[1]+v));
@@ -64,6 +64,7 @@ const BENCHB=[[.100,.064,.028,.33],[.050,.044,.034,.42],0,225];
 // a warm brown bronze going dark
 const HUNT=[[.034,.029,.024,.34],[.038,.040,.036,.44],0,225];
 const CHEST=[[.045,.030,.019,.36],[.036,.033,.028,.45],0,225];
+const UMBER=[[.021,.0155,.011,.30],[.020,.021,.017,.42],0,235];
 const SCROLL=[[.066,.052,.031,.38],[.088,.095,.068,.5],0,230];
 const PARK=[[.056,.051,.039,.40],[.105,.140,.112,.55],0,230];
 // the pillar of the Sullivan memorial: [height, half width]
@@ -360,4 +361,19 @@ export const SC=[
       // the string of her bow
       {const V=face(x,y,247.5),q=(a,b,c)=>[...V(-a,c),g0+1.885+b];if(!low){B.c=[40,38,35];bar(B,[q(.350,2.030,.308),q(-.085,1.632,.195),q(.344,1.248,.212)],[.0022,.0022,.0022],4)}}
       B.bake=false}},
+  {name:'Young Dancer',at:[11.45,431.13],hd:207,h:.10,k:'sc_dancer',r:1.9,post:0,look:UMBER,
+    // Enzo Plazzotta, 1988, before the opera house: a bronze slab in a ring of setts, and the five telephone boxes along the wall behind her (their places worked out from a photograph; the map has none)
+    foot(ctx,x,y,g){const hd=207,W=face(x,y,hd),low=ctx.B.low,B=start(ctx,x,y,MAT.SETT,[104,102,94]),RG=(r0,r1,m,c,n=low?20:44)=>{B.m=m;B.c=c;B.flag=1;const V=[...Array(n+1)].map((_,i)=>[r0,r1].map(r=>{const a=i/n*2*Math.PI,q=[x+r*Math.cos(a),y+r*Math.sin(a)];return B.v(q[0],q[1],ctx.GH(...q)+.022,0,0,1,...q,0,0,1)}));for(let i=0;i<n;i++){if(r0)B.tri(V[i][0],V[i+1][1],V[i+1][0]);B.tri(V[i][0],V[i][1],V[i+1][1])}B.flag=0};
+      RG(0,1.95,MAT.SETT,[104,102,94]);RG(1.95,2.15,MAT.YORK,[150,146,136]);
+      const S=rect(W,.445,.645),g0=g+.10;B.m=MAT.PLAIN;B.c=[43,38,32];ring(ctx,S,[[0,g-.1],[0,g0-.004],[-.004,g0]]);solid(ctx,S);
+      // her cane stool: four splayed legs bound with cane, arches between them, a hoop and a cross
+      const T=(a,b,c)=>[...W(-a,c),g0+b],F=[[-.287,-.082],[-.068,-.341],[.151,-.150],[-.049,.096]],U=[[-.268,-.092],[-.084,-.300],[.116,-.122],[-.046,.073]],at=(i,h)=>{const t=h/.735,a=F[i&3],b=U[i&3];return[a[0]+(b[0]-a[0])*t,h,a[1]+(b[1]-a[1])*t]},M=[-.066,-.115],n=low?4:8;B.c=[39,35,30];
+      for(let i=0;i<4;i++){bar(B,[T(...at(i,-.01)),T(...at(i,.42)),T(...at(i,.425)),T(...at(i,.60)),T(...at(i,.605)),T(...at(i,.74))],[.0165,.0165,.0205,.0205,.016,.016],n);
+        const a=at(i,.585),b=at(i+1,.585),k=low?5:11,A=[...Array(k)].map((_,j)=>{const t=j/(k-1),e=(1-Math.cos(t*Math.PI))/2*.55+t*.45,s=Math.sin(t*Math.PI)**.62;return T(a[0]+(b[0]-a[0])*e,.585+.142*s,a[2]+(b[2]-a[2])*e)});bar(B,A,Array(k).fill(.0095),low?3:6);
+        if(!low){const o=at(i,.74),d=[o[0]-M[0],o[2]-M[1]],l=Math.hypot(...d),q=(h,w)=>{const v=at(i,h);return T(v[0]+d[0]/l*w,h,v[2]+d[1]/l*w)};bar(B,[q(.56,.018),q(.63,.024),q(.70,.036),q(.742,.040)],[.008,.008,.008,.008],5);
+          for(const h of[.166,.43,.455,.48,.505,.53,.555,.58,.60])bar(B,[T(...at(i,h-.007)),T(...at(i,h)),T(...at(i,h+.007))],[.019,.0235,.019],n)}}
+      bar(B,[T(...at(0,.170)),T(...at(2,.170))],[.011,.011],n);bar(B,[T(...at(1,.176)),T(...at(3,.176))],[.011,.011],n);
+      {const k=low?10:28,r=.232;bar(B,[...Array(k+1)].map((_,i)=>{const a=i/k*2*Math.PI;return T(M[0]+r*Math.sin(a),.205,M[1]+r*Math.cos(a))}),Array(k+1).fill(.0115),low?3:6)}
+      B.bake=false;
+      for(const t of[6,7.6,10.6,12.6,14.3]){const a=28*R,q=[15.8+t*Math.sin(a)-1.4*Math.cos(a),425.8+t*Math.cos(a)+1.4*Math.sin(a)];(ctx.inst.phone??=[]).push([q[0],q[1],28,1]);solid(ctx,[[-.46,-.46],[.46,-.46],[.46,.46],[-.46,.46]].map(([u,v])=>[q[0]+u*Math.cos(a)+v*Math.sin(a),q[1]-u*Math.sin(a)+v*Math.cos(a)]))}}},
 ];

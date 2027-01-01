@@ -1,10 +1,10 @@
 // St Clement Danes, Strand (Christopher Wren, 1680-82; the upper tower and steeple by James Gibbs, 1719; gutted in 1941 and restored for the Royal Air Force, 1958).
 // Set out from eight matched photographs, the map's outline and the laser survey. Local axes: s to the south (right, as you face the west door), y in from the west front along the nave. Heights are metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
-import{glass,sign}from'./facade.js?v=ae43ef97';
-import{corinthian,lump,swag}from'./orders.js?v=ae43ef97';
-import{scansIn}from'./scanned.js?v=ae43ef97';
-import{clementYard,yardPlan,yardGround}from'./lm_clement_yard.js?v=ae43ef97';
+import{MAT,Frame,rng}from'./builder.js?v=dd270d3e';
+import{glass,sign}from'./facade.js?v=dd270d3e';
+import{corinthian,lump,swag}from'./orders.js?v=dd270d3e';
+import{scansIn}from'./scanned.js?v=dd270d3e';
+import{clementYard,yardPlan,yardGround}from'./lm_clement_yard.js?v=dd270d3e';
 const O=[587.99,365.73],A=[.98213,.18819],T=[.18819,-.98213];
 export const P=(s,y)=>[O[0]+T[0]*s+A[0]*y,O[1]+T[1]*s+A[1]*y],loc=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*A[0]+b*A[1]]};
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,K8=Math.tan(PI/8);

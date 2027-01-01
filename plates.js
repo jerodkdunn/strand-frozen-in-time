@@ -1,6 +1,6 @@
 // Street nameplates in the Westminster pattern, on the walls at every corner the survey names: white enamel, condensed black capitals, the postal district and the borough in red.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{sign}from'./facade.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{sign}from'./facade.js?v=dd270d3e';
 export function nearestWall(ctx){const{GH}=ctx,G=new Map(),cell=12;for(const f of ctx.fr){const F=f.F;for(let i=0;i<F.p.length-1;i++){const a=F.p[i],b=F.p[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/cell));for(let k=0;k<=n;k++){const q=Math.floor((a[0]+(b[0]-a[0])*k/n)/cell)+','+Math.floor((a[1]+(b[1]-a[1])*k/n)/cell),L=G.get(q)||G.set(q,[]).get(q);if(L.at(-1)?.[0]!==f||L.at(-1)[1]!==i)L.push([f,i])}}}
   return(x,y)=>{let R=null,bd=1e9;const u=Math.floor(x/cell),v=Math.floor(y/cell);for(let j=-1;j<2;j++)for(let k=-1;k<2;k++)for(const[f,i]of G.get((u+j)+','+(v+k))||[]){const F=f.F,a=F.p[i],l=F.S[i+1]-F.S[i],n=F.n[i],t=Math.max(0,Math.min(l,(x-a[0])*n[0]+(y-a[1])*n[1])),d=Math.hypot(a[0]+n[0]*t-x,a[1]+n[1]*t-y);if(d<bd){bd=d;R={...f,s:F.S[i]+t,d}}}
     if(!R)return null;const F=new Frame(R.F.p,0,0);F.win=R.F.win;R.F=F;const p=F.at(R.s,.5);R.n=[p[4],p[5]];R.t=[p[2],p[3]];R.g=GH(p[0]+p[4],p[1]+p[5]);return R}}

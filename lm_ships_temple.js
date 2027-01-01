@@ -1,6 +1,6 @@
 // Temple Pier, Victoria Embankment: The Bar at Temple (a two-masted schooner), The Yacht London, and the pontoon and covered gangway between them.
-import{MAT}from'./builder.js?v=ae43ef97';
-import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=ae43ef97';
+import{MAT}from'./builder.js?v=dd270d3e';
+import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=dd270d3e';
 const WH=[212,212,208],CREAM=[208,204,192],BLK=[24,25,28],BROWN=[112,66,38],DKBR=[64,42,32],RED=[116,22,30],GOLD=[206,160,76],BOOT=[92,40,38],TEAK=[142,112,82],GREY=[120,124,128],NAVY=[26,42,84],STEEL=[46,48,52],ROPE=[70,70,70],BELT=[222,70,40];
 const un=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},line=(a,b,n)=>[...Array(n+1)].map((_,i)=>mix(a,b,i/n));
 const ring=(k,p,n)=>{k.col(BELT);k.turn(p,n,[[.24,-.05],[.38,-.05],[.38,.05],[.24,.05],[.24,-.05]],k.low?6:10)};

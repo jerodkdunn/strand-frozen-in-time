@@ -1,0 +1,14 @@
+London Hippodrome (Frank Matcham, 1900), Cranbourn Street and Charing Cross Road: photographs measured from (none is reproduced in the model)
+refs 1 | Cranbourn Street, west turret (2021-22) | asturksever, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=699012584440889
+refs 2, 12 | Cranbourn Street front and Leicester Court corner (2021-22) | asturksever, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=389811545819407
+refs 3 | Cranbourn Street shopfronts (2021-22) | asturksever, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=357212429471641
+refs 4 | Cranbourn Street from the west (2026) | southglos, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=1488888072880631
+refs 5 | corner of Charing Cross Road from the east (2016) | ris, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=1873978732779758
+refs 6 | corner of Charing Cross Road from the south (2016) | ris, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=2888684278013816
+refs 7 | corner of Charing Cross Road from the south (2016) | ris, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=469478364129110
+refs 8 | tower and crown from the east (2016) | ris, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=1473360419675202
+refs 9 | west turret and Cranbourn Street front (2026) | southglos, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=1301537932128190
+refs 10 | Cranbourn Street from Leicester Square (2026) | southglos, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=1541268384233187
+refs 11 | tower and crown from the east (2016) | ris, Mapillary | CC BY-SA 4.0 | https://www.mapillary.com/app/?pKey=824290841839235
+Horse anatomy (the pair on the crown) | Rossbaendiger, Theodor Friedl, 1892, 3D scan, re-posed and re-carved | noe-3d.at | CC BY 4.0 | https://zenodo.org/records/21488304
+Body proportions of the figures | MakeHuman base mesh and targets | MakeHuman team | CC0 | http://www.makehumancommunity.org

@@ -1,9 +1,9 @@
 // Norman Shaw Buildings, Victoria Embankment and Derby Gate: the old New Scotland Yard (north block 1887-90, south block 1902-06), R. Norman Shaw.
 // Plan of the south block from the survey; the street walls of both, the storeys, bands, turrets, gables and chimneys from photographs whose cameras were solved together.
 // The survey outline of the north block takes in the paved area round it; the photographs put its walls some seven metres inside that line on the river side.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{glass,balustrade}from'./facade.js?v=ae43ef97';
-import{swag}from'./orders.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{glass,balustrade}from'./facade.js?v=dd270d3e';
+import{swag}from'./orders.js?v=dd270d3e';
 const BR=[154,82,60],ST=[204,194,173],GR=[158,151,142],SL=[98,98,93],LD=[122,128,130],WH=[228,226,216],IR=[24,25,27],STOCK=[150,122,84],DOOR=[34,38,34];
 const BANDS=[16.48,17.33,18.2,19.1,19.98,20.42,22.36,23.26,24.07,24.86,25.7],UP=[30.5,31.0],GRAN=15.5,CORN=27.6;
 let B,ctx,low,sd;

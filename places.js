@@ -1,11 +1,11 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
-import{sign,glass,column,pediment}from'./facade.js?v=ae43ef97';
-import{human,stamp}from'./sdf.js?v=ae43ef97';
-import{PATH}from'./props.js?v=ae43ef97';
-import{SW,SH}from'./brands.js?v=ae43ef97';
-import{nameplates}from'./plates.js?v=ae43ef97';
+import{MAT,Frame,rng}from'./builder.js?v=dd270d3e';
+import{sign,glass,column,pediment}from'./facade.js?v=dd270d3e';
+import{human,stamp}from'./sdf.js?v=dd270d3e';
+import{PATH}from'./props.js?v=dd270d3e';
+import{SW,SH}from'./brands.js?v=dd270d3e';
+import{nameplates}from'./plates.js?v=dd270d3e';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -91,7 +91,7 @@ export function places(ctx){
   // ================= theatres
   const theatre=(x,y,b,t,o={})=>{const R=at(x,y,b);if(R.d>16)return;const L=R.F.L,w=Math.min(o.w||9,L-.6),s=Math.min(L-w/2-.2,Math.max(w/2+.2,R.s)),c=o.c||[120,20,28],tc=o.tc||[250,214,130];canopy(R,s,w,o.dep||2.6,R.g+3.9,1.05,{c,t:o.show||t,y:o.y||'serif',tc,bulbs:1,rods:1});doors(R,s,w*.7,3.3,Math.round(w*.7/1.1),o.d||[70,24,24]);const F=R.F,bg=o.bg||c;for(const k of[-1,1])if(L>w+2.2)poster(F,s+k*(w/2-.1),R.g+.9,1.0,1.7,(o.show||t).replace(' ','|'),bg,tc,'serif',.3);
     const y0=R.h0+R.gf+.6;if(!o.nob){blade(R,Math.max(.6,s-w/2+.3),y0,y0+Math.min(9,R.top-y0-2),t,'serif',c,tc)}if(o.big){const W2=Math.min(L*.8,o.big);poster(F,s,y0+.3,W2,Math.min(4.2,W2*.45),(o.show||t).replace(' ','|'),bg,tc,o.y||'serif',.4)}};
-  theatre(-24,28,283,'ADELPHI THEATRE',{w:13,c:[22,22,24],tc:W,y:'deco',dep:3,big:9});theatre(16,50,null,'VAUDEVILLE THEATRE',{w:9});theatre(-265,10,448,'LONDON COLISEUM',{w:12,c:[40,24,60],dep:3});theatre(-306,50,null,'DUKE OF YORK’S',{w:8});theatre(-319,151,null,'NOEL COWARD THEATRE',{w:10,c:[24,40,70]});theatre(205,270,null,'DUCHESS THEATRE',{w:7,c:[24,44,70]});theatre(236,274,618,'NOVELLO THEATRE',{w:9,c:[24,30,60]});theatre(-333,-350,null,'TRAFALGAR THEATRE',{w:8,c:[20,30,60]});
+  theatre(-24,28,283,'ADELPHI THEATRE',{w:13,c:[22,22,24],tc:W,y:'deco',dep:3,big:9});theatre(16,50,null,'VAUDEVILLE THEATRE',{w:9});theatre(-306,50,null,'DUKE OF YORK’S',{w:8});theatre(205,270,null,'DUCHESS THEATRE',{w:7,c:[24,44,70]});theatre(236,274,618,'NOVELLO THEATRE',{w:9,c:[24,30,60]});theatre(-333,-350,null,'TRAFALGAR THEATRE',{w:8,c:[20,30,60]});
   // the Lyceum's portico on Wellington Street
   {const a=[204.3,202.4],b=[210,193.2],F=new Frame([b,a]),G=F.ny*0+F.nx>0?F:new Frame([a,b]),L=G.L,g=GH(...G.at(L/2,3).slice(0,2));B.sel(207,198,'hero');set(MAT.STUCCO,[232,226,210]);B.bake=true;B.box(G,-.6,L+.6,g-.3,g+.35,-.2,2.6,'flrt');for(let i=0;i<6;i++){column(B,G,.5+i*(L-1)/5,1.7,.52,g+.5,g+10.2,{order:'cor',seg:12});}set(MAT.STUCCO,[232,226,210]);B.box(G,-.5,L+.5,g+10.2,g+12,0,2.35,'flrtb');pediment(B,G,-.6,L+.6,g+12,2.3,1.9,false,.6);B.bake=false;
     set(MAT.PLAIN,[246,186,20],0,70);B.box(G,.3,L-.3,g+10.35,g+11.85,2.35,2.42,'flrtb');say(G,L/2,g+11.1,1.35,2.44,'THE LION KING','heavy',[20,18,16],{max:L*.86,e:0});set(MAT.PLAIN,[60,20,26]);B.box(G,.4,L-.4,g+4.2,g+5.1,2.3,2.4,'flrtb');say(G,L/2,g+4.65,.8,2.42,'LYCEUM  THEATRE','times',GILT,{max:L*.8});for(const s of[L*.2,L*.8])poster(G,s,g+1,1.3,2.2,'THE|LION|KING',[246,186,20],[20,18,16],'heavy');for(let i=0;i<6;i++){const p=G.at(.5+i*(L-1)/5,1.7);colliders.push([p[0],p[1],.75])}}

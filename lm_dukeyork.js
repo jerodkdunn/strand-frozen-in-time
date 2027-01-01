@@ -1,6 +1,6 @@
 // The Duke of York Column and Steps (Benjamin Dean Wyatt, 1831-34), King George III in Cockspur Street (Matthew Cotes Wyatt, 1836)
 // and the Royal Marines memorial in the Mall (Adrian Jones, 1903). Set out from photographs whose cameras were solved together.
-import{Frame,MAT}from'./builder.js?v=ae43ef97';import{sign}from'./facade.js?v=ae43ef97';
+import{Frame,MAT}from'./builder.js?v=dd270d3e';import{sign}from'./facade.js?v=dd270d3e';
 const PI=Math.PI,S1=1/2048,cor=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 // ---- a set-out: local u to the right and v toward whoever looks at the front, h above the base level
 function place(cx,cy,hd,G){const a=hd*PI/180,N=[Math.sin(a),Math.cos(a)],T=[-N[1],N[0]];return{cx,cy,hd,G,T,N,W:(u,v)=>[cx+u*T[0]+v*N[0],cy+u*T[1]+v*N[1]],D:(a,b)=>[a*T[0]+b*N[0],a*T[1]+b*N[1]],inv:(x,y)=>{x-=cx;y-=cy;return[x*T[0]+y*T[1],x*N[0]+y*N[1]]}}}
@@ -39,7 +39,7 @@ function cut(M,L,boxes){const V=Array.from(M.g.v),I=M.g.i,o=[];let T=[];for(let 
       if(P.length<3){N.push(t);continue}for(const q of out)for(let i=1;i<q.length-1;i++)N.push([q[0],q[i],q[i+1]])}T=N}
   for(const t of T)o.push(add(t[0]),add(t[1]),add(t[2]));M.g={...M.g,v:V,i:o}}
 export function plan(ctx){const{D:M,inst}=ctx,in1=q=>level(...COL.inv(q[0],q[1]))!==null;
-  const T=M.pt.tree,h=[],t=[];T.forEach((q,i)=>{const[u,v]=COL.inv(...q);{const[a,b]=GEO.inv(...q);if(Math.hypot(a,b)<2.6||Math.hypot(...MAR.inv(...q))<3)return}if(Math.hypot(u,v)<9||in1(q)&&Math.abs(u)<14.5)return;t.push(q);h.push(Math.hypot(...GEO.inv(...q))<17?Math.max(M.th[i],185):M.th[i])});
+  const T=M.pt.tree,h=[],t=[];T.forEach((q,i)=>{const[u,v]=COL.inv(...q);{const[a,b]=GEO.inv(...q);if(Math.hypot(a,b)<2.6||Math.hypot(...MAR.inv(...q))<3)return}if(Math.hypot(u,v)<9||in1(q)&&Math.abs(u)<14.5)return;t.push(q);h.push(Math.hypot(...GEO.inv(...q))<17?M.th[i]+Math.max(0,185-M.th[i]%1000):M.th[i])});
   // the planes that stand on the terraces either side of the steps
   if(!ctx.guest)for(const[u,v,z]of TREES){t.push(COL.W(u,v));h.push(z)}M.pt.tree=t;M.th=h;
   for(const k in inst)if(Array.isArray(inst[k])&&k!=='tree')inst[k]=inst[k].filter(q=>{const g=GEO.inv(q[0],q[1]);if(Math.abs(g[0])<1&&Math.abs(g[1])<2.2||Math.hypot(...MAR.inv(q[0],q[1]))<2.4)return false;const[u,v]=COL.inv(q[0],q[1]);return k==='person'?!(Math.hypot(u,v)<4.4||in1(q)&&(Math.abs(u)>8.9||v>12.3&&v<30.5)):!(k==='bollard'?v>-3&&v<50&&Math.abs(u)<10:in1(q)||Math.hypot(u,v)<4.6)});

@@ -1,9 +1,9 @@
 // St Mary-le-Strand, measured from one frontal photograph (camera solved on the columns, pediment, porch and vane; 1.9 px over 17 points), with the flank bays from a second and the plan from the map.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=ae43ef97';
-import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=ae43ef97';
-import{gablet as gablet0,recess}from'./gallery.js?v=ae43ef97';
-import{archHole,ring,disc}from'./stmartin.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=dd270d3e';
+import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=dd270d3e';
+import{gablet as gablet0,recess}from'./gallery.js?v=dd270d3e';
+import{archHole,ring,disc}from'./stmartin.js?v=dd270d3e';
 // the ladder of levels, metres above sea level
 const G=14.55,FL=16.36,L1=21.66,L2=23.07,FU=24.3,CU=29.3,TB=30.57,BT=31.87;export const TOP=TB;
 const PORT=[216,208,190],PANEL=[204,195,175],LEAD=[142,148,152],GOLD=[222,170,72],DK=[30,30,30],IRON=[22,23,24];

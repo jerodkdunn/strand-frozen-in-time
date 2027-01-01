@@ -1,7 +1,7 @@
 // A mason's kit for the Piccadilly buildings: walls with openings, moulded arches, mitred courses, balusters, iron balconies.
 // A wall is a Frame: s runs along it to the right as you face it, d comes out towards you, h is metres above sea level.
-import{MAT,Frame}from'./builder.js?v=ae43ef97';
-import{lump}from'./orders.js?v=ae43ef97';
+import{MAT,Frame}from'./builder.js?v=dd270d3e';
+import{lump}from'./orders.js?v=dd270d3e';
 export const E=1e-9;
 export function kit(ctx){
   const B=ctx.B,low=!!B.low,PI=Math.PI,cos=Math.cos,sin=Math.sin;
@@ -65,6 +65,6 @@ export function claim(ctx,ids,key,rings,o={}){const{D}=ctx,S=new Set(ids),inn=(x
   for(const b of D.b)if(S.has(b.i)||S.has(b.o))b.hero=key;
   const I=ctx.inst;for(const k in I)if(Array.isArray(I[k])&&!(o.keep||[]).includes(k))I[k]=I[k].filter(q=>!inn(q[0],q[1]));
   if(D.pt?.tree){const keep=D.pt.tree.map(t=>!inn(t[0],t[1]));if(D.th)D.th=D.th.filter((_,i)=>keep[i]);D.pt.tree=D.pt.tree.filter((_,i)=>keep[i])}
-  const out=[];for(const[t,l]of D.fence||[]){let c=[];for(const p of l){if(inn(p[0],p[1])){if(c.length>1)out.push([t,c]);c=[]}else c.push(p)}if(c.length>1)out.push([t,c])}D.fence=out;D.gates=(D.gates||[]).filter(g=>!inn(g[0],g[1]))}
+  const out=[];for(const[t,l,...z]of D.fence||[]){let c=[];for(const p of l){if(inn(p[0],p[1])){if(c.length>1)out.push([t,c,...z]);c=[]}else c.push(p)}if(c.length>1)out.push([t,c,...z])}D.fence=out;D.gates=(D.gates||[]).filter(g=>!inn(g[0],g[1]))}
 // make a strip inside a building walkable: its ring turns "closed" to "open" where the survey says building
 export const openRing=(D,ring)=>{D.walk.push(ring.flatMap(p=>[Math.round(p[0]*100),Math.round(p[1]*100)]))};

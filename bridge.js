@@ -1,6 +1,6 @@
-import{bikes}from'./cycle.js?v=ae43ef97';
+import{bikes}from'./cycle.js?v=dd270d3e';
 // Waterloo Bridge, joined to Lancaster Place, and the boats and piers moored beside it.
-import{MAT,Frame,rng}from'./builder.js?v=ae43ef97';
+import{MAT,Frame,rng}from'./builder.js?v=dd270d3e';
 const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=14.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
 export const bridgePt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -13,7 +13,7 @@ export function bridge(ctx){
   const cell=s=>{const p=bridgePt(s,0);B.sel(p[0],p[1],'hero')};
   // roadway and footways; the approach is gridded because it blends into Lancaster Place
   const lt=s=>.62+.38*ease((s+34)/40),strip=(d0,d1,m,c)=>{for(let s=S0;s<S1;){const e=s<-16?s+3:Math.min(S1,s<380?s+36.5:S1);cell((s+e)/2);set(m,c);const y=(q,d)=>H(q,d===d0?d0+.01:d1-.01)+(s<-16?.02:0);B.q(F,[s,y(s,d1),d1],[e,y(e,d1),d1],[e,y(e,d0),d0],[s,y(s,d0),d0],[0,1,0],'t',[lt(s),lt(e),lt(e),lt(s)]);s=e}};
-  for(const[a,b]of[[-8.9,-4.5],[-4.5,0],[0,4.5],[4.5,8.9]])strip(a,b,MAT.ASPHALT,[80,81,84]);strip(8.9,12.2,MAT.YORK,[172,164,150]);strip(-12.2,-8.9,MAT.YORK,[172,164,150]);
+  for(const[a,b]of[[-8.9,-4.5],[-4.5,0],[0,4.5],[4.5,8.9]])strip(a,b,MAT.ASPHALT,[92,92,93]);strip(8.9,12.2,MAT.YORK,[142,137,129]);strip(-12.2,-8.9,MAT.YORK,[142,137,129]);
   const len=(s0,s1,f)=>{for(let s=s0;s<s1-.01;){const e=Math.min(s1,s+73);cell((s+e)/2);f(s,e);s=e}};
   len(-18,S1,(s,e)=>{for(const k of[-1,1]){const d=(a,b)=>k>0?[a,b]:[-b,-a];set(MAT.PLAIN,[150,148,144]);B.box(F,s,e,TOP-.02,TOP+.13,...d(8.75,8.95),k>0?'tb':'ft');if(k>0)B.q(F,[s,TOP-.02,8.75],[e,TOP-.02,8.75],[e,TOP+.13,8.75],[s,TOP+.13,8.75],[0,0,-1])}});
   const back=(s,e,h0,h1,d)=>B.q(F,[s,h0,d],[e,h0,d],[e,h1,d],[s,h1,d],[0,0,-1]);
