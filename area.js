@@ -1,15 +1,16 @@
-import{rooftops}from'./rooftops.js?v=480ad80f';
-import{terraces}from'./terraces.js?v=480ad80f';
+import{tube}from'./tube.js?v=8824ff79';
+import{rooftops}from'./rooftops.js?v=8824ff79';
+import{terraces}from'./terraces.js?v=8824ff79';
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{ramps}from'./ramps.js?v=480ad80f';
-import{PATH2}from'./westminster.js?v=480ad80f';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=480ad80f';
-import{building,ground,inPoly}from'./core.js?v=480ad80f';
-import{lettering}from'./brands.js?v=480ad80f';
-import{LANDMARKS}from'./landmarks.js?v=480ad80f';
-import{nameplates,nearestWall}from'./plates.js?v=480ad80f';
-import{bikes}from'./cycle.js?v=480ad80f';
-import{deckIndex,decks}from'./deck.js?v=480ad80f';
+import{ramps}from'./ramps.js?v=8824ff79';
+import{PATH2}from'./westminster.js?v=8824ff79';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=8824ff79';
+import{building,ground,inPoly}from'./core.js?v=8824ff79';
+import{lettering}from'./brands.js?v=8824ff79';
+import{LANDMARKS}from'./landmarks.js?v=8824ff79';
+import{nameplates,nearestWall}from'./plates.js?v=8824ff79';
+import{bikes}from'./cycle.js?v=8824ff79';
+import{deckIndex,decks}from'./deck.js?v=8824ff79';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export function areaHeights(D,marks=[]){
@@ -28,7 +29,7 @@ export function generateArea(D,triF,opt={}){
   for(const b of D.b){if(b.hero)continue;building(ctx,b)}
   if(D.pl?.length)nameplates(ctx,nearestWall(ctx));
   const hedge=D.fence.filter(f=>f[0]===2);ctx.D={...D,fence:D.fence.filter(f=>f[0]!==2)};ground(ctx);ctx.D=D;
-  terraces(ctx,O);rooftops(ctx);bikes(ctx,D.bike);quay(ctx);RP?.build(ctx);decks(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
+  terraces(ctx,O);rooftops(ctx);tube(ctx,O);bikes(ctx,D.bike);quay(ctx);RP?.build(ctx);decks(ctx);for(const[,l]of hedge)hedges(ctx,l);boats(ctx);
   L.build?.(ctx);for(const m of opt.marks||[]){B.tag=127;m.build(ctx);B.tag=0;B.flag=0;B.emis=0;B.p2=0;B.bake=false;B.R=null;B.ao=1}
   // beside a wall the survey reads the wall's height, not the tree's
   const TB=D.b.map(b=>{const p=un(b.p),X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return{p,h:b.h,x0:Math.min(...X)-5,x1:Math.max(...X)+5,y0:Math.min(...Y)-5,y1:Math.max(...Y)+5}}),wall=(x,y,H)=>TB.some(b=>b.h>H*.8&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1&&b.p.some((a,i)=>{const c=b.p[(i+1)%b.p.length],u=c[0]-a[0],v=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v||1)));return Math.hypot(x-a[0]-u*t,y-a[1]-v*t)<5}));

@@ -167,7 +167,11 @@ if CFG.get('tile') or CFG.get('names'):
     import re
     pin=[r for r in L('places') if X0-20<r['at'][0]<X1+20 and Y0-20<r['at'][1]<Y1+20]
     SHOPS=re.compile('restaurant|cafe|coffee|eatery|store|shop|bar$|pub|bakery|pharm|beauty|laundry|bank|fast_food|lounge|grocer|market|salon|barber|gallery|travel_service|real_estate_service|shopping$|dessert|juice|theater|optic')
-    ED=[(b,a,q) for b in B if not b['hero'] for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
+    # no shop lets a front in a ministry, church, barracks, court or school
+    from streets import BG as BGN_
+    GOV=re.compile(r'Ministry of|Scotland Yard|Treasury|Cabinet Office|Foreign|Parliament|Portcullis|Church|Chapel|Barracks|Embassy|High Commission|Crime Agency|Horse Guards|Banqueting|Richmond House|Supreme Court|Abbey|Cathedral|School|Library|Magistrates|Crown Court|Synagogue|Mosque|Palace of|St\.? James.s Palace')
+    gov={i for i,q_,_ in BGN_() if GOV.search(q_.get('n') or '')}
+    ED=[(b,a,q) for b in B if not b['hero'] and b['i'] not in gov and b.get('o') not in gov for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
     for r in pin:
         n=(r.get('n') or '').strip();cat=r.get('c') or '';k=bool(KEEP.match(n));cf=r.get('conf') or 0
         if not n or len(n)>34 or ord(max(n))>0x2122:continue
@@ -235,7 +239,37 @@ sett=unary_union([g.buffer(4) for q,g in C.ped]+[Polygon(p) for p in CFG.get('se
 lawn=unary_union([Polygon(p) for p in CFG.get('lawn',[])]+[Polygon()])
 free=REG.difference(river.buffer(.02)).difference(lake).difference(unary_union([b['g'].buffer(-.25) for b in B]))
 drv=unary_union([g.buffer(1.7) for q,g in C.drive]+[Polygon()]).difference(solid.buffer(.4))
-G={};rest=MultiPolygon(polys(free))
+# the Underground: a flight of steps in the pavement, a name over the door of a building, or a sign on a post
+HOLE_=[];TUBE=[]
+if os.path.exists('data/tube.json') and NAME!='core':
+    from streets import BG as BG_
+    walkable=free.difference(rd).difference(trk).difference(unary_union([b['g'].buffer(.5) for b in B]+[g.buffer(.5) for _,_,g in BG_() if g.distance(REG)<8 and g.distance(REG.boundary)<8]))
+    def rect(x,y,a,w,l):
+        u=(math.sin(a),math.cos(a));r=(u[1],-u[0]);return Polygon([(x+r[0]*p_*w/2+u[0]*q_*l,y+r[1]*p_*w/2+u[1]*q_*l) for p_,q_ in((-1,0),(1,0),(1,1),(-1,1))])
+    for t in json.load(open('data/tube.json')):
+        x,y=t['x'],t['y']
+        if not(X0<=x<X1 and Y0<=y<Y1) or any(math.dist((x,y),z[:2])<4.5 for z in HOLE_) or any(math.dist((x,y),z[:2])<4.5 for z in TUBE):continue
+        best=None
+        if t['k']!='front':
+            L_=t.get('l');c=[]
+            if L_ and math.dist(L_[0],L_[1])>.5:
+                k=next((i for i in range(1,len(L_)) if math.dist(L_[0],L_[i])>1.5),len(L_)-1);a=math.atan2(L_[k][0]-L_[0][0],L_[k][1]-L_[0][1]);c+=[(*L_[0],a,0),(*L_[0],a+math.pi,.8)]
+            d=t.get('d')
+            if d:
+                for e in(0,math.pi):
+                    a=math.atan2(d[0],d[1])+e;n_=(math.cos(a),-math.sin(a))
+                    c+=[(x+n_[0]*o_+math.sin(a)*v_,y+n_[1]*o_+math.cos(a)*v_,a,1+abs(o_)+abs(v_+2)*.5) for o_ in(0,-.8,.8,-1.6,1.6,-2.6,2.6) for v_ in(-2.2,0,-4)]
+            for cx,cy,a,pn in c:
+                for w,l in((2.4,5),(2.0,4.5),(1.6,4),(1.5,3.3)):
+                    q=rect(cx,cy,a,w,l)
+                    if walkable.contains(q.buffer(.5 if w>1.55 else .3)) and REG.contains(q.buffer(1)):
+                        sc=pn+(2.4-w)*2
+                        if best is None or sc<best[0]:best=(sc,cx,cy,a,w,l,q)
+        if best:HOLE_.append([round(best[1],2),round(best[2],2),round(math.degrees(best[3]),1),best[4],best[5],t['n'],best[6]]);continue
+        nb=sorted((b['g'].distance(Point(x,y)),b['i']) for b in B if b['g'].distance(Point(x,y))<(11 if t['k']=='front' else 3.2))
+        TUBE.append([round(x,2),round(y,2),nb[0][1] if nb else -1,t['n']])
+    print('tube: steps',len(HOLE_),'fronts and posts',[(z[3],z[2]) for z in TUBE])
+G={};rest=MultiPolygon(polys(free.difference(unary_union([z[6] for z in HOLE_])) if HOLE_ else free))
 def take(k,z):
     global rest
     only=lambda g:MultiPolygon(polys(g)) if polys(g) else Polygon()
@@ -494,7 +528,7 @@ for g in CFG.get('grade',[]):
         for b,x in enumerate(xs):
             if g['x'][0]<=x<=g['x'][1] and g['y'][0]<=y<=g['y'][1]:
                 t=(x-g['x'][0])/(g['x'][1]-g['x'][0]);H[a,b]=max(H[a,b],g['h'][0]+(g['h'][1]-g['h'][0])*t)
-out=dict(ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[],g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
+out=dict(ramp=RAMP,name=NAME,label=CFG['label'],box=CFG['box'],b=[],boats=boats,inst=O,quay=[rnd2(rightward(l)) for l in lines(river.simplify(.4).boundary.intersection(REG.buffer(-.5))) if l.length>3],pl=PL,holes=[z[:6] for z in HOLE_],tube=TUBE,g=dict(v=[int(v) for k in gv for v in(k[0]*2,k[1]*2,k[2])],i=gi),road=[r2(p) for p in polys(low.intersection(REG))],
  mk=[[t,rnd2(l.coords)] for t,l in mk if len(l.coords)>1],bike=bike,pt=P,th=TH,fence=fen,gates=gates,fo=[],basin=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],steps=[[1e6,1e6],[1e6+1,1e6],[1e6,1e6+1]],
  stairs=[[rnd2(g.coords),q.get('width') or 2.4] for q,g in C.steps if REG.contains(g) and not solid.contains(g.centroid)],walk=r2(wk),
  lake=[r2(p) for p in polys(lake.intersection(REG))],lz=[int(round(100*(lambda c:c[0][1] if c else 1e4)(sorted((Point(w[0]).distance(p) if w[3]<3e5 else 0,w[1]) for w in WTR if any(a_.intersects(p) for a_ in w[4]))))) for p in polys(lake.intersection(REG))],

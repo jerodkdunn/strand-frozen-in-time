@@ -1,18 +1,18 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=480ad80f';
-import{archOpen}from'./arch.js?v=480ad80f';
-import{marketOpen,marketIn}from'./market.js?v=480ad80f';
-import{savoyOpen}from'./savoy.js?v=480ad80f';
-import{courtOpen}from'./somerset.js?v=480ad80f';
-import{PATH as PATH1}from'./props.js?v=480ad80f';
-import{borough}from'./borough.js?v=480ad80f';
-import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=480ad80f';
+import{inPoly}from'./core.js?v=8824ff79';
+import{archOpen}from'./arch.js?v=8824ff79';
+import{marketOpen,marketIn}from'./market.js?v=8824ff79';
+import{savoyOpen}from'./savoy.js?v=8824ff79';
+import{courtOpen}from'./somerset.js?v=8824ff79';
+import{PATH as PATH1}from'./props.js?v=8824ff79';
+import{borough}from'./borough.js?v=8824ff79';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=8824ff79';
 const PATH=[...PATH1,...PATH2];
-import{handsUI}from'./hands.js?v=480ad80f';
+import{handsUI}from'./hands.js?v=8824ff79';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=480ad80f';
-import{embankOpen}from'./embank.js?v=480ad80f';
-import{pane}from'./window.js?v=480ad80f';
+import{deck}from'./bridge.js?v=8824ff79';
+import{embankOpen}from'./embank.js?v=8824ff79';
+import{pane}from'./window.js?v=8824ff79';
 const st={h:20};
 const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]

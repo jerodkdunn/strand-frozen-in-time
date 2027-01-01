@@ -1,5 +1,5 @@
 // The timber-framed hut in the middle of Soho Square: brick below, a jettied black-and-white storey, four gables under a steep tiled roof.
-import{MAT,Frame}from'./builder.js?v=480ad80f';
+import{MAT,Frame}from'./builder.js?v=8824ff79';
 export function plan(ctx){for(const b of ctx.D.b)if(b.i===27595||b.o===27595)b.hero='soho'}
 export function build(ctx){
   const{B,D,raw,colliders}=ctx,b=D.b.find(b=>b.i===27595);if(!b)return;const p=[];for(let i=0;i<b.p.length;i+=2)p.push([b.p[i]/100,b.p[i+1]/100]);

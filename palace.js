@@ -1,14 +1,14 @@
 // The Palace of Westminster: clock tower, Victoria Tower, central lantern, river pavilions, Westminster Hall. Levels scaled from the river photographs against the known 96.3, 98.5 and 91.4 m.
-import{MAT,Frame}from'./builder.js?v=480ad80f';
-import{lump}from'./orders.js?v=480ad80f';
-import{ring,disc}from'./stmartin.js?v=480ad80f';
-import{HONEY,HONEYD,IRON,GOLD,set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=480ad80f';
+import{MAT,Frame}from'./builder.js?v=8824ff79';
+import{lump}from'./orders.js?v=8824ff79';
+import{ring,disc}from'./stmartin.js?v=8824ff79';
+import{HONEY,HONEYD,IRON,GOLD,set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=8824ff79';
 const A0=-.1124,T=[Math.cos(A0),Math.sin(A0)],N=[-T[1],T[0]]; // the building's own axes: along the short side, and up its length
 const at=(O,u,v)=>[O[0]+T[0]*u+N[0]*v,O[1]+T[1]*u+N[1]*v];
 // four faces of a square tower, each as a wall frame with s measured from its centre line
 const faces=(O,r)=>[0,1,2,3].map(i=>{const k=[[-1,-1],[1,-1],[1,1],[-1,1]],a=k[i],b=k[(i+1)%4],F=new Frame([at(O,a[0]*r,a[1]*r),at(O,b[0]*r,b[1]*r)]);F.R=null;return F});
 export const BEN=[-136.5,-1011.3],VIC=[-191,-1275.4],MID=[-147.4,-1157.2];
-export const LANT=[[29516,2.3,50,1],[30137,2.5,52.5,1],[30166,2.7,47],[29481,2.4,45],[29566,2.0,42],[30337,2.2,43],[29531,2.0,36],[29535,2.4,39],[30160,0,0]].filter(l=>l[1]);
+export const LANT=[[29516,2.3,50,1],[30137,2.5,52.5,1],[30166,2.7,47],[29481,2.0,38.6],[29566,2.0,42],[30337,2.2,43],[29531,1.6,30.5],[29535,1.9,32.5],[30160,0,0]].filter(l=>l[1]);
 const OWN=new Set([23347,23341,23345,23346,23343]);
 export function palacePlan(ctx){const{D}=ctx,drop=new Set([29366,29354,29329,29397,29360,29349,29670,30158,23350,30279,30347,30344,30289,29665,30283,29494,29504,...LANT.map(l=>l[0])]);
   const gone=D.b.filter(b=>drop.has(b.i)).map(b=>ctx.un(b.p));
@@ -86,21 +86,46 @@ function victoria(ctx){const{B,raw,triF}=ctx,O=VIC,g=raw(-191,-1290)-.3,Z=h=>g+h
 export function flag(ctx,x,y,h,w,hh,o={}){const{B}=ctx,b=B.bake;B.bake=false;const n=B.low?6:12,az=o.az??-.5,cx=Math.cos(az),cy=Math.sin(az);B.flag=0;const P=(u,v,s)=>{const f=u*w,z=Math.sin(u*7+v*1.2)*.22*Math.sqrt(u)*w/5;return[x+cx*f-cy*(z+s),y+cy*f+cx*(z+s),h-u*u*hh*.35+v*hh]};
   const band=(a,b,c,d,col,s)=>{set(B,MAT.PLAIN,col);for(let i=0;i<n;i++)for(const e of[-1,1]){const t=i/n,q=(i+1)/n,g=(k,y0,y1)=>{const U=a+(c-a)*k;return[P(U,y0+0,e*s),P(U,y1,e*s)]};const[p0,p1]=g(t,b[0]+(d[0]-b[0])*t,b[1]+(d[1]-b[1])*t),[q0,q1]=g(q,b[0]+(d[0]-b[0])*q,b[1]+(d[1]-b[1])*q),V=p=>B.v(p[0],p[1],p[2],-cy*e,cx*e,.1,p[0],p[2],1/2048,1/2048,1),A=[p0,q0,q1,p1].map(V);B.tri(A[0],A[1],A[2]);B.tri(A[0],A[2],A[3])}};
   if(o.col){band(0,[0,1],1,[0,1],o.col,.004)}else{const W=[232,230,224],R=[186,24,38];band(0,[0,1],1,[0,1],[28,42,104],.004);band(0,[-.02,.16],1,[.84,1.02],W,.008);band(0,[.84,1.02],1,[-.02,.16],W,.008);band(0,[.0,.07],1,[.93,1.0],R,.011);band(0,[.93,1.0],1,[.0,.07],R,.011);band(0,[.33,.67],1,[.33,.67],W,.014);band(.415,[0,1],.585,[0,1],W,.014);band(0,[.4,.6],1,[.4,.6],R,.018);band(.45,[0,1],.55,[0,1],R,.018)}B.bake=b}
-function middle(ctx){const{B,raw}=ctx,O=MID,g=raw(...O)*0+4.6,Z=h=>g+h,low=B.low;B.sel(...O,'hero');B.bake=true;set(B,MAT.ASHLAR,HONEY);const a=A0+Math.PI/8,n=8,oct=(r,f)=>{for(let i=0;i<8;i++){const m=A0+i*Math.PI/4,k=r/Math.cos(Math.PI/8),P=t=>[O[0]+Math.cos(t)*k,O[1]+Math.sin(t)*k],F=new Frame([P(m-Math.PI/8),P(m+Math.PI/8)]);F.R=null;f(F,i,P(m+Math.PI/8))}};
-  // octagonal hall roof rising to the lantern
-  oct(9.4,F=>{pan(B,.6,3);B.panel(F,0,F.L,Z(3),Z(26));plain(B);strg(B,F,0,F.L,Z(25.4),.5,.35)});set(B,MAT.LEAD,IRON);prism(B,...O,8,A0,[[9.2,Z(25.8)],[7.6,Z(32)]]);
-  oct(7.3,(F,i,p)=>{const L=F.L,c=L/2;set(B,MAT.ASHLAR,HONEY);B.panel(F,0,L,Z(30),Z(38));for(let k=0;k<2;k++){const s=c+(k-.5)*2;ghole(B,F,k?c:0,k?L:c,s,.72,Z(39.6),Z(54.5),1.2,Z(38),Z(58));gwin(B,F,s,.72,Z(39.6),Z(54.5),1.2,{n:2,t:[.33,.66],dp:.6,seed:i*3+k,mw:.14,flat:1,tr:low?0:1})}strg(B,F,0,L,Z(38.4),.5,.35);strg(B,F,0,L,Z(56.8),.5,.4);pan(B,.6,1.4);B.panel(F,0,L,Z(58),Z(59.6),.1);plain(B);B.box(F,0,L,Z(59.5),Z(59.75),-.4,.2,'ftb');
-    // corner buttresses and their pinnacles
-    prism(B,...p,8,A0,[[1.05,Z(29)],[1.05,Z(38)],[.8,Z(40)],[.8,Z(52)],[.62,Z(54)],[.62,Z(60)]]);pinnacle(B,...p,Z(60),.55,7.4,{a:A0,vane:1});const q=[p[0]+(p[0]-O[0])*.13,p[1]+(p[1]-O[1])*.13];pinnacle(B,...q,Z(50),.34,9,{a:A0});});
-  prism(B,...O,8,A0,[[6.9,Z(59.4)],[4.2,Z(63)]]);
-  oct(3.7,(F,i,p)=>{const L=F.L,c=L/2;set(B,MAT.ASHLAR,HONEY);for(const d of[0,-.5])ghole(B,F,0,L,c,L*.3,Z(64.6),Z(72),1.4,Z(62),Z(76),d);gwin(B,F,c,L*.3,Z(64.6),Z(72),1.4,{open:1,dp:.5,n:2,t:[.5],gl:.35,tr:low?0:1});strg(B,F,0,L,Z(75.4),.4,.3);prism(B,...p,6,0,[[.42,Z(61)],[.36,Z(74)]]);pinnacle(B,...p,Z(74),.34,5.6,{a:A0})});
-  const P=[[3.2,Z(75.8)],[2.6,Z(77)]];const m=low?4:12;for(let i=0;i<=m;i++){const t=i/m,r=2.6*(1-t)*(1-.18*Math.sin(t*3.14))+.12;P.push([r,Z(77.2+t*13.2)]);if(!low&&i<m)P.push([r+.13,Z(77.35+t*13.2)],[r*.97,Z(77.6+t*13.2)])}prism(B,...O,8,A0,P);B.flag=12;B.m=MAT.PLAIN;B.c=GOLD;B.lathe(...O,[[.1,Z(90.2)],[.3,Z(90.6)],[.08,Z(91)],[.06,Z(92.4)],[0,Z(93)]],6);B.flag=0;B.bake=false}
+// Levels and widths read from a river panorama (Diliff, 2007) through a camera solved on the clock tower; heights are metres above sea level.
+function middle(ctx){const{B}=ctx,O=MID,low=B.low;B.sel(...O,'hero');B.bake=true;set(B,MAT.ASHLAR,HONEY);const oct=(r,f)=>{for(let i=0;i<8;i++){const m=A0+i*Math.PI/4,k=r/Math.cos(Math.PI/8),P=t=>[O[0]+Math.cos(t)*k,O[1]+Math.sin(t)*k],F=new Frame([P(m-Math.PI/8),P(m+Math.PI/8)]);F.R=null;f(F,i,P(m+Math.PI/8))}};
+  const out=(p,k)=>[O[0]+(p[0]-O[0])*k,O[1]+(p[1]-O[1])*k];
+  // the octagonal hall, its roof rising to the lantern
+  oct(9.4,F=>{pan(B,.6,3);B.panel(F,0,F.L,7.6,30);plain(B);strg(B,F,0,F.L,29.4,.5,.35)});set(B,MAT.LEAD,IRON);prism(B,...O,8,A0,[[9.2,29.8],[6.4,34]]);
+  // great lantern: two tall lights in each of eight faces
+  oct(5.6,(F,i,p)=>{const L=F.L,c=L/2;set(B,MAT.ASHLAR,HONEY);B.panel(F,0,L,31,36.6);for(let k=0;k<2;k++){const s=c+(k-.5)*1.62;ghole(B,F,k?c:0,k?L:c,s,.5,37.6,49.2,.9,36.6,51);gwin(B,F,s,.5,37.6,49.2,.9,{n:2,t:[.36,.7],dp:.5,seed:i*3+k,mw:.12,flat:1,tr:low?0:1})}strg(B,F,0,L,36.9,.42,.3);strg(B,F,0,L,50.2,.42,.35);pan(B,.5,1.2);B.panel(F,0,L,51,52,.1);plain(B);B.box(F,0,L,51.9,52.1,-.35,.16,'ftb');
+    // clasping buttress at each angle, and a pinnacle standing free of it on a flying strut
+    prism(B,...p,8,A0,[[.95,30],[.95,37],[.72,39],[.72,45.4],[.5,46.6],[.5,51.6]]);pinnacle(B,...p,51.4,.42,4.6,{a:A0,vane:1});
+    const q=out(p,1.11);prism(B,...q,8,A0,[[.62,31],[.62,38.6],[.36,40],[.36,46.4]]);pinnacle(B,...q,46.2,.3,4.8,{a:A0});
+    for(const z of[41.5,46])beam(B,p,q,z,.2)});
+  // steep gabled slope up to the small lantern
+  set(B,MAT.ASHLAR,HONEY);prism(B,...O,8,A0,[[5.1,51.6],[4.3,52.6],[2.95,55.4]]);
+  oct(4.0,(F,i,p)=>{pinnacle(B,...out(p,.97),52,.26,5,{a:A0})});
+  oct(2.55,(F,i,p)=>{const L=F.L,c=L/2;set(B,MAT.ASHLAR,HONEY);for(let k=0;k<2;k++){const s=c+(k-.5)*.84;for(const d of[0,-.4])ghole(B,F,k?c:0,k?L:c,s,.29,55.9,60.1,.55,54.8,62.2,d);gwin(B,F,s,.29,55.9,60.1,.55,{open:1,dp:.4,n:1,t:[.5],gl:.35,tr:0})}strg(B,F,0,L,61.6,.34,.25);prism(B,...p,6,0,[[.3,54.6],[.26,62.4]]);pinnacle(B,...p,62.2,.24,3.8,{a:A0});
+    const q=out(p,1.24);prism(B,...q,6,0,[[.17,54],[.13,60]]);pinnacle(B,...q,59.9,.15,2.9,{a:A0});beam(B,p,q,58.4,.13)});
+  // crown stage, then the crocketed spire
+  set(B,MAT.ASHLAR,HONEY);prism(B,...O,8,A0,[[2.55,62.2],[2.25,62.7],[1.85,65.9],[2.05,66.1],[2.05,66.4],[1.5,66.6]]);
+  const P=[[1.5,66.5]],m=low?4:11;for(let i=0;i<=m;i++){const t=i/m,r=1.5*(1-t)+.11;P.push([r,66.8+t*10.6]);if(!low&&i<m)P.push([r+.09,66.95+t*10.6],[r*.97,67.15+t*10.6])}prism(B,...O,8,A0,P);B.flag=12;B.m=MAT.PLAIN;B.c=GOLD;B.lathe(...O,[[.1,77.2],[.26,77.6],[.07,78],[.05,79.4],[0,80]],6);B.flag=0;B.bake=false}
+function beam(B,p,q,z,t){const F=new Frame([p,q]);F.R=null;B.box(F,0,F.L,z-t,z+t,-t*.6,t*.6,'fbtd')}
+// The ventilation lanterns: square stages stepping in under a leaded spirelet, each to its own silhouette in the same panorama.
+// st: [foot, head, half-side, kind] from the bottom up; kind w = lights, o = open, s = plain panelled.
+const VENTS={
+  30137:{st:[[20,38.8,2.6,'w',35.6],[39.8,43.5,1.6,'s'],[45,47.4,.98,'o']],tip:52.2,c:0},
+  30166:{st:[[20,43.9,3.25,'o',39.2],[46.2,50.4,1.1,'s']],tip:53.2,c:1},
+  29516:{st:[[20,37,1.85,'w',31.4],[37.3,43.2,1.3,'s'],[43.5,46.2,.78,'s'],[46.3,48.4,.38,'o']],tip:50.4,c:0},
+  30337:{st:[[20,30.5,2.15,'s'],[32.2,36.6,1.7,'s'],[37.2,39.3,.98,'s'],[39.4,41.8,.46,'o']],tip:44.6,c:1},
+  29566:{st:[[18,38.2,2.3,'w',33]],tip:0,c:0}};
+function vent(ctx,q,V){const{B}=ctx,low=B.low,col=V.c?[74,80,88]:[206,198,178],mt=V.c?MAT.LEAD:MAT.ASHLAR;B.sel(...q,'hero');const bk=B.bake;B.bake=false;const n=V.st.length;
+  V.st.forEach(([a,b,r,k,lo],j)=>{for(const F of faces(q,r)){const L=F.L,c=L/2;F.R=null;set(B,mt,col);if(k==='s'){pan(B,.3,1.4);B.panel(F,0,L,a,b);plain(B)}else{const z0=lo??a+.3,z1=b-.9,m=r>1.2?(r>2.9?4:3):1,w=L/m;B.panel(F,0,L,a,z0-.3);for(let i=0;i<m;i++){const s=(i+.5)*w;for(const d of k==='o'?[0,-.25]:[0])ghole(B,F,i*w,(i+1)*w,s,w*.27,z0,z1-w*.3,w*.4,z0-.3,b,d);gwin(B,F,s,w*.27,z0,z1-w*.3,w*.4,k==='o'?{open:1,dp:.25,n:1,tr:0}:{n:2,dp:.3,seed:i,tr:0,t:[.5]})}}B.box(F,0,L,b-.3,b,-.2,.14,'ftb')}
+    for(const u of[-1,1])for(const v of[-1,1]){const p=at(q,u*r,v*r),t=Math.max(.1,r*.09);set(B,mt,col);prism(B,...p,low?4:8,A0,[[t*1.5,a],[t*1.5,b-.2],[t,b+.1]]);pinnacle(B,...p,b,t,Math.max(.7,r*.75),{a:A0})}
+    const nx=V.st[j+1];set(B,MAT.LEAD,V.c?[62,68,76]:IRON);if(nx)skirt(B,q,r*.96,b-.1,nx[2],nx[0]+.3);else if(V.tip){skirt(B,q,r*1.04,b-.1,.12,b+(V.tip-b)*.62,r>.9?.34:.5);B.lathe(...q,[[.07,b+(V.tip-b)*.55],[.05,V.tip-.3],[.12,V.tip-.2],[0,V.tip]],5)}else skirt(B,q,r*.96,b-.5,r*.3,b-.2)});B.bake=bk}
+// a square roof with swept sides from one half-side to another
+function skirt(B,q,r0,z0,r1,z1,k=.38){const P=[];for(const[t,e]of[[0,0],[.45,0],[1,0]]){const r=r0+(r1-r0)*(t===.45?.45+k*.5:t);P.push([r,z0+(z1-z0)*t])}prism(B,...q,4,A0,P)}
 // ---------------------------------------------------------------- Westminster Hall: the old stone barn under its great slate roof
-function hall(ctx){const{B,raw}=ctx,Q=[[-174.93,-1070.39],[-197.32,-1066.44],[-210.39,-1139.56],[-188.02,-1143.45]],g=4.4,low=B.low,E=g+15.2,RG=g+28.0,OLD=[186,172,140];B.bake=true;
+function hall(ctx){const{B,raw}=ctx,Q=[[-174.93,-1070.39],[-197.32,-1066.44],[-210.39,-1139.56],[-188.02,-1143.45]],g=4.4,low=B.low,HW=ctx.hallWest,E=HW?17.05:g+15.2,RG=HW?27:g+28.0,OLD=[186,172,140];B.bake=true;
   const wall=(a,b)=>{const F=new Frame([a,b],0,0);F.hb=2;F.R=B.rect(F.L,E+1.6-F.hb,1.2);F.R.y0=F.hb;F.R.pts=[a,b];return F},mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let sd=5;
   // slopes (ridge runs north to south)
   const N0=mid(Q[0],Q[1]),S0=mid(Q[2],Q[3]);B.sel(...mid(N0,S0),'base');
-  for(const[a,b]of[[Q[1],Q[2]],[Q[3],Q[0]]]){const F=wall(a,b);set(B,MAT.SLATE,[98,96,88]);const W=11.4,l=Math.hypot(W,RG-E);const m=8;for(let i=0;i<m;i++){const s=F.L*i/m,z=F.L*(i+1)/m;B.R=null;const R=F.R;F.R=null;B.q(F,[s,E-.3,.1],[z,E-.3,.1],[z,RG,-W],[s,RG,-W],[0,W/l,(RG-E)/l],'f');F.R=R}
+  for(const[a,b]of HW?[[Q[3],Q[0]]]:[[Q[1],Q[2]],[Q[3],Q[0]]]){const F=wall(a,b);set(B,MAT.SLATE,[98,96,88]);const W=11.4,l=Math.hypot(W,RG-E);const m=HW?0:8;for(let i=0;i<m;i++){const s=F.L*i/m,z=F.L*(i+1)/m;B.R=null;const R=F.R;F.R=null;B.q(F,[s,E-.3,.1],[z,E-.3,.1],[z,RG,-W],[s,RG,-W],[0,W/l,(RG-E)/l],'f');F.R=R}
     set(B,MAT.ASHLAR,OLD);B.panel(F,0,F.L,F.hb,E+.9);B.q(F,[0,E-.6,-.5],[F.L,E-.6,-.5],[F.L,E+.9,-.5],[0,E+.9,-.5],[0,0,-1]);B.box(F,0,F.L,E+.85,E+.95,-.55,.1,'ftb');strg(B,F,0,F.L,E-.5,.5,.3);const nm=Math.round(F.L/3.2);for(let i=0;i<nm;i++){const s=(i+.5)*F.L/nm;B.box(F,s-.95,s+.95,E+.9,E+1.75,-.55,.1,'flrtb')}
     if(a===Q[1])for(let i=0;i<12;i++){const s=(i+.5)*F.L/12;B.sel(...F.at(s,0).slice(0,2),'hi');hood(B,F,s,1.35,E-3.6,1.4,.2,.18);set(B,MAT.ASHLAR,OLD);B.bake=false;gwinIn(B,F,s,1.35,E-5.4,E-3.6,1.4,sd++,OLD);B.bake=true;B.sel(...mid(N0,S0),'base');
       // stone flyers coming down over the lean-to
@@ -112,9 +137,9 @@ function hall(ctx){const{B,raw}=ctx,Q=[[-174.93,-1070.39],[-197.32,-1066.44],[-2
     set(B,MAT.ASHLAR,OLD);for(const e of[-1,1]){B.q(F,[c+e*L/2,E+4.6,.1],[c,RG+4.4,.1],[c,RG+4.4,-1],[c+e*L/2,E+4.6,-1],[e*.68,.72,0],'t')}pinnacle(B,...F.at(c,-.4).slice(0,2),RG+3.8,.5,5,{square:1});
     // back of the gable
     B.tri(...[[0,E],[L,E],[c,RG+4.2]].map(p=>B.fv(F,p[0],p[1],-1,0,0,-1,p[0],p[1],1)));
-    for(const s of[-2.4,L+2.4]){const q=F.at(s,-1.2),a=Math.atan2(F.ny,F.nx);prism(B,q[0],q[1],4,a,[[3.4,2],[3.4,g+6],[3.2,g+6.4],[3.2,E+4.4],[3.5,E+4.7],[3.5,E+5.9],[3.1,E+5.9],[3.1,E+5.0],[0,E+5.1]]);const G=new Frame([F.at(s-3.2,2.02).slice(0,2),F.at(s+3.2,2.02).slice(0,2)]);G.R=null;for(const y of[g+8.5,E+.6]){gwinIn(B,G,3.2,.7,y,y+1.9,.8,sd++,OLD);hood(B,G,3.2,.7,y+1.9,.8,.18,.14)}for(let i=0;i<4;i++)B.box(G,.3+i*1.65,1.15+i*1.65,E+5.9,E+6.7,-.4,.3,'flrt')}}
+    for(const s of HW?[-2.4]:[-2.4,L+2.4]){const q=F.at(s,-1.2),a=Math.atan2(F.ny,F.nx);prism(B,q[0],q[1],4,a,[[3.4,2],[3.4,g+6],[3.2,g+6.4],[3.2,E+4.4],[3.5,E+4.7],[3.5,E+5.9],[3.1,E+5.9],[3.1,E+5.0],[0,E+5.1]]);const G=new Frame([F.at(s-3.2,2.02).slice(0,2),F.at(s+3.2,2.02).slice(0,2)]);G.R=null;for(const y of[g+8.5,E+.6]){gwinIn(B,G,3.2,.7,y,y+1.9,.8,sd++,OLD);hood(B,G,3.2,.7,y+1.9,.8,.18,.14)}for(let i=0;i<4;i++)B.box(G,.3+i*1.65,1.15+i*1.65,E+5.9,E+6.7,-.4,.3,'flrt')}}
   // south gable over St Stephen's
-  {const F=wall(Q[2],Q[3]),L=F.L,c=L/2;F.R=null;B.sel(...S0,'base');set(B,MAT.ASHLAR,OLD);B.panel(F,0,L,3,E+.9);B.tri(...[[0,E+.9],[L,E+.9],[c,RG+1.4]].map(p=>B.fv(F,p[0],p[1],0,0,0,1,p[0],p[1],1)))}
+  if(!HW){const F=wall(Q[2],Q[3]),L=F.L,c=L/2;F.R=null;B.sel(...S0,'base');set(B,MAT.ASHLAR,OLD);B.panel(F,0,L,3,E+.9);B.tri(...[[0,E+.9],[L,E+.9],[c,RG+1.4]].map(p=>B.fv(F,p[0],p[1],0,0,0,1,p[0],p[1],1)))}
   B.bake=false}
 const gwinIn=(B,F,c,w,y0,sp,r,seed,col)=>{set(B,MAT.ASHLAR,col.map(v=>v*.9));const A=arc(w,r,B.low?4:8);set(B,MAT.PLAIN,[30,30,33]);const z=B.fv(F,c,sp,.03,0,0,1,0,0,.8),I=[[-w,y0-sp],[w,y0-sp],...A.slice().reverse()].map(p=>B.fv(F,c+p[0],sp+p[1],.03,0,0,1,0,0,.8));for(let i=0;i<I.length;i++)B.tri(z,I[i],I[(i+1)%I.length]);set(B,MAT.ASHLAR,col);B.box(F,c-.07,c+.07,y0,sp+r*.8,.03,.15,'flr');for(const e of[-1,1])B.box(F,c+e*w-.09,c+e*w+.09,y0,sp,0,.16,'flr');B.box(F,c-w-.15,c+w+.15,y0-.2,y0,0,.22,'flrt')};
 // the higher blocks carry open turrets at their corners
@@ -124,8 +149,8 @@ function pavilions(ctx){const{B,D,un,raw}=ctx,S=new Map(D.b.map(b=>[b.i,b]));B.b
     // steep roof with cresting inside the turrets
     const c=q4(b).reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);b.rf=b.rf}
   // the lesser spires along the skyline: ventilating shafts and stair turrets
-  for(const[i,r,zt,c]of LANT){const b=S.get(i);if(!b)continue;const p=un(b.p),q=[p.reduce((a,v)=>a+v[0],0)/p.length,p.reduce((a,v)=>a+v[1],0)/p.length],H=zt-28;B.sel(...q,'hero');turret(B,...q,r,A0,{y0:18,y1:28+H*.3,str:[28+H*.05],st:[[H*.24,.9]],cap:H*.42,vane:1,pw:.5,ph:3,col:c?[214,206,186]:HONEY})}
-  for(const[p,r,h]of[[[-153,-1070.8],1.7,28],[[-185.6,-1157.4],1.9,33],[[-215.2,-1138.6],1.9,31],[[-217.4,-1152],1.9,31],[[-154.3,-1275.6],1.8,28]]){B.sel(...p,'hero');turret(B,...p,r,A0,{y0:3,y1:4.6+h-3,str:[9,15,21,4.6+h-4],st:[[3.2,.96]],cap:6,vane:1,pw:.5,ph:3})}
+  for(const[i,r,zt,c]of LANT){const b=S.get(i);if(!b)continue;const p=un(b.p),q=[p.reduce((a,v)=>a+v[0],0)/p.length,p.reduce((a,v)=>a+v[1],0)/p.length],H=zt-28;if(VENTS[i]){vent(ctx,q,VENTS[i]);continue}B.sel(...q,'hero');turret(B,...q,r,A0,{y0:18,y1:28+H*.3,str:[28+H*.05],st:[[H*.24,.9]],cap:H*.42,vane:1,pw:.5,ph:3,col:c?[214,206,186]:HONEY})}
+  for(const[p,r,h]of[[[-153,-1070.8],1.7,28],...(ctx.hallWest?[[[-154.3,-1275.6],1.8,28]]:[[[-185.6,-1157.4],1.9,33],[[-215.2,-1138.6],1.9,31],[[-217.4,-1152],1.9,31],[[-154.3,-1275.6],1.8,28]])]){B.sel(...p,'hero');turret(B,...p,r,A0,{y0:3,y1:4.6+h-3,str:[9,15,21,4.6+h-4],st:[[3.2,.96]],cap:6,vane:1,pw:.5,ph:3})}
   B.bake=false}
 // the same towers in their plainest form for the view from elsewhere, over a simple block for the ranges
 export function palaceFar(ctx){const{B}=ctx,low=B.low;B.low=true;ben(ctx);victoria(ctx);middle(ctx);B.low=low;B.bake=false;B.R=null;const C=HONEY.map(v=>v*.92),bl=(u,v,w,l,h)=>{const p=[[-1,-1],[1,-1],[1,1],[-1,1]].map(k=>at([u,v],k[0]*w/2,k[1]*l/2)),F=new Frame([...p,p[0]]);F.R=null;set(B,MAT.ASHLAR,C);pan(B,1.14,5.9);B.panel(F,0,F.L,2,h);plain(B);set(B,MAT.LEAD,IRON);B.poly(p,[],h,1,ctx.triF);set(B,MAT.ASHLAR,C);for(let s=0;s<F.L;s+=4.3)B.box(F,s,s+.7,2,h+3.5,0,.5,'flrt')};
