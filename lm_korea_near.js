@@ -1,5 +1,5 @@
 // The other memorials of the same lawn, more simply: Chindits, Lord Trenchard, Fleet Air Arm, Iraq and Afghanistan. Places from the survey; sizes and forms from general knowledge, not from matched photographs.
-import{MAT}from'./builder.js?v=f4e2691a';import{Kit,rect,inset,ngon}from'./lm_hydecorner_kit.js?v=f4e2691a';import{Face}from'./lm_korea_relief.js?v=f4e2691a';
+import{MAT}from'./builder.js?v=096c7a4c';import{Kit,rect,inset,ngon}from'./lm_hydecorner_kit.js?v=096c7a4c';import{Face}from'./lm_korea_relief.js?v=096c7a4c';
 const X=[.1564,.9877],HD=99,PORT=[196,188,169],INK=[84,78,68],LK=[[.050,.055,.050,.42],[.095,.125,.105,.5],0,160];
 export const SPOTS={chindit:[-96.81,-722.44,1.3],trenchard:[-92.48,-698.95,1.9],fleet:[-93.22,-635.19,1.9],gulf:[-113.34,-706.54,4.2]};
 const run=(K,P,pr)=>{for(let i=0;i<pr.length-1;i++)K.loft(inset(P,-pr[i][0]),pr[i][1],inset(P,-pr[i+1][0]),pr[i+1][1],{top:0,ao:.9})};

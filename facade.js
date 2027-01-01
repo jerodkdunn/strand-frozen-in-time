@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=f4e2691a';
-import{MAT,rng,Frame}from'./builder.js?v=f4e2691a';
-import{ngWall}from'./gallery.js?v=f4e2691a';
-import{smWall}from'./stmartin.js?v=f4e2691a';
-import{myWall}from'./stmary.js?v=f4e2691a';
+import{brand,SW,SH}from'./brands.js?v=096c7a4c';
+import{MAT,rng,Frame}from'./builder.js?v=096c7a4c';
+import{ngWall}from'./gallery.js?v=096c7a4c';
+import{smWall}from'./stmartin.js?v=096c7a4c';
+import{myWall}from'./stmary.js?v=096c7a4c';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -182,7 +182,7 @@ export function facade(B,F,b,st,o){
   cornice(B,F,0,L,corH,st.cor,0,{dent:!o.lod&&!jog&&st.cor>.6});
   if(attic&&!o.lod)band(B,F,0,L,top-.35,.35,.28);
   const pt=top+(st.bal?1.15:.95);
-  if(st.bal&&L>3&&!o.lod){balustrade(B,F,0,L,top+.02,1.1,-.34,0,{urn:st.order&&o.seed%2===0});}
+  if(st.bal&&L>3&&!o.lod){balustrade(B,F,0,L,top+.02,1.1,-.34,0,{urn:st.order&&o.seed%2===0&&o.H>12});}
   else{set(st.mat,st.col);B.panel(F,0,L,top,pt-.14);B.q(F,[0,top-.6,-.34],[L,top-.6,-.34],[L,pt,-.34],[0,pt,-.34],[0,0,-1]);set(MAT.STUCCO,trim);if(!F.curved)B.box(F,0,L,pt-.14,pt,-.4,.07,'ftb');else B.mould(F,0,L,[[0,pt-.14],[.07,pt-.14],[.07,pt],[-.4,pt]])}
   // ---- ground floor
   ground(B,F,b,st,{...o,gf,trim,nb,w,mg,X,jog,set});

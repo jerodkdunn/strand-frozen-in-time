@@ -1,11 +1,11 @@
 // Somerset House. Plan from the map, roofs and court level from the laser survey, every level and width of the Strand block from one photograph taken
 // in the court (camera solved on eight pilasters, 2.2 px over 19 points), the ranges from a second one down the court.
-import{MAT,Frame}from'./builder.js?v=f4e2691a';
-import{cornice,balustrade,glass}from'./facade.js?v=f4e2691a';
-import{corinthian,corPilaster,lump,swag}from'./orders.js?v=f4e2691a';
-import{gablet,recess,hood}from'./gallery.js?v=f4e2691a';
-import{archHole,ring}from'./stmartin.js?v=f4e2691a';
-import{sub,inset,column}from'./arch.js?v=f4e2691a';
+import{MAT,Frame}from'./builder.js?v=096c7a4c';
+import{cornice,balustrade,glass}from'./facade.js?v=096c7a4c';
+import{corinthian,corPilaster,lump,swag}from'./orders.js?v=096c7a4c';
+import{gablet,recess,hood}from'./gallery.js?v=096c7a4c';
+import{archHole,ring}from'./stmartin.js?v=096c7a4c';
+import{sub,inset,column}from'./arch.js?v=096c7a4c';
 const O=[352.04,198.56],P=(s,v)=>[O[0]+.9104*s-.4137*v,O[1]+.4137*s+.9104*v],L=(x,y)=>[.9104*(x-O[0])+.4137*(y-O[1]),-.4137*(x-O[0])+.9104*(y-O[1])];
 const ST=[196,192,181],SOOT=[134,131,122],LEAD=[126,130,132],SLATE=[80,82,87],WHITE=[230,229,223],DARK=[124,120,110],BR=[116,152,132];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,ST),rw=B=>set(B,MAT.RUSTIC,ST);

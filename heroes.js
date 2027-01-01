@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=f4e2691a';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=f4e2691a';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=f4e2691a';
+import{standins}from'./landmarks.js?v=096c7a4c';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=096c7a4c';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=096c7a4c';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,TOP as NG_TOP}from'./gallery.js?v=f4e2691a';
-import{MAT,rng,Frame}from'./builder.js?v=f4e2691a';
-import{charingPlan,charingShed}from'./charing.js?v=f4e2691a';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=f4e2691a';
-import{market}from'./market.js?v=f4e2691a';
-import{roh}from'./roh.js?v=f4e2691a';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=f4e2691a';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=f4e2691a';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=096c7a4c';
+import{MAT,rng,Frame}from'./builder.js?v=096c7a4c';
+import{charingPlan,charingShed}from'./charing.js?v=096c7a4c';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=096c7a4c';
+import{market}from'./market.js?v=096c7a4c';
+import{roh}from'./roh.js?v=096c7a4c';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=096c7a4c';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=096c7a4c';
 
-import{inPoly}from'./core.js?v=f4e2691a';
+import{inPoly}from'./core.js?v=096c7a4c';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path

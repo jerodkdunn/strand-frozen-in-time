@@ -175,7 +175,7 @@ if CFG.get('tile') or CFG.get('names'):
     for r in pin:
         n=(r.get('n') or '').strip();cat=r.get('c') or '';k=bool(KEEP.match(n));cf=r.get('conf') or 0
         if not n or len(n)>34 or ord(max(n))>0x2122:continue
-        if not k and (cf<.72 or not SHOPS.search(cat) or re.search(r'\bltd|limited|\bllc|online|\.com|\.co|consult|escort|luggage|group|agency|offices?\b|trading|holdings|property|estates|consult|solicitor|recruit|closed|service|permanently|@|\d{4}',n,re.I)):continue
+        if not k and (cf<.72 or not SHOPS.search(cat) or re.search(r'\bltd|limited|\bllc|online|\.com|\.co|consult|escort|luggage|group|agency|offices?\b|trading|holdings|property|estates|associates|ventures|architect|invest|chambers|dental|clinic|surgery|solicitor|recruit|closed|service|permanently|@|\d{4}',n,re.I)):continue
         n=clean(n).replace('Jhon','John')
         if n and len(n)<=24:C_.append((n,*r['at'],1+cf if k else cf,7 if re.search('restaurant|cafe|coffee|pub|bar$|bakery|eatery|dessert|juice|food',cat) else 9 if re.search('apparel|fashion|shoe|jewel',cat) else 8))
     C_.sort(key=lambda c:(-c[3],c[0],c[1]));seen=[];cnt=0
