@@ -1,6 +1,6 @@
 // The Queen Victoria Memorial before Buckingham Palace: Thomas Brock's marble and bronze on Aston Webb's stepped plateau (1901-1924).
 // Set out from eight photographs whose cameras were solved together; local axes: u to the right of the Queen's back (south-east), v the way she faces, down the Mall.
-import{Frame,MAT}from'./builder.js?v=8824ff79';import{sign}from'./facade.js?v=8824ff79';
+import{Frame,MAT}from'./builder.js?v=cb00e8fb';import{sign}from'./facade.js?v=cb00e8fb';
 const PI=Math.PI,CX=-1247.52,CY=-884.71,TH=33.6*PI/180,CA=Math.cos(TH),SA=Math.sin(TH),HD=90-33.6;
 const W=(u,v)=>[CX+u*SA+v*CA,CY-u*CA+v*SA],inv=(x,y)=>{const a=x-CX,b=y-CY;return[a*SA-b*CA,a*CA+b*SA]},D=(a,b)=>[a*SA+b*CA,-a*CA+b*SA];
 const S1=1/2048,MARBLE=[201,197,188],WARM=[203,197,184],GREEN=[196,204,192],STEP=[176,164,146],FL=7.62,GR=5.5,LAND=6.05;
