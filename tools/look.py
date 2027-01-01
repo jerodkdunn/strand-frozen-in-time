@@ -52,6 +52,7 @@ def main():
     for i in range(len(B)):grp.setdefault(fd(i),[]).append(i)
     SM={'brick':'B','stone':'S','plaster':'N','concrete':'M','glass':'M','metal':'M','wood':'V','timber_framing':'V'}
     HAND=json.load(open('tools/style.json')) if os.path.exists('tools/style.json') else {}
+    from streets_known import K as K_;ST_.update({k:v for k,v in K_.items() if k not in ST_})
     R_=[(q['n'],g) for q,g in SG() if q.get('n') in ST_ and q['t']=='road'];RT=STRtree([g for _,g in R_]);out={}
     def onst(i):
         g=G[i];c=[(R_[k][1].distance(g),R_[k][0]) for k in RT.query(g.buffer(17))];return min(c) if c else (99,0)

@@ -108,7 +108,7 @@ def add(i,q,g,own,top=None):
         if not st and LK:
             z=LK[str(i)] if isinstance(LK,dict) else LK[i]
             if q.get('part_of') and not m:o=LK[str(own)] if isinstance(LK,dict) else LK[own];z=[o[0],z[1],o[2]]
-            st=z[0];f=z[1] or None;kc=z[2]
+            st=z[0];f=z[1] or None;kc=z[2];h=z[3] if len(z)>3 else h
         elif not st:
             u=rn(i);st=SM[m][int(u*len(SM[m]))] if m in SM else ('V' if u<.35 else 'G' if u<.6 else 'S' if u<.85 else 'N')
         B.append(dict(i=i,own=own,g=s,s=st,f=f,h=h,low=q.get('low') or h,topv=q.get('top') or h,rf=q.get('roof'),slope=q.get('slope') or 0,n=q.get('n'),kc=kc,cl=q.get('osm_class'),sh=q.get('osm_roof_shape'),hero=HERO.get(own) or HERO.get(i)))

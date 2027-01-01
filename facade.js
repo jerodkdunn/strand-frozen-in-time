@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=f27db031';
-import{MAT,rng,Frame}from'./builder.js?v=f27db031';
-import{ngWall}from'./gallery.js?v=f27db031';
-import{smWall}from'./stmartin.js?v=f27db031';
-import{myWall}from'./stmary.js?v=f27db031';
+import{brand,SW,SH}from'./brands.js?v=563ccca5';
+import{MAT,rng,Frame}from'./builder.js?v=563ccca5';
+import{ngWall}from'./gallery.js?v=563ccca5';
+import{smWall}from'./stmartin.js?v=563ccca5';
+import{myWall}from'./stmary.js?v=563ccca5';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -21,6 +21,8 @@ export function styleOf(s,r){
     case'M':return{bw:3.0,gf:4.6,mat:pick(r,[MAT.CONCRETE,MAT.PLAIN]),gmat:MAT.PLAIN,col:pick(r,[GR,[168,164,156],[120,118,114]]),win:'plain',order:false,bal:false,roof:'plant',frame:[44,46,50],ww:.8,cor:.12,bars:3,modern:true};
     case'K':return{bw:3.12,gf:5.75,mat:MAT.BRICK,gmat:MAT.PLAIN,col:[150,86,70],trim:null,win:'flush',ratio:.52,order:false,bal:false,roof:'plant',frame:[214,216,216],ww:.5,cor:.14,bars:1,steel:true};
     case'W':return{bw:4,gf:6.2,mat:MAT.ASHLAR,gmat:MAT.ASHLAR,col:[178,160,126],trim:null,win:'arch',order:false,bal:false,roof:'gable',frame:[70,74,78],ww:.4,cor:.4,bars:1,noShop:true,chapel:true};
+    // Lutyens's Grosvenor Estate: silver-grey brick and white render in a chequerboard, one square to each window
+    case'L':return{bw:2.55,gf:3.1,mat:MAT.BRICK,gmat:MAT.BRICK,col:[150,140,128],trim:[228,224,214],win:'flush',ratio:.56,order:false,bal:false,roof:'flat',frame:[240,238,232],ww:.42,cor:.4,bars:0,noShop:true,chk:true};
     case'B':return{bw:3.0,gf:5.0,mat:MAT.CONCRETE,gmat:MAT.CONCRETE,col:[176,170,158],win:'brut',order:false,bal:false,roof:'plant',frame:[52,50,48],ww:.66,cor:.2,bars:3,noShop:true};
   }
 }
@@ -127,6 +129,7 @@ export function facade(B,F,b,st,o){
     for(const[a,c]of strips){B.panel(F,a,c,y0,ys);B.panel(F,a,c,yT,y1)}
     const dep=st.modern?.14:st.win==='brut'?.55:st.mat===2?.16:.26;
     for(let j=0;j<=nb;j++){const a=j===0?0:X(j-1)+w/2+ww/2,c=j===nb?L:X(j)+w/2-ww/2;set(st.mat,st.col);B.panel(F,a,c,ys,yT)}
+    if(st.chk&&!o.lod)for(let j=i&1;j<nb;j+=2){const a=X(j),z=a+w,c=a+w/2,d=.014;set(MAT.STUCCO,trim);B.panel(F,a,c-ww/2,y0,y1,d);B.panel(F,c+ww/2,z,y0,y1,d);B.panel(F,c-ww/2,c+ww/2,y0,ys,d);B.panel(F,c-ww/2,c+ww/2,yT,y1,d)}
     for(let j=0;j<nb;j++){
       const c=X(j)+w/2,a=c-ww/2,z=c+ww/2,seed=(o.seed*7+i*31+j*57)&255;set(st.mat,st.col);
       if(arch)archFill(B,F,a,z,sp,arch,yT);
@@ -134,7 +137,7 @@ export function facade(B,F,b,st,o){
       glass(B,F,a,z,ys,yT,-dep,st.bars,seed,st.frame,{arch});
       if(o.lod)continue;
       set(st.trim?MAT.STUCCO:st.mat===2?MAT.STUCCO:st.mat,trim);
-      if(st.modern)continue;
+      if(st.modern||st.chk)continue;
       if(st.vert){B.box(F,a-.02,z+.02,yT,Math.min(y1+(y1-y0)*.2,yT+(y1-y0)*.34),0,.03,'f',.9);continue}
       B.box(F,a-.14,z+.14,ys-.16,ys,-.02,.16,'flrtb');// sill
       if(st.win==='brut'){B.box(F,a-.3,a-.05,y0,y1,0,.45,'flr');continue}
@@ -260,22 +263,22 @@ function chapel(B,F,st,o){
 }
 export function ground(B,F,b,st,o){
   if(st.steel&&F.L>60)return steelfront(B,F,b,st,o);
-  const{L}=F,{h0,hb,gf,r,set,trim,jog}=o,y1=h0+gf,gc=st.gmat===2&&st.trim?st.trim:st.col;
+  const{L}=F,{h0,hb,gf,r,set,trim,jog}=o,y1=h0+gf,gc=st.gcol||(st.gmat===2&&st.trim?st.trim:st.col),wc=st.gcol||st.col;
   set(st.gmat===2?MAT.STUCCO:st.gmat,gc);
   if(jog){B.panel(F,0,L,hb,y1);if(!o.lod)band(B,F,0,L,y1-.3,.3,.12);return}
   const shop=o.shop;
   if(!shop){
     // formal ground storey: round-headed or square openings in rusticated stone, one entrance
     const{nb,w,X}=o,ww=w*.42,ys=h0+1.05,yT=y1-1.0,ar=st.mat===2||st.vert||st.modern?0:ww*.5,door=st.noDoor?-1:nb>>1;
-    set(st.gmat,st.col);
+    set(st.gmat,wc);
     const strips=F.curved?[...Array(nb)].map((_,j)=>[j===0?0:X(j),j===nb-1?L:X(j+1)]):[[0,L]];
     for(const[a,c]of strips){B.panel(F,a,c,yT,y1)}
     for(let j=0;j<=nb;j++){const a=j===0?0:X(j-1)+w/2+ww/2,c=j===nb?L:X(j)+w/2-ww/2;B.panel(F,a,c,hb,yT,0,[.72,.72,1,1])}
-    for(let j=0;j<nb;j++){const c=X(j)+w/2,a=c-ww/2,z=c+ww/2,dr=j===door,y=dr?h0+.12:ys;if(dr&&b.i===294&&!o.lod)o.ctx.mosaicDoor={F,c,h0};set(st.gmat,st.col);if(!dr)B.panel(F,a,z,hb,y,0,[.72,.72,1,1]);else B.box(F,a-.3,z+.3,hb,y,-.3,.35,'flrt');
+    for(let j=0;j<nb;j++){const c=X(j)+w/2,a=c-ww/2,z=c+ww/2,dr=j===door,y=dr?h0+.12:ys;if(dr&&b.i===294&&!o.lod)o.ctx.mosaicDoor={F,c,h0};if(dr)o.drs?.push([c,ww]);set(st.gmat,wc);if(!dr)B.panel(F,a,z,hb,y,0,[.72,.72,1,1]);else B.box(F,a-.3,z+.3,hb,y,-.3,.35,'flrt');
       if(ar)archFill(B,F,a,z,yT-ar,ar,yT);reveal(B,F,a,z,y,yT,.36,ar);glass(B,F,a,z,y,yT,-.36,dr?6:st.bars,(o.seed*3+j*17)&255,dr?pickc(o.seed):st.frame,{arch:ar});
       if(o.lod)continue;set(MAT.STUCCO,trim);if(!dr)B.box(F,a-.12,z+.12,y-.16,y,0,.14,'flrtb');if(ar)B.box(F,c-.15,c+.15,yT-.05,yT+.45,0,.14,'flrtb');
       if(dr&&!ar){B.box(F,a-.3,a-.02,h0,yT+.1,0,.2,'flr');B.box(F,z+.02,z+.3,h0,yT+.1,0,.2,'flr');B.mould(F,a-.45,z+.45,[[0,yT+.1],[.3,yT+.2],[.42,yT+.4],[.42,yT+.5],[0,yT+.55]],{m0:0,m1:0})}}
-    if(!o.lod){set(st.gmat,fr(st.col,.94));B.box(F,0,L,hb,h0+.62,0,.09,'ft')}
+    if(!o.lod){set(st.gmat,fr(wc,.94));B.box(F,0,L,hb,h0+.62,0,.09,'ft')}
     set(st.mat===2?MAT.STUCCO:st.mat,trim);if(!o.lod)B.mould(F,0,L,[[0,y1-.38],[.06,y1-.36],[.1,y1-.18],[.26,y1-.12],[.26,y1],[0,y1+.03]]);
     return
   }
@@ -289,7 +292,7 @@ export function ground(B,F,b,st,o){
     const a=k*sw,z=a+sw,pw=.26,S=slot[k],br=S?.br,col=br?.b||(o.fm&&!S?[34,33,31]:pickc(o.seed+k*5)),lt=col[0]+col[1]>330;
     if(!(o.fm===2&&!S)){set(MAT.STUCCO,gc);for(const e of[a,z-pw]){B.box(F,e,e+pw,hb,py,-.12,.13,'flr');if(!o.lod){B.box(F,e-.03,e+pw+.03,hb,h0+.38,0,.18,'flrt');B.mould(F,e-.02,e+pw+.02,[[.13,py-.75],[.2,py-.55],[.3,py-.2],[.3,py],[0,py]],{m0:0,m1:0})}}}
     if(o.fm===2&&!S){ // no shop is recorded here: the ground floor of a house, with windows and now and then a door
-      const m=Math.max(1,Math.round(sw/2.7)),bw=sw/m,yT=py-.5;for(let j=0;j<m;j++){const p=a+j*bw,q=p+bw,c=(p+q)/2,ww=Math.min(1.3,bw*.44),dr=j===0&&(o.seed+k)%3===0,y=dr?h0+.12:h0+1.05,u=c-ww/2,v=c+ww/2;const bk=st.gmat===2&&o.seed%5>1;set(st.gmat===2&&!bk?MAT.STUCCO:st.gmat,bk?st.col:gc);B.panel(F,p,u,hb,yT);B.panel(F,v,q,hb,yT);B.panel(F,p,q,yT,py);B.panel(F,u,v,hb,y);reveal(B,F,u,v,y,yT,.24,0);glass(B,F,u,v,y,yT,-.24,dr?6:st.bars,(o.seed*3+k*7+j*17)&255,dr?pickc(o.seed+k):st.frame);if(!dr&&!o.lod){set(MAT.STUCCO,trim);B.box(F,u-.1,v+.1,y-.14,y,0,.12,'flrtb')}}
+      const m=Math.max(1,Math.round(sw/2.7)),bw=sw/m,yT=py-.5;for(let j=0;j<m;j++){const p=a+j*bw,q=p+bw,c=(p+q)/2,ww=Math.min(1.3,bw*.44),dr=j===0&&(o.seed+k)%3===0,y=dr?h0+.12:h0+1.05,u=c-ww/2,v=c+ww/2;const bk=st.gmat===2&&o.seed%5>1;set(st.gmat===2&&!bk?MAT.STUCCO:st.gmat,bk?st.col:gc);if(dr)o.drs?.push([c,ww]);B.panel(F,p,u,hb,yT);B.panel(F,v,q,hb,yT);B.panel(F,p,q,yT,py);B.panel(F,u,v,hb,y);reveal(B,F,u,v,y,yT,.24,0);glass(B,F,u,v,y,yT,-.24,dr?6:st.bars,(o.seed*3+k*7+j*17)&255,dr?pickc(o.seed+k):st.frame);if(!dr&&!o.lod){set(MAT.STUCCO,trim);B.box(F,u-.1,v+.1,y-.14,y,0,.12,'flrtb')}}
       continue}
     const a1=a+pw,z1=z-pw,W=z1-a1;
     set(MAT.PLAIN,col);B.box(F,a1,z1,fy,py,-.1,.1,'ftb');

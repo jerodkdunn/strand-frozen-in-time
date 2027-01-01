@@ -1,9 +1,9 @@
 // The stucco palace-terraces round Regent's Park, by building number: isNash(b) says whether this building is one, nash(ctx,b) draws it.
 // A terrace is its real outline cut into parts (centre, wings, end pavilions, screens, bows, flanks, backs). Three rings are laid round that outline: P the outer face
 // (podium, arcade, entablature of a giant order), W the wall behind the columns, C the line of the main cornice. The table in nashes.js gives each terrace its rhythm.
-import{MAT,Frame,rng}from'./builder.js?v=f27db031';
-import{glass}from'./facade.js?v=f27db031';
-import{NT}from'./nashes.js?v=f27db031';
+import{MAT,Frame,rng}from'./builder.js?v=563ccca5';
+import{glass}from'./facade.js?v=563ccca5';
+import{NT}from'./nashes.js?v=563ccca5';
 const ST=MAT.STUCCO,RU=MAT.RUSTIC,BK=MAT.BRICK,PL=MAT.PLAIN,LD=MAT.LEAD,SL=MAT.SLATE,LM=[1/2048,1/2048];
 const CREAM=[238,232,214],BRICK=[136,116,90],SLATE=[88,94,104],LEAD=[124,126,126],IRON=[26,28,30],SASH=[242,240,234],BLUE=[108,134,158],DOOR=[[24,26,30],[22,34,52],[70,20,22],[24,44,36],[26,26,28]];
 const set=(B,m,c)=>{B.m=m;B.c=c},mul=(c,k)=>c.map(v=>Math.min(255,v*k)),hyp=Math.hypot;
