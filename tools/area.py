@@ -470,6 +470,23 @@ for _ in range(60000 if mainln else 0):
     if person(x,y,h):
         n+=1
         if rg_.random()<.42:r_=math.radians(h);n+=person(x+math.cos(r_)*.74,y-math.sin(r_)*.74,h+rg_.uniform(-5,5))
+# the shopping and theatre streets carry many more: people per metre of street, both pavements together
+BUSY={'Oxford Street':.95,'Regent Street':.6,'Piccadilly':.4,'Coventry Street':1.1,'Carnaby Street':.9,'Old Compton Street':.6,'New Bond Street':.3,'Old Bond Street':.3,'Charing Cross Road':.45,'Shaftesbury Avenue':.45,'Wardour Street':.3,'Victoria Street':.35,'Edgware Road':.3,'Baker Street':.25,'Marylebone High Street':.3,'Queensway':.4,'Praed Street':.25,'Haymarket':.3,'Gerrard Street':1.0,'Lisle Street':.5,'Dean Street':.3,'Frith Street':.3,'Greek Street':.3,'Berwick Street':.4,'Brewer Street':.35,'South Molton Street':.6,'Argyll Street':1.0,'James Street':.5,'St Christopher\'s Place':.6,'Long Acre':.6,'Cranbourn Street':1.0,'Irving Street':.8,'Swiss Court':1.2,'Leicester Square':1.4,'Westbourne Grove':.25,'Wilton Road':.25,'Warwick Way':.25,'Tachbrook Street':.2,'Church Street':.3,'Jermyn Street':.2,'Burlington Arcade':.5,'Poland Street':.25,'Great Marlborough Street':.35,'Tottenham Court Road':.4,'Brompton Road':.4,'Knightsbridge':.3,'Strand':.5,'Parliament Street':.3}
+rb_=np.random.default_rng(77);nb=0
+nrd={q.get('n') for q,g in C.road}
+for q,g in list(C.road)+[(q,g) for q,g in C.foot if q.get('n') not in nrd]:
+    k=BUSY.get(q.get('n'))
+    if not k or g.length<4:continue
+    for _ in range(rb_.poisson(k*g.length*.5)):
+        for _ in range(12):
+            t=rb_.random()*g.length;a=np.array(g.interpolate(t).coords[0]);b=np.array(g.interpolate(min(g.length,t+1)).coords[0])-a
+            if np.hypot(*b)<.5:continue
+            b/=np.hypot(*b);x,y=a+np.array([-b[1],b[0]])*rb_.choice([-1,1])*rb_.uniform(0,13);h=hd(*b)+(180 if rb_.random()<.5 else 0)+rb_.uniform(-12,12)
+            if person(x,y,h):
+                nb+=1
+                if rb_.random()<.4:r_=math.radians(h);nb+=person(x+math.cos(r_)*.74,y-math.sin(r_)*.74,h+rb_.uniform(-5,5))
+                break
+print('busy street people',nb)
 for k,z in crowd[1:]:
     a,b,c,d=z.bounds;m=0
     for _ in range(k*30):

@@ -1,5 +1,5 @@
 // The statues of Parliament Square and Whitehall that come from scans, on plinths built here.
-import{Frame,MAT}from'./builder.js?v=88ec6daa';import{sign}from'./facade.js?v=88ec6daa';
+import{Frame,MAT}from'./builder.js?v=b3bce71c';import{sign}from'./facade.js?v=b3bce71c';
 const R=Math.PI/180;
 // a stack of blocks facing hd: each tier is half width, half depth at its foot and head, then its two heights above the ground
 function plinth(ctx,x,y,hd,T,m,C,lines=[]){const{B,raw}=ctx,g=raw(x,y),a=hd*R,f=[Math.sin(a),Math.cos(a)],r=[f[1],-f[0]],W=(u,v)=>[x+r[0]*u+f[0]*v,y+r[1]*u+f[1]*v],V=[[-1,-1],[1,-1],[1,1],[-1,1]];B.sel(x,y,'hero');B.bake=true;B.m=m;B.c=C;B.flag=0;B.ao=1;B.emis=0;

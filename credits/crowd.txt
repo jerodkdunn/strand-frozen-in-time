@@ -1,0 +1,13 @@
+Used in the figures themselves (bodies, general face shapes, garments, shoes and wigs taken as the starting cloth and posed, cut, draped, thickened and thinned here):
+MakeHuman base body, shapes, clothes, shoes, hair and brows - Data Collection AB, Joel Palmius, Jonas Hauquier and the MakeHuman team - CC0 1.0 - https://github.com/makehumancommunity/makehuman-assets
+MakeHuman community packs: hair and clothes by Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront and wdg - CC0 1.0 - http://www.makehumancommunity.org/content/downloads.html
+(both read from the npm package ara3d-data 1.4.0 - https://www.npmjs.com/package/ara3d-data)
+
+Looked at for posture, clothing and proportion only; no face was copied. Crops with the heads blurred stand beside the figures in out/match_*.jpg and out/final_*.jpg (working sheets, not part of the map):
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 02 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_02.jpg
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 03 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_03.jpg
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 04 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_04.jpg
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 10 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_10.jpg
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 12 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_12.jpg
+Stratford Town Centre Link pedestrain crossing Westfield shopping centre London England 14 - Acabashi - licence as on its page - https://commons.wikimedia.org/wiki/File:Stratford_Town_Centre_Link_pedestrain_crossing_Westfield_shopping_centre_London_England_14.jpg
+(The author is named in the files themselves. The licence line could not be read back: the site asked us to slow down and was not asked again. Check it on the page before showing the match sheets to anyone.)

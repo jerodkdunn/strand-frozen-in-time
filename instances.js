@@ -1,7 +1,8 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=88ec6daa';
-import{fleet}from'./vehicles.js?v=88ec6daa';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=88ec6daa';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=b3bce71c';
+import{fleet}from'./vehicles.js?v=b3bce71c';
+import{crowd}from'./crowd.js?v=b3bce71c';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=b3bce71c';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
@@ -28,8 +29,6 @@ const G={
   pigeon:()=>local(B=>{const m=sculpt([ell([0,.12,0],[.055,.06,.12]),cap([0,.16,.09],[0,.22,.12],.035,.028),ell([0,.235,.13],[.026,.028,.034]),cap([0,.12,-.1],[0,.10,-.22],.035,.02),cap([.025,.06,0],[.025,.0,.01],.008),cap([-.025,.06,0],[-.025,0,.01],.008)],.022,.03,(c,x,y,z)=>y>.17?[60,72,74]:z<-.12?[52,54,60]:[126,130,138]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1)}),
   flyer:()=>local(B=>{const m=sculpt([ell([0,0,0],[.05,.05,.13]),ell([0,.03,.14],[.027,.027,.035]),cap([0,0,-.1],[0,0,-.24],.03,.05)],.026,.03,()=>[120,124,132]);B.m=K.PLAIN;stamp(B,m,0,0,0,0,1);B.c=[132,136,144];B.raw=1;for(const s of[-1,1]){const q=[[0,.08,.02],[s*.2,.07,.14],[s*.36,-.03,.22],[s*.16,-.1,.09],[0,-.07,.01]].map(p=>B.v(p[0],p[1],p[2],-s*.4,0,.9,0,0,0,0,1));for(let i=1;i<4;i++){B.tri(q[0],q[i],q[i+1]);B.tri(q[0],q[i+1],q[i])}}})
 };
-const PV=[{walk:1},{walk:.75,bag:1,f:1,long:1},{walk:.9,coat:1},{walk:.85,f:1,skirt:1,bag:-1,long:1},{walk:.8,pack:1},{phone:1},{f:1,long:1,fold:1,coat:1},{pack:1,hat:1}];
-function person(i,LOW){return local(B=>{B.m=K.PERSON;const cols=c=>[c*20+10,0,0],o={...PV[i],cell:LOW?.05:.036,cols:(c)=>[c*20+10,0,0]};stamp(B,human(o),0,0,0,0,1.02,null,(x,y,z,ny)=>.6+.4*Math.max(0,ny*.5+.5)*Math.min(1,.5+y))})}
 // London plane: a trunk with a root flare, recursive limbs, and sprigs of leaves whose normals follow the clump and the crown they belong to
 function tree(seed,LOW){
   const r=rng(seed*31+5),B=new Builder(),L=new Builder();B.sel(0,0,'p');L.sel(0,0,'p');B.m=K.BARK;B.c=[122,114,96];const tips=[];
@@ -75,7 +74,7 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
   for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,glassy,O.shelter,{cast:true});
   // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
   const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});
-  for(let i=0;i<8;i++)if(!LOW||i!==2&&i!==3&&i!==6)add(once('p'+i,()=>geo(person(i,LOW))),mat,O.person.filter(p=>(LOW?[0,1,0,1,4,5,7,7][p[4]]:p[4])===i).map(p=>[p[0],p[1],p[2],p[3]]),{far:LOW?62:240,cell:LOW?80:110,own:1});
+  const folk=crowd({THREE,O,GH,mat,LOW,put:m=>{scene.add(m);all.push(m)}});
   add(g.pigeon,mat,O.pigeon.filter(p=>!p[4]),{far:LOW?40:110});add(g.flyer,mat,O.pigeon.filter(p=>p[4]),{far:LOW?60:150});
   for(let v=0;v<3;v++){const L=O.tree.filter(t=>t[4]===v).map(t=>[t[0],t[1],t[2],t[3]*.98]);const[a,b]=once('t'+v,()=>tree(v+1,LOW).map(geo));const D0=LOW?0:120;
     if(LOW){add(a,mat,L,{far:110,cell:60});add(b,leaf,L,{depth:leafD,far:110,cell:60});add(blob,blobM,L.map(t=>[t[0],t[1],t[2],t[3]*4.6,0,3.2*t[3]]),{near:110,cell:60,cast:false})}
@@ -86,6 +85,6 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
       else{const a=r()*6.283,t=r(),lo=r()<.22,R=(lo?1.6:2.42)+.32*t+r()*.08;px=x+Math.cos(a)*R;py=y+Math.sin(a)*R;pz=h+(lo?3.55-1.15*t*t:4.9-2.5*t*t);s=.4+r()*.6}P.push(px,pz,-py,s)}
     const gg=new THREE.BufferGeometry(),a=new THREE.InterleavedBuffer(new Float32Array(P),4);gg.setAttribute('position',new THREE.InterleavedBufferAttribute(a,3,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(a,1,3));const m=mk(S.DROP_V,S.DROP_F,{p:{transparent:true,depthWrite:false}});U.uPx={value:innerHeight};const pt=new THREE.Points(gg,m);pt.frustumCulled=false;pt.renderOrder=5;scene.add(pt)}
   const c=new THREE.Vector3();
-  return{all,lod(w,q=1){veh.lod(w,q);for(const m of all){const F=m.userData.far,N=m.userData.near;if(!F&&!N)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=(!N||d>=N*q)&&(!F||d<F*(N?1:q))}if(U.uPx)U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
+  return{all,lod(w,q=1){veh.lod(w,q);folk.lod(w,q);for(const m of all){const F=m.userData.far,N=m.userData.near;if(!F&&!N)continue;c.copy(m.boundingSphere.center);const d=c.distanceTo(w)-m.boundingSphere.radius*.6;m.visible=(!N||d>=N*q)&&(!F||d<F*(N?1:q))}if(U.uPx)U.uPx.value=innerHeight},shadowMode(on){if(on)for(const m of all)m.visible=m.userData.cast}}
 }
 const ctxF=GG=>GG.fount||[];

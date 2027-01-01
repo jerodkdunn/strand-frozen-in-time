@@ -1,4 +1,5 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=88ec6daa';
+import{VEH_F,VEH_G}from'./vehicles.js?v=b3bce71c';
+import{CROWD_G,CROWD_F}from'./crowd.js?v=b3bce71c';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -317,14 +318,10 @@ in vec3 vW,vN,vL,vLN,vC;in vec2 vUv;in float vA;flat in ivec4 vM;flat in float v
 float rr(vec2 p,vec2 a,vec2 b,float r){vec2 c=(a+b)*.5,h=(b-a)*.5-r;vec2 q=abs(p-c)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;float w=fwidth(d)*.7+.002;return smoothstep(w,-w,d);}
 vec3 pal(float t){int i=int(t*12.);if(i==0)return vec3(.03,.035,.06);if(i==1)return vec3(.25,.24,.22);if(i==2)return vec3(.07,.09,.16);if(i==3)return vec3(.42,.38,.31);if(i==4)return vec3(.05,.05,.05);if(i==5)return vec3(.28,.06,.05);if(i==6)return vec3(.10,.15,.11);if(i==7)return vec3(.55,.54,.51);if(i==8)return vec3(.16,.12,.09);if(i==9)return vec3(.12,.18,.30);if(i==10)return vec3(.38,.27,.11);return vec3(.10,.10,.11);}
 float v2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}
-${VEH_G}void main(){
+${VEH_G}${CROWD_G}void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vW),Ln=normalize(vLN);int k=vM.x;vec3 a=vC;float rough=.7,gl=0.,em=0.,al=1.;vec3 E0=vec3(0);vec3 p=vec3(vL.x,vL.y,-vL.z); // p: right, up, forward
   float night=uNight,lmS=clamp(glm(vW).r*1.3,.2,1.);vec3 IN=vec3(0);
-  ${VEH_F}else if(k==4){ // people: vertex red encodes the garment
-    int c=int(sqrt(vC.r)*255./20.);float s1=h11(vI*91.7),s2=h11(vI*57.3+1.),s3=h11(vI*33.1+2.);rough=.85;
-    if(c==0)a=mix(vec3(.58,.36,.26),vec3(.13,.065,.04),smoothstep(.55,.95,s3));else if(c==1)a=mix(vec3(.035,.022,.014),vec3(.22,.14,.06),step(.6,s1)*s2);else if(c==2)a=pal(s1);else if(c==3)a=s2<.45?vec3(.045,.06,.11):s2<.7?vec3(.03):s2<.85?vec3(.24,.19,.12):vec3(.10,.10,.11);else if(c==4)a=s3<.5?vec3(.02):vec3(.5);else a=pal(fract(s2*3.7));
-    a*=.85+.3*h21(floor(vL.xy*90.)+floor(vL.z*90.));
-  }else if(k==5){rough=.38;}else if(k==6){em=1.;}
+  ${VEH_F}else if(k==4)${CROWD_F}else if(k==5){rough=.38;}else if(k==6){em=1.;}
   else if(k==7){ // phone box glazing
     vec2 q=abs(Ln.x)>.5?vec2(p.z,p.y):vec2(p.x,p.y);if(abs(Ln.y)<.5){float g=rr(q,vec2(-.30,.45),vec2(.30,2.08),.01);vec2 c=vec2(q.x/.6+.5,(q.y-.45)/1.63*8.);float fr=smoothstep(.06,.04,abs(fract(c.y+.5)-.5))+smoothstep(.022,.012,min(abs(c.x-.2),abs(c.x-.8)));gl=g*(1.-min(1.,fr));E0+=vec3(1.,.85,.6)*gl*night*.5;}rough=.3;}
   else if(k==8){a*=.75+.5*h21(vec2(floor(p.x*3.),floor(p.y*60.+p.z*60.)));}
