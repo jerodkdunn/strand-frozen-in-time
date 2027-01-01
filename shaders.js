@@ -1,4 +1,4 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=a9792950';
+import{VEH_F,VEH_G}from'./vehicles.js?v=ee271ea1';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -338,8 +338,17 @@ ${VEH_G}void main(){
   c+=E0;if(em>0.)c+=(k==6?vC:vec3(1.,.93,.8))*em*(k==6?mix(.35,5.5,uNight):1.);
   o=fin(c,vW,al);}`.replace('glH()','14.');
 export const FTREE_V=`uniform sampler2D tOn;in float aO,aOwn;out vec3 vW,vN;out float vO,vI;void main(){mat4 m=modelMatrix*instanceMatrix;vec4 w=m*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(m)*normal);vO=aO;vI=fract(m[3].x*7.31+m[3].z*3.17);gl_Position=projectionMatrix*viewMatrix*w;if(texelFetch(tOn,ivec2(int(aOwn+.5),0),0).r>.5)gl_Position=vec4(2.,2.,2.,1.);}`;
-export const FTREE_F=`uniform sampler2DArray tAlb;in vec3 vW,vN;in float vO,vI;out vec4 o;void main(){vec3 N=normalize(vN);float n=texture(tAlb,vec3(vW.xz*.09+vW.y*.05,11.)).r,n2=texture(tAlb,vec3(vW.zy*.21,11.)).r;vec3 a=mix(vec3(.040,.060,.024),vec3(.085,.098,.042),vI*.6+n*.5)*(.4+1.2*n2);
-  o=fin(a*(amb(N)*vO+uSunC*uShOn*max(0.,dot(N,uSun)*.8+.2)*(.4+.6*vO)),vW,1.);}`;
+export const FTREE_F=`in vec3 vW,vN;in float vO,vI;out vec4 o;
+float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vW);bool wood=vO<.2;float px=length(fwidth(vW));
+  // leaf clumps of about a metre, sprigs inside them; the rim is eaten away between clumps so that no crown ends in a straight edge
+  float k1=smoothstep(1.6,.5,px),k2=smoothstep(.5,.14,px),c1=mix(.5,n3(vW*.95),k1),c2=mix(.5,n3(vW*3.1),k2),c3=mix(.5,n3(vW*9.),smoothstep(.16,.05,px)),f=dot(N,V);
+  if(!wood&&f<.14+.62*(c1*.55+c2*.3+c3*.25-.28))discard;
+  float h=c1*.5+c2*.33+c3*.3;vec3 g=vec3(n3(vW*.95+vec3(.4,0,0)),n3(vW*.95+vec3(0,.4,0)),n3(vW*.95+vec3(0,0,.4)))-c1;if(!wood)N=normalize(N-g*1.5*k1);
+  vec3 a=wood?vec3(.07,.06,.048):mix(vec3(.034,.060,.015),vec3(.086,.122,.030),clamp(vI*.5+(h-.3)*.8,0.,1.))*(.45+1.05*h);float oc=wood?.5:vO*mix(.55,1.1,smoothstep(.3,.75,h));
+  float tr=pow(max(dot(-V,uSun),0.),4.)*.5+.16;
+  o=fin(a*(amb(N)*oc+uSunC*uShOn*(max(0.,dot(N,uSun))*.9+(wood?0.:tr*.9))*(.35+.65*oc)),vW,1.);}`;
 export const LEAF_F=`uniform sampler2D tLeaf;in vec3 vW,vN,vL,vLN,vC;in vec2 vUv;in float vA;flat in ivec4 vM;flat in float vI;out vec4 o;
 void main(){vec4 t=texture(tLeaf,vUv);float lod=length(fwidth(vUv))*512.;float al=t.a*(1.+max(0.,log2(max(lod,1.)))*.28);if(al<.42)discard;vec3 N=normalize(vN),V=normalize(cameraPosition-vW);vec3 a=vC*t.rgb*t.rgb*(.8+.4*vI)*1.15;
   float nl=dot(N,uSun),s=shadow(vW+uSun*.35,uSun);float tr=pow(max(dot(-V,uSun),0.),4.)*.9+.42;

@@ -1,10 +1,10 @@
 // St Paul's, Covent Garden (Inigo Jones, 1633): "the handsomest barn in England". Widths and heights from matched photographs of both
 // ends, set out on the laser survey of its roof.
-import{MAT}from'./builder.js?v=a9792950';
-import{glass}from'./facade.js?v=a9792950';
-import{kit}from'./market.js?v=a9792950';
-import{ring,disc}from'./stmartin.js?v=a9792950';
-import{lump}from'./orders.js?v=a9792950';
+import{MAT}from'./builder.js?v=ee271ea1';
+import{glass}from'./facade.js?v=ee271ea1';
+import{kit}from'./market.js?v=ee271ea1';
+import{ring,disc}from'./stmartin.js?v=ee271ea1';
+import{lump}from'./orders.js?v=ee271ea1';
 const A=[.81542,.57887],C=6.3,G=21.2,O=[-52-A[1]*C,206+A[0]*C]; // s runs east along the ridge, t north from it
 const EF=-8.6,EW=-14.3,WW=-45.2,HB=8.3,OV=10.8,E0=-6.3,E1=-47.4,EV=10.25,RG=15.95; // portico front, wall behind it, west wall, half widths of body and roof, roof ends, eave and ridge
 const STN=[202,193,173],SHD=[178,166,144],BR=[146,82,64],PAINT=[150,145,132],set=(B,m,c)=>{B.m=m;B.c=c};

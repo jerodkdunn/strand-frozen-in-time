@@ -1,8 +1,8 @@
 // St Martin-in-the-Fields, measured from one photograph (camera solved on the six columns, both pediment corners, the vane and the laser survey's ridge and tip).
-import{MAT,Frame}from'./builder.js?v=a9792950';
-import{cornice,balustrade,glass,urn}from'./facade.js?v=a9792950';
-import{corinthian,corPilaster}from'./orders.js?v=a9792950';
-import{gablet,recess,hood}from'./gallery.js?v=a9792950';
+import{MAT,Frame}from'./builder.js?v=ee271ea1';
+import{cornice,balustrade,glass,urn}from'./facade.js?v=ee271ea1';
+import{corinthian,corPilaster}from'./orders.js?v=ee271ea1';
+import{gablet,recess,hood}from'./gallery.js?v=ee271ea1';
 export const FOOT=15.55,CAP=26.16,TOP=28.1;
 const PORT=[214,207,190],LEAD=[128,132,134],GOLD=[222,170,72],DK=[34,34,33],BLUE=[44,92,138];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT);
