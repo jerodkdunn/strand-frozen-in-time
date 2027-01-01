@@ -222,6 +222,20 @@ for b in B:
     if b['h']<8.5:w=b['h']+d;b['roof']='flat'
     b['H']=round(max(3.2,w),1);f=b['f'];sh=b['H']/f if f else 0
     b['F']=f if f and 2.9<=sh<=6.5 else max(1,round((b['H']-4.8)/(4.6 if b['s'] in'PQ' else 3.65))+1)
+# where the street front was measured off a photograph, the wall is as tall as it was read; what the laser saw above it is a roof, or a block standing further back
+FR_=json.load(open('data/fronts.json')) if os.path.exists('data/fronts.json') else {};nfr=0
+for b in B:
+    v=FR_.get(str(b['i']))
+    if not v or b['hero'] or not v['over'].get('pa'):continue
+    m=max(v['fs'],key=lambda o:o['W']*o['q']);pa=v['over']['pa'];hd=max([s['y'][1] for s in m['st'] if not any(g[2]-.3<s['y'][1] for g in m.get('ga',[]))]+[m.get('gr',{}).get('h',2.4)]);lid=b['h'];ro=v['over'].get('ro')
+    if pa<2.6 or pa>lid+4 or hd>pa+.2 and not m.get('ga'):continue
+    b['H']=round(max(2.6,min(max(pa-.95,hd+.2),pa-.3)),1);rest=lid-pa;b['F']=v['over']['n'];nfr+=1
+    b['roof']='mansard' if (ro in('m','p') or 1.2<rest and not v['over'].get('mod')) and b['g'].area<2500 and pa>5 else 'flat'
+    if (rest>4.2 or b['roof']=='flat' and rest>2.2) and not CFG.get('noup'):
+        q=b['g'].buffer(-2.6,join_style=2)
+        if q.geom_type=='MultiPolygon':q=max(q.geoms,key=lambda z:z.area)
+        if q.area>45:b['upb']=[[round(lid-.4,1),rnd2([tuple(p) for p in orient(Polygon(q.exterior),1.0).simplify(.2).exterior.coords[:-1]])]];b['roof']='flat'
+print('fronts as measured',nfr)
 # party walls follow the finished heights
 for b in B:
     r=b['r']
@@ -568,6 +582,8 @@ for b in B:
     o=dict(i=b['i'],o=b['own'],p=rnd2(b['r']),s=b['s'],f=b['F'],h=b['H'],e=b['e'],nh=[round(float(x),1) for x in b['nh']])
     if b['roof']:o['rf']=b['roof']
     if b['n']:o['n']=b['n']
+    if b.get('upb'):o['up']=b['upb']
+    if str(b['i']) in FR_ and not b['hero']:o['fs']=FR_[str(b['i'])]['fs']
     if b['hero']:o['hero']=b['hero']
     if b['kc']:o['kc']=b['kc']
     if b.get('sg'):o['sg']=b['sg']

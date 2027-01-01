@@ -1,5 +1,5 @@
 // The four lawns before the National Gallery: stone kerbs, laurel hedges, iron railings, and James II on his pedestal (all set out from two photographs).
-import{MAT,Frame,rng}from'./builder.js?v=b37083e9';
+import{MAT,Frame,rng}from'./builder.js?v=e64df3ad';
 const LAWN=[ // back edge west to east, then the kerbed edge west to east
   [[[-449.9,-142.75],[-440,-139.98],[-432.2,-137.9],[-428.1,-137.5]],[[-449.9,-142.9],[-449.52,-144.6],[-448.72,-146.2],[-447.68,-147.48],[-446.04,-148.48],[-444.3,-149],[-442.08,-148.86],[-440,-148.34],[-426.06,-144.78],[-427.96,-137.56]]],
   [[[-424.4,-136.6],[-420.2,-135.4],[-415.4,-133.45]],[[-424.52,-136.6],[-422.66,-143.84],[-413.12,-141.22],[-415.24,-133.36]]],

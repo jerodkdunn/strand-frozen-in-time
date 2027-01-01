@@ -1,8 +1,8 @@
 // Gothic work: pointed windows with stone bars, panelled walls, buttresses, pinnacles, open turrets. Everything is sized against its bay.
-import{MAT,Frame}from'./builder.js?v=b37083e9';
-import{FX}from'./facade.js?v=b37083e9';
-import{lump}from'./orders.js?v=b37083e9';
-import{ring}from'./stmartin.js?v=b37083e9';
+import{MAT,Frame}from'./builder.js?v=e64df3ad';
+import{FX}from'./facade.js?v=e64df3ad';
+import{lump}from'./orders.js?v=e64df3ad';
+import{ring}from'./stmartin.js?v=e64df3ad';
 export const HONEY=[186,164,122],HONEYD=[160,136,94],IRON=[92,95,102],GOLD=[226,172,64];
 export const set=(B,m,c)=>{B.m=m;B.c=c};
 export const pan=(B,w,h)=>{B.flag=14;B.p2=Math.max(0,Math.min(15,Math.round((w-.24)/.06)))|Math.max(0,Math.min(15,Math.round((h-.7)/.35)))<<4},plain=B=>{B.flag=0;B.p2=0};

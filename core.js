@@ -1,26 +1,27 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=b37083e9';
-import{bikes}from'./cycle.js?v=b37083e9';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=b37083e9';
-import{frontsPlan,fronts}from'./fronts.js?v=b37083e9';
-import{embank,embankGround,embankDeck}from'./embank.js?v=b37083e9';
-import{lawns}from'./lawns.js?v=b37083e9';
-import{drink}from'./drink.js?v=b37083e9';
-import{coutts,couttsPlan}from'./coutts.js?v=b37083e9';
-import{lamps}from'./lamps.js?v=b37083e9';
-import{charing}from'./charing.js?v=b37083e9';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=b37083e9';import{rowStyle}from'./terraces.js?v=b37083e9';
-import{heroes,preHero}from'./heroes.js?v=b37083e9';
-import{props}from'./props.js?v=b37083e9';
-import{arch,archPlan}from'./arch.js?v=b37083e9';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=b37083e9';
-import{marketGround,marketIn,marketPit}from'./market.js?v=b37083e9';
-import{rohPlan}from'./roh.js?v=b37083e9';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=b37083e9';
-import{places}from'./places.js?v=b37083e9';
-import{lettering}from'./brands.js?v=b37083e9';
-import{nash,isNash}from'./nash.js?v=b37083e9';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=b37083e9';
-import{church,isChurch}from'./church.js?v=b37083e9';
+import{measured,stretches}from'./measured.js?v=e64df3ad';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=e64df3ad';
+import{bikes}from'./cycle.js?v=e64df3ad';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=e64df3ad';
+import{frontsPlan,fronts}from'./fronts.js?v=e64df3ad';
+import{embank,embankGround,embankDeck}from'./embank.js?v=e64df3ad';
+import{lawns}from'./lawns.js?v=e64df3ad';
+import{drink}from'./drink.js?v=e64df3ad';
+import{coutts,couttsPlan}from'./coutts.js?v=e64df3ad';
+import{lamps}from'./lamps.js?v=e64df3ad';
+import{charing}from'./charing.js?v=e64df3ad';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=e64df3ad';import{rowStyle}from'./terraces.js?v=e64df3ad';
+import{heroes,preHero}from'./heroes.js?v=e64df3ad';
+import{props}from'./props.js?v=e64df3ad';
+import{arch,archPlan}from'./arch.js?v=e64df3ad';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=e64df3ad';
+import{marketGround,marketIn,marketPit}from'./market.js?v=e64df3ad';
+import{rohPlan}from'./roh.js?v=e64df3ad';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=e64df3ad';
+import{places}from'./places.js?v=e64df3ad';
+import{lettering}from'./brands.js?v=e64df3ad';
+import{nash,isNash}from'./nash.js?v=e64df3ad';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=e64df3ad';
+import{church,isChurch}from'./church.js?v=e64df3ad';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -95,6 +96,7 @@ export function building(ctx,b){
   if(ctx.inst&&rt.length)rowStyle(ctx,b,st);
   // London brick is sooty: pull mapped and guessed reds and yellows towards grey
   if(b.fm&&!b.hero&&!b.sty&&st.mat===MAT.BRICK){const dull=c=>{const l=c[0]*.35+c[1]*.5+c[2]*.15,k=c[0]>c[1]*1.33?.36:.2;return c.map(v=>(v+(l-v)*k)*.97)},g=st.gcol||st.col;if(g===st.col||st.gmat===MAT.BRICK)st.gcol=st.gcol&&dull(st.gcol);st.col=dull(st.col)}
+  const ms=b.fs&&!b.hero&&!b.fx&&!b.top?b.fs:null;if(ms){const q=ms.reduce((a,q)=>q.W*q.q>a.W*a.q?q:a);st.mat={b:MAT.BRICK,p:MAT.BRICK,s:MAT.ASHLAR,t:MAT.ASHLAR,u:MAT.STUCCO,c:MAT.CONCRETE}[q.m]??MAT.PLAIN;if(q.c)st.col=st.gcol=ms.soot?q.c:(ms.forEach(f=>{const d=(c,m)=>{if(!c||m!=='b')return c;const l=c[0]*.35+c[1]*.5+c[2]*.15;return c.map(v=>(v+(l-v)*.32)*.93)};f.c=d(f.c,f.m);f.zo?.forEach(z=>z[5]=d(z[5],z[4]));if(f.gr)f.gr.c=d(f.gr.c,f.gr.m||f.m)}),ms.soot=1,q.c);st.trim=q.tc||(st.mat===MAT.BRICK?[214,206,190]:null);if(q.f)st.frame=q.f;st.fst={b:1,p:1,s:0,t:0,u:2,c:4}[q.m]??3;st.nw=b.i}
   const route=rt.length>0,sg=(b.sg||[]).map(q=>{const x=q[1]/10,y=q[2]/10;let k=-1,bd=1e9;E.forEach((e,i)=>{if(e.e!==2)return;const t=Math.max(0,Math.min(1,((x-e.a[0])*(e.c[0]-e.a[0])+(y-e.a[1])*(e.c[1]-e.a[1]))/(e.l*e.l))),d=Math.hypot(x-e.a[0]-(e.c[0]-e.a[0])*t,y-e.a[1]-(e.c[1]-e.a[1])*t);if(d<bd){bd=d;k=i;q.t=t*e.l}});return{n:q[0],k,t:q.t,c:q[3]}});let ds=[];
   const mans=st.roof==='mansard'||st.roof==='gable';
   // strips of party wall left open where this house steps out past its neighbour or stands over a lower one (tools/strips.py); drawn live, so baked light never depends on them
@@ -110,10 +112,10 @@ export function building(ctx,b){
     F.hb=g0-.25;const h0=gm,H=top-h0;const mid=F.at(F.L/2,0);
     F.R=B.rect(F.L,top+1.4-F.hb,kind===2?.62:1.3);F.R.y0=F.hb;F.R.pts=pts;
     const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
-    const inr=kind===1&&st.inner&&b.fx;farQuad(B,F,kind===2||inr?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,FST[b.s],fl);
+    const inr=kind===1&&st.inner&&b.fx;farQuad(B,F,kind===2||inr?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,st.fst??FST[b.s],fl);
     if(inr){B.sel(mid[0],mid[1],'hi');facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shops:[],inner:1,clip:hg+Math.min(...R.map(i=>E[i].nh))-.3,ctx})}
     if(kind===2){B.sel(mid[0],mid[1],'hi');const drs=[];let run=0;const mine=[];for(const i of R){for(const q of sg)if(q.k===i)mine.push({n:q.n,s:run+q.t,c:q.c});run+=E[i].l}const rs=!!b.rs&&R.some(i=>b.rs.includes(i)),shop=F.L>3&&!st.noShop&&(mine.length>0||rs||(!b.fm&&(sg.length>0?F.L<30:r()<.5)));
-      facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:rs?3:b.fm,txt:ctx.txt,front:ctx.front,ctx,drs});ctx.fr.push({F,h0,top,b:b.i,drs,s:b.s,nf:fl-1,hs:b.fm===2&&!mine.length&&!rs,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
+      const fo={r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shop,shops:mine,fm:rs?3:b.fm,txt:ctx.txt,front:ctx.front,ctx,drs};if(ms)measured(B,F,b,st,fo,stretches(F,ms));else facade(B,F,b,st,fo);ctx.fr.push({F,h0,top,b:b.i,drs:ms?null:drs,s:b.s,nf:fl-1,hs:b.fm===2&&!mine.length&&!rs,shop,gf:fl===1?H:Math.min(st.gf,H*.42),st});
       if(shop)ctx.shopEm.push([pts,h0]);F.st=st}
     ds.push([R,F,kind])
   }
@@ -133,7 +135,7 @@ function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
     if(okRing(p,a)&&okRing(p,q)&&okRing(p,z)){
       B.m=MAT.SLATE;B.c=pick(r,[[92,98,108],[84,88,96],[100,102,106]]);ringSkirt(B,p,a,top+.02,top+.05,.6);ringSkirt(B,a,q,top+.05,top+2.75);B.m=MAT.LEAD;B.c=b.fm?[[108,112,116],[116,116,112],[98,101,104],[126,124,118]][(b.i*7>>1)&3]:[108,112,116];ringSkirt(B,q,z,top+2.75,top+3.2);if(b.fm&&!b.hero){const e=E.reduce((a,b)=>b.l>a.l?b:a);B.flag=3;B.p2=b.i&255;B.poly(z,[],top+3.2,1,triF,{rot:[(e.c[0]-e.a[0])/e.l,(e.c[1]-e.a[1])/e.l]});B.flag=0;B.p2=0;top3(top+3.2,z)}else B.poly(z,[],top+3.2,1,triF);
       done=true;B.bake=false;
-      if(st.dorm)for(const[R,F,kind]of ds){if(kind!==2||F.L<3.2||F.curved&&F.L<9)continue;B.sel(F.at(F.L/2,0)[0],F.at(F.L/2,0)[1],'hi');const nb=Math.max(1,Math.round((F.L-1.4)/st.bw)),w=(F.L-1.4)/nb;
+      if(st.dorm)for(const[R,F,kind]of ds){if(kind!==2||F.L<3.2||F.curved&&F.L<9)continue;B.sel(F.at(F.L/2,0)[0],F.at(F.L/2,0)[1],'hi');if(F.dx){for(const[c,hw]of F.dx)dormer(B,F,c,hw,top,st,b.i);continue}const nb=Math.max(1,Math.round((F.L-1.4)/st.bw)),w=(F.L-1.4)/nb;
         for(let j=0;j<nb;j++){if(nb>3&&(j&1)&&b.i%3===0)continue;const c=.7+(j+.5)*w;if(st.roof==='gable'&&nb>1&&j===nb>>1){gable(B,F,c,Math.min(4.6,w*1.5),top,st,b.i+j);continue}
           const hw=Math.min(.78,w*.3),y0=top+.75,y1=top+2.35;B.m=MAT.PLAIN;B.c=st.frame[0]>150?[226,222,212]:[70,74,76];
           B.box(F,c-hw-.12,c-hw,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c+hw,c+hw+.12,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c-hw,c+hw,y0-.25,y0,-1.2,-.6,'ft');
@@ -147,6 +149,7 @@ function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
   B.bake=false
 }
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function dormer(B,F,c,hw,top,st,i){const y0=top+.75,y1=top+2.35;B.m=MAT.PLAIN;B.c=st.frame[0]>150?[226,222,212]:[70,74,76];B.box(F,c-hw-.12,c-hw,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c+hw,c+hw+.12,y0-.25,y1,-2.1,-.62,'flr');B.box(F,c-hw,c+hw,y0-.25,y0,-1.2,-.6,'ft');glass(B,F,c-hw,c+hw,y0,y1,-.72,st.bars,(i*5)&255,st.frame);B.m=MAT.LEAD;B.c=[126,132,138];B.box(F,c-hw-.22,c+hw+.22,y1,y1+.16,-2.3,-.5,'flrtb')}
 function gable(B,F,c,w,top,st,seed){
   const a=c-w/2,z=c+w/2,h=top+2.1,ap=top+4.9;B.m=st.mat;B.c=st.col;const pts=[[a,top],[z,top],[z,h],[c+w*.3,h+.55],[c+w*.27,h+1.2],[c+w*.1,ap-.4],[c+w*.07,ap],[c-w*.07,ap],[c-w*.1,ap-.4],[c-w*.27,h+1.2],[c-w*.3,h+.55],[a,h]];
   const o=B.fv(F,c,h,.03,0,0,1,c,h,1),id=pts.map(p=>B.fv(F,p[0],p[1],.03,0,0,1,p[0],p[1],1));for(let i=0;i<id.length;i++)B.tri(o,id[i],id[(i+1)%id.length]);

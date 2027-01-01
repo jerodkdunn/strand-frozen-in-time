@@ -1,6 +1,6 @@
 // Two kings of men outside the Palace of Westminster: Marochetti's Richard the Lionheart in Old Palace Yard and
 // Thornycroft's Oliver Cromwell with his lion in the garden before Westminster Hall.
-import{Frame,MAT}from'./builder.js?v=b37083e9';import{sign}from'./facade.js?v=b37083e9';
+import{Frame,MAT}from'./builder.js?v=e64df3ad';import{sign}from'./facade.js?v=e64df3ad';
 const R=Math.PI/180;
 const RI={x:-204.17,y:-1184.44,hd:187.5},CR={x:-223.49,y:-1106.12,hd:281};
 const BRONZE=[[.024,.024,.025,.42],[.046,.052,.052,.24],0,220],DARK=[[.020,.020,.021,.44],[.044,.052,.050,.26],0,220];

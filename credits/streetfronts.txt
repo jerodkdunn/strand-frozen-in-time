@@ -1,0 +1,36 @@
+Street fronts of Westminster: storeys, windows, shopfronts, materials and colours were measured off street photographs on Mapillary (https://www.mapillary.com), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), flattened square-on for measuring. No photograph is included in the model.
+Photographers, with the number of fronts measured from their pictures:
+NatchaponJ - 1175
+asturksever - 978
+cernbyln - 621
+cueditsmaps - 344
+jeffreymartin - 311
+Stefdegreef - 243
+milhouse - 137
+andreymaznyak - 123
+peterleth - 54
+richlv - 40
+athuler - 30
+vlivyur - 29
+laye - 23
+southglos - 20
+geoengtechel - 11
+filipb - 11
+marikocco - 9
+chuck - 8
+ris - 7
+Semir_Mapillary - 4
+wasd42 - 3
+mapeadora - 3
+asturksever_test - 3
+pbb - 2
+rsandu - 2
+RyanBush - 1
+goobersmash - 1
+tcoppel - 1
+gness - 1
+mura - 1
+tiras - 1
+agatefilm - 1
+tommorris - 1
+erias - 1

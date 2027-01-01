@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=b37083e9';
-import{MAT,rng,Frame}from'./builder.js?v=b37083e9';
-import{ngWall}from'./gallery.js?v=b37083e9';
-import{smWall}from'./stmartin.js?v=b37083e9';
-import{myWall}from'./stmary.js?v=b37083e9';
+import{brand,SW,SH}from'./brands.js?v=e64df3ad';
+import{MAT,rng,Frame}from'./builder.js?v=e64df3ad';
+import{ngWall}from'./gallery.js?v=e64df3ad';
+import{smWall}from'./stmartin.js?v=e64df3ad';
+import{myWall}from'./stmary.js?v=e64df3ad';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -38,7 +38,7 @@ export function glass(B,F,s0,s1,h0,h1,d,type,seed,frame,o={}){(F.win||=[]).push(
   B.M=M0;B.m=m;B.c=c;B.emis=e;B.p2=p2;B.flag=f
 }
 // opening reveals
-function reveal(B,F,a,b,c,d,dep,arch){
+export function reveal(B,F,a,b,c,d,dep,arch){
   const sp=arch?d-arch:d;
   B.q(F,[a,c,0],[a,c,-dep],[a,sp,-dep],[a,sp,0],[1,0,0],'s',[.8,.5,.5,.85]);
   B.q(F,[b,c,0],[b,c,-dep],[b,sp,-dep],[b,sp,0],[-1,0,0],'s',[.8,.5,.5,.85]);
@@ -47,7 +47,7 @@ function reveal(B,F,a,b,c,d,dep,arch){
   else{const n=8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*i/n,u=Math.PI*(i+1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch],tm=(t+u)/2;
     B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],-dep],[p[0],p[1],-dep],[-Math.cos(tm),-Math.sin(tm),0],'s',[.75,.75,.4,.4])}}
 }
-function archFill(B,F,a,b,sp,arch,top){ // wall between arch curve and flat line `top`
+export function archFill(B,F,a,b,sp,arch,top){ // wall between arch curve and flat line `top`
   const n=8,cx=(a+b)/2,r=(b-a)/2;for(let i=0;i<n;i++){const t=Math.PI*(n-i)/n,u=Math.PI*(n-i-1)/n,p=[cx+Math.cos(t)*r,sp+Math.sin(t)*arch],q=[cx+Math.cos(u)*r,sp+Math.sin(u)*arch];
     B.q(F,[p[0],p[1],0],[q[0],q[1],0],[q[0],top,0],[p[0],top,0],[0,0,1])}
 }
