@@ -1,9 +1,9 @@
 // Westminster Abbey, its Chapter House and Lady Chapel, and St Margaret's. Plan from the survey blocks, elevations from the photographs of the north green, cloister and Dean's Yard.
-import{MAT,Frame}from'./builder.js?v=f46f5df8';
-import{lump}from'./orders.js?v=f46f5df8';
-import{ring,disc}from'./stmartin.js?v=f46f5df8';
-import{set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=f46f5df8';
-import{flag}from'./palace.js?v=f46f5df8';
+import{MAT,Frame}from'./builder.js?v=3e2a98a6';
+import{lump}from'./orders.js?v=3e2a98a6';
+import{ring,disc}from'./stmartin.js?v=3e2a98a6';
+import{set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=3e2a98a6';
+import{flag}from'./palace.js?v=3e2a98a6';
 const AN=-5.0*Math.PI/180,C=[-327.5,-1155.3],e=[Math.cos(AN),Math.sin(AN)],q=[-e[1],e[0]],W=(u,v)=>[C[0]+e[0]*u+q[0]*v,C[1]+e[1]*u+q[1]*v];
 const ST=[206,193,166],WH=[200,194,180],DK=[178,164,138],LEADC=[132,140,146];
 export function abbeyPlan(ctx){const own=new Set([23362,23359,23357]),D=ctx.D;for(const b of D.b){if(own.has(b.o)||own.has(b.i)||b.i===29780||b.i===30194||b.i===30195)b.hero='abb';if(b.i===23363)b.hero='abb'}}

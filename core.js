@@ -1,26 +1,26 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=f46f5df8';
-import{bikes}from'./cycle.js?v=f46f5df8';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=f46f5df8';
-import{frontsPlan,fronts}from'./fronts.js?v=f46f5df8';
-import{embank,embankGround,embankDeck}from'./embank.js?v=f46f5df8';
-import{lawns}from'./lawns.js?v=f46f5df8';
-import{drink}from'./drink.js?v=f46f5df8';
-import{coutts,couttsPlan}from'./coutts.js?v=f46f5df8';
-import{lamps}from'./lamps.js?v=f46f5df8';
-import{charing}from'./charing.js?v=f46f5df8';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=f46f5df8';import{rowStyle}from'./terraces.js?v=f46f5df8';
-import{heroes,preHero}from'./heroes.js?v=f46f5df8';
-import{props}from'./props.js?v=f46f5df8';
-import{arch,archPlan}from'./arch.js?v=f46f5df8';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=f46f5df8';
-import{marketGround,marketIn,marketPit}from'./market.js?v=f46f5df8';
-import{rohPlan}from'./roh.js?v=f46f5df8';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=f46f5df8';
-import{places}from'./places.js?v=f46f5df8';
-import{lettering}from'./brands.js?v=f46f5df8';
-import{nash,isNash}from'./nash.js?v=f46f5df8';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=f46f5df8';
-import{church,isChurch}from'./church.js?v=f46f5df8';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=3e2a98a6';
+import{bikes}from'./cycle.js?v=3e2a98a6';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=3e2a98a6';
+import{frontsPlan,fronts}from'./fronts.js?v=3e2a98a6';
+import{embank,embankGround,embankDeck}from'./embank.js?v=3e2a98a6';
+import{lawns}from'./lawns.js?v=3e2a98a6';
+import{drink}from'./drink.js?v=3e2a98a6';
+import{coutts,couttsPlan}from'./coutts.js?v=3e2a98a6';
+import{lamps}from'./lamps.js?v=3e2a98a6';
+import{charing}from'./charing.js?v=3e2a98a6';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=3e2a98a6';import{rowStyle}from'./terraces.js?v=3e2a98a6';
+import{heroes,preHero}from'./heroes.js?v=3e2a98a6';
+import{props}from'./props.js?v=3e2a98a6';
+import{arch,archPlan}from'./arch.js?v=3e2a98a6';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=3e2a98a6';
+import{marketGround,marketIn,marketPit}from'./market.js?v=3e2a98a6';
+import{rohPlan}from'./roh.js?v=3e2a98a6';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=3e2a98a6';
+import{places}from'./places.js?v=3e2a98a6';
+import{lettering}from'./brands.js?v=3e2a98a6';
+import{nash,isNash}from'./nash.js?v=3e2a98a6';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=3e2a98a6';
+import{church,isChurch}from'./church.js?v=3e2a98a6';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -97,6 +97,9 @@ export function building(ctx,b){
   if(b.fm&&!b.hero&&!b.sty&&st.mat===MAT.BRICK){const dull=c=>{const l=c[0]*.35+c[1]*.5+c[2]*.15,k=c[0]>c[1]*1.33?.36:.2;return c.map(v=>(v+(l-v)*k)*.97)},g=st.gcol||st.col;if(g===st.col||st.gmat===MAT.BRICK)st.gcol=st.gcol&&dull(st.gcol);st.col=dull(st.col)}
   const route=rt.length>0,sg=(b.sg||[]).map(q=>{const x=q[1]/10,y=q[2]/10;let k=-1,bd=1e9;E.forEach((e,i)=>{if(e.e!==2)return;const t=Math.max(0,Math.min(1,((x-e.a[0])*(e.c[0]-e.a[0])+(y-e.a[1])*(e.c[1]-e.a[1]))/(e.l*e.l))),d=Math.hypot(x-e.a[0]-(e.c[0]-e.a[0])*t,y-e.a[1]-(e.c[1]-e.a[1])*t);if(d<bd){bd=d;k=i;q.t=t*e.l}});return{n:q[0],k,t:q.t,c:q[3]}});let ds=[];
   const mans=st.roof==='mansard'||st.roof==='gable';
+  // strips of party wall left open where this house steps out past its neighbour or stands over a lower one (tools/strips.py); drawn live, so baked light never depends on them
+  if(b.gw&&!b.top){const bk=B.bake,rr=B.R;B.R=null;B.bake=false;B.sel(cx,cy,'base');for(let q=0;q<b.gw.length;q+=4){const k=b.gw[q],e=E[k];if(!e||e.e!==0)continue;const s0=b.gw[q+1]/10,s1=Math.min(e.l,b.gw[q+2]/10),h0=b.gw[q+3]?hg+b.gw[q+3]/10-.6:Math.min(hg,e.g)-1.2,h1=Math.min(Math.max(hg,hg-1+e.nh)+.02,top+(mans?3.1:.9));if(h1-h0<.4||s1-s0<.1)continue;
+    const F=new Frame([e.a,e.c]);F.R=null;const near=s1-s0<3&&((s0<.3&&E[(k+n-1)%n].e===2)||(s1>e.l-.3&&E[(k+1)%n].e===2)),face=near||st.inner||st.mat===MAT.BRICK;B.m=face?st.mat:MAT.BRICK;B.c=(near?st.col:face?st.col.map(v=>v*.92):[154,138,112]).map(v=>v*.78);B.panel(F,s0,s1,h0,h1)}B.bake=bk;B.R=rr}
   for(const R of runs){
     const e0=E[R[0]],e1=E[R[R.length-1]],kind=e0.e;
     if(kind===0){for(const i of R){const e=E[i],h0=Math.max(hg,hg-1+e.nh),h1=top+(mans?3.1:.9);if(h1-h0<.4)continue;const F=new Frame([e.a,e.c]);B.sel(cx,cy,'base');B.m=st.inner?st.mat:MAT.BRICK;B.c=st.inner||st.mat===MAT.BRICK?st.col.map(v=>v*.92):[154,138,112];B.bake=true;B.panel(F,0,F.L,h0,h1);B.bake=false;if(e.l>5&&r()<.62&&'VGNST'.includes(b.s))chimney(B,(e.a[0]+e.c[0])/2-F.nx*.4,(e.a[1]+e.c[1])/2-F.ny*.4,F.tx,F.ty,h1-.5,h1+1.5+r()*.8,1.3+r()*1.8,[150,112,80],r)}continue}

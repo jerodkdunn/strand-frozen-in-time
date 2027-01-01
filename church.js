@@ -1,11 +1,11 @@
 // The borough's churches, chapels, synagogues and mosques, each built from its own outline. A church is a set of roof volumes (nave, aisles, chancel...) laid over the plan;
 // its walls rise from the outline to whatever roof stands above them, and towers, spires, porticoes and domes are added from measured positions and heights.
-import{MAT,Frame,rng}from'./builder.js?v=f46f5df8';
-import{glass,cornice,pediment,balustrade,column,urn}from'./facade.js?v=f46f5df8';
-import{ghole,gwin,hood,prism,pinnacle,strg,arc}from'./gothic.js?v=f46f5df8';
-import{ionic,corinthian,ionPilaster,corPilaster,lump}from'./orders.js?v=f46f5df8';
-import{ring,disc,gibbs}from'./stmartin.js?v=f46f5df8';
-import{CH,isTable}from'./churches.js?v=f46f5df8';
+import{MAT,Frame,rng}from'./builder.js?v=3e2a98a6';
+import{glass,cornice,pediment,balustrade,column,urn}from'./facade.js?v=3e2a98a6';
+import{ghole,gwin,hood,prism,pinnacle,strg,arc}from'./gothic.js?v=3e2a98a6';
+import{ionic,corinthian,ionPilaster,corPilaster,lump}from'./orders.js?v=3e2a98a6';
+import{ring,disc,gibbs}from'./stmartin.js?v=3e2a98a6';
+import{CH,isTable}from'./churches.js?v=3e2a98a6';
 const A=MAT.ASHLAR,BK=MAT.BRICK,ST=MAT.STUCCO,PL=MAT.PLAIN;
 // walling: material, colour, and the stone that goes with it for dressings
 const WALL={rag:[A,[142,138,124],[194,184,160]],bath:[A,[198,187,162],[208,198,175]],port:[A,[214,207,190],[222,215,199]],grey:[A,[178,172,158],[202,196,180]],stock:[BK,[164,144,108],[206,194,164]],dark:[BK,[124,106,84],[196,182,150]],red:[BK,[134,76,58],[206,190,156]],plum:[BK,[98,70,58],[200,186,154]],pink:[BK,[176,122,94],[206,190,160]],stuc:[ST,[226,220,204],[232,227,213]],conc:[MAT.CONCRETE,[186,180,168],[186,180,168]],verdi:[MAT.LEAD,[74,118,102],[88,130,114]],leadw:[MAT.LEAD,[150,152,150],[166,168,166]],white:[A,[226,224,216],[232,230,222]]};

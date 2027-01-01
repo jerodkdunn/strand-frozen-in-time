@@ -1,6 +1,6 @@
 // Victoria Embankment: the quay at the height the laser survey gives it, the granite river wall with its dolphin lamps, and Cleopatra's Needle.
-import{MAT,Frame}from'./builder.js?v=f46f5df8';
-import{lump}from'./orders.js?v=f46f5df8';
+import{MAT,Frame}from'./builder.js?v=3e2a98a6';
+import{lump}from'./orders.js?v=3e2a98a6';
 const O=[156,-151],T=[.62524,.78043],N=[.78043,-.62524]; // u runs downstream along the quay, d towards the river
 const Q=4.55,P0=-9.5,P1=24.2,PD=6.4,NU=7.7,ND=-3.2,LOWF=3.75;
 const W=(u,d)=>[O[0]+T[0]*u+N[0]*d,O[1]+T[1]*u+N[1]*d],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*N[0]+b*N[1]]};
@@ -19,7 +19,7 @@ export const needle=[W(NU,ND),W(NU-10.2,ND),W(NU+10.2,ND)];
 const GRAN=[172,166,156],PINK=[176,150,134],BRZ=[58,62,54],IRON=[34,40,38];
 const set=(B,m,c)=>{B.m=m;B.c=c};
 // a swept tube through points [x,y,h] with a radius for each
-import{SIGN}from'./signs.js?v=f46f5df8';import{SW,SH}from'./brands.js?v=f46f5df8';
+import{SIGN}from'./signs.js?v=3e2a98a6';import{SW,SH}from'./brands.js?v=3e2a98a6';
 function tube(B,P,R,seg){const rows=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...t)||1;t=t.map(v=>v/l);let e=Math.abs(t[2])>.95?[1,0,0]:[0,0,1];let s=[t[1]*e[2]-t[2]*e[1],t[2]*e[0]-t[0]*e[2],t[0]*e[1]-t[1]*e[0]];const m=Math.hypot(...s);s=s.map(v=>v/m);const q=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],row=[];
     for(let j=0;j<=seg;j++){const A=j/seg*6.2832,c=Math.cos(A),n=Math.sin(A),[ra,rb]=Array.isArray(R[i])?R[i]:[R[i],R[i]],v=[0,1,2].map(k=>s[k]*c+q[k]*n);row.push(B.v(P[i][0]+s[0]*c*ra+q[0]*n*rb,P[i][1]+s[1]*c*ra+q[1]*n*rb,P[i][2]+s[2]*c*ra+q[2]*n*rb,...v,j*.1,i*.1,1/2048,1/2048,.75+.25*Math.max(-.5,v[2])))}rows.push(row)}
   for(let i=0;i<rows.length-1;i++)for(let j=0;j<seg;j++){B.tri(rows[i][j],rows[i][j+1],rows[i+1][j+1]);B.tri(rows[i][j],rows[i+1][j+1],rows[i+1][j])}}

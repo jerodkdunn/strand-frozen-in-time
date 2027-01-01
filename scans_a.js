@@ -1,5 +1,5 @@
 // see scanned.js. Plinths are drawn here from the measurements of the scans; u runs to the figure's right, v the way it faces.
-import{Frame,MAT}from'./builder.js?v=f46f5df8';import{sign}from'./facade.js?v=f46f5df8';
+import{Frame,MAT}from'./builder.js?v=3e2a98a6';import{sign}from'./facade.js?v=3e2a98a6';
 const R=Math.PI/180;
 const face=(x,y,hd)=>{const a=hd*R,f=[Math.sin(a),Math.cos(a)];return(u,v)=>[x+f[1]*u+f[0]*v,y-f[0]*u+f[1]*v]};
 const rect=(W,w,d,u=0,v=0)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(p=>W(p[0]+u,p[1]+v));
@@ -116,4 +116,21 @@ export const SC=[
     B.c=[34,46,44];{const F=new Frame([W(.235,.456),W(-.235,.456)]);F.R=null;B.box(F,0,F.L,g+.14,g+.325,0,.06)}line(ctx,W,.22,.518,g+.275,.055,'CHARLES II',[196,194,180]);line(ctx,W,.22,.518,g+.205,.03,'BY CAIUS GABRIEL CIBBER',[196,194,180])}},
   // Samuel Sanders Teulon and Charles Buxton, 1865, moved here in 1957: a fountain for the end of slavery; the stone crown comes from the scan, a bay at a time
   {k:'sc_buxton',at:[-154.5,-1518.5],hd:5,h:0,r:4.2,post:2.15,look:CROWN,more:[...[90,180,270].map(a=>({k:'sc_buxton',dx:0,dy:0,hd:5+a})),...[45,135,225,315].map(a=>({k:'sc_buxtonb',dx:0,dy:0,hd:5+a}))],foot(ctx,x,y,g){apron(ctx,x,y,2.3,3.9,32,MAT.YORK,[156,150,138]);buxton(ctx,x,y,g,5)}},
+  // John Hanning Speke, by Philip Hardwick, 1866: an obelisk of polished red granite, all of it plain, so drawn here from the scan's measurements (1 unit of the scan = .74 m)
+  {at:[-3925.7,-87.9],hd:256,r:3.4,post:1.75,foot(ctx,x,y,g){const q=.74,W=face(x,y,256),B=start(ctx,x,y,MAT.YORK,YORKC);apron(ctx,x,y,1.5,3,40,MAT.YORK,[150,144,130]);B.bake=true;B.m=MAT.PLAIN;B.c=[98,74,68];
+    const S=(w,P,o)=>ring(ctx,rect(W,w*q,w*q),P.map(p=>[(p[0]-w)*q,g+p[1]*q]),o);
+    S(2.05,[[2.05,-.3],[2.05,.27],[2.03,.3]]);S(1.69,[[1.69,.29],[1.6,.67],[1.57,.71]]);S(1.25,[[1.25,.7],[1.15,1.08],[1.12,1.12]]);S(.83,[[.83,1.11],[.825,1.16],[.8,1.19],[.775,2.13],[.76,2.17],[.73,2.19]]);S(.64,[[.64,2.18],[.63,2.23],[.545,2.57],[.52,2.61]]);
+    S(.43,[[.43,2.6],[.392,4.25],[.35,6.25],[.305,7.9],[.262,9.0],[.235,9.22],[.16,9.58],[.085,9.82],[.01,10]]);B.bake=false;
+    const T=(h,z,t)=>line(ctx,W,.775*q,.795*q,g+h*q,z,t,[196,176,150]);T(2.0,.075,'IN MEMORY OF');T(1.815,.125,'SPEKE');T(1.565,.07,'VICTORIA NYANZA');T(1.42,.07,'AND THE NILE');T(1.27,.07,'1864')}},
+  // King's Reach, 1936: a granite pylon astride the river wall, a bronze tablet on each face, a boy and a river god's mask at each end. Only the land side is in the scan, so the river side repeats it
+  {k:'sc_reach',at:[749.58,117.62],hd:357,h:0,r:2.6,post:0,look:BRONZE,more:[0,180].map(a=>({k:'sc_reacharms',dx:0,dy:0,hd:357+a})),foot(ctx,x,y,g){const q=.44,B=start(ctx,x,y,MAT.ASHLAR,[150,146,137]),S=(W,w,d,P,o)=>ring(ctx,rect(W,w*q,d*q),P.map(p=>[p[0]*q,g+p[1]*q]),o),W=face(x,y,357);
+    S(W,3.6,.89,[[.13,-6],[.13,.55],[.1,.63],[0,.8],[0,3.55]]);
+    S(W,2.45,1.17,[[.13,-6],[.13,.55],[.1,.63],[0,.8],[0,7.0],[.04,7.03],[.04,7.07],[.1,7.16],[.1,7.33],[-.02,7.38],[-.02,7.62],[.0,7.68],[.04,7.76],[.07,7.9],[.085,8.2],[.06,8.26],[-.02,8.3],[-.03,8.72],[-.1,8.78]]);
+    B.bake=false;for(const a of[0,180]){const V=face(x,y,357+a),F=new Frame([V(1.6*q,1.17*q),V(-1.6*q,1.17*q)]);F.R=null;const P=(s0,s1,h0,h1,d,c,m=MAT.PLAIN)=>{B.m=m;B.c=c;B.box(F,s0*q,s1*q,g+h0*q,g+h1*q,0,d*q,'flrt')};
+      P(.04,3.16,2.1,6.45,.07,[40,40,37]);P(.14,3.06,6.45,7.08,.07,[40,40,37]);
+      // the moulded frame round the tablet, and the field within it a little greener
+      for(const[a0,a1,b0,b1]of[[.04,3.16,2.1,2.2],[.04,.13,2.2,6.45],[3.07,3.16,2.2,6.45],[.14,.23,6.38,7.0],[2.97,3.06,6.38,7.0],[.23,2.97,6.91,7.0]])P(a0,a1,b0,b1,.11,[54,52,46]);P(.2,3.0,2.27,6.34,.078,[43,45,42]);
+      const T=(h,z,t)=>line(ctx,V,1.4*q,(1.17+.08)*q,g+h*q,z,t,[150,146,120]);T(6.0,.17,"KING'S REACH");['SO NAMED IN HONOUR OF','THE TWENTY-FIFTH YEAR','OF THE REIGN OF','KING GEORGE V'].forEach((t,i)=>T(5.25-i*.4,.085,t));T(3.3,.1,'1910   1935');
+      // the little upright flutes of the frieze, clear of the arms
+      B.c=[112,108,100];for(const s of[-1,1])for(let i=0;i<5;i++){const u=1.6-s*(1.4+i*.17)*1;P(u-.035,u+.035,7.42,7.59,.012,[120,116,108])}}}},
 ];

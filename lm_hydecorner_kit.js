@@ -1,5 +1,5 @@
 // A small mason's kit: solids set out in a local frame (x to the right, y forward, h up), with crisp edges and uv in metres.
-import{MAT}from'./builder.js?v=f46f5df8';import{SW,SH}from'./brands.js?v=f46f5df8';
+import{MAT}from'./builder.js?v=3e2a98a6';import{SW,SH}from'./brands.js?v=3e2a98a6';
 const D=Math.PI/180,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],un=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
 export const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
 export class Kit{
