@@ -2,6 +2,7 @@
 Cameras were solved with the granite piers (fit/pier.py), faces from marks in all the photographs (fit/adface.py); uniform, orders and cloak are laid on along pixel paths through those cameras.
 x to his left, y up from the granite seat, z forward from the face of the shaft, metres.   busts.py jellicoe|beatty|cunningham cell [tris] [new]"""
 from headkit import *
+import adheads
 from dress import *
 from persight import PS
 from boudwomen import hose
@@ -93,7 +94,7 @@ def collar(c,C,tilt,r0,r1,y0,y1,gap,vee=0.,t=.0065,lace=True):
             for i in range(9):u=.015+i*.027;v=.40+.26*(1 if i%2 else -1);p=A_(u,v);q_=A_(u+.018,v+.10*(1 if i%2 else -1));c.tube([p,(p+q_)/2,q_],[.0035,.0062,.002],.0008,3,flat=.6)
     return O
 # ---- trunk and head
-BACK=dict(jellicoe=.05,beatty=.03,cunningham=.03)
+BACK=dict(jellicoe=-.008,beatty=.190,cunningham=.072)
 def setback(h,n):
     """all cameras stand in front, so depth is loose: the head is moved back along the sight line, growing by as much as distance takes"""
     O=np.array(SV['C'][PH[n][0]][:3]);d=h.t-O;k=1+BACK[n]/np.linalg.norm(d);h.t=O+d*k;h.s*=k
@@ -121,7 +122,7 @@ def cap(h,line,thick,F=None):
     c=h.c;X,Y,Z=[(np.arange(c.n[i])*c.c+c.lo[i]) for i in range(3)];x,y,z=np.meshgrid(X,Y,Z,indexing='ij',sparse=True);e=line(x,y,z);return (h.body-thick*np.clip(e/.012,0,1)+np.where(e<0,.05,0)).astype(np.float32)
 # ---- Jellicoe
 def head_j(cell):
-    h=Head(ROOT+'/tools/fit/face_jellicoe.npz',cell,low=1.44,more={'head-age-incr':.85},earturn=(12,1.04),eyeset=dict(wide=(.0002,.0004),fold=.0026,bag=.0018,hood=.0014),lipset=dict(full=(.0008,.0016),gap=.0026));c=h.c;h.brows(.0005,.0002,False,frown=.0005);S=sights(h,'jellicoe')['218']
+    h=Head(ROOT+'/tools/fit/face2_jellicoe.npz',cell,low=1.44,more={'head-age-incr':.85},eyeset=dict(wide=(.0002,.0004),fold=.0026,bag=.0018,hood=.0014),lipset=dict(full=(.0008,.0016),gap=.0026));c=h.c;h.brows(.0005,.0002,False,frown=.0005);S=sights(h,'jellicoe')['218']
     for g,w,d in(([(628,178),(648,176),(668,174)],.007,.0009),([(622,166),(648,164),(676,160)],.007,.0008),([(630,190),(645,188)],.006,.0006),([(652,204),(651,222)],.005,.0010),([(608,268),(604,290),(606,306)],.010,.0008),([(700,268),(710,288),(706,304)],.009,.0008),([(610,256),(622,262),(636,258)],.006,.0006)):S.line(g,w,d)
     F=c.F.copy();e=lambda x,y,z:np.minimum(np.maximum(.055-z+.0*y-.25*np.clip(1.75-y,0,.1),0)+np.minimum(0,.055-z),y-1.655-.55*np.maximum(z,0))
     H=cap(h,e,.0070);c.F=np.minimum(c.F,H);g=np.random.default_rng(3);B=c.F.copy()
@@ -175,7 +176,7 @@ def finish_j(c,v,F0):
     top=c.F.copy();c.F=np.minimum(c.F,f).astype(np.float32);c.crisp(.5,.010,.003)
 # ---- Beatty
 def head_b(cell):
-    h=Head(ROOT+'/tools/fit/face_beatty.npz',cell,low=1.44,more={'head-age-incr':.2},eyeset=dict(wide=(-.0006,0.),fold=.0018,hood=.0022,bag=.0008),lipset=dict(full=(.0008,.0014),gap=.0028));c=h.c;S=sights(h,'beatty')['224'];h.brows(.0017,.0005,True)
+    h=Head(ROOT+'/tools/fit/face2_beatty.npz',cell,low=1.44,more={'head-age-incr':.2},eyeset=dict(wide=(-.0006,0.),fold=.0018,hood=.0022,bag=.0008),lipset=dict(full=(.0008,.0014),gap=.0028));c=h.c;S=sights(h,'beatty')['224'];h.brows(.0017,.0005,True)
     for g,w,d in(([(598,262),(592,275),(590,290)],.010,.0012),([(650,262),(657,275),(660,290)],.010,.0012),([(618,196),(618,206)],.005,.0008),([(628,196),(629,206)],.005,.0008)):S.line(g,w,d)
     F=c.F.copy();e=lambda x,y,z:np.minimum(.117-.55*np.clip(np.abs(x)-.030,0,.05)-.9*np.clip(1.745-y,0,.05)-.9*np.clip(1.675-y,0,.05)-z,y-1.625-.35*np.clip(z+.02,0,.1))
     H=cap(h,e,.0140);c.F=np.minimum(c.F,H);B=c.F.copy();g=np.random.default_rng(5)
@@ -213,7 +214,7 @@ def finish_b(c,v,F0):
     f=np.minimum(block(c,-.200,.200,0,.083,.14,.50,(.010,.008)),block(c,-.170,.170,.07,.19,.17,.46,(.0,.01)));c.F=np.minimum(c.F,f).astype(np.float32);c.crisp(.45,.010,.003)
 # ---- Cunningham
 def head_c(cell):
-    h=Head(ROOT+'/tools/fit/face_cunningham.npz',cell,low=1.44,more={'head-age-incr':.6},earturn=(46,1.14),eyeset=dict(wide=(-.0004,0.),fold=.0020,hood=.0034,bag=.0016),lipset=dict(full=(.0006,.0012),gap=.0030));c=h.c;S=sights(h,'cunningham')['231']
+    h=Head(ROOT+'/tools/fit/face2_cunningham.npz',cell,low=1.44,more={'head-age-incr':.6},eyeset=dict(wide=(-.0004,0.),fold=.0020,hood=.0034,bag=.0016),lipset=dict(full=(.0006,.0012),gap=.0030));c=h.c;S=sights(h,'cunningham')['231']
     for g,w,d in(([(560,128),(610,112),(660,114),(710,128)],.008,.0012),([(570,108),(620,94),(680,98)],.008,.0009),([(628,150),(630,170)],.006,.0014),([(645,150),(643,168)],.006,.0012),([(598,262),(588,285),(586,312)],.011,.0022),([(668,262),(690,285),(700,312)],.011,.0022),([(606,312),(640,300),(690,314)],.007,.0012),([(560,212),(590,225),(615,215)],.008,.0014),([(665,212),(690,222),(715,208)],.008,.0012),([(600,350),(640,338),(690,348)],.010,.0014)):S.line(g,w,d)
     F=c.F.copy();e=lambda x,y,z:np.minimum(.030-.35*np.clip(1.72-y,0,.1)-z,y-1.640)
     H=cap(h,e,.0070);c.F=np.minimum(c.F,H);B=c.F.copy();g=np.random.default_rng(8)
@@ -260,12 +261,15 @@ def finish_c(c,v,F0):
             a=(i/18-.5)*3.3;e=o*math.cos(a)*.048+V(0,0,math.sin(a)*.064);p=C+e;c.tube([p+V(0,.004,0)-e*.1,p+V(0,-.012,0),p+V(0,-.038,0)],[.0075,.0085,.0075],.0005,3)
     n=rough(c,7,.007,.00035,(1.,.5,1.));y=(np.arange(c.n[1])*c.c+c.lo[1])[None,:,None];c.F=(c.F+n*np.clip(1-np.abs(c.F)/.012,0,1)*np.clip((.60-y)/.04,0,1)).astype(np.float32)
     c.crisp(.5,.010,.003)
-DO=dict(jellicoe=(head_j,jellicoe,finish_j,dict(arm=.16,coat=.012,arms=.215)),beatty=(head_b,beatty,finish_b,dict(arm=.14,coat=.016)),cunningham=(head_c,cunningham,finish_c,dict(arm=.04,coat=.012,arms=.262)))
+def shade(me):
+    """polished bronze over a pale ledge: what looks down (under brow, nose, lip, jaw) is kept as dark as the photographs show it"""
+    y=me['n'][:,1];t=np.clip((y+.75)/1.0,0,1);t=t*t*(3-2*t);me['a']=(np.clip(me['a'],0,1)**1.35*(.50+.50*t)).astype(np.float32)
+DO=dict(jellicoe=(adheads.jellicoe,jellicoe,finish_j,dict(arm=.16,coat=.012,arms=.215)),beatty=(adheads.beatty,beatty,finish_b,dict(arm=.14,coat=.016)),cunningham=(adheads.cunningham,cunningham,finish_c,dict(arm=.04,coat=.012,arms=.262)))
 def make(n,cell,new=True):
     hd,tr,fi,kw=DO[n];p=ROOT+f'/out/bust_{n}_';t0=time.time()
     if new or not os.path.exists(p+'b.pkl'):c,m,L=trunk(n,cell,**kw);v,F0=tr(c,m,L);pickle.dump((c.F,F0,cell),open(p+'b.pkl','wb'),4);print('trunk',round(time.time()-t0))
     F,F0,cell=pickle.load(open(p+'b.pkl','rb'));c=Clay(*BOX[n],cell,.03);c.F=F
-    if new or not os.path.exists(p+'h.pkl'):h=hd(.0020 if cell>.004 else .0017);setback(h,n);o=h.set(cell,*BOX[n]);X=[(np.arange(o.n[i])*o.c+o.lo[i]) for i in range(3)];x,y,z=np.meshgrid(*X,indexing='ij',sparse=True);b=h.R@V(0,1.50,.016)*h.s+h.t;o.F=np.maximum(o.F,np.maximum(np.hypot(x-b[0],z-b[2])-.096-6*np.clip(y-b[1],0,1),b[1]-.06-y)).astype(np.float32);q=h.R@V(0,1.588,.036)*h.s+h.t;o.tube([b-V(0,.10,.004),b*.5+q*.5,q],[.064*h.s,.061*h.s,.058*h.s],.030,4);pickle.dump(o.F,open(p+'h.pkl','wb'),4);print('head',round(time.time()-t0))
+    if new or not os.path.exists(p+'h.pkl'):h=hd(.0020 if cell>.004 else .0017);setback(h,n);o=h.set(cell,*BOX[n]);X=[(np.arange(o.n[i])*o.c+o.lo[i]) for i in range(3)];x,y,z=np.meshgrid(*X,indexing='ij',sparse=True);b=h.R@V(0,1.50,.016)*h.s+h.t;o.F=np.maximum(o.F,np.maximum(np.hypot(x-b[0],(z-b[2])*np.where(z<b[2],1.32,1.))-.088-6*np.clip(y-b[1],0,1),b[1]-.06-y)).astype(np.float32);q=h.R@V(0,1.588,.036)*h.s+h.t;o.tube([b-V(0,.10,.004),b*.5+q*.5,q],[.058*h.s,.057*h.s,.055*h.s],.030,4,flat=.86,axis=tuple(h.R@V(0,0,1)));pickle.dump(o.F,open(p+'h.pkl','wb'),4);print('head',round(time.time()-t0))
     H=pickle.load(open(p+'h.pkl','rb'));v=views(c,n);fi(c,v,F0);H=H[:c.n[0],:c.n[1],:c.n[2]];g=np.clip(.008-np.abs(c.F-H),0,None)/.008;c.F=(np.minimum(c.F,H)).astype(np.float32);print('done',round(time.time()-t0));return c,v
 VIEW=dict(jellicoe=((300,90,960,900),(360,60,1080,1000),(360,160,1060,980),(430,180,900,800)),beatty=((370,90,880,830),(300,140,980,1080),(300,30,1000,1120),(400,330,960,1110)),cunningham=((190,20,1060,1180),(320,120,1080,1080),(290,180,1110,1280),(310,140,1010,1330)))
 def look(c,v,n,H=620):
@@ -281,4 +285,4 @@ def around(c,n,H=620):
 if __name__=='__main__':
     n=sys.argv[1];cell=float(sys.argv[2]);c,v=make(n,cell,'new' in sys.argv);cv2.imwrite(ROOT+f'/out/b_{n}.jpg',look(c,v,n),[1,88]);cv2.imwrite(ROOT+f'/out/r_{n}.jpg',around(c,n),[1,88])
     tr=[int(a) for a in sys.argv[3:] if a.isdigit()]
-    if tr:Z=np.load(ROOT+f'/tools/fit/face_{n}.npz');me=c.mesh(tr[0],.09,focus=(tuple(Z['t']+Z['R']@V(0,-.01,.07)*float(Z['s'])),.13,2.2));save(n,me,ROOT+'/mesh',.012)
+    if tr:Z=np.load(ROOT+f'/tools/fit/face_{n}.npz');me=c.mesh(tr[0],.09,focus=(tuple(Z['t']+Z['R']@V(0,-.01,.07)*float(Z['s'])),.15,4.0));shade(me);save(n,me,ROOT+'/mesh',.012)

@@ -1,8 +1,8 @@
 // Small monuments round Trafalgar Square: George Washington, the three admirals on the north wall, Oscar Wilde, In the Beginning.
-import{MAT,Frame}from'./builder.js?v=e64df3ad';
-import{sign}from'./facade.js?v=e64df3ad';
-import{wallPlan,wall}from'./lm_trafsmall_wall.js?v=e64df3ad';
-import{stonesPlan,stones}from'./lm_trafsmall_stones.js?v=e64df3ad';
+import{MAT,Frame}from'./builder.js?v=86049957';
+import{sign}from'./facade.js?v=86049957';
+import{wallPlan,wall}from'./lm_trafsmall_wall.js?v=86049957';
+import{stonesPlan,stones}from'./lm_trafsmall_stones.js?v=86049957';
 export const WAS={x:-346.7,y:-122.2,hd:166};
 // kerbed edge and back edge of the lawn he stands on (lawns.js), for its level
 const LAWN=[[-362.9,-120.1],[-358.8,-118.9],[-332,-111.6],[-363.06,-120.1],[-361.12,-127.56],[-333.56,-120.16],[-331.66,-118.64],[-330.84,-117.94],[-330,-116.58],[-329.6,-114.6],[-330.4,-112.2],[-331.9,-111.5]];

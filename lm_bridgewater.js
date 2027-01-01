@@ -1,9 +1,9 @@
 // Bridgewater House, Cleveland Row (Charles Barry, 1846-54): a stone palazzo of three great storeys, eight bays to the street with a
 // banded-column porch, and towards Green Park five bays between two quoined ends. Both show fronts are read off matched photographs, one
 // from the street and one from the park; the north and east sides, the roof and the service wing are plain and set out from the survey.
-import{MAT}from'./builder.js?v=e64df3ad';
-import{sign}from'./facade.js?v=e64df3ad';
-import{kit,IRON}from'./lm_stjames_kit.js?v=e64df3ad';
+import{MAT}from'./builder.js?v=86049957';
+import{sign}from'./facade.js?v=86049957';
+import{kit,IRON}from'./lm_stjames_kit.js?v=86049957';
 const PI=Math.PI,V=[[-1223.52,-551.67],[-1203.03,-586.52],[-1170.82,-569.63],[-1163.44,-569.77],[-1154.11,-564.39],[-1156.75,-559.91],[-1155.42,-558.86],[-1162.31,-546.94],[-1166.9,-549.46],[-1169.25,-547.67],[-1172.49,-549.14],[-1175.52,-543.94],[-1166.72,-538.78],[-1177.07,-520.55],[-1187.59,-526.83],[-1188.06,-531.82]];
 const ST=[176,170,153],TR=[184,177,160],VM=[136,130,115],DK=[96,91,80],WHITE=[226,228,222],LEAD=[120,124,126],NUM=[24730];
 // levels: ground sill and head, key band, plinth and rail of the first floor, its glass, guilloche band, second floor glass, cornice, rail

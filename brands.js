@@ -69,7 +69,7 @@ export function brand(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=e64df3ad';
+import{SIGN}from'./signs.js?v=86049957';
 export const SW=4096,SH=4096;
 export function lettering(){
   const L=[],M=new Map(),F=new Uint16Array(SH/64);L.lost=0;
@@ -91,6 +91,8 @@ const G={ // masks for flags, roundels and the like, drawn in a w x 64 cell
   left(c){c.beginPath();for(const[i,p]of[[10,42],[14,20],[22,27],[44,8],[54,18],[32,38],[40,46]].entries())c[i?'lineTo':'moveTo'](p[0],64-p[1]);c.fill()},
   swag(c,w){for(let i=0;i<9;i++){c.beginPath();c.arc(w/2+(i-4)*12,34+Math.cos((i-4)*.5)*10,7-Math.abs(i-4)*.7,0,7);c.fill()}},
   cart(c,w){c.lineWidth=5;c.beginPath();c.roundRect(11,5,w-16,54,27);c.stroke();c.fillRect(4,3,8,58)},
+  // grains of granite
+  speck(c,w){let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<w*2.3;i++){const k=.8+r()*r()*1.9;c.beginPath();c.ellipse(r()*w,r()*64,k*(.8+r()*.8),k,r()*3,0,7);c.fill()}},
   rail(c){c.lineWidth=7;c.beginPath();c.moveTo(4,24);c.lineTo(60,24);c.moveTo(4,40);c.lineTo(60,40);c.moveTo(20,8);c.lineTo(44,24);c.lineTo(20,40);c.lineTo(44,56);c.stroke()},
 };
 export function drawLettering(list){

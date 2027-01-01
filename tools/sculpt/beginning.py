@@ -17,7 +17,7 @@ def top():
     for z,y in((.25,1.480),(.08,1.498),(-.10,1.522),(-.26,1.535),(-B2,1.47)):a(-A2-.10,z,y)
     for x,y in((-.45,1.415),(-.30,1.385),(-.12,1.365),(.06,1.37),(.25,1.385),(.40,1.41)):a(x,-B2,y)
     J=json.load(open(ROOT+'/tools/fit/childpts.json'));v={k:PS(None,SV['C'][k],SV['SZ'][k]) for k in('333','334')}
-    for (u,w),z in(((620,585),-.250),((560,600),-.245),((800,600),-.335),((900,540),-.318),((1004,474),-.292),((1055,463),-.300),((1102,452),-.304),((1160,428),-.296),((1205,408),-.272),((440,645),-.290),((320,635),-.245),((700,560),-.262)):q=v['333'].on([(u,w)],z)[0];a(q[0],q[2],q[1]+(.011 if u>1050 else 0))
+    for (u,w),z in(((620,585),-.250),((560,600),-.245),((800,600),-.335),((900,540),-.318),((1004,474),-.292),((1055,463),-.300),((1102,452),-.304),((1160,428),-.296),((1205,408),-.272),((440,645),-.290),((320,635),-.245),((700,560),-.262)):q=v['333'].on([(u,w)],z)[0];a(q[0],q[2],q[1]+(.008 if u>1120 else 0))
     for k,d in(('elR',.016),('fiR',.014),('knR',.032),('anR',.016),('toR',.013),('shR',.020)):a(J[k][0],J[k][2]+.012,J[k][1]-d)
     a(-.56,-.14,1.455);a(-.60,-.22,1.470);a(-.50,-.13,1.440);a(-.48,-.30,1.440);a(-.57,-.32,1.470);a(.10,-.18,1.335);a(.10,.10,1.325);a(-.10,.15,1.400);a(-.3,.2,1.465);a(.3,-.05,1.290)
     P=np.array(P);return RBFInterpolator(P[:,:2],P[:,2],kernel='thin_plate_spline',smoothing=1e-5)
@@ -43,39 +43,55 @@ def headfit():
     v_={k:PS(None,SV['C'][k],SV['SZ'][k]) for k in A};p=least_squares(f,np.r_[0,0,0,J['ear']+V(-.01,0,-.05),1.1],loss='soft_l1').x;r=f(p);print('head scale',p[6].round(3),'turn',np.degrees(p[:3]).round(),'miss px',(r[:-4]*14).round().astype(int).tolist());return Ro.from_rotvec(p[:3]).as_matrix()@R0,p[3:6],p[6],c0
 def head(c,cell):
     """carved upright at its own size, then turned into the stone"""
-    R_,t,s,c0=headfit();h=Clay((-.09,.40,-.10),(.09,.64,.12),.0022,.01);m=Man(h,{},age='baby');H=m.G['head'];j=m.j;g=gaussian_filter(m.pad({1:.0,2:.002}),.6);y=np.arange(h.n[1])*h.c+h.lo[1];z=np.arange(h.n[2])*h.c+h.lo[2]
+    R_,t,s,c0=headfit();h=Clay((-.09,.40,-.10),(.09,.64,.12),.0015,.01);m=Man(h,{},age='baby');H=m.G['head'];j=m.j;g=gaussian_filter(m.pad({1:.0,2:.002}),.6);y=np.arange(h.n[1])*h.c+h.lo[1];z=np.arange(h.n[2])*h.c+h.lo[2]
     jaw=V(0,.482,0);h.F=np.maximum(g,(jaw[1]-.012-y)[None,:,None]-(.35*(-z))[None,None,:]*0).astype(np.float32)
     e=lambda P,g_:[m.at('head',V(g_*a,b_,.10)) for a,b_ in P]
     for k in(1,-1):
         p=j['eye.L' if k>0 else 'eye.R'];h.ell(p+V(k*.0005,.0035,.0022),(.0125,.0105,.0085),.007);h.ell(p+V(0,-.0008,.0040),(.0105,.0078,.0076),.003)   # the shut lid, full and round
-        h.score(h.skin([p+V(k*x,y_,.014) for x,y_ in((-.0095,-.0022),(-.005,-.0050),(.001,-.0060),(.0065,-.0046),(.0105,-.0016))]),.0020,.0014,.0006)
+        L=[p+V(k*x,y_,.014) for x,y_ in((-.0110,-.0016),(-.0055,-.0052),(.001,-.0066),(.0070,-.0052),(.0118,-.0012))];h.score(h.skin(L),.0022,.0019,.0007)      # lashes: one deep curved line
+        h.score(h.skin([p+V(k*x,y_,.014) for x,y_ in((-.0100,.0050),(-.004,.0082),(.003,.0086),(.0098,.0054))]),.0026,.0009,.0010);h.score(h.skin([p+V(k*x,y_,.014) for x,y_ in((-.0085,-.0085),(0,-.0118),(.0085,-.0085))]),.0030,.0008,.0012)
+        h.tube(h.skin([p+V(k*x,y_,.014) for x,y_ in((-.012,.0128),(-.002,.0168),(.0125,.0130))])-V(0,0,.0016),[.0016,.0024,.0015],.005,5)
         # ear: a raised rim round a bowl
         H_=m.v[np.unique(base()[1])];e=H_[(H_[:,0]*k).argmax()];e=V(e[0]-k*.003,e[1]+.001,e[2]);ring=[e+V(k*(.0035+.0015*math.cos(q)),1.3*.0150*math.sin(q),-.0125*math.cos(q)-.004*math.sin(q)) for q in np.linspace(-2.3,2.5,12)]
         h.ell(e+V(-k*.002,0,0),(.0045,.0185,.0120),.003);h.ell(e+V(k*.0045,-.001,.0015),(.0048,.0120,.0078),.0012,sub=True);h.tube(ring,.0030,.0008,3);h.ell(e+V(k*.001,-.0135,.004),(.0032,.0045,.0040),.0015)
     n=V(0,m.v[:,1].max()*0,0);mo=V(0,.4935,.074)
-    h.score(h.skin([mo+V(x,y_,.02) for x,y_ in((-.0125,-.0015),(-.006,.0006),(0,-.0006),(.006,.0006),(.0125,-.0015))]),.003,.0030,.0006)
-    for k in(1,-1):h.score(h.skin([mo+V(k*.0060,.0125,.02),mo+V(k*.0085,.0150,.02),mo+V(k*.0080,.019,.02)]),.0022,.0016,.0006)
+    sk=lambda x,y_:h.skin([mo+V(x,y_,.02)])[0];ti=sk(0,.0185)      # a button nose with its wings and nostrils, full parted lips, the dent between
+    h.ell(ti+V(0,.0008,-.0015),(.0058,.0052,.0050),.004)
+    for k in(1,-1):h.ell(ti+V(k*.0068,-.0012,-.0045),(.0034,.0038,.0044),.0024);h.cut('ell',ti+V(k*.0036,-.0058,.0006),(.0022,.0020,.0034),.0008);h.score(h.skin([mo+V(k*.0080,.0115,.02),mo+V(k*.0112,.0150,.02),mo+V(k*.0100,.0200,.02)]),.0026,.0020,.0008)
+    up=h.skin([mo+V(x,y_,.02) for x,y_ in((-.0125,-.0005),(-.0055,.0036),(0,.0026),(.0055,.0036),(.0125,-.0005))]);lo=h.skin([mo+V(x,y_,.02) for x,y_ in((-.0105,-.0030),(-.004,-.0056),(0,-.0060),(.004,-.0056),(.0105,-.0030))])
+    h.tube(up-V(0,0,.0012),[.0014,.0032,.0034,.0032,.0014],.0016,5);h.tube(lo-V(0,0,.0014),[.0012,.0034,.0038,.0034,.0012],.0016,5)
+    h.score(h.skin([mo+V(x,y_,.02) for x,y_ in((-.0140,-.0022),(-.0065,-.0004),(0,-.0016),(.0065,-.0004),(.0140,-.0022))]),.0028,.0034,.0007);h.score(h.skin([mo+V(0,.0060,.02),mo+V(0,.0100,.02)]),.0040,.0012,.0016);h.score(h.skin([mo+V(x,-.0120,.02) for x in(-.006,0,.006)]),.0050,.0016,.002)
     # combed lines of fine hair, from the temple back over the crown
     cr=j['eye.L']*.5+j['eye.R']*.5
-    for i in range(21):
-        a=(i/20-.5)*2.7;Q=[cr+V(math.sin(a)*(.026+.048*min(1,k/3)),.034+.011*k-.0009*k*k-.012*abs(a)**1.5,.010-.019*k) for k in range(7)];h.score(h.skin(Q),.0032,.0016,.0010)
+    for i in range(34):
+        a=(i/33-.5)*2.8+math.sin(i*7.3)*.02;Q=[cr+V(math.sin(a)*(.026+.048*min(1,k/3)),.034+.011*k-.0009*k*k-.012*abs(a)**1.5,.010-.019*k) for k in range(7)];h.score(h.skin(Q[(i*5)%3:]),.0026,.0011,.0009)
     h.crisp(.5,.005,.0012);X=[(np.arange(c.n[i])*c.c+c.lo[i]) for i in range(3)]
     for a in range(c.n[0]):y,z=np.meshgrid(X[1],X[2],indexing='ij');p=((np.stack([np.full(y.shape,X[0][a]),y,z],-1).reshape(-1,3)-t)@R_)/s+c0;d=np.maximum(np.maximum(h.lo-p,p-(h.lo+np.array(h.n)*h.c-h.c*2)),0).max(1);g=h.at(h.F,p)*s;c.F[a]=np.where(d>0,np.maximum(g,d+.004),g).reshape(y.shape)
     return R_,t,s
+def slit(c,P,r,k=.0008):
+    """a narrow cleft along P, between two fingers or toes"""
+    from scipy.spatial import cKDTree
+    Q=spline(np.array(P,float),12);r=np.interp(np.linspace(0,1,len(Q)),np.linspace(0,1,len(r)),r);a=np.maximum(((Q.min(0)-.008-c.lo)/c.c).astype(int),0);b=np.minimum(((Q.max(0)+.008-c.lo)/c.c).astype(int)+2,c.n);X=np.stack(np.meshgrid(*[np.arange(a[i],b[i])*c.c+c.lo[i] for i in range(3)],indexing='ij'),-1);D,I=cKDTree(Q).query(X.reshape(-1,3),workers=2);G=(r[I]-D).reshape(X.shape[:3]);sl=tuple(slice(a[i],b[i]) for i in range(3));F=c.F[sl];h=np.clip(k-np.abs(F-G),0,None)/k;c.F[sl]=(np.maximum(F,G)+h*h*k*.25).astype(np.float32)
 def fist(c,w,f,back,side,r,thumb=1):
-    """a shut hand: w wrist, f middle of the fist, back = way out of the back of the hand, side = towards the thumb"""
+    """a shut hand: w wrist, f middle of the fist, back = way out of the back of the hand, side = towards the thumb. Four fingers of three joints each, curled one beside the other, the thumb laid across them"""
     d=nrm(f-w);b=nrm(back-d*(back@d));u=nrm(np.cross(d,b));u=u if u@side>0 else -u;k=r/.020
-    c.ell(f-d*.004*k+b*.002,(.001,.001,.001),.001);c.tube([w+b*.001,f-d*.006*k+b*.004*k],[.0135*k,.0155*k],.005,3,flat=.86,axis=tuple(b))
-    for i,o in enumerate((.0135,.0048,-.0040,-.0120)):
-        l=(1.,1.06,1.,.88)[i]*k;q=f+u*o*k;rr=(.0054,.0055,.0052,.0046)[i]*k
-        c.tube([q-d*.002*l+b*.0095*k,q+d*.0105*l+b*.0070*k,q+d*.0140*l-b*.0030*k,q+d*.0070*l-b*.0105*k,q-d*.0030*l-b*.0080*k],[rr,rr*1.08,rr*1.05,rr,rr*.85],.0010,4)
-    c.tube([w*.45+f*.55+u*.0130*k-b*.003*k,f+u*.0185*k-b*.0070*k+d*.001*k,f+u*.0120*k-b*.0150*k+d*.0065*k],[.0066*k,.0062*k,.0052*k],.0022,4)
+    c.tube([w*.9+f*.1,w*.5+f*.5+b*.003*k,f-d*.006*k+b*.004*k],[.0145*k,.0150*k,.0150*k],.006,4,flat=.84,axis=tuple(b));c.tube([f+u*.0125*k-d*.003*k+b*.002*k,f-u*.0120*k-d*.005*k+b*.001*k],[.0105*k,.0098*k],.005,3)
+    c.ell(f+d*.0055*k-b*.0010*k,(.0165*k,.0105*k,.0095*k),.003,ypr=(0,0,0));c.tube([f+u*.0135*k+d*.004*k-b*.002*k,f-u*.0125*k+d*.004*k-b*.002*k],[.0092*k,.0082*k],.003,3)
+    for i,o in enumerate((.0156,.0053,-.0050,-.0146)):
+        l=(1.,1.10,1.02,.86)[i]*k;q=f+u*o*k;rr=(.0054,.0056,.0053,.0047)[i]*k;P=[q-d*.001*l+b*.0088*k,q+d*.0120*l+b*.0078*k,q+d*.0178*l-b*.0015*k,q+d*.0105*l-b*.0108*k,q+d*.0010*l-b*.0100*k]
+        c.tube(P,[rr*1.02,rr*1.10,rr*1.04,rr*.98,rr*.9],.0007,5);c.ell(P[1],(rr*1.17,)*3,.002);c.ell(P[2],(rr*1.10,)*3,.002)
+    for o in(.0104,.0001,-.0098):q=f+u*o*k;slit(c,[q+d*.002*k+b*.0150*k,q+d*.013*k+b*.0125*k,q+d*.0215*k-b*.001*k,q+d*.0130*k-b*.0150*k],[.0006,.0013,.0015,.0012])
+    if thumb:P=[w*.45+f*.55+u*.0150*k-b*.004*k,f+u*.0215*k-b*.0090*k+d*.002*k,f+u*.0165*k-b*.0165*k+d*.0085*k,f+u*.0060*k-b*.0185*k+d*.0105*k];c.tube(P,[.0070*k,.0056*k,.0054*k,.0048*k],.0010,5);c.ell(P[2],(.0059*k,)*3,.002)
 def foot(c,an,he,to,sole,big,r=1.):
-    """heel, ball, arch and five toes; sole = way out of the sole, big = towards the big toe"""
-    d=nrm(to-he);L=np.linalg.norm(to-he);s=nrm(sole-d*(sole@d));u=nrm(np.cross(d,s));u=u if u@big>0 else -u;W=.0205*r
-    c.tube([an,he*.55+an*.45+d*.004,he-s*.008+d*.012],[.0185*r,.0185*r,.0170*r],.007,4);c.tube([he-s*.010+d*.012,he-s*.013-u*.003+d*L*.45,he-s*.011+d*L*.74],[.0165*r,.0165*r,.0185*r],.006,4,flat=.80,axis=tuple(s));c.tube([he-s*.009+d*L*.70+u*W*.52,he-s*.009+d*L*.66-u*W*.55],[.0115*r,.0105*r],.005,3)
-    c.ell(he+d*L*.42+u*W*.75+s*.003,(.010,.010,.010),.008,sub=True)
-    for i,(o,l,q) in enumerate(((.66,.96,.0078),(.18,.965,.0060),(-.20,.92,.0056),(-.56,.85,.0053),(-.86,.76,.0049))):p=he+u*W*o*1.12+d*L*l-s*.007;c.tube([p-d*.013-s*.001,p-d*.004-s*.002,p+d*.0015+s*.0025],[q*.80*r,q*.84*r,q*r],.0014,3)
+    """heel, arch, ball and five toes with round tips, parted from each other; sole = way out of the sole, big = towards the big toe"""
+    d=nrm(to-he);L=np.linalg.norm(to-he);s=nrm(sole-d*(sole@d));u=nrm(np.cross(d,s));u=u if u@big>0 else -u;W=.0215*r
+    c.tube([an,he*.55+an*.45+d*.003-s*.002,he-s*.007+d*.010],[.0180*r,.0175*r,.0160*r],.009,4);H=he-s*.007+d*.008
+    for g,e,m in((.56,.70,.0128),(-.64,.60,.0108)):c.tube([H+u*.002*np.sign(g),he+d*L*.38+u*W*g*.62-s*.0095,he+d*L*e+u*W*g-s*.0085],[.0155*r,.0128*r,m*r],.010,4)
+    c.tube([he+d*L*.70+u*W*.56-s*.0085,he+d*L*.69-s*.0085,he+d*L*.60-u*W*.64-s*.0085],[.0120*r,.0110*r,.0100*r],.005,4)
+    for i,(o,l,q) in enumerate(((.72,.99,.0086),(.19,1.00,.0061),(-.21,.95,.0057),(-.59,.88,.0053),(-.93,.79,.0049))):
+        l+=.04;p=he+u*W*o*1.16+d*L*l-s*.0075;m=.0175*r if i else .0160*r;c.tube([p-d*m+s*.001,p-d*m*.5-s*.0025*r,p+s*.0005],[q*.95*r,q*.90*r,q*.98*r],.0007,4);c.ell(p+s*.0012,(q*1.10*r,)*3,.0022)
+    for o,l in((.455,.92),(-.01,.90),(-.40,.845),(-.76,.765)):l+=.05;p=he+u*W*o*1.16+d*L*l-s*.006;slit(c,[p-d*.014*r+s*.0075*r,p-d*.004*r+s*.0065*r,p+d*.006*r+s*.001*r,p+d*.003*r-s*.008*r,p-d*.010*r-s*.011*r],[.0005*r,.0012*r,.0016*r,.0012*r,.0005*r])
+    c.score(c.skin([he+d*L*.72+u*W*.7*q+s*.01 for q in(1,.4,-.2,-.8)]),.0030,.0014,.0016)
 def crease(c,p,d,R_,w=.0042,t=.0026,arc=(0,6.283),ref=V(.3,.9,.2)):d=nrm(d);u=nrm(np.cross(d,ref));b=np.cross(d,u);Q=c.skin([p+(u*math.cos(x)+b*math.sin(x))*R_ for x in np.linspace(*arc,13)]);c.score(Q,w,t,.0022)
 def child(cell):
     c=Clay(*BOX,cell,.012);c.F[:]=.2;R_,t_,s_=head(c,cell);v=views(c);hF=c.F.copy();c.F=np.full_like(hF,.2);j=J
@@ -85,23 +101,30 @@ def child(cell):
     c.F=gaussian_filter(c.F,.007/cell).astype(np.float32)
     for g in(1,-1):c.ell(V(-.380,1.462,-.202+g*.032),(.027,.011,.024),.012,ypr=(-14,0,0))
     c.tube([V(-.405,1.437,-.214),V(-.440,1.448,-.222)],[.030,.030],.010,2)
-    # ---- arms
+    # ---- arms and legs: every limb one plump mass, melted together before the folds are cut
     S=lambda k:v[k]
+    def limb(k,sig,*T):
+        F=c.F;c.F=np.full_like(F,.2)
+        for P,r_ in T:c.tube(P,r_,.014,8)
+        G=gaussian_filter(np.minimum(c.F,.05),sig/cell).astype(np.float32);G=np.where(c.F>.04,c.F,G);h=np.clip(k-np.abs(F-G),0,None)/k;c.F=(np.minimum(F,G)-h*h*k*.25).astype(np.float32)
     shL,elL,wrL,fiL=j['shL'],j['elL'],j['wrL'],j['fiL'];shR,elR,wrR,fiR=j['shR'],j['elR'],j['wrR'],j['fiR']
-    c.tube([shL+V(.006,-.020,.022),shL+V(.004,-.018,-.006),shL*.45+elL*.55+V(0,-.008,.0),elL],[.024,.0225,.0225,.0215],.006,5);c.tube([elL,elL*.5+wrL*.5+V(0,.003,0),wrL],[.0215,.0215,.0150],.006,5)
-    c.tube([shR+V(.004,-.004,-.022),shR+V(.004,-.002,.0),shR*.45+elR*.55+V(0,.002,0),elR],[.027,.0215,.0200,.0205],.010,5);c.tube([elR,elR*.5+wrR*.5+V(0,.002,0),wrR],[.0205,.0190,.0140],.005,5)
-    fist(c,wrL,fiL,V(.3,.35,-.8),V(.2,.6,.75),.0195);fist(c,wrR,fiR,V(-.2,.45,.8),V(-.2,.4,-.9),.0195)
-    crease(c,wrL*.9+elL*.1,wrL-elL,.016);crease(c,wrR*.9+elR*.1,wrR-elR,.016);crease(c,elL*.86+wrL*.14,V(.3,0,-1),.02,.004,.0022,(2.2,5.0))
-    # ---- legs: his left folded with the foot standing, his right thrown open
+    limb(.010,.0035,([shL+V(.006,-.020,.022),shL+V(.004,-.018,-.006),shL*.45+elL*.55+V(0,-.008,.0),elL*.94+wrL*.06],[.024,.0235,.0245,.0225]),([elL*.94+wrL*.06,elL*.62+wrL*.38+V(0,.004,0),elL*.25+wrL*.75+V(0,.002,0),wrL],[.0225,.0238,.0195,.0140]))
+    limb(.012,.0035,([shR+V(.004,-.004,-.022),shR+V(.004,-.002,.0),shR*.45+elR*.55+V(0,.002,0),elR*.94+wrR*.06],[.027,.0225,.0222,.0212]),([elR*.94+wrR*.06,elR*.62+wrR*.38+V(0,.003,0),elR*.25+wrR*.75+V(0,.001,0),wrR],[.0212,.0215,.0180,.0132]))
+    fist(c,wrL,fiL,V(.3,.35,-.8),V(.2,.6,.75),.0232);fist(c,wrR,fiR,V(.1,-1.,.15),V(-.2,.2,-.95),.0225)
     hL,kL,aL,heL,toL=j['hipL'],j['knL'],j['anL'],j['heL'],j['toL'];hR,kR,aR,toR=j['hipR'],j['knR'],j['anR'],j['toR']
-    c.tube([hL+V(-.018,-.006,.012),hL+V(-.010,-.004,-.018),hL*.45+kL*.55+V(.012,-.022,.004),kL+V(.002,-.020,-.002)],[.036,.038,.0365,.031],.012,6)
-    k2=kL+V(.004,-.001,.006);a2=aL+V(.000,-.004,-.006);c.tube([k2+V(0,-.012,-.004),k2*.62+a2*.38+V(.002,.000,-.004),a2*.75+k2*.25,a2],[.030,.0285,.0235,.0180],.004,6)
-    foot(c,a2,heL+V(.004,-.004,0),toL+V(.004,.004,0),V(.74,.14,.66),V(-.65,.28,.70),1.06)
+    k2=kL+V(.004,-.001,.006);a2=aL+V(.000,-.004,-.006);k3=kR+V(.004,-.010,-.010);kt=kL+V(.002,-.020,-.002)
+    limb(.014,.0040,([hL+V(-.018,-.006,.012),hL+V(-.010,-.004,-.018),hL*.45+kL*.55+V(.012,-.022,.004),kt],[.036,.038,.0375,.0315]))
+    limb(.0045,.0035,([kt*.5+k2*.5+V(0,-.008,0),k2*.86+a2*.14+V(0,-.010,-.004),k2*.58+a2*.42+V(.002,-.001,-.004),a2*.78+k2*.22,a2],[.030,.0312,.0305,.0240,.0190]))
+    foot(c,a2,heL+V(.004,-.004,0),toL+V(.004,.004,0),V(.74,.14,.66),V(-.65,.28,.70),.88)
     c.score(c.skin([kL*.35+a2*.65+V(.035,-.018,-.002),kL*.6+a2*.4+V(.035,-.020,-.002),kL*.85+a2*.15+V(.032,-.018,-.002)]),.006,.004,.002)
-    c.tube([hR+V(-.018,-.010,-.014),hR+V(-.006,-.010,.012),hR*.4+kR*.6+V(.0,-.010,.004),kR+V(-.002,-.012,-.008)],[.037,.0385,.037,.032],.012,6)
-    k3=kR+V(.004,-.010,-.010);c.tube([k3,k3*.55+aR*.45+V(.002,.004,.002),aR*.8+k3*.2,aR],[.031,.030,.0230,.0180],.006,6)
-    heR=aR+V(-.004,-.014,.012);foot(c,aR,heR,toR+V(.006,-.004,.004),V(-.35,-.75,.5),V(.1,.5,-.8),1.)
-    crease(c,aR*.94+k3*.06,aR-k3,.021,.0045,.003);crease(c,a2*.90+k2*.10,a2-k2,.021,.0045,.003)
+    limb(.014,.0040,([hR+V(-.018,-.010,-.014),hR+V(-.006,-.010,.012),hR*.4+kR*.6+V(.0,-.010,.004),kR+V(-.002,-.012,-.008)],[.037,.0385,.0375,.0325]))
+    limb(.008,.0035,([k3,k3*.62+aR*.38+V(.002,.003,.002),aR*.78+k3*.22,aR],[.0315,.0322,.0245,.0188]))
+    heR=aR+V(-.004,-.014,.012);foot(c,aR,heR,toR+V(.006,-.004,.004),V(-.35,-.75,.5),V(.1,.5,-.8),.86)
+    # the folds of a fat child: two lines at the wrist and ankle, one on the inside of the elbow, one behind the knee
+    for a_,b_,r_,w_ in((wrL,elL,.016,V(.3,.35,-.8)),(wrR,elR,.016,V(-.2,.45,.8)),(a2,k2,.020,V(0,1,0)),(aR,k3,.020,V(0,1,0))):
+        for m,t_,ar in((.09,.0012,(.3,5.2)),(.17,.0008,(.9,4.0))):crease(c,a_*(1-m)+b_*m,a_-b_,r_+.002*(m>.1),.0030,t_,ar,w_)
+    crease(c,elL*.93+wrL*.07,V(.3,0,-1),.02,.0036,.0018,(2.6,4.6));crease(c,elR*.93+wrR*.07,nrm(wrR-shR),.02,.0036,.0016,(.3,2.6))
+    c.score(S('334').hit([(262,935),(310,925),(350,940)])[0],.005,.0024,.002)
     g=c.at;gr=j['groin'];hip=lambda P,w=.012,d=.0024:c.score(S('334').hit(P)[0],w,d,.0025)
     c.ell(gr+V(-.004,.006,.002),(.016,.017,.017),.005);c.ell(gr+V(-.012,.018,.006),(.011,.009,.009),.003)
     hip([(395,800),(455,830),(500,890),(520,960)]);hip([(715,870),(690,930),(660,1010)]);hip([(185,920),(250,965),(330,980)],.010,.0022)
@@ -116,12 +139,13 @@ def child(cell):
         Q=spline(Q,10);l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))];t=np.linspace(0,l[-1],int(l[-1]/.0035));Q=np.column_stack([np.interp(t,l,Q[:,i]) for i in range(3)]);d=np.gradient(Q,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);u=np.cross(d,V(0,1.,0));u/=np.linalg.norm(u,axis=1,keepdims=True);w=np.cross(d,u);rr=r*np.interp(t/t[-1],[0,.7,1],[1,1,taper])
         for p in(0,math.pi):a=t/.021*3.1416+p;c.tube(Q+(u*np.cos(a)[:,None]+w*np.sin(a)[:,None])*rr[:,None]*.42,rr*.68,.0012,1)
     cord(C,.0118);cord(D,.0128,.8)
-    c.crisp(.45,.006,.0014);return c
-BOX=((-.60,1.28,-.44),(.20,1.66,.10));TOPAT=V(-.20,1.40,-.17)
+    c.crisp(.45,.006,.0014);c.F=np.minimum(c.F,.012);return c
+BOX=((-.60,1.28,-.44),(.20,1.70,.10));TOPAT=V(-.20,1.40,-.17)
 def views(c):return {k:PS(c,SV['C'][k],SV['SZ'][k],f'{ROOT}/refs/{k}.jpg') for k in SV['C']}
 def look(c,V_,name,H=520):
     I=[]
     for k,b in(('334',(60,160,1240,1800)),('335',(340,930,1280,1640)),('333',(0,250,1280,752)),('336',(180,1120,1100,1720)),('337',(440,100,1160,420))):z=H/(b[3]-b[1]);I.append(V_[k].look(*b,z,panes=2))
+    for i_,(k,b) in enumerate((('334',(700,300,1010,640)),('334',(60,300,320,620)),('335',(960,1030,1140,1210)),('334',(620,480,960,860)),('333',(210,300,500,600)),('333',(900,310,1200,500)))):z=430/(b[3]-b[1]);q=V_[k].look(*b,z,panes=2);cv2.imwrite(f'{ROOT}/out/{name}_c{i_}.jpg',q,[1,90])
     a,b=np.hstack(I[:2]+I[4:]),np.hstack(I[2:4]);w=max(a.shape[1],b.shape[1]);q_=[V_['333'].look(840,270,1260,500,2.2,panes=2),V_['335'].look(790,940,1110,1200,1.95,panes=2)];cv2.imwrite(f'{ROOT}/out/{name}f.jpg',np.hstack([i[:500] for i in q_]),[1,90]);cv2.imwrite(f'{ROOT}/out/{name}.jpg',np.vstack([np.pad(i,((0,0),(0,w-i.shape[1]),(0,0))) for i in(a,b)]),[1,88])
 def stone(cell,hollow=None):
     c=Clay((-.80,-.02,-B2-.08),(A2+.03,1.66,B2+.03),cell,.03);X=[(np.arange(c.n[i])*c.c+c.lo[i]) for i in range(3)];h=topgrid(X[0],X[2])+punched((c.n[0],c.n[2]),cell,5)
@@ -134,6 +158,16 @@ def stone(cell,hollow=None):
     f=np.maximum(f,((-(x-west)-(B2-z))*.707+.030+.020*W(.05)+.010*W(.018)+.0035*n3).astype(np.float32));f=np.maximum(f,((-(A2-x)-(z+north))*.707+.006+.012*W(.06)+.006*W(.02)+.0035*n3).astype(np.float32));f=np.maximum(f,((-(x-west)-(z+B2))*.707+.020+.014*W(.05)+.0035*n3).astype(np.float32));f=np.maximum(f,((-(A2-x)-(B2-z))*.707+.0035+.006*np.maximum(W(.03)-1.1,0)+.0015*n3).astype(np.float32))
     low=.012+.016*np.abs(gaussian_filter(g.standard_normal(c.n[0]).astype(np.float32),.05/cell))*12;f=np.maximum(f,(-(y)-(B2-z)*1.1+.01+.5*np.clip(low-.03,0,.03)[:,None,None]).astype(np.float32))
     c.F=f;c.crisp(.3,.008,.0015);return c
+def weather(v,n):
+    """how dark the weather has left each face (1 clean): the east side stained brown-black below the words with a seam at half height and a paler patch by the step, the south side pale with thin grey runs (read off photographs 335 and 337); the two sides no photograph shows follow the east one, lighter"""
+    g=np.random.default_rng(21);S=lambda a,b:(lambda q:q/q.std())(gaussian_filter(g.standard_normal((200,200)).astype(np.float32),(a/.01,b/.01),mode='wrap'));run,blot,fine=S(.018,.22),S(.10,.09),S(.03,.035)
+    from scipy.ndimage import map_coordinates as mc
+    o=np.ones(len(v),np.float32);y=v[:,1]
+    for ax,sg,k in((0,1,1.),(2,1,.42),(0,-1,.75),(2,-1,.75)):
+        i=n[:,ax]*sg>.75;u=v[:,2-ax] if ax==2 else v[:,2];q=[(u[i]+1+ax*.37+sg*.21)/.01,(y[i]+.1)/.01];r,b,f=[mc(t,q,order=1,mode='wrap') for t in(run,blot,fine)];h=y[i]
+        under=np.interp(h,[0,.10,.22,.34,.60,.95,1.05,1.2,1.5],[1.,.85,.60,.70,1.05,1.05,.75,.55,.60]);seam=np.exp(-((h-.70-.02*b)/.035)**2)*.5
+        o[i]=1-k*np.clip(.115*under+.030*r+.035*b+.014*f+.07*seam,0,.26)
+    return o
 def wrap(c,d,inner,seed=3):
     """the block's own mesh: each face laid out flat, close points along the edges and few in the middle, then pressed on to the clay"""
     from scipy.spatial import Delaunay
@@ -168,6 +202,6 @@ if __name__=='__main__':
         y=X[1][None,:,None];keep=o.F.copy();o.F=np.minimum(o.F,(y-h[:,None,:]-punched((o.n[0],o.n[2]),cell,6,.9)[:,None,:])*.85).astype(np.float32);look(o,views(o),'be');o.F=np.maximum(keep,h[:,None,:]-.022-y).astype(np.float32);AT=TOPAT
     else:o=stone(cell);V_=views(o);I=[V_[k].look(*b,z,panes=3) for k,b,z in(('337',(0,80,1280,1676),.4),('335',(0,820,1280,1707),.7),('333',(0,60,1280,852),.7))];h=max(i.shape[0] for i in I);cv2.imwrite(ROOT+'/out/bb.jpg',np.hstack([np.pad(i,((0,h-i.shape[0]),(0,0),(0,0))) for i in I]));AT=V(0,0,0)
     print('clay',round(time.time()-t0),flush=True)
-    if len(sys.argv)>3:me=o.mesh(int(sys.argv[3]),.04 if what=='child' else .08,given=None if what=='child' else wrap(o,.025,.2),focus=((-.47,1.48,-.24),.07,1.6) if what=='child' else None);me['v']=me['v']-AT;me['lo']=me['lo']-AT;save('begin_'+what,me,ROOT+'/mesh',.008)
+    if len(sys.argv)>3:me=o.mesh(int(sys.argv[3]),.04 if what=='child' else .08,given=None if what=='child' else wrap(o,.025,.055),focus=((-.47,1.48,-.24),.09,1.7) if what=='child' else None);me['a']=me['a']*(weather(me['v'],me['n']) if what=='block' else 1);me['v']=me['v']-AT;me['lo']=me['lo']-AT;save('begin_'+what,me,ROOT+'/mesh',.008)
     if what=='block' and len(sys.argv)>3:
-        q=ROOT+'/mesh/begin_block.npz';hi=dict(np.load(q));lo=o.mesh(1,.08,given=wrap(o,.036,.3));save('begin_block',lo,ROOT+'/mesh',.008);l=dict(np.load(q));np.savez(q,**hi,**{'l'+k:l[k] for k in('v','f','n','vf','nf','a')})
+        q=ROOT+'/mesh/begin_block.npz';hi=dict(np.load(q));lo=o.mesh(1,.08,given=wrap(o,.042,.16));lo['a']=lo['a']*weather(lo['v'],lo['n']);save('begin_block',lo,ROOT+'/mesh',.008);l=dict(np.load(q));np.savez(q,**hi,**{'l'+k:l[k] for k in('v','f','n','vf','nf','a')})

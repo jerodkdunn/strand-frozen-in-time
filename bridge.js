@@ -1,6 +1,6 @@
-import{bikes}from'./cycle.js?v=e64df3ad';
+import{bikes}from'./cycle.js?v=86049957';
 // Waterloo Bridge, joined to Lancaster Place, and the boats and piers moored beside it.
-import{MAT,Frame,rng}from'./builder.js?v=e64df3ad';
+import{MAT,Frame,rng}from'./builder.js?v=86049957';
 const A=[306.7,26.1],TX=Math.sin(150.91*Math.PI/180),TY=Math.cos(150.91*Math.PI/180),NX=TY,NY=-TX,W=12.5,TOP=14.5,S0=-34,S1=520; // s runs south from the north abutment, d is + to the west
 export const bridgePt=(s,d)=>[A[0]+TX*s+NX*d,A[1]+TY*s+NY*d];
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -37,10 +37,7 @@ export function bridge(ctx){
   const w=[214,214,206];line(.16,.05,24,0,w);line(-.16,.05,24,0,w);line(3.35,.06,2,4,w);line(-3.35,.06,2,4,w);line(6.72,.12,24,0,w);line(-6.72,.12,24,0,w);{const L=[];for(let s=6;s<380;s+=30)for(const k of[-1,1]){const p=bridgePt(s,k*7.7);L.push([p[0],p[1],151+(k>0?180:0)])}bikes(ctx,L,()=>TOP+.014)}line(8.45,.05,24,0,[206,164,52]);line(-8.45,.05,24,0,[206,164,52]);
   boats(ctx,set)
 }
-const SHIPS=[
-  [[[16.2,-560.8],[5.6,-623.2],[-10.6,-620.5],[0,-558]],4.6,[24,26,30],{two:1,fun:[196,60,40],mast:[-.36,.36]}],
-  [[[670.7,89.7],[753.4,98.5],[754.5,88.5],[671.8,79.7]],5,[228,230,230],{two:1,fun:[206,176,96],mast:[-.3,.2]}],
-  [[[517.3,60.3],[543,67.5],[544.7,61.4],[519,54.2]],2.6,[30,60,50],{}],[[[596.2,67.5],[555.9,58.1],[554.5,64.1],[594.8,73.5]],2,[60,64,70],{}]];
+const SHIPS=[]; // the ships are modelled in lm_ships.js and lm_tattershall.js
 // what stands on the deck: added after the street props are placed
 export function bridgeProps(ctx,O){
   const r=rng(1945);for(const k in O)O[k]=O[k].filter(v=>{const q=deck(v[0],v[1],ctx.raw);return!q||q.s<-10});

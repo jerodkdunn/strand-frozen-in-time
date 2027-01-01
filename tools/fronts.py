@@ -15,7 +15,7 @@ def norm(q,f):
     a=0 if abs(e0)<=1.7 else max(0,e0);b=W if abs(e1-W)<=1.7 else min(W,e1)
     if 'E' in q:a,b=max(0,G0),min(W,G1)
     if b-a<1.2:return None
-    WW=b-a;X=lambda x:R1((float(x)-e0)/(e1-e0)*WW);k=WW/(e1-e0);p=float(q.get('p') or 0);ky=max(.86,min(1.16,(G1-G0)/(e1-e0))) if 'E' in q else 1;Y=lambda y:R1((float(y)-p-1.8)*ky+1.8)
+    WW=b-a;X=lambda x:R1((float(x)-e0)/(e1-e0)*WW);k=WW/(e1-e0);p=float(q.get('p') or 0);ky=max(.86,min(1.16,(G1-G0)/(e1-e0))) if 'E' in q else 1;ky=q.get('KY',ky);Y=lambda y:R1((float(y)-p-1.8)*ky+1.8)
     o={'w':[round(v*10) for v in(L[0]+t[0]*a,L[1]+t[1]*a,L[0]+t[0]*b,L[1]+t[1]*b)],'W':R1(WW),'q':q['q']}
     if q.get('m') in MC:o['m']=MC[q['m']]
     for s,d in(('c','c'),('tc','tc'),('f','f')):
@@ -135,11 +135,37 @@ def load():
             except Exception:continue
             if isinstance(q.get('k'),int) and q['k'] in F:sp.setdefault(q['k'],{})[q.get('part','')]=q
     return F,sp
+def third():
+    # houses read at an angle from ordinary street photographs, each in its own metres from its left end
+    out=[];R=json.load(open(S+'rows3_final.json')) if os.path.exists(S+'rows3_final.json') else [];sp={}
+    for fn in sorted(glob.glob(S+'spec3/*.jsonl')):
+        for l in open(fn):
+            try:q=json.loads(l)
+            except Exception:continue
+            if not isinstance(q.get('k'),int) or not 0<=q['k']-30000<len(R):continue
+            for p in str(q.get('part') or 'a').replace(' ','').split(','):
+                i='abcdefghi'.find(p)
+                if 0<=i<len(R[q['k']-30000]['h']):sp.setdefault(q['k'],{})[p]={**q,'part':p,'e':[0,R[q['k']-30000]['h'][i]['W']]}
+    for k,ps in sp.items():
+        r=R[k-30000]
+        for p,q in like(ps).items():
+            if not q.get('q'):continue
+            h=r['h']['abcdefghi'.index(p)];f=dict(left=h['left'],right=h['right'],z0=0,z1=h['h']+9,roof_z=h['h']+.6,trust=0,photo=r['photo'],by=r['by'])
+            try:
+                o=norm(q,f)
+                if not o or not(o['st'] or o.get('gr',{}).get('o')):continue
+                top=(o.get('pa') or [max([z['y'][1] for z in o['st']]+[2.6])+1])[0];ky=1
+                if top>h['h']*1.09 and not q.get('ga'):ky=max(.55,(h['h']*1.01-1.8)/(top-1.8))
+                elif top<h['h']*.72 and (q.get('ro') or {}).get('k') not in('m','p') and len(o['st'])>1:ky=min(1.5,(h['h']*.95-1.8)/(top-1.8))
+                if ky!=1:o=norm({**q,'KY':ky},f)
+            except Exception:continue
+            o['k']=k*10+'abcdefghi'.index(p);o['v']=int(q['q']);o['q']=1;out.append((str(h['b']),o,f))
+    return out
 def walls():
     # every street wall of the built pieces: (piece, building, ends, outward normal)
     import numpy as np
     W=[]
-    for fn in sorted(glob.glob('dist/area-?*.json'))+['dist/core.json']:
+    for fn in sorted(glob.glob('data/area_?*.json'))+['dist/core.json']:
         c=fn.endswith('core.json')
         for b in json.load(open(fn))['b']:
             p=b['p'];n=len(p)//2;P=[(p[2*i]/100,p[2*i+1]/100) for i in range(n)]
@@ -148,33 +174,91 @@ def walls():
                 a,z=P[i],P[(i+1)%n];l=math.dist(a,z)
                 if l>.8:W.append(('core:%d'%b['i'] if c else str(b['i']),*a,*z,l))
     return [w[0] for w in W],np.array([w[1:] for w in W])
+def stretch(o,k):
+    o=json.loads(json.dumps(o));o['W']=R1(o['W']*k);g=o.get('gr') or {}
+    for s in o['st']:s['x']=[R1(x*k) for x in s['x']];s['w']=[R1(w*k) for w in s['w']]
+    for z in(g.get('o'),g.get('aw'),g.get('po'),o.get('by'),o.get('ba'),o.get('ga'),o.get('zo')):
+        for r in z or []:r[0]=R1(r[0]*k);r[1]=R1(r[1]*k)
+    for r in o.get('pi') or []:r[4]=[R1(x*k) for x in r[4]]
+    if (o.get('ro') or {}).get('d'):o['ro']['d']=[R1(x*k) for x in o['ro']['d']]
+    g.pop('n',None);return o
+def terrace(O):
+    # a house nobody photographed in a terrace of one build, wall to wall with a measured one, as wide and as high: it is taken to be of its neighbour's design, and so along the row
+    import numpy as np
+    W=[];H={};near={}
+    for fn in sorted(glob.glob('data/area_?*.json')):
+        for b in json.load(open(fn))['b']:
+            p=b['p'];n=len(p)//2;P=[(p[2*i]/100,p[2*i+1]/100) for i in range(n)];k=str(b['i']);H[k]=b['h'];r=[]
+            for i in range(n):
+                a,z=P[i],P[(i+1)%n];l=math.dist(a,z)
+                if b['e'][i]!=2 or l<.5:continue
+                d=((z[0]-a[0])/l,(z[1]-a[1])/l)
+                if r and math.dist(r[-1][1],a)<.05 and r[-1][2][0]*d[0]+r[-1][2][1]*d[1]>.985:
+                    q=r[-1];m=math.dist(q[0],z);r[-1]=(q[0],z,((z[0]-q[0][0])/m,(z[1]-q[0][1])/m))
+                else:r.append((a,z,d))
+            for a,z,d in r:
+                l=math.dist(a,z)
+                if 3.2<l<15:W.append((k,a,z,d,l))
+    for i,w in enumerate(W):
+        for e in(1,2):near.setdefault((round(w[e][0]/3),round(w[e][1]/3)),[]).append(i)
+    Q=[(k,o,v['over'].get('lidar'),0) for k,v in O.items() for o in v['fs'] if (o['q']>1 or o.get('v')==2) and 3.4<o['W']<12.5 and not k.startswith('core') and len(o['st'])>1];new={};q0=0
+    while q0<len(Q):
+        k,o,h,n=Q[q0];q0+=1
+        if n>7:continue
+        x0,y0,x1,y1=[v/10 for v in o['w']];l=math.hypot(x1-x0,y1-y0);d=((x1-x0)/l,(y1-y0)/l)
+        for (x,y),e in(((x0,y0),2),((x1,y1),1)):
+            c=(round(x/3),round(y/3))
+            for i in{j for a in(-1,0,1) for b in(-1,0,1) for j in near.get((c[0]+a,c[1]+b),[])}:
+                w=W[i];b=w[0]
+                if b==k or b in O or b in new or math.dist(w[e],(x,y))>1.9 or abs((w[e][0]-x)*-d[1]+(w[e][1]-y)*d[0])>.9 or w[3][0]*d[0]+w[3][1]*d[1]<.985 or not .74<w[4]/o['W']<1.34 or not h or abs(H[b]-h)>1.3:continue
+                z=stretch(o,w[4]/o['W']);z['w']=[round(v*10) for v in(*w[1],*w[2])];z['q']=1;z['nb']=1
+                g=z.get('gr') or {}
+                if g.get('fc') and any(r[2]=='s' for r in g.get('o') or []):g['fc']=[[30,30,34],[24,44,38],[90,26,30],[34,42,66],[226,222,212],[58,58,60]][int(b)*7%6]
+                new[b]={'fs':[z],'over':{**O[k]['over'],'tr':0} if k in O else dict(new[k]['over'])};Q.append((b,z,H[b],n+1))
+    return new
 def main():
     import numpy as np
-    F,sp=load();B={};bad=0;ids,W=walls();lost=moved=odd=0
-    D=(W[:,2:4]-W[:,0:2])/W[:,4:5]
+    F,sp=load();B={};bad=0;ids,W=walls();lost=moved=odd=fixed=back=0
+    D=(W[:,2:4]-W[:,0:2])/W[:,4:5];from scipy.spatial import cKDTree;M_=cKDTree((W[:,0:2]+W[:,2:4])/2);BIG=np.nonzero(W[:,4]>90)[0]
     def owner(o,b):
         x0,y0,x1,y1=[v/10 for v in o['w']];l=math.dist((x0,y0),(x1,y1));d=np.array([(x1-x0)/l,(y1-y0)/l]);c={}
-        al=D@d>.86
+        I_=np.union1d(M_.query_ball_point([(x0+x1)/2,(y0+y1)/2],l/2+50),BIG).astype(int);W_=W[I_];D_=D[I_];al=D_@d>.86
         for t in(.15,.3,.5,.7,.85):
-            p=np.array([x0+(x1-x0)*t,y0+(y1-y0)*t]);r=p-W[:,0:2];s=np.clip((r*D).sum(1),0,W[:,4]);e=np.hypot(*(r-D*s[:,None]).T);e[~al]=99;k=int(e.argmin())
-            if e[k]<3.4:c[ids[k]]=c.get(ids[k],0)+1+(ids[k]==str(b))*.6
+            p=np.array([x0+(x1-x0)*t,y0+(y1-y0)*t]);r=p-W_[:,0:2];s=np.clip((r*D_).sum(1),0,W_[:,4]);e=np.hypot(*(r-D_*s[:,None]).T);e[~al]=99;k=int(e.argmin())
+            if e[k]<3.4:c[ids[I_[k]]]=c.get(ids[I_[k]],0)+1+(ids[I_[k]]==str(b))*.6
         return max(c,key=c.get) if c else None
+    R3=third()
     for k,ps in sp.items():
         if len(ps)>1 and '' in ps:ps={p:q for p,q in ps.items() if p}
         ps=like(ps)
         if F[k].get('joints'):ps=rowfit(ps,F[k])
         for pt,q in ps.items():
             if not q.get('q'):continue
+            # a wall read taller than the laser measured stands farther off or nearer than the flattening took it to be: heights scale about the camera's own height
+            pa=q.get('pa');pa=pa[0] if isinstance(pa,list) and pa else pa;li=F[k]['roof_z']-F[k]['z0']-.3
+            if isinstance(pa,(int,float)) and F[k]['trust']<2 and li>5:
+                h_=pa-float(q.get('p') or 0);ky=max(.86,min(1.16,(q['E'][1]-q['E'][0])/(q['e'][1]-q['e'][0]))) if 'E' in q else 1
+                if (h_-1.8)*ky+1.8>li*1.09 and not q.get('ga'):q={**q,'KY':max(.55,(li*1.02-1.8)/(h_-1.8))};fixed+=1
             try:o=norm(q,F[k])
             except Exception as e:bad+=1;print('front',k,repr(e));continue
             if not o or not(o['st'] or o.get('gr',{}).get('o')):continue
             # a front flattened on the wrong plane comes out at the wrong size: storeys of seven metres or of two
             ys=[z['y'][0] for z in o['st']];dy=sorted(b_-a_ for a_,b_ in zip(ys,ys[1:]) if b_-a_>1.6)
-            if dy and len(ys)>1 and F[k]['trust']<2 and not 2.35<dy[len(dy)//2]<5.9:odd+=1;continue
+            if dy and len(ys)>1 and F[k]['trust']<2 and not 2.35<dy[len(dy)//2]<5.9:
+                # ... unless the laser's height of the house puts storeys and top right together
+                tp=(o.get('pa') or [max(z['y'][1] for z in o['st'])+1.2])[0];r=(li*.98-1.8)/max(1,tp-1.8);m_=dy[len(dy)//2]*r
+                if li>5 and 2.55<m_<4.7 and .4<r<2.2:
+                    q2={**q,'KY':q.get('KY',1)*r};o=norm(q2,F[k]);back+=1
+                else:odd+=1;continue
             w=owner(o,F[k]['b'])
             if w is None:lost+=1;continue
             moved+=w!=str(F[k]['b']);o['k']=k;B.setdefault(w,[]).append(o)
-    print('wrong size:',odd,'no wall of ours there:',lost,'given to another building than the survey said:',moved)
+    print('heights set by the laser:',fixed,'saved by it:',back,'wrong size:',odd,'no wall of ours there:',lost,'given to another building than the survey said:',moved)
+    n3=0
+    for b,o,f in R3:
+        if b in B and not any(z.get('v') for z in B[b]):continue
+        F[o['k']]=f;B.setdefault(b,[]).append(o);n3+=1
+    print('read at an angle:',n3,'of',len(R3))
     O={}
     for b,fs in B.items():
         m=max(fs,key=lambda o:o['W']*o['q']*(1+F[o['k']]['trust']));v={}
@@ -185,6 +269,7 @@ def main():
         v.update(pa=pa,lidar=R1(f['roof_z']-f['z0']-.3),tr=f['trust'],n=len(m['st'])+1,mod=int(bool(m['st']) and (sum(sum(s['w'])/len(s['w']) for s in m['st'])/len(m['st'])>1.7 or sum(s['g'] in(0,4) for s in m['st'])*2>len(m['st']))))
         if m.get('ro'):v['ro']=m['ro']['k'];v['ry']=m['ro'].get('y')
         O[b]={'fs':fs,'over':v}
+    N=terrace(O);print('of their neighbours design:',len(N));O.update(N)
     json.dump(O,open('data/fronts.json','w'),separators=(',',':'));print(sum(len(p) for p in sp.values()),"fronts read,",sum(len(v['fs']) for v in O.values()),'used on',len(O),'buildings,',bad,'bad')
     if '--dist' in sys.argv:put(O)
 def put(O):

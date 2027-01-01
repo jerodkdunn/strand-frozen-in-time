@@ -1,12 +1,12 @@
 // The fronts of Whitehall: one builder for the classical palaces of government, set per building, and the smaller monuments in the road.
-import{MAT,Frame,rng}from'./builder.js?v=e64df3ad';
-import{FX,glass,cornice,band,pediment,balustrade,pilaster,column,urn,sign}from'./facade.js?v=e64df3ad';
-import{lump,swag,corPilaster,ionPilaster,ionic}from'./orders.js?v=e64df3ad';
-import{surround,hood,recess}from'./gallery.js?v=e64df3ad';
-import{ring,disc,archHole}from'./stmartin.js?v=e64df3ad';
-import{turret,prism,pinnacle}from'./gothic.js?v=e64df3ad';
-import{flag}from'./palace.js?v=e64df3ad';
-import{parliament}from'./parliament.js?v=e64df3ad';
+import{MAT,Frame,rng}from'./builder.js?v=86049957';
+import{FX,glass,cornice,band,pediment,balustrade,pilaster,column,urn,sign}from'./facade.js?v=86049957';
+import{lump,swag,corPilaster,ionPilaster,ionic}from'./orders.js?v=86049957';
+import{surround,hood,recess}from'./gallery.js?v=86049957';
+import{ring,disc,archHole}from'./stmartin.js?v=86049957';
+import{turret,prism,pinnacle}from'./gothic.js?v=86049957';
+import{flag}from'./palace.js?v=86049957';
+import{parliament}from'./parliament.js?v=86049957';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},PORT=[208,202,188],SH=[236,234,226];
 // one opening in a stretch of wall a..z, r0..r1
 function hole(B,F,a,z,c,w,y0,y1,r0,r1,arch,dp,fr,seed,bars=0){if(arch){B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);archHole(B,F,c-w,c+w,y0,y1,r0,r1,a,z)}else{B.panel(F,a,c-w,r0,r1);B.panel(F,c+w,z,r0,r1);B.panel(F,c-w,c+w,r0,y0);B.panel(F,c-w,c+w,y1,r1)}if(!arch)recess(B,F,c-w,c+w,y0,y1,dp);glass(B,F,c-w,c+w,y0,y1,-dp+.04,bars,seed,fr,arch?{arch:w}:{})}
@@ -65,7 +65,6 @@ export function whitehallPlan(ctx){const{D,un}=ctx;for(let i=D.pt.tree.length-1;
     if(k===28504){if(b.i===30493||b.i===30496){b.s='G';b.rf='flat';b.sty={back:1,col:[132,100,70],trim:[222,216,200],bal:true,noShop:1}}else if(b.h>12){b.fx='richmond';b.sg=null;b.rf='flat';b.sty={back:1,inner:1,col:[196,176,138],mat:MAT.ASHLAR,noShop:1,noPlant:1,dorm:false}}}
     if(k===28506||k===28485||k===28488){b.fx='shaw';b.sg=null;b.sty={col:[132,82,66],mat:MAT.BRICK,noShop:1,dorm:true,trim:[214,206,190]};b.rf='gable'}
     if(k===28484){if(b.h>31&&b.e.length===8){b.hero='chim'}else{b.fx='portc';b.sg=null;b.sty={col:[196,180,148],noShop:1,noPlant:1,dorm:false};}}
-    if(k===23364){b.fx='palace';b.sg=null;b.nopin=0;b.sty={col:[206,200,186],mat:MAT.ASHLAR,noShop:1,noPlant:1,dorm:false,frame:[60,60,62]};b.rf='mansard'}
   }}
 export function whitehall(ctx){const{B,D,un,raw}=ctx,low=B.low,by=new Map(D.b.map(b=>[b.i,b])),cen=b=>{const p=un(b.p);return[p.reduce((a,v)=>a+v[0],0)/p.length,p.reduce((a,v)=>a+v[1],0)/p.length]};B.ao=1;B.emis=0;B.flag=0;
   cenotaph(ctx);gates(ctx);guardsClock(ctx);parliament(ctx);
@@ -73,12 +72,6 @@ export function whitehall(ctx){const{B,D,un,raw}=ctx,low=B.low,by=new Map(D.b.ma
   for(const b of D.b)if(b.hero==='chim'){const c=cen(b),g=raw(...c),t=7.2+b.h;B.sel(...c,'hero');B.bake=true;set(B,MAT.PLAIN,[70,62,52]);const n=low?8:14;B.lathe(...c,[[4.6,g+24.2],[3.4,g+26],[2.4,g+28.5],[1.9,g+31],[1.7,g+34],[1.7,g+36.5],[1.95,g+36.7],[1.95,g+37.3],[1.4,g+37.4],[1.4,g+36.6],[0,g+36.6]],n);B.bake=false}
   // Old War Office: four round turrets under domes
   for(const p of[[-264.2,-469.2],[-248.6,-532.4],[-193.2,-518.6],[-137.4,-416.6]]){const g=raw(...p),z=g+27.4;B.sel(...p,'hero');dome(B,p,z-1,3.3,[214,208,194],low)}
-  // Methodist Central Hall's square dome
-  {const O=[-517,-1089],g=raw(-490,-1080),z=g+27,a=-.09;B.sel(...O,'hero');B.bake=true;set(B,MAT.ASHLAR,[210,204,190]);prism(B,...O,4,a,[[13.2,z-2],[13.2,z+3],[13.9,z+3.4],[13.9,z+3.9],[12.6,z+4]]);set(B,MAT.LEAD,[132,140,144]);const P=[];for(let i=0;i<=(low?5:10);i++){const t=i/(low?5:10);P.push([12.3*Math.cos(t*1.38),z+4+17.5*Math.sin(t*1.38)])}prism(B,...O,4,a,P);set(B,MAT.ASHLAR,[210,204,190]);prism(B,...O,8,a,[[2.6,z+20.8],[2.6,z+24],[3,z+24.2],[3,z+24.6],[2,z+24.8]]);set(B,MAT.LEAD,[120,130,132]);prism(B,...O,8,a,[[2.3,z+24.8],[1.6,z+26.6],[.3,z+28],[0,z+29.6]]);B.bake=false}
-  // Middlesex Guildhall's tower
-  {const O=[-381,-1024],g=raw(-385,-1012),z=g+17;B.sel(...O,'hero');turret(B,...O,4.4,0,{y0:g+12,y1:g+28,str:[g+17.4,g+27],st:[],cap:.1,col:[206,200,186],pw:.6,ph:3});for(let i=0;i<8;i++){const t=(i+.5)*Math.PI/4;pinnacle(B,O[0]+Math.cos(t)*4.7,O[1]+Math.sin(t)*4.7,g+28,.36,4,{})}}
-  // New Scotland Yard's tourelles
-  for(const p of[[-162.2,-818.6],[-106,-822],[-165,-863.6],[-109.6,-868],[-117.6,-883.2],[-117,-907.6]]){const g=raw(...p);B.sel(...p,'hero');B.bake=true;const n=low?8:16,r=2.1;for(let i=0;i<14;i++){const y=g+7+i*1.35;if(y>g+25)break;set(B,i%2?MAT.ASHLAR:MAT.BRICK,i%2?[214,206,190]:[132,82,66]);B.lathe(...p,[[r,y],[r,y+1.35]],n)}set(B,MAT.ASHLAR,[214,206,190]);B.lathe(...p,[[.3,g+4],[1.2,g+5.4],[r,g+7]],n);B.lathe(...p,[[r,g+25.4],[r+.35,g+25.7],[r+.35,g+26.1],[r,g+26.2]],n);set(B,MAT.LEAD,[104,110,118]);B.lathe(...p,[[r+.2,g+26.1],[1.4,g+28.6],[.35,g+32.6],[.1,g+33.2],[.1,g+34.6],[0,g+34.7]],n);B.bake=false}
 }
 function dome(B,p,z,r,C,low){const n=low?10:20;B.bake=true;set(B,MAT.ASHLAR,C);B.lathe(...p,[[r+.5,z-5],[r+.5,z+1.2],[r,z+1.3],[r,z+1.8]],n);for(let i=0;i<8;i++){const a=i*Math.PI/4,x=p[0]+Math.cos(a)*r*.96,y=p[1]+Math.sin(a)*r*.96;B.lathe(x,y,[[.36,z+1.8],[.3,z+2.1],[.27,z+5.2],[.4,z+5.6]],low?5:9)}set(B,MAT.PLAIN,[58,56,54]);B.lathe(...p,[[r*.66,z+1.8],[r*.66,z+5.6]],n);set(B,MAT.ASHLAR,C);B.lathe(...p,[[r*.7,z+5.5],[r+.1,z+5.6],[r+.5,z+6],[r+.5,z+6.4],[r*.95,z+6.6]],n);set(B,MAT.LEAD,[150,156,158]);const D=[];for(let i=0;i<=8;i++){const t=i/8*1.42;D.push([r*.95*Math.cos(t),z+6.6+r*1.15*Math.sin(t)])}B.lathe(...p,D,n);set(B,MAT.ASHLAR,C);B.lathe(...p,[[.62,z+10.2],[.62,z+11.4],[.85,z+11.5],[.8,z+11.8],[.3,z+12.5],[.08,z+13],[0,z+13.8]],10);B.bake=false}
 // Kent's clock turret over the arch, seen from the parade and the street alike

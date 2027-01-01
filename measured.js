@@ -1,8 +1,8 @@
 // Fronts built from measurements taken off square-on photographs (tools/fronts.py writes b.fs): every storey, window, bay, balcony, cornice, gable and shopfront stands where it was read.
 // A measured front: w ends [x,y,x,y] on the map (dm), W its width, then heights in metres above the pavement. Stretches of wall nobody photographed carry on the same rhythm.
-import{MAT,Frame}from'./builder.js?v=e64df3ad';
-import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=e64df3ad';
-import{brand}from'./brands.js?v=e64df3ad';
+import{MAT,Frame}from'./builder.js?v=86049957';
+import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=86049957';
+import{brand}from'./brands.js?v=86049957';
 const PL=MAT.PLAIN,IRON=[30,32,34],fr=(c,k)=>c.map(v=>Math.min(255,v*k)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MT={b:MAT.BRICK,s:MAT.ASHLAR,u:MAT.STUCCO,p:MAT.BRICK,t:MAT.ASHLAR,l:PL,c:MAT.CONCRETE,m:PL,g:PL};
 const BARS=[3,0,1,3,3];
@@ -18,7 +18,7 @@ export function stretches(F,fs,L=F.L){const out=[];for(const q of fs){if(!q.w)co
   return out.filter(o=>o.s1-o.s0>.8)}
 const pitch=x=>{if(x.length<2)return 0;const d=[];for(let i=1;i<x.length;i++)d.push(x[i]-x[i-1]);d.sort((a,b)=>a-b);return d[d.length>>1]};
 // the same rhythm for a wall without a photograph: windows at the measured spacing, doors and shop windows left out
-function echo(q,g){const st=(q.st||[]).map(s=>{const p=Math.max(1.2,Math.min(pitch(s.x)||2.8,7)),n=Math.max(1,Math.floor((g-.5)/p)),w=Math.min(s.w.length?Math.min(...s.w.map(v=>v||1)):1.1,p*.9);return{...s,x:[...Array(n)].map((_,i)=>g/2+(i-(n-1)/2)*p),w:[w]}});
+function echo(q,g){const st=(q.st||[]).map(s=>{const p=Math.max(1.2,Math.min(pitch(s.x)||2.8,7)),n=Math.max(1,Math.floor((g-.5)/p)),v=s.w.map(v=>v||1).sort((a,b)=>a-b),w=Math.min(v.length?v[v.length>>1]:1.1,p*.9);return{...s,x:[...Array(n)].map((_,i)=>g/2+(i-(n-1)/2)*p),w:[w]}});
   const o0=(q.gr?.o||[]).find(o=>o[2]==='w'||o[2]==='a'),p=st[0]?Math.max(1.2,pitch(st[0].x)||2.8):2.8,n=Math.max(1,Math.floor((g-.5)/p)),gh=q.gr?.h||4,o=[];for(let i=0;i<n;i++){const c=g/2+(i-(n-1)/2)*p,w=o0?Math.min(o0[1]-o0[0],p*.8):Math.min(1.2,p*.5);o.push([c-w/2,c+w/2,o0?o0[2]:'w',o0?o0[3]:1,o0?o0[4]:Math.min(gh-.5,2.9)])}
   return{...q,W:g,st,gr:{h:gh,m:q.gr?.m,c:q.gr?.c,ru:q.gr?.ru,o},by:0,ba:0,ga:0,pi:q.pi?.map(r=>[...r.slice(0,4),(k=>[...Array(k+1)].map((_,i)=>r[2]/2+.05+(g-r[2]-.1)*i/k))(Math.max(1,Math.round(g/Math.max(2,pitch(r[4])||4))))]),eco:1}}
 // a second wall material (brick above, stone below; a rendered bay on a brick house): parts of a panel take the colour of the zone they lie in

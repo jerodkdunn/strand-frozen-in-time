@@ -1,8 +1,8 @@
 // Piccadilly Circus: the Shaftesbury Memorial, the lit screen, and the fronts round about, with Regent Street's Quadrant.
-import{MAT,Frame}from'./builder.js?v=e64df3ad';
-import{glass,sign,column}from'./facade.js?v=e64df3ad';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=e64df3ad';
-import{gablet}from'./gallery.js?v=e64df3ad';
+import{MAT,Frame}from'./builder.js?v=86049957';
+import{glass,sign,column}from'./facade.js?v=86049957';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=86049957';
+import{gablet}from'./gallery.js?v=86049957';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const TN=Math.tan(Math.PI/8),RAD=Math.PI/180;
 // ---- the memorial. Its axis, and the compass bearing of one face of the octagon.
@@ -106,6 +106,21 @@ function shopBay(F,i){const L=F.L,g=F.g,p=.84,c=[L*.26,L*.74],w=Math.min(.78,L*.
   const a=p,z=L-p,q=(z-a-.7)/3;set(B,MAT.PLAIN,IRON);B.box(F,a,z,26.0,26.14,-.45,.22,'ftb');sm();for(let k=0;k<2;k++)B.box(F,a+q+(q+.35)*k,a+q+.35+(q+.35)*k,26.14,28.45,-.45,-.22,'flr');for(let k=0;k<3;k++)pane(F,a+(q+.35)*k,a+(q+.35)*k+q,26.14,28.45,-.40);
   if(low)railing(F,a,z,26.14,.16);else fine(F,()=>{railing(F,a,z,26.14,.16,1.05,1,1);st();for(const[u,v]of[[0,p],[L-p,L]])bands(F,u,v,g-.1,28.3,{p:.64});for(const[u,v,m0,m1]of[[0,p,EP,1],[L-p,L,1,EP]])B.mould(F,u,v,[[.03,28.3],[.10,28.34],[.10,28.5],[.2,28.6],[.24,28.78],[0,28.84]],{m0,m1})});
   string(F);cornice(F,0,L);roofs(F);c.forEach((s,k)=>dormer(F,s,{ped:(i*2+k)%2}));if(!low&&i%2)dormer(F,L/2,{w:.55,y0:44.5,y1:45.5,d:-2.2,ped:1,back:-4})}
+// the Piccadilly front of the corner block, read off square-on photographs: one giant round-headed window to a bay, three small lights over it, a low attic storey and crowded dormers
+function archBay(F,i){const L=F.L,g=F.g,c=L/2,p=.62,w=1.36,y0=29.5,y1=35.5,T=[36.55,38.1],q=.6,X=[-1.68,0,1.68].map(v=>c+v);sel(F);
+  bake(()=>{st();if(low)B.m=MAT.RUSTIC;B.panel(F,0,p,g-.5,28.9);B.panel(F,L-p,L,g-.5,28.9);st();B.panel(F,p,L-p,28.15,28.9);B.panel(F,0,c-w,29.3,T[0]);B.panel(F,c+w,L,29.3,T[0]);arched(F,c,w,y0,y1,w,.5,29.3,T[0]);holed(F,0,L,T[0],39.7,X.map(s=>[s,q,[T]]));cheeks(F,p,L-p,g,28.15,-.5,0);
+    holed(F,0,L,41.5,43.25,[-1.5,0,1.5].map(v=>[c+v,.55,[[41.8,42.85]]]),-.45);B.mould(F,0,L,[[-.45,43.1],[-.2,43.16],[-.12,43.34],[-.5,43.4],[-1.3,43.4]],{m0:F.k0,m1:F.k1})});
+  for(const s of[c-1.5,c,c+1.5])pane(F,s-.55,s+.55,41.8,42.85,-.6);
+  for(const s of X){if(!low)cheeks(F,s-q,s+q,...T,-.24,0);pane(F,s-q,s+q,...T,low?.02:-.24)}
+  pane(F,c-w,c+w,y0,y1,-.48,2,[226,226,220],w);set(B,MAT.PLAIN,[226,226,220]);for(const y of[31.2,33.0])B.box(F,c-w,c+w,y,y+.16,-.47,-.36,'ftb');if(!low){for(let k=1;k<6;k++){const s=c-w+k*w/3,h=y1-w+Math.sqrt(Math.max(0,w*w-(s-c)**2))-.03;B.box(F,s-.022,s+.022,y0,h,-.47,-.43,'flr')}for(let y=y0+.42;y<y1-w+.9;y+=.44)B.box(F,c-w+.02,c+w-.02,y-.02,y+.02,-.47,-.44,'ftb')}
+  shopWindow(F,p,L-p,g,25.35,-.42,{c:[22,38,34]});const a=p,z=L-p,u=(z-a-.9)/3;set(B,MAT.PLAIN,IRON);B.box(F,a,z,25.35,25.6,-.45,.3,'ftb');sm();for(let k=0;k<2;k++)B.box(F,a+u+(u+.45)*k,a+u+.45+(u+.45)*k,25.6,28.15,-.45,-.2,'flr');for(let k=0;k<3;k++)pane(F,a+(u+.45)*k,a+(u+.45)*k+u,25.6,28.15,-.40,2);
+  if(low)railing(F,a,z,25.6,.25);else fine(F,()=>{railing(F,a,z,25.6,.25,1.05,1,1);st();for(const[x,y]of[[0,p],[L-p,L]]){bands(F,x,y,g-.1,28.3,{p:.5,m0:1,m1:1});bands(F,x,y,29.4,39.4,{p:.5,x:.1,m0:1,m1:1})}
+    for(let k=0;k<12;k++){const t=k/12*Math.PI,v=(k+1)/12*Math.PI,V=(t,r,d)=>[c+Math.cos(t)*r,y1-w+Math.sin(t)*r,d];B.q(F,V(t,w,.07),V(v,w,.07),V(v,w+.34,.07),V(t,w+.34,.07),[0,0,1]);B.q(F,V(t,w+.34,.07),V(v,w+.34,.07),V(v,w+.34,0),V(t,w+.34,0),[Math.cos(t),Math.sin(t),0])}
+    slab(F,[[c-.17,y1-.05],[c+.17,y1-.05],[c+.27,y1+.75],[c-.27,y1+.75]],0,.2);for(const e of[-1,1])B.box(F,c+e*(w+.45)-.45,c+e*(w+.45)+.45,y1-w-.22,y1-w,0,.1,'flrtb');B.box(F,p,L-p,36.2,36.36,0,.1,'ftb');
+    for(const s of X){sm();B.box(F,s-q-.13,s-q,T[0],T[1]+.13,0,.05,'fl');B.box(F,s+q,s+q+.13,T[0],T[1]+.13,0,.05,'fr');B.box(F,s-q,s+q,T[1],T[1]+.13,0,.05,'fb');B.box(F,s-q-.18,s+q+.18,T[0]-.12,T[0],0,.14,'flrtb')}
+    // carved supporters before the attic, over every pier
+    st(.9);for(const s of[0,L]){const e=s?-1:1;for(let k=0;k<7;k++)LP(F,s+e*(.16+.1*(k%2)),41.75+k*.24,.26-.02*k,.2,.28,-.3,k+i)}});
+  string(F);cornice(F,0,L);roofs(F,{y:43.4,rise:3.1,run:2.6,x:-.45});for(const s of[L*.25,L*.75])dormer(F,s,{w:.6,y0:43.75,y1:45.0,d:-1.2,ped:1,back:-3.6})}
 // the arched ground storey shared by the grander bays
 function arcade(F,c,r,sp,K,o={}){const L=F.L,g=F.g,a=o.a??0,z=o.z??L,dep=o.dep??.9;bake(()=>{st();if(low)B.m=MAT.RUSTIC;B.panel(F,a,c-r,g-.5,29);B.panel(F,c+r,z,g-.5,29);const gg=g-.2;arched(F,c,r,gg,sp+r,r,dep,gg,29)});
   fine(F,()=>{st();bands(F,a,c-r,g-.1,sp,{m0:o.m0,m1:1});bands(F,c+r,z,g-.1,sp,{m0:1,m1:o.m1});wedges(F,c,r,sp,28.95,a,z,K)});
@@ -196,7 +211,7 @@ function smooth(P){const o=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0
 function setOut(P,legs){const Q=smooth(P),S=[0];for(let i=1;i<Q.length;i++)S.push(S[i-1]+len(Q[i-1],Q[i]));const at=s=>{let i=1;while(i<Q.length-1&&S[i]<s)i++;const t=(s-S[i-1])/(S[i]-S[i-1]||1);return[0,1].map(k=>Q[i-1][k]+(Q[i][k]-Q[i-1][k])*t)},near=p=>{let b=0,d=1e9;Q.forEach((q,i)=>{const e=len(q,p);if(e<d){d=e;b=i}});return S[b]};
   const T=[];let s=0;for(const[to,bays]of legs){const e=to?near(to):S[S.length-1];let W=bays;if(bays==='shops'){const n=Math.max(1,Math.round((e-s)/7.3));W=Array.from({length:n},()=>['shop',1])}const sum=W.reduce((a,w)=>a+w[1],0),u=(e-s)/sum;for(const w of W){const z=s+w[1]*u;T.push([w[0],at(s),at(z)]);s=z}s=e}return T}
 function run(T,o={}){const{GH}=ctx;T.forEach(([t,a,b],i)=>{const k0=i?turnK(T[i-1][1],a,b):o.k0||EP,k1=i<T.length-1?turnK(a,b,T[i+1][2]):o.k1||EP,F=wall(a,b,0,47,k0,k1),q=F.at(F.L/2,1);F.g=GH(q[0],q[1]);if(F.R)F.R.y0=F.g-.8;{const e=[F.at(0,-1.2),F.at(0,.5),F.at(F.L,.5),F.at(F.L,-1.2)];if(t!=='air')pave(e.map(v=>v.slice(0,2)))}SD=i*37+(o.sd||5)&255;
-  ({shop:()=>shopBay(F,i),gate:()=>gateBay(F,{win:1}),air:()=>gateBay(F,{open:8.6}),col:()=>colonnadeBay(F,i,(T[i-1]?.[0]==='col'?'':'a')+(T[i+1]?.[0]==='col'?'':'z')),pav:()=>pavilionBay(F),tall:()=>cornerBay(F),tallA:()=>cornerBay(F,{attic:1})})[t]()})}
+  ({shop:()=>shopBay(F,i),arch:()=>archBay(F,i),gate:()=>gateBay(F,{win:1}),air:()=>gateBay(F,{open:8.6}),col:()=>colonnadeBay(F,i,(T[i-1]?.[0]==='col'?'':'a')+(T[i+1]?.[0]==='col'?'':'z')),pav:()=>pavilionBay(F),tall:()=>cornerBay(F),tallA:()=>cornerBay(F,{attic:1})})[t]()})}
 const Q1=[-859.5,-4.1],Q2=[-870.05,15.2],F5=[-879.2,38.9],F6=[-877.6,36.3],F7=[-859.35,45.87],F8=[-863.9,55.0];
 const SOUTH=[Q2,[-888.9,7.9],[-905.3,2.0],[-913.7,-.3],[-931.3,-3.2],[-938.5,-3.9],[-953.8,-5.1],[-967.1,-4.8],[-984.2,-2.9],[-999.5,.7],[-1015.6,5.0],[-1031.1,10.8],[-1046.1,17.6],[-1053.4,21.6],[-1066.3,29.8],[-1078.3,39.5],[-1093.8,56.6]],
   NORTH=[[-1061.6,57.7],[-1048.0,48.3],[-1023.5,33.9],[-1010.6,28.9],[-994.6,24.3],[-982.6,21.4],[-966.5,20.3],[-952,19.8],[-928.3,23.3],[-911,26.9],[-897,31.8],F5];
@@ -218,7 +233,7 @@ function corners(){const{GH,statues:S,D}=ctx;
   pave([[-859.3,-4.6],[-858.9,-3.9],[-870.9,17.2],[-872.5,15.5]]);pave([[-880,38.5],[-877.6,35.7],[-858.7,45.4],[-863.2,55.6],[-866,54]]);pave([[-952.5,19.5],[-947,19.6],[-946.6,31],[-952.8,30.5]]);pave([[-804.9,48.3],[-805.5,45.1],[-804.3,43.5],[-803,43.1],[-764,41.6],[-764.3,43.6],[-795,44.5],[-798.1,48],[-781.5,87.4],[-787.8,87.5]],.016);
   // the south corner block: front to the Circus and its return to Piccadilly
   const W0=[-918.9,-34.4],u=[(W0[0]-Q1[0])/len(W0,Q1),(W0[1]-Q1[1])/len(W0,Q1)],P1=[Q1[0]+u[0]*9.6,Q1[1]+u[1]*9.6],F=wall(Q1,Q2,GH(-863,7),47,turnK(W0,Q1,Q2),turnK(Q1,Q2,SOUTH[1]));SD=9;tripleFront(F);
-  run([...Array.from({length:8},(_,i)=>{const a=9.6+(7-i)*(len(W0,Q1)-9.6)/8,z=a+(len(W0,Q1)-9.6)/8;return['shop',[Q1[0]+u[0]*z,Q1[1]+u[1]*z],[Q1[0]+u[0]*a,Q1[1]+u[1]*a]]}),['tallA',P1,Q1]],{k1:turnK(W0,Q1,Q2),sd:91});
+  run([...Array.from({length:9},(_,i)=>{const a=9.6+(8-i)*(len(W0,Q1)-9.6)/9,z=a+(len(W0,Q1)-9.6)/9;return['arch',[Q1[0]+u[0]*z,Q1[1]+u[1]*z],[Q1[0]+u[0]*a,Q1[1]+u[1]*a]]}),['tallA',P1,Q1]],{k1:turnK(W0,Q1,Q2),sd:91});
   const sd=SOUTH[1],v=[(sd[0]-Q2[0])/len(sd,Q2),(sd[1]-Q2[1])/len(sd,Q2)],P2=[Q2[0]+v[0]*9.6,Q2[1]+v[1]*9.6];crown([Q1,Q2,P2,P1],{plain:[2],rise:2.3});
   for(const s of[3.7,17.3])bell(...insets(F,s,-7.1),49.6,.94);for(const s of[6.95,11.05,15.2])oeil(F,s,48.75);for(const s of[.75,F.L-.75])urn(...insets(F,s,-.75),46.9);pole(...insets(F,10.95,-2.2),47,57.5);
   // the County Fire Office: covered walk below, clock and Britannia above, green dome behind

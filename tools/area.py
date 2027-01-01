@@ -137,6 +137,23 @@ for i,q,g in C.B:
         for w in polys(g.difference(done.buffer(.4))):
             if w.area>30:add(i,q,w.buffer(.35,join_style=2).intersection(g),i)
     else:add(i,q,g,i)
+# outlines drawn over one another (a block and a house inside it): the smaller keeps its ground, the larger gives it up; one without a height of its own inside a taller one goes
+k_=0
+t_=STRtree([b['g'] for b in B]);gone=set()
+for i,b in enumerate(B):
+    for j in t_.query(b['g']):
+        j=int(j)
+        if j<=i or i in gone or j in gone or b['own']==B[j]['own']:continue
+        big,sm=(b,B[j]) if b['g'].area>=B[j]['g'].area else (B[j],b);x=big['g'].intersection(sm['g']).area
+        if x<8 or x<.3*sm['g'].area or big['hero'] or sm['hero']:continue
+        k_+=1
+        if sm['h']<=4 and big['h']>sm['h']:gone.add(i if sm is b else j);continue
+        z=polys(big['g'].difference(sm['g'].buffer(.02)).buffer(-.25,join_style=2).buffer(.25,join_style=2))
+        z=max(z,key=lambda p:p.area) if z else None
+        if z is None or z.area<12:gone.add(j if sm is b else i)
+        else:big['g']=z.simplify(.1)
+B=[b for i,b in enumerate(B) if i not in gone]
+if k_:print('outlines over one another',k_)
 print('buildings',len(B))
 # ---- what can be seen from the ground
 solid=unary_union([b['g'] for b in B]).buffer(0)

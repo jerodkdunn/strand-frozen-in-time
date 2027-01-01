@@ -1,8 +1,8 @@
 // A Conversation with Oscar Wilde (Maggi Hambling, 1998) in Adelaide Street and In the Beginning (Mike Chapman, 1999) under the portico of St Martin-in-the-Fields.
 // The granite was measured from six photographs solved together (tools/fit/wilde.py), the stone block from five (tools/fit/begin.py).
-import{MAT}from'./builder.js?v=e64df3ad';
-import{SW,SH}from'./brands.js?v=e64df3ad';
-import{place,clearing}from'./lm_trafsmall.js?v=e64df3ad';
+import{MAT}from'./builder.js?v=86049957';
+import{SW,SH}from'./brands.js?v=86049957';
+import{place,clearing}from'./lm_trafsmall.js?v=86049957';
 // foot of the bench and its heading toward the head end; the wall of the churchyard and the plane tree behind it fixed both
 export const WILDE={x:-228.82,y:-123.77,hd:8};
 // length, kinks, heights and half widths: foot, foot slab meets seat, seat meets slope, head
@@ -39,14 +39,14 @@ function wilde(ctx){const{B}=ctx,low=B.low,g=ctx.GH(WILDE.x+.2,WILDE.y+1.6),C=.0
 export const BIRTH={x:-304.10,y:-108.60,hd:198.9,h:15.55};
 const Q=(x,z,h)=>{const a=(180-BIRTH.hd)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[BIRTH.x+x*c+z*s,BIRTH.y-z*c+x*s,BIRTH.h+h]};
 function beginning(ctx){const{B}=ctx,d=(x,z)=>{const a=Q(x,z,0),b=Q(0,0,0);return[a[0]-b[0],a[1]-b[1],0]},up=[0,0,1];B.sel(BIRTH.x,BIRTH.y,'hero');B.flag=0;B.emis=0;
-  for(const k of['begin_block','begin_child']){const c=k==='begin_child',p=c?Q(-.20,-.17,1.40):Q(0,0,0);ctx.statues.push({k,fig:1,x:p[0],y:p[1],h:p[2],hd:BIRTH.hd,s:1,look:c?[[.53,.485,.395,1],[.43,.385,.305,.6],1,150]:[[.42,.375,.295,1],[.34,.30,.23,.8],1,150]})}
+  for(const k of['begin_block','begin_child']){const c=k==='begin_child',p=c?Q(-.20,-.17,1.40):Q(0,0,0);ctx.statues.push({k,fig:1,x:p[0],y:p[1],h:p[2],hd:BIRTH.hd,s:1,look:c?[[.50,.445,.355,1],[.33,.28,.205,.75],1,150]:[[.385,.345,.280,1],[.240,.203,.155,.85],1,150]})}
   // the words run round the four sides: cut by hand, a plain light roman
-  const INK=[98,92,79],L=(t,f,m,r,w,H)=>line(B,ctx.txt(t,f),m,r,up,w,INK,H);
-  L('IN THE BEGINNING','times',Q(.5385,-.015,.992),d(0,-1),.85,.092);L('WAS THE WORD','times',Q(-.03,-.4590,.992),d(-1,0),.78,.092);L('AND THE WORD BECAME FLESH','times',Q(-.6812,.0,.975),d(0,1),.70,.080);L('& LIVED AMONG US','times',Q(.045,.4190,.992),d(1,0),.93,.092);L('St John 1:14','script',Q(.26,.4190,.895),d(1,0),.29,.060);
+  const INK=[98,92,79],L=(t,f,m,r,w,H,k=INK)=>line(B,ctx.txt(t,f),m,r,up,w,k,H);
+  L('IN THE BEGINNING','times',Q(.5385,-.015,.992),d(0,-1),.85,.092,[62,56,46]);L('WAS THE WORD','times',Q(-.03,-.4590,.992),d(-1,0),.78,.092);L('AND THE WORD BECAME FLESH','times',Q(-.6812,.0,.975),d(0,1),.70,.080);L('& LIVED AMONG US','times',Q(.045,.4190,.992),d(1,0),.93,.092);L('St John 1:14','script',Q(.26,.4190,.895),d(1,0),.29,.060);
   // the step set before the east side
-  const S=[[.663,.305],[.938,.305],[.938,-.314],[.663,-.314]],C=.008;B.m=MAT.PLAIN;B.c=[148,140,121];const q=(P,n)=>{const i=P.map(p=>B.v(...p,...n,p[0]+p[1],p[2],1/2048,1/2048));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3])};
+  const S=[[.663,.305],[.938,.305],[.938,-.314],[.663,-.314]],C=.008;B.m=MAT.PLAIN;B.c=[146,141,129];const q=(P,n)=>{const i=P.map(p=>B.v(...p,...n,p[0]+p[1],p[2],1/2048,1/2048));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3])};
   const cx=.8005,cz=-.0045,T=S.map(([x,z])=>[x-Math.sign(x-cx)*C,z-Math.sign(z-cz)*C]);
   for(let i=0;i<4;i++){const j=(i+1)%4,[a,b]=[S[i],S[j]],n=d(Math.abs(a[1]-b[1])<.01?0:Math.sign(a[0]-cx),Math.abs(a[1]-b[1])<.01?Math.sign(a[1]-cz):0);q([Q(...a,0),Q(...b,0),Q(...b,.296-C),Q(...a,.296-C)],n);q([Q(...a,.296-C),Q(...b,.296-C),Q(...T[j],.296),Q(...T[i],.296)],[n[0]*.7,n[1]*.7,.7])}
-  B.c=[150,142,123];q(T.map(p=>Q(...p,.296)),[0,0,1]);
+  B.c=[149,144,132];q(T.map(p=>Q(...p,.296)),[0,0,1]);
   const O=[[-.70,.417],[.537,.417],[.537,.305],[.938,.305],[.938,-.314],[.537,-.314],[.537,-.457],[-.70,-.457]].map(p=>Q(...p,0));O.forEach((p,i)=>{const r=O[(i+1)%O.length];ctx.colliders.push(['w',p[0],p[1],r[0],r[1]])})}
 export function stones(ctx){wilde(ctx);beginning(ctx)}
