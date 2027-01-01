@@ -23,7 +23,7 @@ python3 -m http.server 8000
 
 ## Credits
 
-Landmarks added since the first two pieces keep their own lists of photographs, scans and licences in [credits/](credits/). The four battle panels on Nelson's Column are carved from CC BY-SA photographs and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Asia group on the Albert Memorial (`fig_alasia` files) comes from a non-commercial scan and keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Landmarks added since the first two pieces keep their own lists of photographs, scans and licences in [credits/](credits/). The four battle panels on Nelson's Column are carved from CC BY-SA photographs and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Asia group on the Albert Memorial (`fig_alasia` files) and the Triton fountain group (`fig_triton2` files) come from non-commercial scans and keep their licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 - Buildings and streets: © OpenStreetMap contributors, partly through Overture Maps (ODbL).
 - Wall heights, roof shapes, fly towers, tree heights and ground: National LiDAR Programme, © Environment Agency, Open Government Licence v3.0, flown 2020 to 2022. Anything built or demolished since then may differ.

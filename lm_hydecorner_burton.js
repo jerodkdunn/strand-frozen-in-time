@@ -1,5 +1,5 @@
 // Hyde Park Screen (Decimus Burton, 1826) and Apsley House (Adam, refaced by Benjamin Wyatt, 1828), set out on the surveyed outlines; the elevations are from general knowledge.
-import{MAT,Frame}from'./builder.js?v=0de7d4dc';import{ionic,corinthian}from'./orders.js?v=0de7d4dc';import{glass}from'./facade.js?v=0de7d4dc';import{Kit,rect,inset}from'./lm_hydecorner_kit.js?v=0de7d4dc';
+import{MAT,Frame}from'./builder.js?v=f27db031';import{ionic,corinthian}from'./orders.js?v=f27db031';import{glass}from'./facade.js?v=f27db031';import{Kit,rect,inset}from'./lm_hydecorner_kit.js?v=f27db031';
 export const SC={o:[-2060.45,-729.8],X:[.94765,.31931]},AH={o:[-2014.4,-717.1],X:[.94346,.33149]};
 const S=[196,186,165],SW=[186,176,154],WALL=[190,176,146],PI=Math.PI;
 const fr=(K,x0,y0,x1,y1)=>{const f=new Frame([K.map(x0,y0),K.map(x1,y1)]);f.R=null;return f};

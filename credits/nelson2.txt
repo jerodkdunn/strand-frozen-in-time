@@ -16,4 +16,15 @@ Nelson's Column battle panels: Trafalgar on the column base (relief; camera; siz
 
 Body used as an armature for the figure: MakeHuman base mesh and targets, CC0. http://www.makehumancommunity.org/
 
-The four battle panels are carved from these photographs, several of them CC BY-SA, so the panel models (fig_battle0-3 and mesh/battle0-3) are shared under CC BY-SA 4.0.
+Trafalgar Square fountains: photographs used as reference (none is included in the model)
+
+Trafalgar Square fountains: the mermaid, whole group (camera; every form). Colin Smith CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Westminster_-_Trafalgar_Square_Fountain_-_geograph.org.uk_-_7483628.jpg
+Trafalgar Square fountains: the mermaid's head (camera; face, hair). Garry Knight from London, England CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Lady_and_Her_Dolphin_(38723518785).jpg
+Trafalgar Square fountains: the mother, boy, baby and shell (camera; every form). APK CC BY 4.0. https://commons.wikimedia.org/wiki/File:National_Gallery_and_Jellicoe_Memorial_Fountain.jpg
+Trafalgar Square fountains: the Triton from behind his left shoulder (camera; place, size, scales, fin, hair). APK CC BY 4.0. https://commons.wikimedia.org/wiki/File:Admiral_Beatty_Memorial_Fountain_and_National_Gallery_-_3.jpg
+Trafalgar Square fountains: the Triton from the front (camera; place, size). APK CC BY 4.0. https://commons.wikimedia.org/wiki/File:Admiral_Beatty_Memorial_Fountain_and_National_Gallery_-_2.jpg
+Trafalgar Square fountains: the Triton (place and size only). Martin Addison CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Dolphin_Boy_-_geograph.org.uk_-_2169169.jpg
+Trafalgar Square fountains: the Triton (place and size only). dconvertini CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Beatty_Memorial_Fountain_in_Trafalgar_Square,_London-2013.jpg
+
+The Triton (fig_triton2) is cut from "Triton", Scan the World, CC BY-NC-SA 4.0, https://zenodo.org/records/21679621, set to its measured size and place, smoothed, and its scales, fins, hair and face cut again. It stays under CC BY-NC-SA 4.0.
+The mermaid (fig_mermaid2) and the mother with children (fig_merchild2) contain nothing from any scan.

@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=0de7d4dc';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=0de7d4dc';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=0de7d4dc';
+import{standins}from'./landmarks.js?v=f27db031';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=f27db031';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=f27db031';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,TOP as NG_TOP}from'./gallery.js?v=0de7d4dc';
-import{MAT,rng,Frame}from'./builder.js?v=0de7d4dc';
-import{charingPlan,charingShed}from'./charing.js?v=0de7d4dc';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=0de7d4dc';
-import{market}from'./market.js?v=0de7d4dc';
-import{roh}from'./roh.js?v=0de7d4dc';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=0de7d4dc';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=0de7d4dc';
+import{ngHero,TOP as NG_TOP}from'./gallery.js?v=f27db031';
+import{MAT,rng,Frame}from'./builder.js?v=f27db031';
+import{charingPlan,charingShed}from'./charing.js?v=f27db031';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=f27db031';
+import{market}from'./market.js?v=f27db031';
+import{roh}from'./roh.js?v=f27db031';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=f27db031';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=f27db031';
 
-import{inPoly}from'./core.js?v=0de7d4dc';
+import{inPoly}from'./core.js?v=f27db031';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -122,8 +122,13 @@ export function heroes(ctx){
       stain([164,138,104],[[4.22,g+.68],[4.24,g+.86],[4.10,g+.98],[3.98,g+1.04],[3.92,g+1.30],[3.92,g+1.58],[4.02,g+1.62],[4.06,g+1.72],[3.98,g+1.78],[3.96,g+1.98],[4.08,g+2.06],[4.18,g+2.18],[4.18,g+2.34],[4.08,g+2.42],[3.72,g+2.42],[3.62,g+2.30]],26);
       stain([138,102,68],[[1.05,g+2.2],[1.0,g+2.5],[.62,g+2.72],[.52,g+2.95],[.60,g+3.10],[1.15,g+3.24],[1.52,g+3.42],[1.60,g+3.54],[1.54,g+3.58],[1.35,g+3.47],[.6,g+3.42],[.50,g+3.62],[.46,g+3.90],[.58,g+4.06],[1.30,g+4.22],[2.05,g+4.48],[2.34,g+4.72],[2.40,g+4.86],[2.33,g+4.92],[2.10,g+4.80],[.5,g+4.72],[.22,g+4.85],[.16,g+5.02],[0,g+5.04]],22);B.bake=false;B.emis=0;
       B.flag=8;B.c=[90,140,144];const ring=(R,h)=>B.poly([...Array(28)].map((_,i)=>[cx+Math.cos(i*Math.PI/14)*R,cy+Math.sin(i*Math.PI/14)*R]),[],h,1,triF);ring(3.72,g+2.36);ring(1.45,g+3.53);ring(2.24,g+4.87);B.flag=0;
-      for(let i=0;i<2;i++){const a=.26+i*Math.PI;set(i?'mermaid':'triton',cx+Math.cos(a)*9.4,cy+Math.sin(a)*9.4,g+.45,-90-a*180/Math.PI,1.12)}
-      ctx.colliders.push([cx,cy,14.1]);(ctx.fount??=[]).push([cx,cy,g])}
+      const E=cx>-380,J=[];for(let i=0;i<2;i++){const k=E?i?'mermaid2':'triton2':i?'':'merchild2',a=(k?.2545:.26)+i*Math.PI,c=Math.cos(a),n=Math.sin(a);
+        if(!k){set('mermaid',cx+c*9.4,cy+n*9.4,g+.45,-90-a*180/Math.PI,1.12);J.push([cx+c*7.95,cy+n*7.95,g+1.72,-c*2.5,-n*2.5,1.1,2.3]);continue}   // the merman's own pair: no photograph shows it whole
+        // each bronze on its round granite foot, standing in the water; then its dolphins' mouths: across, height, forward, drift, reach, rise, drop
+        const[x,y,t]={triton2:[-343.79,-184.91,9.94],mermaid2:[-362.54,-189.80,9.94],merchild2:[-392.65,-197.84,9.915]}[k];B.m=MAT.GRANITE;B.c=[108,103,90];B.bake=true;B.lathe(x,y,[[.51,g+.1],[.515,t-.17],[.505,t-.152],[.468,t-.148],[.47,t-.012],[.46,t],[0,t]],28);B.bake=false;
+        ctx.statues.push({k,fig:1,x,y,h:t,hd:-90-a*180/Math.PI,s:1,look:[[.036,.052,.046,.48],[.105,.150,.130,.62],0,190]});
+        for(const[u,z,f,d,r,q,w]of{triton2:[[-1.18,1.22,1.10,-.25,2.3,.5,1.9],[1.34,1.27,1.33,.4,2.3,.5,2],[-.24,.31,1.07,-.3,1.5,.5,.8]],mermaid2:[[-1.22,1.25,1.26,-.3,2.3,.5,2],[1.03,1.09,1.14,.3,2.3,.5,1.9],[0,.37,1.15,0,1.5,.5,.9]],merchild2:[[-.1,1,1.92,0,2,.5,1.7],[.02,.42,1,0,1.2,.5,.9]]}[k])J.push([x-c*f+n*u,y-n*f-c*u,t+z,-c*r+n*d,-n*r-c*d,q,w])}
+      ctx.colliders.push([cx,cy,14.1]);(ctx.fount??=[]).push([cx,cy,g,J])}
     const S=D.basin,wall=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.3)return;const F0=plane(new Frame([a,b]),8.5,6,.5);/* faces into the square */const n=Math.max(1,Math.round(L/6));for(let i=0;i<n;i++){const s0=F0.L*i/n,s1=F0.L*(i+1)/n,m=F0.at((s0+s1)/2,-1.2),h=raw(m[0],m[1]),fl=GH(...F0.at((s0+s1)/2,.6));if(h-fl<.35)continue;B.sel(m[0],m[1],'hero');B.m=MAT.ASHLAR;B.c=[186,178,164];B.bake=true;B.panel(F0,s0,s1,fl-.3,h+.05);B.bake=false;B.box(F0,s0,s1,fl-.2,fl+.35,0,.12,'ft');B.box(F0,s0,s1,h-.05,h+.2,-.5,.14,'ftb');
         balustrade(B,F0,s0,s1,h+.18,.95,-.42,-.02,{pier:6});B.c=[170,164,152];B.box(F0,s0,s1,fl,fl+.46,.12,.62,'ftlr');
         ctx.colliders.push(['w',...F0.at(s0,0).slice(0,2),...F0.at(s1,0).slice(0,2)])}};

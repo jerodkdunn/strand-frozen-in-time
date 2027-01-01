@@ -1,10 +1,10 @@
 // The Royal Opera House arcade round the north and east sides of the Covent Garden piazza (1999): Tuscan columns, a barrel vault cut by
 // the openings over the columns, two rows of windows, and a timber-roofed loggia along the top. Levels solved from one matched photograph
 // and the laser survey; bay count from the photographs.
-import{MAT,Frame}from'./builder.js?v=0de7d4dc';
-import{glass}from'./facade.js?v=0de7d4dc';
-import{kit,marketPt as P}from'./market.js?v=0de7d4dc';
-import{recess}from'./gallery.js?v=0de7d4dc';
+import{MAT,Frame}from'./builder.js?v=f27db031';
+import{glass}from'./facade.js?v=f27db031';
+import{kit,marketPt as P}from'./market.js?v=f27db031';
+import{recess}from'./gallery.js?v=f27db031';
 const O=[-9.65964,242.28573],U=[.81332,.581816],G=21.12,D=5.7,A=[4.9,47.4],K=[64.7,46.6],E=[64.8,8.8],R=[[4.9,47.4+D],[64.7+D,46.6+D],[64.8+D,8.8]];
 const STN=[226,218,200],SH=[212,204,186],DK=[52,46,40],OCH=[206,160,72],LD=[92,95,98],set=(B,m,c)=>{B.m=m;B.c=c};
 const SP=5.9,RI=2.35,CR=-3.3,HW=2.42,TH=[0,12.3,26,40,53.8,72,90,108,126,144,162,180].map(v=>v*Math.PI/180),VD=t=>CR+Math.cos(t)*HW,VH=t=>SP+Math.sin(t)*RI;
