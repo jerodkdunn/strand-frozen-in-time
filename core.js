@@ -1,26 +1,26 @@
-import{deck,bridge,bridgeProps}from'./bridge.js?v=096c7a4c';
-import{bikes}from'./cycle.js?v=096c7a4c';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=096c7a4c';
-import{frontsPlan,fronts}from'./fronts.js?v=096c7a4c';
-import{embank,embankGround,embankDeck}from'./embank.js?v=096c7a4c';
-import{lawns}from'./lawns.js?v=096c7a4c';
-import{drink}from'./drink.js?v=096c7a4c';
-import{coutts,couttsPlan}from'./coutts.js?v=096c7a4c';
-import{lamps}from'./lamps.js?v=096c7a4c';
-import{charing}from'./charing.js?v=096c7a4c';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=096c7a4c';import{rowStyle}from'./terraces.js?v=096c7a4c';
-import{heroes,preHero}from'./heroes.js?v=096c7a4c';
-import{props}from'./props.js?v=096c7a4c';
-import{arch,archPlan}from'./arch.js?v=096c7a4c';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=096c7a4c';
-import{marketGround,marketIn,marketPit}from'./market.js?v=096c7a4c';
-import{rohPlan}from'./roh.js?v=096c7a4c';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=096c7a4c';
-import{places}from'./places.js?v=096c7a4c';
-import{lettering}from'./brands.js?v=096c7a4c';
-import{nash,isNash}from'./nash.js?v=096c7a4c';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=096c7a4c';
-import{church,isChurch}from'./church.js?v=096c7a4c';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=88ec6daa';
+import{bikes}from'./cycle.js?v=88ec6daa';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=88ec6daa';
+import{frontsPlan,fronts}from'./fronts.js?v=88ec6daa';
+import{embank,embankGround,embankDeck}from'./embank.js?v=88ec6daa';
+import{lawns}from'./lawns.js?v=88ec6daa';
+import{drink}from'./drink.js?v=88ec6daa';
+import{coutts,couttsPlan}from'./coutts.js?v=88ec6daa';
+import{lamps}from'./lamps.js?v=88ec6daa';
+import{charing}from'./charing.js?v=88ec6daa';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=88ec6daa';import{rowStyle}from'./terraces.js?v=88ec6daa';
+import{heroes,preHero}from'./heroes.js?v=88ec6daa';
+import{props}from'./props.js?v=88ec6daa';
+import{arch,archPlan}from'./arch.js?v=88ec6daa';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=88ec6daa';
+import{marketGround,marketIn,marketPit}from'./market.js?v=88ec6daa';
+import{rohPlan}from'./roh.js?v=88ec6daa';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=88ec6daa';
+import{places}from'./places.js?v=88ec6daa';
+import{lettering}from'./brands.js?v=88ec6daa';
+import{nash,isNash}from'./nash.js?v=88ec6daa';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=88ec6daa';
+import{church,isChurch}from'./church.js?v=88ec6daa';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -38,7 +38,7 @@ export function heights(D){
   return{GH,raw,raw0,far,floor}
 }
 export function generate(D,triF,opt={}){
-  const B=new Builder(),{GH,raw,raw0,floor}=heights(D);B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
+  const B=new Builder(),{GH:GH0,raw,raw0,floor}=heights(D),MD=(opt.marks||[]).filter(m=>m.deck),GH=(x,y,e=0)=>{for(const m of MD){const h=m.deck(x,y,raw);if(h!=null)return h}return GH0(x,y,e)};B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
   const ctx={B,D,GH,raw,raw0,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,fr:[],front:[]};
   const T0=Date.now();
   if(!D.arch){D.arch=1;const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rampPlan(D);rohPlan(D);frontsPlan(D);couttsPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642||b.i===549)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}

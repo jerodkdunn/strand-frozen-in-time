@@ -410,7 +410,7 @@ VEH=[]
 for q,pt,lf,rg in C.prof:
     if q['c'] in('service',) or len(pt)<5:continue
     if any(z in str(q.get('n')) for z in CFG.get('quiet',[])):continue
-    d=np.hypot(*np.diff(pt,axis=0).T);S_=np.r_[0,np.cumsum(d)];big=q['c'] in('primary','secondary','tertiary');t=rg_.uniform(4,20);one=q.get('n') in ONE or paint.oneway(q)
+    d=np.hypot(*np.diff(pt,axis=0).T);S_=np.r_[0,np.cumsum(d)];big=q['c'] in('primary','secondary','tertiary') or q.get('n')=='Oxford Street';t=rg_.uniform(4,20);one=q.get('n') in ONE or paint.oneway(q)
     while t<S_[-1]-6:
         i=min(len(pt)-2,int(np.searchsorted(S_,t)));u=(pt[i+1]-pt[i])/max(d[i],1e-9);a=math.atan2(u[0],u[1]);nl=np.array([-u[1],u[0]])
         wd=lf[i]+rg[i];sides=[(1,0)] if one else [(1,0),(-1,180)]
@@ -418,7 +418,7 @@ for q,pt,lf,rg in C.prof:
             if rg_.random()>(.78 if big else .35):continue
             o=(rg_.choice([lf[i]-1.75,max(-rg[i]+1.75,lf[i]-5.1)]) if wd>6.4 else (lf[i]-rg[i])/2) if one else (sg*(min(lf[i],rg[i])/2 if min(lf[i],rg[i])>2.4 else 99))
             if abs(o)>20:continue
-            x,y=pt[i]+nl*o;k=rg_.choice(['bus','cab','car','car','cab']) if big else rg_.choice(['cab','car','car']);L_=11.2 if k=='bus' else 4.8;h=a+(math.pi if fl else 0)
+            x,y=pt[i]+nl*o;k=rg_.choice(['bus','cab','bus','cab','bus']) if q.get('n')=='Oxford Street' else rg_.choice(['bus','cab','car','car','cab']) if big else rg_.choice(['cab','car','car']);L_=11.2 if k=='bus' else 4.8;h=a+(math.pi if fl else 0)
             if not fits(x,y,h,L_) or cz.buffer(-1.5).contains(Point(x,y)):continue
             if any(math.dist(v[1:3],(x,y))<(v[4]+L_)/2+1.6 for v in VEH):continue
             VEH.append([k,x,y,math.degrees(h),L_])
@@ -429,7 +429,7 @@ if CFG.get('tile'):
     PK=0;BAY=[];jn=[Point(p[1][k]) for p in C.prof for k in(0,-1) if len(p[1])]
     for q,pt,lf,rg in C.prof:
         tg=paint.tags(q)
-        if len(pt)<6 or q['c'] not in('residential','unclassified','living_street') and tg.get('parking:both')!='lane':continue
+        if len(pt)<6 or q.get('n')=='Oxford Street' or q['c'] not in('residential','unclassified','living_street') and tg.get('parking:both')!='lane':continue
         d=np.hypot(*np.diff(pt,axis=0).T);S_=np.r_[0,np.cumsum(d)];ends=[Point(pt[0]),Point(pt[-1])]
         for sg,sd in((1,'left'),(-1,'right')):
             v=tg.get('parking:'+sd,tg.get('parking:both',''))

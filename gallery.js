@@ -1,7 +1,7 @@
 // The National Gallery, measured. Heights come from one photograph whose camera was solved against the eight mapped columns, and agree with the aerial laser survey.
-import{MAT,Frame}from'./builder.js?v=096c7a4c';
-import{cornice,balustrade,glass}from'./facade.js?v=096c7a4c';
-import{corinthian,corPilaster}from'./orders.js?v=096c7a4c';
+import{MAT,Frame}from'./builder.js?v=88ec6daa';
+import{cornice,balustrade,glass}from'./facade.js?v=88ec6daa';
+import{corinthian,corPilaster}from'./orders.js?v=88ec6daa';
 export const FOOT=16.15,TOP=FOOT+11; // foot of the columns, top of the main cornice (metres above sea level)
 const PORT=[212,205,190],DARK=[196,188,170],LEAD=[158,162,164],SCALE=[78,78,75],IRON=[24,25,27],WHITE=[228,226,218];
 const set=(B,m,c)=>{B.m=m;B.c=c};
@@ -107,3 +107,16 @@ export function ngHero(B,ctx,main,sides,GH){
 function lantern(B,x,y,fa,h,r,H){B.m=MAT.ASHLAR;B.c=[206,200,184];const o={a0:fa+Math.PI/8,a1:fa+Math.PI/8+2*Math.PI,ur:.6};B.bake=true;B.lathe(x,y,[[.98,h-.12],[.92,h+.02],[.78,h+.08],[.72,h+.2],[r+.02,h+.26],[r,h+.3],[r,h+H],[r+.05,h+H+.03],[r+.16,h+H+.12],[r+.16,h+H+.2],[r-.02,h+H+.26]],8,o);B.bake=false;
   for(let i=0;i<8;i++){const a=fa+i*Math.PI/4,ap=r*Math.cos(Math.PI/8),nx=Math.cos(a),ny=Math.sin(a),w=.12,S=new Frame([[x+nx*ap+ny*w,y+ny*ap-nx*w],[x+nx*ap-ny*w,y+ny*ap+nx*w]]);S.R=null;B.m=MAT.PLAIN;B.c=[44,43,40];B.panel(S,0,2*w,h+.42,h+H-.14,.01,[.8,.8,.6,.6]);B.m=MAT.ASHLAR;B.c=[206,200,184];B.box(S,-.09,-.01,h+.32,h+H,0,.05,'flr');B.box(S,2*w+.01,2*w+.09,h+.32,h+H,0,.05,'flr')}
   B.m=MAT.PLAIN;B.c=[120,117,106];const t=h+H+.24;B.lathe(x,y,[[r-.02,t],[r-.06,t+.1],[r-.2,t+.32],[.2,t+.5],[.09,t+.6],[.13,t+.68],[.1,t+.78],[.03,t+.86],[0,t+1.0]],8,o)}
+// the picture galleries are lit from above: long hipped glass lanterns in lead kerbs, one over each enfilade, in the axes of the building
+export function galleryLights(B,ctx,id){
+  const r=ctx.fr.find(f=>f.b===id),b=ctx.D.b.find(b=>b.i===id);if(!r||!b)return;
+  const P=[];for(let i=0;i<b.p.length;i+=2)P.push([b.p[i]/100,b.p[i+1]/100]);
+  const inP=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],q=P[j];if((a[1]>y)!==(q[1]>y)&&x<(q[0]-a[0])*(y-a[1])/(q[1]-a[1])+a[0])c=!c}return c};
+  const ax=Math.hypot(1,.262),ux=1/ax,uy=.262/ax,vx=-uy,vy=ux,O=[-403,-138],W=(u,v)=>[O[0]+ux*u+vx*v,O[1]+uy*u+vy*v],y=r.top,bk=B.bake,R=B.R;B.bake=false;B.R=null;B.flag=0;
+  const ok=(u,v)=>{const p=W(u,v);return inP(...p)&&!(Math.hypot(u-10.5,v-16)<14)};
+  const one=(u0,u1,v,w,h)=>{const F=new Frame([W(u0,v),W(u1,v)],0,0),L=F.L;F.R=null;B.sel(...W((u0+u1)/2,v),'hero');const k=y+.75,t=k+h,e=w*.85;
+    set(B,MAT.LEAD,LEAD);for(const s of[1,-1])B.q(F,[0,y-.2,s*w],[L,y-.2,s*w],[L,k,s*w],[0,k,s*w],[0,0,s]);for(const[s,n]of[[0,-1],[L,1]])B.q(F,[s,y-.2,-w],[s,y-.2,w],[s,k,w],[s,k,-w],[n,0,0],'s');
+    set(B,MAT.PLAIN,[142,164,176]);const l=Math.hypot(w,h),ny=w/l,nd=h/l;for(const s of[1,-1])B.q(F,[-.12,k,s*(w+.12)],[L+.12,k,s*(w+.12)],[L-e,t,0],[e,t,0],[0,ny,nd*s]);for(const[s,a,n]of[[-.12,e,-1],[L+.12,L-e,1]])B.q(F,[s,k,w+.12],[s,k,-w-.12],[a,t,0],[a,t,0],[n*h/Math.hypot(e,h),e/Math.hypot(e,h),0]);
+    if(!B.low){set(B,MAT.LEAD,[214,218,216]);for(let s=1.1;s<L-.5;s+=1.5){const q=Math.min(1,s/e,(L-s)/e);for(const d of[1,-1])B.q(F,[s-.04,k+.03,d*(w+.13)],[s+.04,k+.03,d*(w+.13)],[s+.04,k+h*q+.03,d*w*(1-q)],[s-.04,k+h*q+.03,d*w*(1-q)],[0,ny,nd*d])}B.box(F,e,L-e,t-.02,t+.1,-.09,.09,'flrt')}};
+  for(let v=16;v<100;v+=11.5)for(let a=-110,st=null;a<=90;a+=1){const w=3.1,g=[-w-2.4,0,w+2.4].every(d=>ok(a,v+d)&&ok(a-2,v+d)&&ok(a+2,v+d))&&!(st!==null&&a-st>24);if(g&&st===null)st=a;else if(!g&&st!==null){if(a-st>7)one(st+.8,a-1.4,v,w,2.1);st=null}}
+  B.bake=bk;B.R=R}

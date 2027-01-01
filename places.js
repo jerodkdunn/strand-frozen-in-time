@@ -1,11 +1,11 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=096c7a4c';
-import{sign,glass,column,pediment}from'./facade.js?v=096c7a4c';
-import{human,stamp}from'./sdf.js?v=096c7a4c';
-import{PATH}from'./props.js?v=096c7a4c';
-import{SW,SH}from'./brands.js?v=096c7a4c';
-import{nameplates}from'./plates.js?v=096c7a4c';
+import{MAT,Frame,rng}from'./builder.js?v=88ec6daa';
+import{sign,glass,column,pediment}from'./facade.js?v=88ec6daa';
+import{human,stamp}from'./sdf.js?v=88ec6daa';
+import{PATH}from'./props.js?v=88ec6daa';
+import{SW,SH}from'./brands.js?v=88ec6daa';
+import{nameplates}from'./plates.js?v=88ec6daa';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -96,8 +96,8 @@ export function places(ctx){
   {const a=[204.3,202.4],b=[210,193.2],F=new Frame([b,a]),G=F.ny*0+F.nx>0?F:new Frame([a,b]),L=G.L,g=GH(...G.at(L/2,3).slice(0,2));B.sel(207,198,'hero');set(MAT.STUCCO,[232,226,210]);B.bake=true;B.box(G,-.6,L+.6,g-.3,g+.35,-.2,2.6,'flrt');for(let i=0;i<6;i++){column(B,G,.5+i*(L-1)/5,1.7,.52,g+.5,g+10.2,{order:'cor',seg:12});}set(MAT.STUCCO,[232,226,210]);B.box(G,-.5,L+.5,g+10.2,g+12,0,2.35,'flrtb');pediment(B,G,-.6,L+.6,g+12,2.3,1.9,false,.6);B.bake=false;
     set(MAT.PLAIN,[246,186,20],0,70);B.box(G,.3,L-.3,g+10.35,g+11.85,2.35,2.42,'flrtb');say(G,L/2,g+11.1,1.35,2.44,'THE LION KING','heavy',[20,18,16],{max:L*.86,e:0});set(MAT.PLAIN,[60,20,26]);B.box(G,.4,L-.4,g+4.2,g+5.1,2.3,2.4,'flrtb');say(G,L/2,g+4.65,.8,2.42,'LYCEUM  THEATRE','times',GILT,{max:L*.8});for(const s of[L*.2,L*.8])poster(G,s,g+1,1.3,2.2,'THE|LION|KING',[246,186,20],[20,18,16],'heavy');for(let i=0;i<6;i++){const p=G.at(.5+i*(L-1)/5,1.7);colliders.push([p[0],p[1],.75])}}
   // ================= flags of the great houses round the square
-  roofFlag(-448,-205,539,'ca',9,1.5);roofFlag(-446,-235,539,'ca',9,1.2);roofFlag(-297,-165,394,'za',9,1.5);roofFlag(-292,-193,394,'za',9,1.2);roofFlag(-388,-284,1660,'ug',7,1.1);roofFlag(-300,-243,392,'uk',8,1.2);roofFlag(-315,-284,1476,'uk',7,1);
-  {const R=at(-449,-221,539);say(R.F,R.s,R.h0+R.gf-.82,.55,.36,'CANADA HOUSE','times',[34,30,24],{e:0});wallFlag(R,Math.max(1,R.s-7),R.h0+R.gf+2,'ca');wallFlag(R,Math.min(R.F.L-1,R.s+7),R.h0+R.gf+2,'ca');const S=at(-300,-172,394);say(S.F,S.s,S.h0+S.gf-.82,.55,.36,'SOUTH AFRICA HOUSE','times',[34,30,24],{e:0});wallFlag(S,Math.max(1,S.s-6),S.h0+S.gf+2,'za');wallFlag(S,Math.min(S.F.L-1,S.s+6),S.h0+S.gf+2,'za');const U=at(-392,-284,1660);wallFlag(U,U.s,U.h0+U.gf+1.6,'ug')}
+  roofFlag(-448,-205,539,'ca',9,1.5);roofFlag(-446,-235,539,'ca',9,1.2);roofFlag(-388,-284,1660,'ug',7,1.1);roofFlag(-300,-243,392,'uk',8,1.2);roofFlag(-315,-284,1476,'uk',7,1);
+  {const R=at(-449,-221,539);say(R.F,R.s,R.h0+R.gf-.82,.55,.36,'CANADA HOUSE','times',[34,30,24],{e:0});wallFlag(R,Math.max(1,R.s-7),R.h0+R.gf+2,'ca');wallFlag(R,Math.min(R.F.L-1,R.s+7),R.h0+R.gf+2,'ca');const U=at(-392,-284,1660);wallFlag(U,U.s,U.h0+U.gf+1.6,'ug')}
   // ================= the closed Tube station on the Strand: Leslie Green's ox-blood tiles
   {const R=at(472,279,652),F=R.F,L=F.L,s0=Math.max(.1,R.s-6),s1=Math.min(L-.1,s0+12),w=s1-s0,g=R.g,h=R.h0+R.gf+3.3,OX=[80,23,23];set(MAT.PLAIN,OX);const n=Math.max(2,Math.round(w/3.4)),bw=w/n;for(let i=0;i<=n;i++){const c=s0+i*bw;B.box(F,Math.max(s0,c-.32),Math.min(s1,c+.32),g-.2,h-1.2,0,.32,'flrt')}
     B.box(F,s0,s1,g+3.9,g+4.75,0,.3,'fb');B.box(F,s0,s1,h-1.2,h,0,.34,'flrtb');B.mould(F,s0,s1,[[.34,h],[.45,h+.05],[.6,h+.25],[.6,h+.4],[0,h+.45]],{m0:0,m1:0});
