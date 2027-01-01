@@ -1,8 +1,8 @@
-import{brand,SW,SH}from'./brands.js?v=7c93db72';
-import{MAT,rng,Frame}from'./builder.js?v=7c93db72';
-import{ngWall}from'./gallery.js?v=7c93db72';
-import{smWall}from'./stmartin.js?v=7c93db72';
-import{myWall}from'./stmary.js?v=7c93db72';
+import{brand,SW,SH}from'./brands.js?v=f4e2691a';
+import{MAT,rng,Frame}from'./builder.js?v=f4e2691a';
+import{ngWall}from'./gallery.js?v=f4e2691a';
+import{smWall}from'./stmartin.js?v=f4e2691a';
+import{myWall}from'./stmary.js?v=f4e2691a';
 // ---------------------------------------------------------------- styles
 const ST=[214,205,186],WH=[226,220,206],CR=[222,210,182],YB=[164,144,112],YB2=[148,132,108],RB=[144,94,76],RB2=[132,82,66],BR=[116,94,78],GR=[196,192,182];
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -28,7 +28,7 @@ export function styleOf(s,r){
 }
 // ---------------------------------------------------------------- glass
 // glass verts: uv in metres centred on pane; mat=(w*12,h*12,seed,type); col = frame colour, a = AO
-export function glass(B,F,s0,s1,h0,h1,d,type,seed,frame,o={}){
+export function glass(B,F,s0,s1,h0,h1,d,type,seed,frame,o={}){(F.win||=[]).push([s0,s1,h0,h1]);
   const M0=B.M,m=B.m,c=B.c,e=B.emis,p2=B.p2,f=B.flag;B.M=B.mesh(B.kind==='hero'?'hglass':'glass');
   const w=s1-s0,h=h1-h0;B.m=Math.min(255,Math.round(w*12));B.emis=Math.min(255,Math.round(h*12));B.p2=seed&255;B.flag=type;B.c=frame;
   const ap=o.arch||0,cx=(s0+s1)/2,hy=(h0+h1)/2,V=(s,y,ao)=>B.fv(F,s,y,d,0,0,1,(s-s0)/w,(y-h0)/h,ao);

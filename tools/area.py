@@ -1,6 +1,6 @@
 # One area of the city -> dist/areas/<name>.json, in the layout src/core.js reads. usage: python3 -I tools/area.py name
 import sys,os;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-import json,gzip,base64,math,shapely.ops,numpy as np,shapely,mapbox_earcut as earcut
+import re,json,gzip,base64,math,shapely.ops,numpy as np,shapely,mapbox_earcut as earcut
 from streets import *
 from shapely.geometry.polygon import orient
 from shapely import affinity
@@ -92,6 +92,10 @@ def slit(g):
         q=[tuple(p) for p in h.coords[:-1]];best=min(((math.dist(a,b),i,j) for i,a in enumerate(r) for j,b in enumerate(q)))
         _,i,j=best;q=q[j:]+q[:j+1];cut+=[(r[i],q[0])];r=r[:i+1]+q+r[i:]
     return r,cut
+# no shop lets a front in a ministry, church, barracks, court or school
+from streets import BG as BGN_
+GOV=re.compile(r'Ministry of|Scotland Yard|Treasury|Cabinet Office|Foreign|Parliament|Portcullis|Church|Chapel|Barracks|Embassy|High Commission|Crime Agency|Horse Guards|Banqueting|Richmond House|Supreme Court|Abbey|Cathedral|School|Library|Magistrates|Crown Court|Synagogue|Mosque|Palace of|St\.? James.s Palace')
+GOV_={i for i,q_,_ in BGN_() if GOV.search(q_.get('n') or '')}
 B=[];boats=[]
 def add(i,q,g,own,top=None):
     for p in sorted(polys(g),key=lambda z:-z.area):
@@ -167,16 +171,12 @@ if CFG.get('tile') or CFG.get('names'):
     import re
     pin=[r for r in L('places') if X0-20<r['at'][0]<X1+20 and Y0-20<r['at'][1]<Y1+20]
     SHOPS=re.compile('restaurant|cafe|coffee|eatery|store|shop|bar$|pub|bakery|pharm|beauty|laundry|bank|fast_food|lounge|grocer|market|salon|barber|gallery|travel_service|real_estate_service|shopping$|dessert|juice|theater|optic')
-    # no shop lets a front in a ministry, church, barracks, court or school
-    from streets import BG as BGN_
-    GOV=re.compile(r'Ministry of|Scotland Yard|Treasury|Cabinet Office|Foreign|Parliament|Portcullis|Church|Chapel|Barracks|Embassy|High Commission|Crime Agency|Horse Guards|Banqueting|Richmond House|Supreme Court|Abbey|Cathedral|School|Library|Magistrates|Crown Court|Synagogue|Mosque|Palace of|St\.? James.s Palace')
-    gov={i for i,q_,_ in BGN_() if GOV.search(q_.get('n') or '')}
-    ED=[(b,a,q) for b in B if not b['hero'] and b['i'] not in gov and b['own'] not in gov for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
+    ED=[(b,a,q) for b in B if not b['hero'] and b['i'] not in GOV_ and b['own'] not in GOV_ for a,q,v in zip(b['r'],b['r'][1:]+b['r'][:1],b['e']) if v==2 and math.dist(a,q)>2.4];EL=[LineString(z[1:]) for z in ED];et=STRtree(EL);C_=[]
     for r in pin:
         n=(r.get('n') or '').strip();cat=r.get('c') or '';k=bool(KEEP.match(n));cf=r.get('conf') or 0
         if not n or len(n)>34 or ord(max(n))>0x2122:continue
         if not k and (cf<.72 or not SHOPS.search(cat) or re.search(r'\bltd|limited|\bllc|online|\.com|\.co|consult|escort|luggage|group|agency|offices?\b|trading|holdings|property|estates|consult|solicitor|recruit|closed|service|permanently|@|\d{4}',n,re.I)):continue
-        n=clean(n)
+        n=clean(n).replace('Jhon','John')
         if n and len(n)<=24:C_.append((n,*r['at'],1+cf if k else cf,7 if re.search('restaurant|cafe|coffee|pub|bar$|bakery|eatery|dessert|juice|food',cat) else 9 if re.search('apparel|fashion|shoe|jewel',cat) else 8))
     C_.sort(key=lambda c:(-c[3],c[0],c[1]));seen=[];cnt=0
     for n,x,y,s,kind in C_:
@@ -555,8 +555,8 @@ for b in B:
     if b['kc']:o['kc']=b['kc']
     if b.get('sg'):o['sg']=b['sg']
     if b['cl'] in('church','chapel','cathedral','mosque','synagogue','train_station','school','garages','garage'):o['cl']=b['cl']
-    if CFG.get('tile'):
-        o['fm']=2;rs=retail(b) if _rt else []
+    if 1:
+        o['fm']=2;rs=retail(b) if _rt and b['i'] not in GOV_ and b['own'] not in GOV_ else []
         if rs:o['rs']=rs
     out['b'].append(o)
 json.dump(out,open(f'data/area_{NAME}.json','w'),separators=(',',':'))

@@ -1,10 +1,10 @@
 // Marble Arch (John Nash, 1827, moved here in 1851) and, at Brook Gate, David Backhouse's Animals in War memorial (2004).
 // The arch: every level and width was solved together from five photographs (north, south and the narrow east end) and pinned to the survey;
 // heights are metres above the paving, x runs east along the arch and n north from its middle.
-import{MAT,Frame}from'./builder.js?v=7c93db72';
-import{sign}from'./facade.js?v=7c93db72';
-import{corinthian,lump}from'./orders.js?v=7c93db72';
-import{ring,disc}from'./stmartin.js?v=7c93db72';
+import{MAT,Frame}from'./builder.js?v=f4e2691a';
+import{sign}from'./facade.js?v=f4e2691a';
+import{corinthian,lump}from'./orders.js?v=f4e2691a';
+import{ring,disc}from'./stmartin.js?v=f4e2691a';
 const D2=Math.PI/180,set=(B,m,c)=>{B.m=m;B.c=c},add=(p,g)=>p.map(q=>[q[0],q[1]+g]);
 const MB=[222,221,219],MD=[206,204,200],IRON=[22,23,25],GLOW=[150,150,140];
 export const AT=[-2517.86,376.48],A0=11.65*D2,EX=[Math.cos(A0),Math.sin(A0)],NX=[-Math.sin(A0),Math.cos(A0)],W2=(x,n)=>[AT[0]+EX[0]*x+NX[0]*n,AT[1]+EX[1]*x+NX[1]*n];

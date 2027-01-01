@@ -1,4 +1,4 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=7c93db72';
+import{VEH_F,VEH_G}from'./vehicles.js?v=f4e2691a';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -103,10 +103,10 @@ vec4 fin(vec3 c,vec3 w,float a){c=clamp(c,0.,80.);if(!(c.r+c.g+c.b<999.))c=vec3(
   float d=length(w-cameraPosition);vec3 v=(w-cameraPosition)/max(d,1e-3);float hf=exp(-max(0.,(w.y+cameraPosition.y)*.5-14.)*.006);float f=1.-exp(-d*uFog*hf);
   vec3 fc=uFogC+uFogS*pow(max(dot(v,uSun),0.),5.);c=mix(c,fc,f);if(uInline>.5)c=agx(c);return vec4(c,a);}
 // street-canyon reflection: sky above an implied roofline, facades below it
-vec3 env(vec3 w,vec3 R,float rough){vec2 h=normalize(R.xz+1e-5);float el=R.y/max(length(R.xz),1e-3);float D=19.;float y=w.y+el*D;vec2 hit=w.xz+h*D;float al=floor(dot(hit,vec2(-h.y,h.x))/9.);
+vec3 env(vec3 w,vec3 R,float rough){vec2 h=normalize(R.xz+1e-5);float el=R.y/max(length(R.xz),1e-3);float D=19.;float y=w.y+el*D;vec2 hit=w.xz+h*D;float aq=floor(atan(h.y,h.x)/.7854+.5)*.7854,la=dot(hit,vec2(-sin(aq),cos(aq)));float al=floor(la/9.);
   float roof=13.+16.+7.*h11(al+floor(w.x*.02))-4.;vec3 s=skyS(normalize(vec3(R.x,max(R.y,.02),R.z)),rough*6.);
-  float wx=fract(dot(hit,vec2(-h.y,h.x))/3.),wy=fract((y-12.)/3.7);float so=rough*.45;float wi=smoothstep(.25-so,.3+so*.6,wx)*smoothstep(.75+so,.7-so*.6,wx)*smoothstep(.2-so*.4,.26+so,wy)*smoothstep(.82+so*.4,.76-so,wy);
-  float lit=max(0.,-dot(vec3(h.x,0,h.y),uSun));vec3 b=vec3(.42,.38,.32)*(.8+.4*h11(al*3.1))*(uSkyH*.55+uSunC*lit*.35*uShOn+uLamp*.10*exp(-max(0.,y-14.)*.12));b=mix(b,b*.3+uNight*vec3(1.,.62,.3)*.5*step(.6,h21(vec2(floor(dot(hit,vec2(-h.y,h.x))/3.),floor((y-12.)/3.7)))),wi*(1.-rough));
+  float wx=fract(la/3.),wy=fract((y-12.)/3.7);float so=rough*.45;float wi=smoothstep(.25-so,.3+so*.6,wx)*smoothstep(.75+so,.7-so*.6,wx)*smoothstep(.2-so*.4,.26+so,wy)*smoothstep(.82+so*.4,.76-so,wy);
+  float lit=max(0.,-dot(vec3(h.x,0,h.y),uSun));vec3 b=vec3(.42,.38,.32)*(.8+.4*h11(al*3.1))*(uSkyH*.55+uSunC*lit*.35*uShOn+uLamp*.10*exp(-max(0.,y-14.)*.12));b=mix(b,b*.3+uNight*vec3(1.,.62,.3)*.5*step(.6,h21(vec2(floor(la/3.),floor((y-12.)/3.7)))),wi*(1.-rough));
   b=mix(b,uSkyD*.6,step(y,12.));return mix(b,s,smoothstep(-.6,.6,(y-roof)/(1.+rough*8.)));}
 float D_(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(3.14159*d*d);}
 vec3 specSun(vec3 N,vec3 V,float r,float f0){vec3 H=normalize(uSun+V);float nh=max(dot(N,H),0.),nl=max(dot(N,uSun),0.),vh=max(dot(V,H),0.);float a=r*r;return uSunC*nl*D_(nh,a)*(f0+(1.-f0)*pow(1.-vh,5.))*.25/max(.1,(nl+max(dot(N,V),.05))*.5+.0);}
@@ -225,7 +225,7 @@ void main(){
     else if(cu<.78&&ty!=0){cv=.75;cc=vec3(.62)*(.55+.45*smoothstep(.1,.5,fract(cp.y*16.)));}
     inn=mix(inn,cc*(lm.r*uSkyH*.42+lit*warm*.34),clamp(cv,0.,1.));}
   // ---- glass surface
-  float wob=(texture(tNrm,vec3(vW.xz*.11+vW.y*.17+sd*.13,1.)).z-.5)*(shop||ty==3?.02:.05);float til=(h11(sd+floor(p.y/max(h*.5,.1))*7.)-.5)*(shop?.004:.03);
+  vec2 wq=vec2(vW.x+vW.z,vW.y)+sd;float wob=(sin(wq.x*1.9+1.3*sin(wq.y*1.1))+.6*sin(wq.y*2.7+wq.x*.8)+.3*sin(wq.x*6.1-wq.y*4.3))*(shop||ty==3?.0022:.008);float til=(h11(sd+floor(p.y/max(h*.5,.1))*7.)-.5)*(shop?.004:.03);
   vec3 Ng=normalize(N+T*(wob+til)+vec3(0,wob*.7+til*.6,0));float nv=max(dot(Ng,V),0.);float F=.045+.955*pow(1.-nv,5.);F=min(1.,F*1.8+.03);
   vec3 R=reflect(-V,Ng);vec3 rf=env(vW,R,.02)*mix(.55,1.,vA);
   float s=shadow(vW,N);rf+=specSun(Ng,V,.09,.045)*s*.6;
