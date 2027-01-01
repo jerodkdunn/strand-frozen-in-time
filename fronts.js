@@ -1,10 +1,10 @@
 // Seven house fronts of the Strand drawn from photographs instead of from a pattern: bay counts, storey levels and trim are read off the pictures,
 // overall heights off the aerial laser survey. Heights below are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=b3bce71c';
-import{glass,balustrade,FX,ground}from'./facade.js?v=b3bce71c';
-import{lump,swag,corPilaster,corinthian}from'./orders.js?v=b3bce71c';
-import{recess,hood,surround}from'./gallery.js?v=b3bce71c';
-import{ring,disc}from'./stmartin.js?v=b3bce71c';
+import{MAT,Frame}from'./builder.js?v=1ed2eeed';
+import{glass,balustrade,FX,ground}from'./facade.js?v=1ed2eeed';
+import{lump,swag,corPilaster,corinthian}from'./orders.js?v=1ed2eeed';
+import{recess,hood,surround}from'./gallery.js?v=1ed2eeed';
+import{ring,disc}from'./stmartin.js?v=1ed2eeed';
 const PI=Math.PI,WHITE=[236,235,229],DK=[46,48,50];
 const set=(B,m,c)=>{B.m=m;B.c=c};
 // a stretch of wall between two levels with its windows cut out; hole: {c,w,y0,y1,a rise of arch,t glass,f frame,d depth}

@@ -1,8 +1,8 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=b3bce71c';
-import{fleet}from'./vehicles.js?v=b3bce71c';
-import{crowd}from'./crowd.js?v=b3bce71c';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=b3bce71c';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=1ed2eeed';
+import{fleet}from'./vehicles.js?v=1ed2eeed';
+import{crowd}from'./crowd.js?v=1ed2eeed';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=1ed2eeed';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};

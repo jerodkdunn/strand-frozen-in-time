@@ -1,5 +1,5 @@
 // Corinthian columns and pilasters: fluted shafts, acanthus capitals, concave abacus. Sizes are in terms of the lower shaft radius r.
-import{MAT}from'./builder.js?v=b3bce71c';
+import{MAT}from'./builder.js?v=1ed2eeed';
 const LM0=[1/2048,1/2048];
 // one vertex at plan point (x,y), lit from the wall frame's lightmap when there is one
 const vt=(B,F,x,y,h,nx,ny,nh,ao)=>{let l=LM0;if(F?.R)l=B.lmuv(F.R,(x-F.ax)*F.tx+(y-F.ay)*F.ty,h);return B.v(x,y,h,nx,ny,nh,x*.7+y*.7,h,l[0],l[1],ao)};
