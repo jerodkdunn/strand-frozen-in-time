@@ -1,0 +1,12 @@
+Korean War Memorial and its neighbours: sources
+
+Photographs measured for shape, position and colour (none is included in the model):
+131 The Korean War (31924958600), Korean War Memorial, London; Luke McKernan; CC BY-SA 2.0; https://commons.wikimedia.org/wiki/File:The_Korean_War_(31924958600).jpg
+132 Korean War Memorial, London; Prioryman; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Korean_War_Memorial,_London.jpg
+133 Korean War Memorial (32597627030), London; Luke McKernan; CC BY-SA 2.0; https://commons.wikimedia.org/wiki/File:Korean_War_Memorial_(32597627030).jpg
+134 Korean War Memorial, London 2014-12-19 - 21; Chris McKenna; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Korean_War_Memorial,_London_2014-12-19_-_21.jpg
+135 Obverse of the Korean War Memorial, London; No Swan So Fine; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Obverse_of_the_Korean_War_Memorial,_London.jpg
+136 Korean War Memorial, London 2014-12-19 - 07; Chris McKenna; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Korean_War_Memorial,_London_2014-12-19_-_07.jpg
+137 Korean War Memorial, London 2014-12-19 - 08; Chris McKenna; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Korean_War_Memorial,_London_2014-12-19_-_08.jpg
+
+Body under the clay: MakeHuman base mesh and targets; The MakeHuman team; CC0 1.0; http://www.makehumancommunity.org

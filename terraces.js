@@ -1,6 +1,6 @@
 // What makes a London terrace: the sunk area behind black railings with a stone step to the door, an iron balcony along the first floor, and often a white stucco ground storey.
 // Nothing here is baked, so it never disturbs a light map. A whole row shares one answer, because rows were built as one.
-import{MAT,Frame}from'./builder.js?v=3e2a98a6';
+import{MAT,Frame}from'./builder.js?v=d40747f8';
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);return((h^h>>>15)>>>0)/4294967296};
 // houses that stand shoulder to shoulder in one line, of one kind, are a row
 export function rows(D){const H=[],P=new Map(),par=[],find=i=>par[i]===i?i:par[i]=find(par[i]);

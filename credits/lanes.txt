@@ -1,0 +1,7 @@
+0: "The Lanesborough Hotel, Hyde Park Corner - geograph.org.uk - 5241270", Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:The_Lanesborough_Hotel,_Hyde_Park_Corner_-_geograph.org.uk_-_5241270.jpg
+1, 2, 3: three photographs of 22 August 2015, ell brown, CC BY-SA 2.0 (numbers not matched one by one to the three pages):
+  "The Lanesborough Hotel (formerly St George's Hospital) - Hyde Park Corner, London", https://commons.wikimedia.org/wiki/File:The_Lanesborough_Hotel_(formerly_St_George%27s_Hospital)_-_Hyde_Park_Corner,_London.jpg
+  "... London - 20411431264", https://commons.wikimedia.org/wiki/File:The_Lanesborough_Hotel_(formerly_St_George%27s_Hospital)_-_Hyde_Park_Corner,_London_-_20411431264.jpg
+  "... London - 21024191872", https://commons.wikimedia.org/wiki/File:The_Lanesborough_Hotel_(formerly_St_George%27s_Hospital)_-_Hyde_Park_Corner,_London_-_21024191872.jpg
+89: "Royal Artillery Memorial - 2024-08-26", 瑞丽江的河水, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Royal_Artillery_Memorial_-_2024-08-26.jpg
+97 (detail only, camera weak): "1231613 I Royal Artillery Memorial, Hyde Park Corner SW1 London 20250616 0001", Tilman2007, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:1231613_I_Royal_Artillery_Memorial,_Hyde_Park_Corner_SW1_London_20250616_0001.jpg

@@ -1,11 +1,11 @@
 // The Royal Courts of Justice (G. E. Street, 1874-82), set out from matched photographs and the survey outline.
-import{memorial,MC}from'./lm_rcj_m.js?v=3e2a98a6';
-import{twinings,TWN}from'./lm_rcj_t.js?v=3e2a98a6';
-import{MAT,Frame}from'./builder.js?v=3e2a98a6';
-import{glass,sign}from'./facade.js?v=3e2a98a6';
-import{gwin}from'./gothic.js?v=3e2a98a6';
-import{K,P,loc,mt,st,br,sl,ir,ld,at,bake,fr,ngon,pr,lathe,face,roof,wall,sweep,tref,shaft,light,row,rowDress,mldg,leaf,diaper,disc,rose,finial,vane,bartizan,gab,corbels,rail,downpipe,pan,plain,arc,lump,STONE,GREY,RED,GRAN,DARK,BAND,AN,gy,SLB,CARV,SHD,field,quat}from'./lm_rcj_k.js?v=3e2a98a6';
-import{backs}from'./lm_rcj_b.js?v=3e2a98a6';
+import{memorial,MC}from'./lm_rcj_m.js?v=d40747f8';
+import{twinings,TWN}from'./lm_rcj_t.js?v=d40747f8';
+import{MAT,Frame}from'./builder.js?v=d40747f8';
+import{glass,sign}from'./facade.js?v=d40747f8';
+import{gwin}from'./gothic.js?v=d40747f8';
+import{K,P,loc,mt,st,br,sl,ir,ld,at,bake,fr,ngon,pr,lathe,face,roof,wall,sweep,tref,shaft,light,row,rowDress,mldg,leaf,diaper,disc,rose,finial,vane,bartizan,gab,corbels,rail,downpipe,pan,plain,arc,lump,STONE,GREY,RED,GRAN,DARK,BAND,AN,gy,SLB,CARV,SHD,field,quat}from'./lm_rcj_k.js?v=d40747f8';
+import{backs}from'./lm_rcj_b.js?v=d40747f8';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin;let B,low,ctx;
 const g=(u,v)=>ctx.GH(...P(u,v));
 const B0=19.7,B1=20.6,FV=-6.5; // the diaper band that ties the whole front together

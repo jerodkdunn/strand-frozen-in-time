@@ -1,7 +1,7 @@
 // North wall of Trafalgar Square between the west stairs and the George IV plinth, with the piers of Cunningham, Jellicoe and Beatty.
 // Heights and depths of the piers were solved from 17 photographs together (tools/fit/pier.py); the rhythm of the parapet is read off a level view of the whole wall.
-import{MAT,Frame}from'./builder.js?v=3e2a98a6';
-import{place,say,clearing}from'./lm_trafsmall.js?v=3e2a98a6';
+import{MAT,Frame}from'./builder.js?v=d40747f8';
+import{place,say,clearing}from'./lm_trafsmall.js?v=d40747f8';
 const A=[-372.5,-164.5],Z=[-347,-157.6],L=Math.hypot(Z[0]-A[0],Z[1]-A[1]),DX=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],IN=[DX[1],-DX[0]];
 const at=(s,d)=>[A[0]+DX[0]*s+IN[0]*d,A[1]+DX[1]*s+IN[1]*d],sd=(x,y)=>[(x-A[0])*DX[0]+(y-A[1])*DX[1],(x-A[0])*IN[0]+(y-A[1])*IN[1]];
 export const HEAD=(Math.atan2(IN[0],IN[1])*180/Math.PI+360)%360;

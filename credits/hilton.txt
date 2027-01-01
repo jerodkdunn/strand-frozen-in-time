@@ -1,0 +1,8 @@
+Photographs used for measuring or for detail (number = file in refs/). None of them is part of the model.
+15 (camera solved): "London Hilton - geograph.org.uk - 6212944", Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:London_Hilton_-_geograph.org.uk_-_6212944.jpg
+17 (camera solved): "London Hilton hotel - geograph.org.uk - 7606529", Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:London_Hilton_hotel_-_geograph.org.uk_-_7606529.jpg
+19 (camera solved): "London Hilton on Park Lane - 17 May 2026", Aethonatic, CC0, https://commons.wikimedia.org/wiki/File:London_Hilton_on_Park_Lane_-_17_May_2026.jpg
+26 (camera solved): "London Hilton on Park Lane, Mayfair, December 2023", No Swan So Fine, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:London_Hilton_on_Park_Lane,_Mayfair,_December_2023.jpg
+42 (camera solved): "Top of the London Hilton on Park Lane in September 2024", Choinowski, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Top_of_the_London_Hilton_on_Park_Lane_in_September_2024.jpg
+23 (podium, mullions, lettering): "London Hilton on Park Lane Exterior", LondonHiltonOnParkLane, CC0, https://commons.wikimedia.org/wiki/File:London_Hilton_on_Park_Lane_Exterior.jpg
+9 (podium, ground floor): "Hotel entrance - geograph.org.uk - 6036243", Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Hotel_entrance_-_geograph.org.uk_-_6036243.jpg

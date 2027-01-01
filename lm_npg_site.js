@@ -1,7 +1,7 @@
 // In front of the gallery: the paved forecourt of 2023 with its curved steps, granite bench and name block, the railed areas, and Henry Irving's plinth.
-import{MAT,Frame}from'./builder.js?v=3e2a98a6';
-import{sign}from'./facade.js?v=3e2a98a6';
-import{IRON,GOLD,BLACK,set,stone,plain,wall,sweep,rail,door,ringPath}from'./lm_npg_kit.js?v=3e2a98a6';
+import{MAT,Frame}from'./builder.js?v=d40747f8';
+import{sign}from'./facade.js?v=d40747f8';
+import{IRON,GOLD,BLACK,set,stone,plain,wall,sweep,rail,door,ringPath}from'./lm_npg_kit.js?v=d40747f8';
 const Z=17,E0=[-367.69,-20.27],TW=[-.9733,-.2294],NW=[-.2294,.9733],GR=[138,142,146],KERB=[204,192,168];
 export const at=(s,d)=>[E0[0]+TW[0]*s+NW[0]*d,E0[1]+TW[1]*s+NW[1]*d],inv=(x,y)=>{const a=x-E0[0],b=y-E0[1];return[a*TW[0]+b*TW[1],a*NW[0]+b*NW[1]]};
 const lerp=(a,b,t)=>a+(b-a)*t,mix=(p,q,t)=>p.map((v,i)=>lerp(v,q[i],t)),ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};

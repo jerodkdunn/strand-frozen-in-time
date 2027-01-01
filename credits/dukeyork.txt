@@ -1,0 +1,26 @@
+Photographs used as references for the Duke of York Column, George III on horseback and the Royal Marines memorial.
+None of them is part of the model: shapes were measured from them, nothing was copied into textures.
+
+50 - Duke of York Column: Column and steps from The Mall - Kaofenlio - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Duke_of_York_Column_by_Fenlio.jpg
+51 - Duke of York Column: Column and terraces, wide - Bryn Holmes - CC BY-SA 2.0 - https://commons.wikimedia.org/wiki/File:Duke_of_York_Monument,_taken_from_The_Mall_-_geograph.org.uk_-_7404008.jpg
+52 - Duke of York Column: The statue, close up - Barcex - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:London_-_Duke_of_York_Column_-_140811_120105.jpg
+53 - Duke of York Column: Column from Waterloo Place - Aethonatic - CC0 - https://commons.wikimedia.org/wiki/File:Duke_of_York_Column_-_17_May_2026.jpg
+54 - Duke of York Column: Column above the steps - joinai - CC BY 3.0 - https://commons.wikimedia.org/wiki/File:St._James%27s,_London,_UK_-_panoramio_(4).jpg
+55 - Duke of York Column: Column shaft, close up - MrsEllacott - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Duke_of_York_Column_May_2017.jpg
+56 - Duke of York Column: Column between the terraces - Lewis Clarke - CC BY-SA 2.0 - https://commons.wikimedia.org/wiki/File:London_,_Westminster_-_Duke_of_York_Column_-_geograph.org.uk_-_1739431.jpg
+57 - Duke of York Column: Column from the side of the steps - Matt Brown - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Duke_of_York%27s_Column_2024-06-27.jpg
+351 - George III on horseback: Right side, square on - Philip Halling - CC BY-SA 2.0 - https://commons.wikimedia.org/wiki/File:Statue_of_King_George_III_-_geograph.org.uk_-_7978552.jpg
+352 - George III on horseback: Three-quarter view, looking up - Matt Brown - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:George_III_statue.jpg
+353 - George III on horseback: With Cockspur Street behind - Brokentaco - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:George_III_statue_London_26_Dec_2013.jpg
+354 - George III on horseback: Left side with plinth - Ham - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Statue_of_George_III,_Pall_Mall_SW1.jpg
+355 - George III on horseback: Right side with plinth - Aethonatic - CC0 - https://commons.wikimedia.org/wiki/File:Statue_of_George_III_-_17_May_2026.jpg
+356 - George III on horseback: Whole statue and plinth - Thomon - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Statue_Londres.jpg
+357 - Royal Marines Memorial: Whole memorial, three-quarter view - Carcharoth (Commons) - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Royal_Marines_Memorial,_The_Mall,_London_(14_July_2011).jpg
+358 - Royal Marines Memorial: Front, whole memorial - Another Believer - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Graspan_Royal_Marines_Memorial,_London_(2014).JPG
+359 - Royal Marines Memorial: Figures, from the left - Matt Brown - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Royal_Marines_memorial.jpg
+360 - Royal Marines Memorial: Standing figure, close up - Colin Smith - CC BY-SA 2.0 - https://commons.wikimedia.org/wiki/File:Westminster_-_Royal_Marines_Memorial_-_geograph.org.uk_-_7483709.jpg
+361 - Royal Marines Memorial: Upper body, close up - mattbuck ( category ) - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB211_Royal_Marines_War_Memorial.jpg
+362 - Royal Marines Memorial: Carved ship's prow - Ethan Doyle White - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Sculptural_Detail_on_the_Royal_Marines_Memorial_in_The_Mall_(02).jpg
+363 - Royal Marines Memorial: Carved scroll, side - Ethan Doyle White - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Sculptural_Detail_on_the_Royal_Marines_Memorial_in_The_Mall_(01).jpg
+364 - Royal Marines Memorial: Badge, close up - Ethan Doyle White - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Plaque_on_the_Royal_Marines_Memorial_in_The_Mall_(03).jpg
+365 - Royal Marines Memorial: Back, towards Admiralty Arch - Jonmolo - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Column_near_Admiralty_Arch.jpg
