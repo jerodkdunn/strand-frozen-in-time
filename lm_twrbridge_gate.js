@@ -1,9 +1,9 @@
 // The two abutment towers: a wide arch over road and pavements, battlemented wings that take the chains, and a steep slate roof.
 // o=1 stands on the north bank, o=-1 on the south; a runs toward the land, e across; dz sets the whole against the laser.
-import{rng,Frame}from'./builder.js?v=9e65f2b7';
-import{C,H,orders,arch,mix,MAT,CH}from'./lm_twrbridge_kit.js?v=9e65f2b7';
-import{prism,hood}from'./gothic.js?v=9e65f2b7';
-import{lump}from'./orders.js?v=9e65f2b7';
+import{rng,Frame}from'./builder.js?v=89e9b3a4';
+import{C,H,orders,arch,mix,MAT,CH}from'./lm_twrbridge_kit.js?v=89e9b3a4';
+import{prism,hood}from'./gothic.js?v=89e9b3a4';
+import{lump}from'./orders.js?v=89e9b3a4';
 export function gate(K,sc,o,dz,X){const{B,low,set,ctx}=K,P=(a,e)=>K.pt(sc+o*a,o*e),sel=(k='hero')=>B.sel(...P(0,0),k),fr=(a0,e0,a1,e1)=>K.fr(sc+o*a0,o*e0,sc+o*a1,o*e1),R=rng(o>0?131:177),D=4.5,y=h=>h+dz,E0=X.e0,E1=X.e1,IN=7.45;
   const GR=()=>set(MAT.SLABS,C.GR),AS=()=>set(MAT.ASHLAR,C.GR3),ST=()=>set(MAT.ASHLAR,C.ST),SD=()=>set(MAT.ASHLAR,C.ST2);let seed=o>0?101:151;
   const rough=(F,a,z,y0,y1,no)=>{if(low)return;sel('hi');const ch=.3;for(let h=Math.ceil(y0/ch)*ch,r=0;h+ch<=y1+.01;h+=ch,r++){let x=a+(r&1?0:.4);while(x<z-.3){const e=Math.min(z,x+.42+R()*.42),k=R();if(k<.42&&e-x>.25&&!no(x-.15,e+.15,h,h+ch)){const t=.05+R()*.08,i=.055,q=R()*28-14;set(MAT.GRANITE,C.GR.map(v=>v+q));const p=[[x,h+.02],[e-.02,h+.02],[e-.02,h+ch-.02],[x,h+ch-.02]],m=[[x+i,h+i],[e-i-.02,h+i],[e-i-.02,h+ch-i],[x+i,h+ch-i]];B.q(F,[...m[0],t],[...m[1],t*.8],[...m[2],t],[...m[3],t*.7],[0,0,1]);for(let j=0;j<4;j++)B.q(F,[...p[j],0],[...p[(j+1)%4],0],[...m[(j+1)%4],t],[...m[j],t],[[0,-.7,.7],[.7,0,.7],[0,.7,.7],[-.7,0,.7]][j],'f',j?null:[.55,.55,.8,.8])}x=e}}sel()};

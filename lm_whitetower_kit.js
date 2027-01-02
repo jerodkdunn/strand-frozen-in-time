@@ -1,6 +1,6 @@
 // Tower of London kit: rag rubble, dressings, round-headed openings, battlements. Shared by the White Tower and the buildings of the inner ward.
-import{MAT,Frame,rng}from'./builder.js?v=9e65f2b7';
-import{glass}from'./facade.js?v=9e65f2b7';
+import{MAT,Frame,rng}from'./builder.js?v=89e9b3a4';
+import{glass}from'./facade.js?v=89e9b3a4';
 export{MAT,Frame,rng};
 export const PI=Math.PI,cos=Math.cos,sin=Math.sin,sqrt=Math.sqrt,abs=Math.abs,max=Math.max,min=Math.min,hyp=Math.hypot,EP=1e-9,RAD=PI/180;
 export let B,ctx,low;export const init=c=>{ctx=c;B=c.B;low=B.low;B.R=null;B.ao=1;B.emis=0;B.flag=0;B.p2=0;B.bake=false};

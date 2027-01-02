@@ -1,10 +1,10 @@
 // Piccadilly Circus station at street level, and what stands on the pavements of the circus. All six ways down are open stairs in the pavement (none is a doorway):
 // a granite kerb, the railing of 1928 with its band of scales, two small iron lamps and the name on a beam between them. Set out from street photographs of 2018 to 2026.
 // Eros and the lit screens stand in lm_circus.js, the County Fire Office in lm_dilly.js.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{tools,well,off,mix,inside,mend}from'./lm_cx_kit.js?v=9e65f2b7';
-import{castBollard}from'./lm_bollard.js?v=9e65f2b7';
-import{recut,shutOld,pier}from'./lm_oxcirc.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{tools,well,off,mix,inside,mend}from'./lm_cx_kit.js?v=89e9b3a4';
+import{castBollard}from'./lm_bollard.js?v=89e9b3a4';
+import{recut,shutOld,pier}from'./lm_oxcirc.js?v=89e9b3a4';
 const PI=Math.PI,R=PI/180,hyp=Math.hypot,cos=Math.cos,sin=Math.sin;
 const IRON=[36,33,31],BRASS=Object.assign([150,112,70],{mt:.95}),GRAN=[124,124,124],TRAV=[158,146,128],NAVY=[20,30,84],RED=[204,30,36],WHITE=[240,240,236],BUFF=[150,124,94];
 // straight stairs from the middle of the two lamps, the way down, width between the lamps, length; bent ones from matching points down both sides

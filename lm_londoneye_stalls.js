@@ -1,7 +1,7 @@
 // Beside the Eye and along the walk: glass kiosks, gift shop, stay enclosure, boat ticket booth, carousel, food and drink, poster box.
-import{MAT,rng}from'./builder.js?v=9e65f2b7';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,inv,add,sub,un,lerp,cr,mt,WHITE,DARK,STEEL}from'./lm_londoneye_kit.js?v=9e65f2b7';
-import{SIMIT,FAST,SHOP}from'./lm_londoneye_data.js?v=9e65f2b7';
+import{MAT,rng}from'./builder.js?v=89e9b3a4';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,inv,add,sub,un,lerp,cr,mt,WHITE,DARK,STEEL}from'./lm_londoneye_kit.js?v=89e9b3a4';
+import{SIMIT,FAST,SHOP}from'./lm_londoneye_data.js?v=89e9b3a4';
 const DG=[46,62,66];
 export function stalls(K){const{ctx,B,low}=K,g=(x,y)=>ctx.GH(x,y);
   const mid=A=>[A.reduce((s,p)=>s+p[0],0)/A.length,A.reduce((s,p)=>s+p[1],0)/A.length],grow=(A,k)=>{const m=mid(A);return A.map(p=>{const l=hyp(p[0]-m[0],p[1]-m[1]);return[m[0]+(p[0]-m[0])*(l+k)/l,m[1]+(p[1]-m[1])*(l+k)/l]})};

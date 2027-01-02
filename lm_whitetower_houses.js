@@ -1,7 +1,7 @@
 // The ward's houses: the chapel of St Peter ad Vincula, the brick hospital block, the New Armouries of 1663, and the timber and brick houses round Tower Green.
 // Lengths from surveyed outlines moved on to the laser; storeys and windows read off photographs laid square on.
-import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,abs,max,min,hyp,PALE,PALE2,LEAD,IRON,GILT,OAK,SLATE,set,mul,bake,at,wall,bare,arch,flat,holed,sides,fill,archRing,quoins,sqrag,lights,roof,stack,sashw,bar,beam,mortar}from'./lm_whitetower_kit.js?v=9e65f2b7';
-import{level,railing}from'./lm_whitetower_ground.js?v=9e65f2b7';
+import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,abs,max,min,hyp,PALE,PALE2,LEAD,IRON,GILT,OAK,SLATE,set,mul,bake,at,wall,bare,arch,flat,holed,sides,fill,archRing,quoins,sqrag,lights,roof,stack,sashw,bar,beam,mortar}from'./lm_whitetower_kit.js?v=89e9b3a4';
+import{level,railing}from'./lm_whitetower_ground.js?v=89e9b3a4';
 const WH=[228,226,216],BLUED=[58,142,178],coll=P=>P.forEach((a,i)=>ctx.colliders.push(['w',...a,...P[(i+1)%P.length]]));
 const brick=(c)=>set(MAT.BRICK,c);
 const openOf=w=>w.arch?arch(w.c,w.w,w.y0,w.y1,{sp:w.y1-w.arch}):flat(w.c,w.w,w.y0,w.y1);

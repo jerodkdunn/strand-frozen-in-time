@@ -1,10 +1,10 @@
 // Two theatres back to back by W. G. R. Sprague: the Noël Coward in St Martin's Lane (1903, first called the New) and Wyndham's in Charing Cross Road (1899).
 // Survey buildings 28193 and 28198 (471 and 476 in the first map). Every level and width was read from street photographs whose cameras were solved together against
 // the survey walls. s runs along a front to the right as you face it, d comes out towards you, h is metres above the sea.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{kit,claim}from'./lm_picc_kit.js?v=9e65f2b7';
-import{sign}from'./facade.js?v=9e65f2b7';
-import{SW,SH}from'./brands.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{kit,claim}from'./lm_picc_kit.js?v=89e9b3a4';
+import{sign}from'./facade.js?v=89e9b3a4';
+import{SW,SH}from'./brands.js?v=89e9b3a4';
 export const NUM=[28193,28198],CORE=[471,476];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max;
 const line=(o,t)=>(s,d=0)=>[o[0]+t[0]*s+t[1]*d,o[1]+t[1]*s-t[0]*d];

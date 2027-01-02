@@ -1,9 +1,9 @@
 // Four theatres on the north side of Shaftesbury Avenue, west to east: the Lyric (C. J. Phipps, 1888), the Apollo (Lewen Sharp, 1901), the Gielgud with the
 // stone block beside it (W. G. R. Sprague, 1906) and the Sondheim (Sprague, 1907; front rebuilt 1959 by Westwood and Casson). Survey buildings 27125, 24953,
 // 27131, 27132 (the shop on the corner of Rupert Street), 27162, 27133 and 27161. Levels are metres above the sea, read from street photographs whose cameras were solved together against the survey walls.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{kit,claim}from'./lm_picc_kit.js?v=9e65f2b7';
-import{sign}from'./facade.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{kit,claim}from'./lm_picc_kit.js?v=89e9b3a4';
+import{sign}from'./facade.js?v=89e9b3a4';
 export const NUM=[27125,24953,27131,27132,27162,27133,27161];
 const PI=Math.PI,rad=a=>a*PI/180,cos=Math.cos,sin=Math.sin;
 const line=(a,b,s0=0)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d=0)=>[a[0]+t[0]*(s-s0)+t[1]*d,a[1]+t[1]*(s-s0)-t[0]*d];P.L=l;P.a=s0;P.z=s0+l;return P};

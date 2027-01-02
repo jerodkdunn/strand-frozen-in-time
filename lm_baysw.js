@@ -1,10 +1,10 @@
 // The top of Queensway: Queensway Station under the Hilton hotel, Bayswater Station, and the street fronts between them.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{ug,claim}from'./lm_ug_kit.js?v=9e65f2b7';
-import{hotel,RING}from'./lm_baysw_hotel.js?v=9e65f2b7';
-import{plan as fronts,street}from'./lm_baysw_street.js?v=9e65f2b7';
-import{chapel}from'./lm_baysw_chapel.js?v=9e65f2b7';
-import{station,CAN}from'./lm_baysw_stn.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{ug,claim}from'./lm_ug_kit.js?v=89e9b3a4';
+import{hotel,RING}from'./lm_baysw_hotel.js?v=89e9b3a4';
+import{plan as fronts,street}from'./lm_baysw_street.js?v=89e9b3a4';
+import{chapel}from'./lm_baysw_chapel.js?v=89e9b3a4';
+import{station,CAN}from'./lm_baysw_stn.js?v=89e9b3a4';
 export const NUM=[6535,6417];
 export function plan(ctx){fronts(ctx);for(const b of ctx.D.b)if(b.fs&&!b.fs.length)delete b.fs;const b=ctx.D.b.find(b=>b.i===6418);if(b){b.h=6.5;delete b.fs;b.e[2]=0;b.nh[2]=99}trees(ctx.D);claim(ctx,NUM,'baysw',[RING,CAN])}
 // The survey's laser took lamp columns and baskets for trees: the street has five, set where the photographs show them.

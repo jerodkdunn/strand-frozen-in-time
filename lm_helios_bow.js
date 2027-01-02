@@ -1,5 +1,5 @@
 // The corner of Piccadilly and Haymarket: the glazed bow over the recess of the Horses of Helios, the basin, the gates, the parapet, the dome.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,RAD,ROSE,IRON,WHITE,LEADC,SLAT,GILT,BLACK,B,ctx,low,set,st,sm,at,bake,fine,plain,pane,bands,cornice,slab,path,ringPts,rings,glass,sign}from'./lm_helios_kit.js?v=9e65f2b7';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,RAD,ROSE,IRON,WHITE,LEADC,SLAT,GILT,BLACK,B,ctx,low,set,st,sm,at,bake,fine,plain,pane,bands,cornice,slab,path,ringPts,rings,glass,sign}from'./lm_helios_kit.js?v=89e9b3a4';
 // setting out: the corner's own axes, a along the chord towards Haymarket, b inwards
 const J=[-749.2,22.88],bt=[-.2909,-.9567],pi=[.9567,-.2909];
 export const Q=(a,b)=>[J[0]+a*pi[0]+b*bt[0],J[1]+a*pi[1]+b*bt[1]];

@@ -1,11 +1,11 @@
 // The Royal Albert Hall and the Albert Memorial, Kensington Gore.
 // The Hall's plan is an ellipse fitted to the survey (half axes 36.45 and 41.85 m); its bays, storeys and carving were read off photographs
 // whose cameras were solved together and then unrolled onto that ellipse. S runs round the wall from the north porch, westward.
-import{MAT,Frame,rng}from'./builder.js?v=9e65f2b7';
-import{sign}from'./facade.js?v=9e65f2b7';
-import{corPilaster}from'./orders.js?v=9e65f2b7';
-import{ring}from'./stmartin.js?v=9e65f2b7';
-import{flag}from'./palace.js?v=9e65f2b7';
+import{MAT,Frame,rng}from'./builder.js?v=89e9b3a4';
+import{sign}from'./facade.js?v=89e9b3a4';
+import{corPilaster}from'./orders.js?v=89e9b3a4';
+import{ring}from'./stmartin.js?v=89e9b3a4';
+import{flag}from'./palace.js?v=89e9b3a4';
 const LM0=1/2048,E=1e-9,TAU=Math.PI*2;
 // carved bosses, cut with flat facets so they stay crisp: a six-petalled flower where it is round, a folded leaf where it is long. t turns it
 function lump(B,F,s,h,rs,rh,d,x=0,t=0){const c=Math.cos(t),n=Math.sin(t),q=Math.min(rs,rh)/Math.max(rs,rh),P=q>.84?Array.from({length:12},(_,i)=>{const a=i*TAU/12+.26,k=i%2?.52:1;return[Math.cos(a)*rs*k,Math.sin(a)*rh*k,i%2?0:.3*d]}):rs>rh?[[-rs,0,.25*d],[-rs*.55,-rh*.9,0],[rs*.3,-rh*.85,0],[rs,0,.35*d],[rs*.3,rh*.85,0],[-rs*.55,rh*.9,0]]:[[0,-rh,.25*d],[rs*.9,-rh*.55,0],[rs*.85,rh*.3,0],[0,rh,.45*d],[-rs*.85,rh*.3,0],[-rs*.9,-rh*.55,0]],W=P.map(p=>[s+p[0]*c-p[1]*n,h+p[0]*n+p[1]*c,x+p[2]]),m=[s,h,x+d];

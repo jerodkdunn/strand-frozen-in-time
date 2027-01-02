@@ -1,11 +1,11 @@
 // Knightsbridge station and the junction round it: Park Mansions, the glass stair house, the main entrance in Brompton Road with the shops of its block, Harvey Nichols with the stair before it.
 // Set out from street photographs of 2022-2026 (see CREDITS.txt) on the surveyed outlines.
-import{kitFor}from'./lm_kbridge_kit.js?v=9e65f2b7';
-import{park,OUT}from'./lm_kbridge_park.js?v=9e65f2b7';
-import{estate,BLOCK}from'./lm_kbridge_estate.js?v=9e65f2b7';
-import{hn,HN}from'./lm_kbridge_hn.js?v=9e65f2b7';
-import{stn,stnPlan,PAV,WELLS}from'./lm_kbridge_stn.js?v=9e65f2b7';
-import{claim,inset}from'./lm_picc_kit.js?v=9e65f2b7';
+import{kitFor}from'./lm_kbridge_kit.js?v=89e9b3a4';
+import{park,OUT}from'./lm_kbridge_park.js?v=89e9b3a4';
+import{estate,BLOCK}from'./lm_kbridge_estate.js?v=89e9b3a4';
+import{hn,HN}from'./lm_kbridge_hn.js?v=89e9b3a4';
+import{stn,stnPlan,PAV,WELLS}from'./lm_kbridge_stn.js?v=89e9b3a4';
+import{claim,inset}from'./lm_picc_kit.js?v=89e9b3a4';
 const near=(x,y)=>Math.hypot(x+2640,y+890)<75||Math.hypot(x+2776,y+1098)<16||Math.hypot(x+2678,y+968)<12;
 // the surveyed heights still hold the pits of the rebuilding behind these fronts (to 6.4 m, the street being at 10): fill them evenly from the streets round about
 function fill(D){const g=D.hc;if(!g)return;const ins=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c},away=(P,x,y)=>{if(ins(P,x,y))return 0;let m=99;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return m};

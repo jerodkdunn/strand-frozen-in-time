@@ -1,9 +1,9 @@
 // The west side of Westminster Hall: the low Gothic range with its buttresses and flyers, the Hall wall and roof behind it,
 // the sunken green with its railings and glass-sided ramp, and St Stephen's Porch on Old Palace Yard.
 // Everything is placed in the range's own axes: s runs south along its front, d runs out from it to the west.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
-import{arc,pan,plain}from'./gothic.js?v=9e65f2b7';
-import{lump}from'./orders.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{arc,pan,plain}from'./gothic.js?v=89e9b3a4';
+import{lump}from'./orders.js?v=89e9b3a4';
 const TL=Math.hypot(10.83,60.1),T=[-10.83/TL,-60.1/TL],N=[T[1],-T[0]],P0=[-205.46+N[0]*.58,-1076.63+N[1]*.58];
 const XY=(s,d)=>[P0[0]+T[0]*s+N[0]*d,P0[1]+T[1]*s+N[1]*d],SD=(x,y)=>[(x-P0[0])*T[0]+(y-P0[1])*T[1],(x-P0[0])*N[0]+(y-P0[1])*N[1]];
 const fr=(...p)=>{const F=new Frame(p.map(q=>XY(...q)));F.R=null;return F};

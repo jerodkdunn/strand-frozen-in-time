@@ -1,9 +1,9 @@
 // Liberty, Great Marlborough Street (E. T. and E. S. Hall, 1922-24): the half-timbered store, set out from photographs whose cameras were solved together.
 // Local axes: s runs west along the Great Marlborough Street front from the Carnaby corner, d stands out towards the street. Heights are metres above the pavement datum G.
 // Most numbers are read off rectified photographs: a "view" [s,d,h of the camera, depth of the rectified plane] slides each reading to the true depth of its wall.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
-import{sign,glass}from'./facade.js?v=9e65f2b7';
-import{lump}from'./orders.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{sign,glass}from'./facade.js?v=89e9b3a4';
+import{lump}from'./orders.js?v=89e9b3a4';
 const G=24.45,O=[-1180.19,478.79],T=[-.91338,-.40711],N=[-.40711,.91338],P=(s,d)=>[O[0]+T[0]*s+N[0]*d,O[1]+T[1]*s+N[1]*d];
 const OAK=[41,44,48],OAK2=[56,60,64],WHITE=[236,235,228],STONE=[186,178,161],TILE=[84,65,55],GREEN=[116,122,112],BRICK=[100,66,56],LEADC=[118,122,126],CAME=[88,90,94],GOLD=Object.assign([206,160,62],{mt:.95}),DARK=[20,20,22];
 const V1=[14.7,17,1.73,.1],V4a=[38.6,33.8,1.44,-1.3],V4b=[38.6,33.8,1.44,.3],V7=[-11.11,14.25,1.62,.1,[1.0097,-.05,.9874,.14]],V2=[86.1,18.5,1.97,.3],V0=[55.8,16.5,1.39,.1];

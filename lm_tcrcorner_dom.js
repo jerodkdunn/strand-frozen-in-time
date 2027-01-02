@@ -1,9 +1,9 @@
 // The Dominion Theatre of 1929 at the corner of Tottenham Court Road and New Oxford Street: the bowed front between its pylons, the canopy, the tall block with its bank below, and the stair to the subway before it.
 // The theatre keeps its name; the show on its boards is made up. Measured from street photographs (see CREDITS.txt).
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=9e65f2b7';
-import{ionic,ionPilaster}from'./orders.js?v=9e65f2b7';
-import{cutOut,mend,well,round}from'./lm_cx_kit.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=89e9b3a4';
+import{ionic,ionPilaster}from'./orders.js?v=89e9b3a4';
+import{cutOut,mend,well,round}from'./lm_cx_kit.js?v=89e9b3a4';
 const ST=[170,155,129],STD=[146,132,108],STL=[186,171,145],WH=[232,230,222],HB=[14,74,178],NIGHT=[24,26,58],GOLD=Object.assign([214,172,84],{mt:.95}),PANE=[34,36,38];
 export const W0=[-534.5,771.52],CL=[-518.5,749.95],CR=[-513.5,748.1],EE=[-489,753.85];
 const wu=unit(W0,CL),wn=[wu[1],-wu[0]],Wp=(s,d=0)=>[W0[0]+wu[0]*s+wn[0]*d,W0[1]+wu[1]*s+wn[1]*d];

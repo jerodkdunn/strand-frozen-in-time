@@ -1,9 +1,9 @@
 // Park Mansions (1897-1902), the block between Brompton Road and Knightsbridge: red brick and buff terracotta above, on the new pale stone storeys of its restoration,
 // with the round open corner. Bays, levels and depths measured on photographs of 2022, 2024 and April 2026 laid square on the surveyed outline.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{SLATE,SASH,BLK,GREY,WHITE}from'./lm_kbridge_kit.js?v=9e65f2b7';
-import{inset}from'./lm_picc_kit.js?v=9e65f2b7';
-import{corinthian}from'./orders.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{SLATE,SASH,BLK,GREY,WHITE}from'./lm_kbridge_kit.js?v=89e9b3a4';
+import{inset}from'./lm_picc_kit.js?v=89e9b3a4';
+import{corinthian}from'./orders.js?v=89e9b3a4';
 const TC=[182,152,112],TCD=[162,133,96],BR=[160,74,48],ST=[212,203,182],MO=[176,173,165],PIPE=[136,62,48],STEEL=[70,74,79],PAINT=[214,212,204],RUST=[150,58,44];
 export const OUT=[[-2684.92,-909.44],[-2746.3,-912.07],[-2746.05,-930.31],[-2750.87,-930.51],[-2749.87,-938.44],[-2746.74,-938.72],[-2746.86,-950.61],[-2739.68,-964.11],[-2718.86,-956.45],[-2712.8,-952.85],[-2680.86,-919.28],[-2678.87,-915.73],[-2679.39,-912.34],[-2680.27,-910.75],[-2682.52,-909.71]];
 const TOP=18.62,COR=19.3,W=[[20.25,22.1],[23.4,25.25],[26.9,28.75]],CORN=32.1,Z0=3.2; // Z0: where the measured front begins on this wall

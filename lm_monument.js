@@ -1,6 +1,6 @@
 // The Monument to the Great Fire (Wren and Hooke, 1677): a fluted Doric column of Portland stone, 202 feet high, under a gilded urn of flames.
 // Shape from OpenCities (after Boris Bikes, MIT); the height is the published 61.6 m and agrees with it. The mesh round the gallery is drawn here.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';import{ocModel}from'./oc_kit.js?v=9e65f2b7';import D from'./oc_monument.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';import{ocModel}from'./oc_kit.js?v=89e9b3a4';import D from'./oc_monument.js?v=89e9b3a4';
 const S=MAT.ASHLAR,G=(c)=>[MAT.PLAIN,Object.assign(c,{mt:.85})],LOOK={d2ccbc:[S,[206,200,184]],c2bbac:[S,[192,185,168]],a0b3bc:null,eac06a:G([226,176,84]),'596064':[MAT.PLAIN,[70,76,80]],'272c2d':[MAT.PLAIN,[36,40,42]],a9681c:G([170,112,44]),cfaa5d:G([206,162,80]),f1c150:G([236,188,86]),dad5c7:[S,[214,209,195]],dcb049:G([216,168,72]),c39b3f:G([192,148,66])};
 const C=[2542.16,39.07],Z=10.44,O=[2542.06,37.77],RING=[[-4.11,-.3],[1.8,-2.79],[4.3,3],[-1.51,5.4]].map(p=>[O[0]+p[0],O[1]+p[1]]),TIP=[[-2.21,.35],[.95,-.99],[2.45,2.25],[-.8,3.65]].map(p=>[O[0]+p[0],O[1]+p[1]]);
 export function plan({D:M}){for(const b of M.b)if(b.o===200448)b.hero='monument'}

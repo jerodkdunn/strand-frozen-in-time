@@ -1,7 +1,7 @@
 // Bayswater Station: the low stone-and-stock front of 1868 under its balustrade, and the glass canopy on white columns that stands over the pavement before it.
 // Heights and openings measured on street photographs of 2015 and 2021 with cameras solved against the survey's plan. Metres above sea level.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{IVORY,BLACK}from'./lm_ug_kit.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{IVORY,BLACK}from'./lm_ug_kit.js?v=89e9b3a4';
 const S0=[-4511.08,272.21],S1=[-4513.74,294.17],SW=[-4511.86,277.85],SE=[-4508.2,278.41],NE=[-4509.38,287.98],NW=[-4513.0,287.4];
 export const CAN=[NE,NW,SW,SE];
 const STO=[166,155,132],STD=[138,128,106],YB=[128,112,84],NAVY=[16,24,84],WHT=[214,218,216],G=23.5;

@@ -1,6 +1,6 @@
 // London Eye Pier: two lattice brows out to a long pontoon under a white wave of a canopy, and the boom that keeps craft off.
-import{rng}from'./builder.js?v=9e65f2b7';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,GREYW,PINK}from'./lm_londoneye_kit.js?v=9e65f2b7';
+import{rng}from'./builder.js?v=89e9b3a4';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,GREYW,PINK}from'./lm_londoneye_kit.js?v=89e9b3a4';
 const PALE=mt([216,218,221],.06),HULL=[74,80,88];
 export function pier(K){for(const g of[-1,1])brow(K,g);pontoon(K);booms(K)}
 function brow(K,g){const{low}=K,c=W(g*33.7,-27,6),L=-7.6,R=-46.5,n=low?10:22,zb=t=>mix(5.0,4.7,(L-t)/(L-R)),H=2.75;K.at(c).c(WHITE);

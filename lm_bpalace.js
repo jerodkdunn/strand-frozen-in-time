@@ -1,10 +1,10 @@
 // Buckingham Palace. Plan from the survey outlines, bays and storey levels from eight photographs whose cameras were solved together (typical miss 3-6 cm).
 // Everything is set out in the palace's own frame: s metres north along the east front from its south corner, d metres out toward the Mall, h metres above the forecourt (Z0).
-import{MAT,Frame,rng}from'./builder.js?v=9e65f2b7';
-import{pediment,pilaster,column}from'./facade.js?v=9e65f2b7';
-import{corinthian,corPilaster,ionic,lump,swag}from'./orders.js?v=9e65f2b7';
-import{surround,hood,recess,gablet}from'./gallery.js?v=9e65f2b7';
-import{flag}from'./palace.js?v=9e65f2b7';
+import{MAT,Frame,rng}from'./builder.js?v=89e9b3a4';
+import{pediment,pilaster,column}from'./facade.js?v=89e9b3a4';
+import{corinthian,corPilaster,ionic,lump,swag}from'./orders.js?v=89e9b3a4';
+import{surround,hood,recess,gablet}from'./gallery.js?v=89e9b3a4';
+import{flag}from'./palace.js?v=89e9b3a4';
 const A=[-1300.15,-983.08],U=[-.55018819,.83504069],N=[.83504069,.55018819],Z0=6.1,L=107.6,C=53.46;
 export const P=(s,d)=>[A[0]+U[0]*s+N[0]*d,A[1]+U[1]*s+N[1]*d];
 const Z=h=>Z0+h,HE=(x,y)=>Math.atan2(x*U[0]+y*N[0],x*U[1]+y*N[1])*180/Math.PI; // compass heading of a direction given in (s,d)

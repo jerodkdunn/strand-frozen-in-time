@@ -1,6 +1,6 @@
 // London Eye: one capsule, set out level in its own axes (t across the wheel, s along the river, z up) and repeated thirty-two times.
-import{MAT,rng}from'./builder.js?v=9e65f2b7';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,GREYW,PINK}from'./lm_londoneye_kit.js?v=9e65f2b7';
+import{MAT,rng}from'./builder.js?v=89e9b3a4';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,GREYW,PINK}from'./lm_londoneye_kit.js?v=89e9b3a4';
 export const PHASE=4.73*PI/180;
 const C0=.45,LEN=3.95,RAD=2.0,LILAC=mt([188,188,200],.12),BELLY=mt([110,114,121],.15);
 const rho=t=>{const u=min(1,abs(t-C0)/LEN);return RAD*Math.pow(max(0,1-Math.pow(u,2.5)),.5)};

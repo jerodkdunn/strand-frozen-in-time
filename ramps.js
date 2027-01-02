@@ -1,6 +1,6 @@
 // Roads that dip between retaining walls into a tunnel mouth. D.ramp: [{L:[[x,y]..],R:[[x,y]..],h:[level at each pair],tun:length of tunnel to show}], the mouth at the last pair.
 // Everything returned here answers for one piece of the city: what the ground must leave open, how high the ramp is, and the ramp itself.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
 const mix=(a,b,t)=>a+(b-a)*t,side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
 export function ramps(D,raw){
   const Q=[],RS=(D.ramp||[]).map(r=>{const S=[];r.L.forEach((l,i)=>{const k=r.R[i];S.push({l,r:k,flat:r.h[i]==null,h:r.h[i]??raw((l[0]+k[0])/2,(l[1]+k[1])/2)-.11})});for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];let q=[a.l,b.l,b.r,a.r],A=0;q.forEach((p,j)=>{const n=q[(j+1)%4];A+=p[0]*n[1]-n[0]*p[1]});Q.push({q:A>0?q:[...q].reverse(),a,b})}return{S,tun:r.tun||20}});

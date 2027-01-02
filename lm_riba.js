@@ -2,9 +2,9 @@
 // over the bronze doors, two free-standing pillars with carved figures, five carved figures along Weymouth Street; and Field Marshal Sir George White on his
 // horse (John Tweed, 1922) in the middle of Portland Place. Both street fronts are measured from street photographs solved together with the surveyed outline.
 // Plan: v runs east along Weymouth Street and e north along Portland Place, both from the corner between them; h is metres above sea level.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
-import{sign}from'./facade.js?v=9e65f2b7';
-import{kit,claim}from'./lm_picc_kit.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{sign}from'./facade.js?v=89e9b3a4';
+import{kit,claim}from'./lm_picc_kit.js?v=89e9b3a4';
 const KEY='riba',ID=25863,C0=[-1560.6,1254.54],TS=[.9648,.2631],TW=[-.2645,.9644];
 const P=(v,e)=>[C0[0]+TS[0]*v+TW[0]*e,C0[1]+TS[1]*v+TW[1]*e];
 const loc=(x,y)=>{const a=x-C0[0],b=y-C0[1];return[a*TS[0]+b*TS[1],a*TW[0]+b*TW[1]]};

@@ -1,10 +1,10 @@
 // The Royal Opera Arcade (John Nash and G. S. Repton, 1816-18): a vaulted passage lit from above, bow-fronted shops along its west side, a stone arch at each end.
 // Survey outline replaced: 28361. The entrance and the vaults are measured off two photographs; the Pall Mall end repeats the Charles II Street one, and the walls behind the shops are inferred.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
-import{sign}from'./facade.js?v=9e65f2b7';
-import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=9e65f2b7';
-import{scroll}from'./lm_haymarket_orn.js?v=9e65f2b7';
-import{S,PI,cos,sin,hyp,begin,mt,bake,at,near,win,wall,bare,xy,rod,flat,rim,disc,face}from'./lm_haymarket_kit.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{sign}from'./facade.js?v=89e9b3a4';
+import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=89e9b3a4';
+import{scroll}from'./lm_haymarket_orn.js?v=89e9b3a4';
+import{S,PI,cos,sin,hyp,begin,mt,bake,at,near,win,wall,bare,xy,rod,flat,rim,disc,face}from'./lm_haymarket_kit.js?v=89e9b3a4';
 const A=[-677.58,-183.82],L=76.76,U=[.49116,-.87107],V=[U[1],-U[0]],P=(t,x)=>[A[0]+U[0]*t+V[0]*x,A[1]+U[1]*t+V[1]*x];
 const XC=3.0,HW=2.0,CL=1.7,T0=1.6,N=18,PI2=PI*2,BP=(L-2*T0)/N,IM=3.85,W=10.62;                 // passage centre and half widths from the east side; end blocks, bays, impost
 const zf=t=>11.99-1.68*Math.max(-.02,Math.min(1.02,t/L));                                   // the paving falls gently to Pall Mall

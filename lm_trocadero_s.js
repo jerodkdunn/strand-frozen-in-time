@@ -1,8 +1,8 @@
 // The south side of Coventry Street between Haymarket and Whitcomb Street: the stone 1930s block over the restaurant, and the dark carved row over the souvenir shops.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=9e65f2b7';
-import*as T from'./lm_trocadero_kit.js?v=9e65f2b7';
-import{lump}from'./orders.js?v=9e65f2b7';
-import{flowers}from'./lm_trocadero_sh.js?v=9e65f2b7';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=89e9b3a4';
+import*as T from'./lm_trocadero_kit.js?v=89e9b3a4';
+import{lump}from'./orders.js?v=89e9b3a4';
+import{flowers}from'./lm_trocadero_sh.js?v=89e9b3a4';
 const{words,upright,board,flagSign,roundSign,awning,shop,column,pilaster,broken,shield,carved,storey,spread,balus,roof,chimney,pole,box,INK,STEEL}=T;
 const mid=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],unit=(a,b)=>{const l=hyp(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
 // a path with one corner rounded: from a, round k with radius cut r, to b

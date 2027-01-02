@@ -1,5 +1,5 @@
 // HMS Belfast: triple 6-inch turrets, twin 4-inch, twin Bofors, directors. Each is drawn in its own frame, x ahead.
-import{MAT}from'./builder.js?v=9e65f2b7';import{un,sub,cr,D,L,A,G,W,M,BLK,MAST,DECK,CANV,RAIL,ell}from'./lm_hmsbelfast_kit.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';import{un,sub,cr,D,L,A,G,W,M,BLK,MAST,DECK,CANV,RAIL,ell}from'./lm_hmsbelfast_kit.js?v=89e9b3a4';
 const T=Math.PI/180,mir=P=>[...P,...P.filter(p=>p[1]>1e-6).map(p=>[p[0],-p[1]]).reverse()];
 // convex sheet given by its corners, painted to one side or the other
 const sheet=(k,P,out,c)=>{k.B.c=c;let n=un(cr(sub(P[1],P[0]),sub(P[2],P[0])));if(n[0]*out[0]+n[1]*out[1]+n[2]*out[2]<0)n=n.map(v=>-v);k.face(P,1,n)};

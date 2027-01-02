@@ -1,5 +1,5 @@
 // garden walls, railings and hedges along the back of the pavement, where the street photographs show them: each with its measured height
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
 const MT={b:MAT.BRICK,s:MAT.STUCCO,t:MAT.ASHLAR};
 export function hedges(ctx,l,t=11,raw=ctx.raw){const{B}=ctx,H=t/10,R=[[.42,-.1],[.48,H*.45],[.44,H-.14],[.28,H-.02],[0,H],[-.28,H-.02],[-.44,H-.14],[-.48,H*.45],[-.42,-.1]],n=l.length,D=[],ring=n>3&&Math.hypot(l[0][0]-l[n-1][0],l[0][1]-l[n-1][1])<.02;
   for(let i=0;i<n-1;i++){const a=l[i],b=l[i+1],q=Math.hypot(b[0]-a[0],b[1]-a[1])||1;D.push([(b[1]-a[1])/q,(a[0]-b[0])/q,q])}

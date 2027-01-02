@@ -1,8 +1,8 @@
 // Clarence House, Stable Yard Road (John Nash, 1825-27; top storey 1874): stucco, three tall storeys over a stone terrace, channelled
 // corner strips, round-headed windows on the principal floor, balustraded parapet. Levels, bays and strips are read off a photograph
 // taken from the Mall with a matched camera, checked against the Lancaster House garden view. Heights above sea level.
-import{MAT}from'./builder.js?v=9e65f2b7';
-import{kit,IRON}from'./lm_stjames_kit.js?v=9e65f2b7';
+import{MAT}from'./builder.js?v=89e9b3a4';
+import{kit,IRON}from'./lm_stjames_kit.js?v=89e9b3a4';
 const PI=Math.PI,V=[[-1103.19,-664.17],[-1077.68,-648.14],[-1089.66,-629.14],[-1095.87,-633.04],[-1091.76,-639.57],[-1099.99,-644.74],[-1102.22,-641.2],[-1096.68,-637.72],[-1100.89,-631.05],[-1102.3,-628.82],[-1117.34,-638.27],[-1118.92,-639.26]];
 const ST=[176,153,136],TR=[212,201,186],BUFF=[168,152,118],GREY=[132,126,112],WHITE=[242,242,238],LEAD=[120,124,126],SLATE=[92,94,98],NUM=[24790];
 // levels: terrace top, plinth, apron rail, glass of the arched windows, arch centre, bands, second floor, main cornice, top cornice, parapet

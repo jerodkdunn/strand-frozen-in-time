@@ -1,6 +1,6 @@
 // The inner ward's own ground: levels from the laser survey, surfaces traced off photographs, the wall that holds up Tower Green, the ruins, and everything small that stands about.
-import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,EP,PALE,PALE2,BUFF,IRON,GILT,RAG,set,mul,bake,at,wall,bare,arch,holed,sides,fill,ring,quoins,clear,rubble,mortar,band,rod,bar,beam}from'./lm_whitetower_kit.js?v=9e65f2b7';
-import{CH,GREEN,WARD,HEAD}from'./lm_whitetower_ground_data.js?v=9e65f2b7';
+import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,EP,PALE,PALE2,BUFF,IRON,GILT,RAG,set,mul,bake,at,wall,bare,arch,holed,sides,fill,ring,quoins,clear,rubble,mortar,band,rod,bar,beam}from'./lm_whitetower_kit.js?v=89e9b3a4';
+import{CH,GREEN,WARD,HEAD}from'./lm_whitetower_ground_data.js?v=89e9b3a4';
 const N=CH.length,dec=g=>{const r=new Float32Array(g.nx*g.ny);for(let i=0;i<r.length;i++)r[i]=3+(CH.indexOf(g.v[i*2])*N+CH.indexOf(g.v[i*2+1]))*.02;return{...g,h:r}},G=dec(GREEN),W=dec(WARD);
 const look=(g,x,y)=>{const u=max(0,min(g.nx-1.001,(x-g.x)/2)),v=max(0,min(g.ny-1.001,(y-g.y)/2)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*g.nx+i;return(g.h[o]*(1-a)+g.h[o+1]*a)*(1-b)+(g.h[o+g.nx]*(1-a)+g.h[o+g.nx+1]*a)*b};
 const headX=y=>{if(y>=HEAD[0][1])return HEAD[0][0];for(let i=1;i<HEAD.length;i++)if(y>=HEAD[i][1]){const t=(y-HEAD[i-1][1])/(HEAD[i][1]-HEAD[i-1][1]);return HEAD[i-1][0]+t*(HEAD[i][0]-HEAD[i-1][0])}return HEAD.at(-1)[0]};

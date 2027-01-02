@@ -1,6 +1,6 @@
 // Queensway from the hotel to Bayswater Station: how each front stands (plan), and the boards, blinds and lettering on them (street).
 // Fronts measured on street photographs of December 2021 laid flat on the survey's walls. Heights of 23 and more are metres above sea level; smaller ones stand on the pavement.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
 const hyp=Math.hypot,cm=P=>P.flat().map(v=>Math.round(v*100)),on=(A,Z,s)=>{const l=hyp(Z[0]-A[0],Z[1]-A[1]);return[A[0]+(Z[0]-A[0])*s/l,A[1]+(Z[1]-A[1])*s/l]},L=(A,Z)=>hyp(Z[0]-A[0],Z[1]-A[1]);
 const inn=(A,Z,s,d)=>{const p=on(A,Z,s),l=L(A,Z);return[p[0]+(Z[1]-A[1])/l*d,p[1]-(Z[0]-A[0])/l*d]};
 export const QS=[-4481.68,103.66],QN=[-4499.91,192.96];

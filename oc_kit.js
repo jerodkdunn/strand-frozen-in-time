@@ -1,6 +1,6 @@
 // Draws a building from tools/oc_near.py: flat faces, each with its kind of stone, glass or roof; the walls carry baked light.
-import{MAT,Frame}from'./builder.js?v=9e65f2b7';
-import{glass}from'./facade.js?v=9e65f2b7';
+import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{glass}from'./facade.js?v=89e9b3a4';
 const raw=(T,s)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
 // look: colour of the source -> [material, colour] or 'glass'; skip(x,y,h): leave a face out
 // a plain solid a step inside the walls, so no daylight shows through the gaps of the source

@@ -1,9 +1,9 @@
 // The Shaftesbury Avenue side of the Trocadero block: the brick corner with its turret, the long plain stone front, the orange terracotta front with its gable,
 // then the plainer sides in Great Windmill Street and Rupert Street.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=9e65f2b7';
-import*as T from'./lm_trocadero_kit.js?v=9e65f2b7';
-import{lump}from'./orders.js?v=9e65f2b7';
-import{PT}from'./lm_trocadero_n.js?v=9e65f2b7';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=89e9b3a4';
+import*as T from'./lm_trocadero_kit.js?v=89e9b3a4';
+import{lump}from'./orders.js?v=89e9b3a4';
+import{PT}from'./lm_trocadero_n.js?v=89e9b3a4';
 const{words,upright,board,flagSign,roundSign,awning,shop,column,pilaster,shield,carved,storey,spread,balus,roof,chimney,pole,box,INK,STEEL}=T;
 const N0=[-728.9,169.75],V1=[-737.06,161.96],V2=[-748.69,148.08],V4=[-758.17,133.33],V5=[-778.06,98.64],G1=[-752.9,46.2],R1=[-683.6,84.95],R2=[-721.45,167.9];
 const go=(a,b,t)=>{const l=hyp(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l]};

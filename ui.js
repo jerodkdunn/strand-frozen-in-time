@@ -1,19 +1,19 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=9e65f2b7';
-import{archOpen}from'./arch.js?v=9e65f2b7';
-import{marketOpen,marketIn}from'./market.js?v=9e65f2b7';
-import{savoyOpen}from'./savoy.js?v=9e65f2b7';
-import{courtOpen}from'./somerset.js?v=9e65f2b7';
-import{PATH as PATH1}from'./props.js?v=9e65f2b7';
-import{borough}from'./borough.js?v=9e65f2b7';
-import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=9e65f2b7';
+import{inPoly}from'./core.js?v=89e9b3a4';
+import{archOpen}from'./arch.js?v=89e9b3a4';
+import{marketOpen,marketIn}from'./market.js?v=89e9b3a4';
+import{savoyOpen}from'./savoy.js?v=89e9b3a4';
+import{courtOpen}from'./somerset.js?v=89e9b3a4';
+import{PATH as PATH1}from'./props.js?v=89e9b3a4';
+import{borough}from'./borough.js?v=89e9b3a4';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=89e9b3a4';
 const PATH=[...PATH1,...PATH2];
-import{handsUI}from'./hands.js?v=9e65f2b7';
+import{handsUI}from'./hands.js?v=89e9b3a4';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=9e65f2b7';
-import{embankOpen}from'./embank.js?v=9e65f2b7';
-import{pane}from'./window.js?v=9e65f2b7';
-import{embstnOpen}from'./lm_embstn.js?v=9e65f2b7';
+import{deck}from'./bridge.js?v=89e9b3a4';
+import{embankOpen}from'./embank.js?v=89e9b3a4';
+import{pane}from'./window.js?v=89e9b3a4';
+import{embstnOpen}from'./lm_embstn.js?v=89e9b3a4';
 const st={h:20};
 const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
@@ -95,6 +95,8 @@ export function ui(app){
   app.tourAt=t=>{st.mode='tour';st.t=t*TT;st.play=false;tour(0);put();cam.updateMatrixWorld(true);sync()};app.TT=TT;app.free=free;app.roofAt=roofAt;app.move=move;app.pose=pose;app.near=near;app.setMode=setMode;app.go=go;app.jump=jump;
   // ================= motion
   function tour(dt){if(st.play&&!drag){st.t+=dt*st.rate*(vr?.7:1);if(st.t>=TT){st.t=TT;st.play=false;sync()}}const p=pose(st.t);st.x=p.x+(vr?st.rx:0);st.y=p.y+(vr?st.ry:0);st.h=vr?p.h-EYE:p.h;if(!vr){st.yaw=p.yaw;st.pitch=p.pitch;if(!drag&&st.play){st.idle+=dt;if(st.idle>1.6){const k=Math.exp(-dt*1.3);st.ox*=k;st.op*=k}}}}
+  // the lowest a flyer can be over a spot
+  const low=(x,y,h)=>onDeck(x,y)?h>7.4?15.2:raw(x,y)+.6:GH(x,y)+.6;
   function move(dt,f,s,u,run,yaw,pitch,top=0){const walk=st.mode==='walk',v=top||(walk?(run?7.5:2.7):(run?46:13));let fx=Math.sin(yaw),fy=Math.cos(yaw),fh=0;if(!walk){fh=Math.sin(pitch);fx*=Math.cos(pitch);fy*=Math.cos(pitch)}
     const l=Math.max(1,Math.hypot(f,s)),tx=(fx*f+Math.cos(yaw)*s)/l*v,ty=(fy*f-Math.sin(yaw)*s)/l*v,th=walk?0:(fh*f/l+u)*v,k=1-Math.exp(-dt*(walk?11:top?8:5));st.vx+=(tx-st.vx)*k;st.vy+=(ty-st.vy)*k;st.vh+=(th-st.vh)*k;
     if(walk){const L=Math.hypot(st.vx,st.vy)*dt,m=Math.max(1,Math.ceil(L/.15));for(let i=0;i<m;i++){const dx=st.vx*dt/m,dy=st.vy*dt/m;if(free(st.x+dx,st.y+dy)){st.x+=dx;st.y+=dy;continue}
@@ -102,6 +104,8 @@ export function ui(app){
         let ok=false;for(const a of[.35,-.35,.7,-.7,1.05,-1.05,1.35,-1.35]){const c=Math.cos(a),q=Math.sin(a),X=dx*c-dy*q,Y=dx*q+dy*c;if(free(st.x+X*c,st.y+Y*c)){st.x+=X*c;st.y+=Y*c;ok=true;break}}if(!ok){st.vx=st.vy=0;break}}
       const g=GH(st.x,st.y)+(vr?0:EYE);st.h+=(g-st.h)*(1-Math.exp(-dt*12))}
     else for(let n=clamp(Math.ceil(Math.hypot(st.vx,st.vy,st.vh)*dt/.6),1,14),i=0,d=dt/n;i<n;i++){const x=clamp(st.x+st.vx*d,BOX[0],BOX[2]),y=clamp(st.y+st.vy*d,BOX[1],BOX[3]);let h=clamp(st.h+st.vh*d,0,170);const core=(X,Y,H)=>onDeck(X,Y)?H<raw(X,Y)+.6||H>7.4&&H<15.2:H<Math.max(GH(X,Y)+.6,roofAt(X,Y)),edge=(X,Y,H)=>[[.9,0],[-.9,0],[0,.9],[0,-.9]].some(([a,b])=>H<roofAt(X+a,Y+b)),tight=edge(st.x,st.y,st.h);
+      // ground that is only a little higher than you lifts you over it, so you can start from the street and skim along it
+      {const g=low(x,y,h);if(h<g&&g-st.h<.75){h=g+.005;if(st.vh<0)st.vh=0}}
       // keep an arm's length off the walls, unless already closer than that
       const hit=(X,Y,H)=>core(X,Y,H)||!tight&&edge(X,Y,H);
       if(!hit(x,y,h)){st.x=x;st.y=y;st.h=h}else if(!hit(x,y,st.h)){st.x=x;st.y=y;st.vh=0}else if(!hit(x,st.y,h)){st.x=x;st.h=h}else if(!hit(st.x,y,h)){st.y=y;st.h=h}else if(!hit(st.x,st.y,h))st.h=h;else st.vx=st.vy=st.vh=0}}

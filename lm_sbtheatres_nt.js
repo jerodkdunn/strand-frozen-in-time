@@ -1,6 +1,6 @@
 // The National Theatre (Denys Lasdun, 1976): terraces like strata, two fly towers, lift towers set at 45 degrees. Plan from the map's outlines,
 // levels and edges triangulated from street photographs with solved cameras (CREDITS.txt).
-import{SB,MAT,Frame,glass,sign,CONC,CONL,COND,COFF,DARK,BRONZE,WHITE,STEEL,PAVE,BLACK,h1}from'./lm_sbtheatres_kit.js?v=9e65f2b7';
+import{SB,MAT,Frame,glass,sign,CONC,CONL,COND,COFF,DARK,BRONZE,WHITE,STEEL,PAVE,BLACK,h1}from'./lm_sbtheatres_kit.js?v=89e9b3a4';
 const Z={G:5.25,L1:11.4,L1b:9.7,F1:10.3,T2:17.05,T2b:15.3,F2:15.95,T3:23.63,T3b:21.95,F3:22.5,T4:26.95,T4b:25.3,F4:25.85,R5:29.5,R6:32.6,FL:50.1,LY:36.7,LF:33.3};
 // the plans, in metres along the river (a) and away from it (b)
 const L1=[[-.4,40.3],[-.2,0],[34.8,.3],[34.9,-17],[32.5,-16.9],[27.9,-21.3],[27.7,-27.5],[34.7,-27.8],[39.4,-22.8],[39.4,-20.8],[60.2,-20.2],[60.1,-16.8],[56.3,-12.8],[56.3,-8],[60,-7.2],[90.4,-7],[90.4,-5],[117.6,-4.8],[117.6,10],[8,10],[8,40.3]];

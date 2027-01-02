@@ -1,11 +1,11 @@
 // Coventry Street from Piccadilly Circus to Wardour Street, both sides: the London Trocadero block with its Shaftesbury Avenue fronts, the Rialto group, the Prince of Wales Theatre and the blocks facing them.
 // Measured from street photographs of 2018 to 2026 whose cameras were solved together with the survey outlines; see CREDITS.txt.
-import{MAT,B,init,stone}from'./lm_helios_kit.js?v=9e65f2b7';
-import{north}from'./lm_trocadero_n.js?v=9e65f2b7';
-import{avenue}from'./lm_trocadero_sh.js?v=9e65f2b7';
-import{rupertEast,CW,CE,W1,W2,A,Z}from'./lm_trocadero_r.js?v=9e65f2b7';
-import{south}from'./lm_trocadero_s.js?v=9e65f2b7';
-import{theatre}from'./lm_trocadero_pw.js?v=9e65f2b7';
+import{MAT,B,init,stone}from'./lm_helios_kit.js?v=89e9b3a4';
+import{north}from'./lm_trocadero_n.js?v=89e9b3a4';
+import{avenue}from'./lm_trocadero_sh.js?v=89e9b3a4';
+import{rupertEast,CW,CE,W1,W2,A,Z}from'./lm_trocadero_r.js?v=89e9b3a4';
+import{south}from'./lm_trocadero_s.js?v=89e9b3a4';
+import{theatre}from'./lm_trocadero_pw.js?v=89e9b3a4';
 // built here; 28273, 24943, 24946 and 24952 belong to the modules next door, the small houses of Haymarket and Oxendon Street keep the fronts measured for them
 const MINE=[28271,28272,28278,28279,28291];
 const inside=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
