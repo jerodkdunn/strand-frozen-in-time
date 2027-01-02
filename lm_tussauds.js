@@ -1,8 +1,8 @@
 // Madame Tussauds on Marylebone Road, with the copper dome of the former Planetarium (1958).
 // The dome's profile was measured off a matched photograph and the laser survey; heights are metres above sea level. Axes are the map's own.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{kit,claim}from'./lm_marylebone_kit.js?v=b81dfdda';
-import{sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{kit,claim}from'./lm_marylebone_kit.js?v=1696f85c';
+import{sign}from'./facade.js?v=1696f85c';
 const PI=Math.PI,DC=[-2268.68,1445.65],CU=[80,112,93],DARK=[34,35,38],RED=[140,16,26],GOLD=[226,178,72];
 export const NUM=[21599,32485,32486];
 export function plan(c){claim(c,NUM,'tussauds')}

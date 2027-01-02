@@ -1,5 +1,5 @@
 // W London at Swiss Court: a veil of pale glass over the curved shop windows of M&M's World, the folded entrance on Wardour Street, and the Swiss clock with its bells. Lies in the piece west of the square.
-import{claim,inside}from'./lm_marylebone_kit.js?v=b81dfdda';import{MAT,Frame,local,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=b81dfdda';
+import{claim,inside}from'./lm_marylebone_kit.js?v=1696f85c';import{MAT,Frame,local,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=1696f85c';
 const P=[[-632.7,137.98],[-632.86,136.04],[-612.92,84.57],[-610.35,82.82],[-608.17,82.68],[-587.37,90.69],[-585.9,91.97],[-585.09,94],[-585.25,95.28],[-610.49,147.53],[-611.97,148.28],[-613.55,148.13],[-631.47,139.52]];
 const G=17.6,V0=26.3,TP=54.1,DK=[30,32,34],YE=[226,178,20],GL=[216,234,240];
 // Swiss Court is open paving: no trees stand there in any photo

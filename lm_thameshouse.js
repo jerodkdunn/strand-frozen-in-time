@@ -1,10 +1,10 @@
 // Thames House, Millbank (Sir Frank Baines, 1929-30): two great Portland stone blocks joined by a link that is set back behind a coffered triumphal arch.
 // Plan from the survey outline; bays counted and every level solved together from six photographs with their cameras. Heights are above sea level, map coordinates throughout.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{sign,balustrade}from'./facade.js?v=b81dfdda';
-import{lump,swag}from'./orders.js?v=b81dfdda';
-import{lit,bare,flat,inPoly,clear}from'./lm_parklane_kit.js?v=b81dfdda';
-import{set,ring,STN,RUS,PALE,GRN,GRN2,FRM,IRON,SOOT,BRZ,here,pane,storey,O,flare,string,corn,cap,mask,iron,col,inset,ribbed,doors,flag,glazed,fine}from'./lm_millbankkit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{sign,balustrade}from'./facade.js?v=1696f85c';
+import{lump,swag}from'./orders.js?v=1696f85c';
+import{lit,bare,flat,inPoly,clear}from'./lm_parklane_kit.js?v=1696f85c';
+import{set,ring,STN,RUS,PALE,GRN,GRN2,FRM,IRON,SOOT,BRZ,here,pane,storey,O,flare,string,corn,cap,mask,iron,col,inset,ribbed,doors,flag,glazed,fine}from'./lm_millbankkit.js?v=1696f85c';
 export const NUM=[23288],AT=[-213,-1760],RADIUS=75;
 // ---------------------------------------------------------------- plan
 const SE2=[-185.31,-1846.01],SA=[-189.27,-1764.02],SA2=[-190.94,-1762.05],X1=[-205.39,-1762.76],X2=[-206.52,-1758.82],X3=[-206.58,-1754.86],X4=[-205.85,-1750.69],NA2=[-191.63,-1749.87],NA=[-189.95,-1747.33],NE=[-192.15,-1701.57],ND=[-211.59,-1678.29],NH=[-236.84,-1676.83],NH2=[-239.33,-1678.89],

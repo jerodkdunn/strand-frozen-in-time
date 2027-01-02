@@ -1,7 +1,7 @@
 // Shared mason's kit for the Pall Mall clubs: pierced walls, window dressings, quoins, block cornices, balustrades, street lamps, carved friezes.
 // Every repeated part has one cheap build; `low` (headset) keeps the same lit walls and leaves out only small relief.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass}from'./facade.js?v=1696f85c';
 // sash window of two triangles; W and H are the sizes told to the glass material, which draws a pane to every .55 by .5 m of them
 function sash(B,F,a,z,y0,y1,d,seed,frame,W=1.45,H=y1-y0){const S=[B.M,B.m,B.c,B.emis,B.p2,B.flag];B.M=B.mesh(B.kind==='hero'?'hglass':'glass');B.m=Math.round(Math.max(W,z-a)*12);B.emis=Math.min(255,Math.round(H*12));B.p2=seed&255;B.flag=1;B.c=frame;
   const V=(s,y,u,v,ao)=>B.fv(F,s,y,d,0,0,1,u,v,ao),p=V(a,y0,0,0,.85),q=V(z,y0,1,0,.85),r=V(z,y1,1,1,.66),t=V(a,y1,0,1,.66);B.tri(p,q,r);B.tri(p,r,t);[B.M,B.m,B.c,B.emis,B.p2,B.flag]=S}

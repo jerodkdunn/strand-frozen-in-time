@@ -1,9 +1,9 @@
 // The Institute of Directors, 116 Pall Mall: John Nash's United Service Club (1828) as Decimus Burton recast it in 1858, with the double
 // portico to Pall Mall, lion-masked ground-floor windows, a blue and cream frieze of acanthus and a slate roof within the parapet.
 // The street fronts are measured from matched photographs; the sides towards the terrace and the neighbour are plain and set from the survey.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';
-import{kit,carve,sh,union,level}from'./lm_clubs_kit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';
+import{kit,carve,sh,union,level}from'./lm_clubs_kit.js?v=1696f85c';
 const NUM=[28368],CR=[226,213,182],BLUE=[98,126,144],PALE=[150,164,168],STN=[150,144,130],LEAD=[118,122,124],SLATE=[96,102,110],WHITE=[236,233,224],IRON=[24,26,27];
 const OUT=[[-651.04,-286.24],[-659.04,-290.68],[-644.03,-317.68],[-636.98,-313.78],[-636.19,-315.2],[-622.78,-307.78],[-623.71,-306.11],[-600.04,-293.13],[-602.37,-288.78],[-599.61,-287.37],[-613.33,-262.22],[-630.82,-272.37],[-629.71,-274.36],[-639.69,-279.89],[-641.28,-277.03],[-652.66,-283.33]];
 const inP=(p,[x,y])=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};

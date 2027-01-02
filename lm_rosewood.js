@@ -1,8 +1,8 @@
 // The Chancery Rosewood, formerly the United States Embassy (Eero Saarinen, 1960; rebuilt behind its fronts by David Chipperfield Architects, 2025), Grosvenor Square.
 // Measured from three photographs of the old building and three of the finished hotel, solved together with the surveyed outline: one module is a window, 1.724 m; 52 to the square, 28 to each side.
 // s runs along a wall from its left-hand corner, d outward from the stone face, h above sea level.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';
 const KEY='rosewood',ID=9639,Q=[[-2091.06,115.79],[-2116.09,201.86],[-2161.88,188.61],[-2136.85,102.54]];
 export const AT=[-2126,152];
 const N=[52,28,52,28];                       // modules on the front, north, west and south sides

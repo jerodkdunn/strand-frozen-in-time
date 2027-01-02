@@ -1,7 +1,7 @@
 // Queen Caroline's Temple (William Kent, 1734), the summerhouse in Kensington Gardens above the Long Water. Measured from the scan, built crisp:
 // an eight-sided room under a lead roof, a pedimented wing each side ending in a domed apse, and worm-eaten (vermiculated) stones round the three arches.
-import{MAT,Frame,rng}from'./builder.js?v=b81dfdda';
-import{site}from'./scans_b.js?v=b81dfdda';
+import{MAT,Frame,rng}from'./builder.js?v=1696f85c';
+import{site}from'./scans_b.js?v=1696f85c';
 const PI=Math.PI,P0=MAT.PLAIN,AT=[-3702.56,-384.04],HD=101.9,ID=8204,G0=19.42;
 // The lawn is levelled for it: flat under the paving and a little beyond, easing back into the slope of the park.
 const far=(x,y)=>{const a=HD*PI/180,f=[Math.sin(a),Math.cos(a)],X=x-AT[0],Y=y-AT[1],u=Math.abs(-X*f[1]+Y*f[0]),v=Math.abs(X*f[0]+Y*f[1]+.1);return Math.hypot(Math.max(0,u-7.4),Math.max(0,v-4.25))*(u<7.4&&v<4.25?0:1)},ease=d=>{const t=Math.max(0,Math.min(1,(13-d)/7));return t*t*(3-2*t)};

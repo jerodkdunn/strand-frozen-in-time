@@ -2,8 +2,8 @@
 // between grooved piers, an open loggia under the cornice and two dark glazed storeys set back behind terraces.
 // Measured from the survey outline, the airborne laser survey and street photographs of the finished building whose cameras were solved together.
 // s runs along a front from its left-hand corner, d outward, h above sea level. U(s,w): s from the east corner along Hyde Park Corner, w back from that front.
-import{MAT,Frame,rng}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame,rng}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';
 const KEY='peninsula',IDS=[12354,30596];export const AT=[-2044,-915];
 const A=[-1992.4,-922.34],Z=[-2045.68,-867.34],LN=76.575,T=[(Z[0]-A[0])/LN,(Z[1]-A[1])/LN],U=(s,w)=>[A[0]+T[0]*s-T[1]*w,A[1]+T[1]*s+T[0]*w];
 const NW0=[-2050.43,-869.06],W0=[-2099,-916.43],S0=[-2042.92,-974.17],E0=[-1994.03,-927.29],E1=[-1995.68,-925.48],N1=[-2048.89,-870.64];

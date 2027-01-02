@@ -1,4 +1,4 @@
-import{MARK,WHO}from'./logos.js?v=b81dfdda';
+import{MARK,WHO}from'./logos.js?v=1696f85c';
 // How each real shop dresses its front: b fascia, f lettering, t text, y typeface, w bays wide, g projecting-sign glyph.
 const W=[244,243,238],K=[20,20,22],GO=[214,176,92],CRM=[238,228,200];
 const T=[
@@ -76,7 +76,7 @@ function look(n){
   const h=hash(n);return{n,t:h%3?n:n.toUpperCase(),y:['serif','sans','script','hum','times','round'][h%6],g:n.replace(/^The /,'')[0].toUpperCase()}
 }
 // ---- lettering atlas: a shelf of 64 px rows, shared by every sign in town
-import{SIGN}from'./signs.js?v=b81dfdda';
+import{SIGN}from'./signs.js?v=1696f85c';
 export const SW=4096,SH=4096; // SH is the unit of the v coordinate; a busy piece may use two such sheets, one over the other
 export function lettering(){
   const L=[],M=new Map(),F=new Uint16Array(SH*2/64);L.lost=0;

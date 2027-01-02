@@ -2,9 +2,9 @@
 // Burlington Arcade (Samuel Ware, 1818-19; Piccadilly front by Beresford Pite, 1911 and 1931; Burlington Gardens front, 1937): survey building 25151.
 // The Royal Arcade (Archer and Green, 1879-80), between Old Bond Street and Albemarle Street: survey building 25124.
 // Each walk has its own axes: t runs along it (Burlington from Piccadilly, Royal from Old Bond Street), x across it, west or south-west positive.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{kit,claim,E}from'./lm_picc_kit.js?v=b81dfdda';
-import{sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{kit,claim,E}from'./lm_picc_kit.js?v=1696f85c';
+import{sign}from'./facade.js?v=1696f85c';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin;
 const axes=(a,b,xc)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l],v=[-u[1],u[0]];return{L:l,u,v,P:(t,x)=>[a[0]+u[0]*t+v[0]*(x+xc),a[1]+u[1]*t+v[1]*(x+xc)],inv:(x,y)=>[(x-a[0])*u[0]+(y-a[1])*u[1],(x-a[0])*v[0]+(y-a[1])*v[1]-xc]}};
 const BA={...axes([-1168.39,-159.92],[-1262.12,-10.14],5.85),T0:9.6,T1:170.2,N:18,S:2,W:2.38,HP:1.78,R:2.04,SP:4.42,EV:5.9,RG:7.62,LX:[.26,1.72],g0:19.44,g1:22.44,SH:3.42,

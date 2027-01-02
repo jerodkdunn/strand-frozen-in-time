@@ -2,8 +2,8 @@
 // the low links between them, the guardroom by the gate and the railings along the street.
 // Measured from a street panorama of April 2024 whose camera was solved against the surveyed corners; the two halves of the range are taken to mirror each other.
 // Local frame of the range: u runs west along the front from its middle, d north from the front wall towards the parade ground. Heights above sea level.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{set,lit,bare,front,flat,run,clear,inPoly,bx}from'./lm_parklane_kit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{set,lit,bare,front,flat,run,clear,inPoly,bx}from'./lm_parklane_kit.js?v=1696f85c';
 export const AT=[-1041.7,-1084];
 const KEY='barracks',IDS=new Set([23663,23664,23668,23669]);
 const CR=[233,224,197],CRD=[222,212,184],WH=[240,238,230],SLT=[104,108,114],LEA=[134,137,138],IR=[24,25,27],STP=[186,180,166],DK=[40,44,46];

@@ -1,12 +1,12 @@
 // Victoria Station: the Brighton side of 1908 with its clock and iron porte-cochere, the South Eastern and Chatham front of 1909 with the four mermaids,
 // the two Chatham train sheds, the Brighton concourse, platforms and tracks.
 // Plan (s,v): s runs east along the two fronts from the porte-cochere's corner, v runs south into the station. Set out from four matched photographs, the map and the laser survey.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign,column}from'./facade.js?v=b81dfdda';
-import{corinthian,ionic}from'./orders.js?v=b81dfdda';
-import{chatham}from'./lm_victoria_chatham.js?v=b81dfdda';
-import{station,floorAt,openGround}from'./lm_victoria_sheds.js?v=b81dfdda';
-import*as K from'./lm_vickit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign,column}from'./facade.js?v=1696f85c';
+import{corinthian,ionic}from'./orders.js?v=1696f85c';
+import{chatham}from'./lm_victoria_chatham.js?v=1696f85c';
+import{station,floorAt,openGround}from'./lm_victoria_sheds.js?v=1696f85c';
+import*as K from'./lm_vickit.js?v=1696f85c';
 const{PI,cos,sin,mt,tone,bake,fr,op,wall,chan,extr,arc,sweep,key,corn,strg,surr,gab,seg,slope,stack,leaves,coil,clock,rail,blk,rake,P,at,F2,poly,rod,truss,solid,NAVY,lump}=K;
 export const SV=K.SV;
 const ST=[172,169,162],STP=[162,156,146],RB=[116,80,69],SLT=[64,68,64],COP=[92,138,116],WH=[228,226,218],CRM=[226,223,213],RED=[196,44,40],LEADC=[118,122,124];

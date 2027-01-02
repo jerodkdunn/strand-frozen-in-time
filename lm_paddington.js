@@ -1,8 +1,8 @@
 // Paddington Station: Brunel and Wyatt's train shed of 1854 with the fourth span of 1915, the Lawn, the hotel in front and the offices beside it.
 // Plan (u,v): u runs up the line from the back of the hotel, v across the platforms from the Eastbourne Terrace wall. Positions from the map, heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';import{SW,SH}from'./brands.js?v=b81dfdda';
-import{lump}from'./orders.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';import{SW,SH}from'./brands.js?v=1696f85c';
+import{lump}from'./orders.js?v=1696f85c';
 const O=[-3744.98,667.41],UX=-.66481,UY=.74702,VX=.74702,VY=.66481,PI=Math.PI;
 export const P=(u,v)=>[O[0]+u*UX+v*VX,O[1]+u*UY+v*VY],UV=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*UX+b*UY,a*VX+b*VY]};
 const Z=23.9,RAIL=22.9,SP=29.5,LMK=[1/2048,1/2048];

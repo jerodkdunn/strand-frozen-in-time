@@ -1,9 +1,9 @@
 // The Grosvenor Hotel (1862, now The Clermont Victoria) along Buckingham Palace Road: yellow brick and carved stone, an end pavilion at each end with a swelling French roof,
 // an arcaded lantern and two square lead domes, and a seventeen-bay range between them.
 // Plan (x,y): from the corner of Buckingham Palace Road and the forecourt, x runs east along the forecourt front, y runs south along the road. Set out from two matched photographs, the map and the laser survey.
-import{MAT}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';
-import*as K from'./lm_vickit.js?v=b81dfdda';
+import{MAT}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';
+import*as K from'./lm_vickit.js?v=1696f85c';
 const{PI,cos,sin,mt,tone,bake,fr,op,wall,chan,extr,arc,sweep,key,corn,strg,surr,slope,leaves,rail,blk,P,solid,lump}=K;
 const BK=[118,106,87],ST=[150,141,122],CV=[144,135,118],WH=[206,201,188],SLT=[70,72,71],LD=[112,113,112],COP=[112,160,136],IR=[34,35,37];
 let ctx,B,low;

@@ -1,6 +1,6 @@
 // Statues and fountains that come from real scans (or small sculpted pieces): each entry of scans_*.js names a figure and says where it stands.
 //   {k:'sc_name', at:[x,y], hd:compass heading, h:its feet above the ground, look:[...], r:clear space, foot(ctx,x,y,g){its plinth or basin}, more:[{k,dx,dy,h,hd,look}]}
-import{SC as A}from'./scans_a.js?v=b81dfdda';import{SC as B}from'./scans_b.js?v=b81dfdda';
+import{SC as A}from'./scans_a.js?v=1696f85c';import{SC as B}from'./scans_b.js?v=1696f85c';
 const ALL=[...A,...B],within=(e,[x0,y0,x1,y1])=>e.at[0]>=x0&&e.at[0]<x1&&e.at[1]>=y0&&e.at[1]<y1;
 export function scansIn(box){const L=ALL.filter(e=>within(e,box));if(!L.length)return null;
   const near=(x,y)=>L.some(e=>Math.hypot(e.at[0]-x,e.at[1]-y)<(e.r||1.4));

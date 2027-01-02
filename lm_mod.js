@@ -2,9 +2,9 @@
 // Four tall blocks across the site joined by three lower ranges, all standing on one two-storey podium; loggias in the attic of the
 // north and south fronts, copper roofs, and Earth and Water reclining either side of the north door.
 // Map axes throughout; heights above sea level. W(s,d), E(s,d): a place on the west or east front, s from the north end, d outward.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass}from'./facade.js?v=b81dfdda';
-import{kit}from'./lm_mch_kit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass}from'./facade.js?v=1696f85c';
+import{kit}from'./lm_mch_kit.js?v=1696f85c';
 const KEY='mod',PI=Math.PI;
 const IDS=new Set([28541,30385,30386,30392,30393,30394,30395,30398,30399,30400,30401,30402,30403,30404,30426,30427,30428,30429,30430,30431,30432,30433,30434,30435,30436,30437,30438,30439]);
 const STN=[207,201,187],STD=[176,170,155],COP=[160,184,167],RFC=[126,158,139],COD=[104,142,126],LEA=[150,152,148],FRM=[150,152,148],GRN=[92,92,90],IRN=[28,31,32],BRZ=[62,66,58],INN=[150,146,136];

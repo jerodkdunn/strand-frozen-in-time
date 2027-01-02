@@ -1,11 +1,11 @@
 // The Savoy and its court: the Edwardian stone blocks either side of the way in, their corner towers, the steel sign and the covered drive.
 // Levels and widths read off one photograph taken across the Strand (camera solved on the laser map); plan and roof heights from the laser survey.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,balustrade}from'./facade.js?v=b81dfdda';
-import{lump,swag}from'./orders.js?v=b81dfdda';
-import{recess}from'./gallery.js?v=b81dfdda';
-import{ring}from'./stmartin.js?v=b81dfdda';
-import{sub,inset,column}from'./arch.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,balustrade}from'./facade.js?v=1696f85c';
+import{lump,swag}from'./orders.js?v=1696f85c';
+import{recess}from'./gallery.js?v=1696f85c';
+import{ring}from'./stmartin.js?v=1696f85c';
+import{sub,inset,column}from'./arch.js?v=1696f85c';
 // c runs across the court to the east from the theatre corner, a runs into it from the sign
 const O=[122.51,51.56],C=[.87704,.48042],A=[.48042,-.87704],P=(c,a)=>[O[0]+C[0]*c+A[0]*a,O[1]+C[1]*c+A[1]*a],L=(x,y)=>[(x-O[0])*C[0]+(y-O[1])*C[1],(x-O[0])*A[0]+(y-O[1])*A[1]];
 const ST=[222,216,206],SOOT=[178,171,158],GREEN=[58,84,76],SLATE=[84,88,94],WHITE=[232,231,226],BRN=[78,58,46],STEEL=[128,133,138],LIT=[255,214,130];

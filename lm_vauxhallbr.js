@@ -1,5 +1,5 @@
 // Vauxhall Bridge (1906; Sir Alexander Binnie and Sir Maurice Fitzmaurice, with W. E. Riley): five steel arches on granite piers, painted red, yellow and blue, and eight bronze women by F. W. Pomeroy (upstream) and Alfred Drury (downstream).
-import{MAT,Frame}from'./builder.js?v=b81dfdda';import{balustrade}from'./facade.js?v=b81dfdda';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';import{balustrade}from'./facade.js?v=1696f85c';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=1696f85c';
 const b=BR['Vauxhall Bridge'],W=b.W;
 const PIER=[-73.68,-25.15,24.84,73.98],HW=1.35,SPAN=[[-115.6,-75.2],[-72.15,-26.7],[-23.6,23.3],[26.4,72.45],[75.5,115.4]],SPR=5.6,RIB=.75,AP=11.3,FR=13.15,PIN=11.78;
 const RED=[108,37,35],RED2=[92,31,30],YEL=[184,140,58],YELD=[164,122,48],BLUE=[66,74,88],WHITE=[196,192,184],DARK=[70,68,64],GRN=[86,82,74],GRD=[58,57,50],WET=[40,44,36],STONE=[112,109,100];

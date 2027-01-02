@@ -1,7 +1,7 @@
 // Tools for the street in front of Charing Cross: cutting the ground, open stairs, tubes, railings, stone piers with their globe lamps, and the roundel on its pole.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{ug}from'./lm_ug_kit.js?v=b81dfdda';
-import{sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{ug}from'./lm_ug_kit.js?v=1696f85c';
+import{sign}from'./facade.js?v=1696f85c';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,LU=1/2048;
 export const mix=(a,b,t)=>a+(b-a)*t;
 export const RED=[206,32,36],BLUE=[24,34,120],STEEL=[186,188,190],INK=[24,25,27],STONE=[166,162,150],GRAN=[40,40,43],WHITE=[238,238,234];

@@ -1,8 +1,8 @@
 // Piccadilly Circus: the Shaftesbury Memorial, the lit screen, and the fronts round about, with Regent Street's Quadrant.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign,column}from'./facade.js?v=b81dfdda';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=b81dfdda';
-import{gablet}from'./gallery.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign,column}from'./facade.js?v=1696f85c';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=1696f85c';
+import{gablet}from'./gallery.js?v=1696f85c';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const TN=Math.tan(Math.PI/8),RAD=Math.PI/180;
 // ---- the memorial. Its axis, and the compass bearing of one face of the octagon.
@@ -229,7 +229,7 @@ function quadrant(){
   // banded stacks along both ridges
   for(const[x,y,a]of[[-941.5,-11,.05],[-962,-11.3,0],[-983,-9.5,-.1],[-1003,-5.5,-.25],[-1030,3.6,-.4],[-1064,22,-.6],[-1083,36,-.8],[-900,-3.5,.33],[-1037,49,-.5],[-1012,36,-.33],[-985,28.5,-.12],[-960,27,0]])stack(x,y,Math.cos(a),Math.sin(a),2.7,1.5,45.3,57.3,0)}
 function corners(){const{GH,statues:S,D}=ctx;
-  for(const i of[24930,24951,24944,24934]){const b=D.b.find(b=>b.i===i),P=[];for(let k=0;k<b.p.length;k+=2)P.push([b.p[k]/100,b.p[k+1]/100]);pave(P,.012)}
+  for(const i of[24930,24951,24944,24934]){const b=D.b.find(b=>b.i===i),P=[];if(!b)continue;for(let k=0;k<b.p.length;k+=2)P.push([b.p[k]/100,b.p[k+1]/100]);pave(P,.012)}
   pave([[-859.3,-4.6],[-858.9,-3.9],[-870.9,17.2],[-872.5,15.5]]);pave([[-880,38.5],[-877.6,35.7],[-858.7,45.4],[-863.2,55.6],[-866,54]]);pave([[-952.5,19.5],[-947,19.6],[-946.6,31],[-952.8,30.5]]);pave([[-804.9,48.3],[-805.5,45.1],[-804.3,43.5],[-803,43.1],[-764,41.6],[-764.3,43.6],[-795,44.5],[-798.1,48],[-781.5,87.4],[-787.8,87.5]],.016);
   // the south corner block: front to the Circus and its return to Piccadilly
   const W0=[-918.9,-34.4],u=[(W0[0]-Q1[0])/len(W0,Q1),(W0[1]-Q1[1])/len(W0,Q1)],P1=[Q1[0]+u[0]*9.6,Q1[1]+u[1]*9.6],F=wall(Q1,Q2,GH(-863,7),47,turnK(W0,Q1,Q2),turnK(Q1,Q2,SOUTH[1]));SD=9;tripleFront(F);
@@ -301,29 +301,9 @@ function pavilionFront(){const{GH,statues:S}=ctx,was=stone;stone=[216,201,176];c
   // the flat behind the roofs
   set(B,MAT.LEAD,LEADC);bake(()=>{B.sel(-783,55,'hero');B.poly([[-790,50.5],[-772,49.7],[-784.5,80]],[],43.85,1,ctx.triF)});
   stone=was}
-// ================================================================ the Criterion
-function criterion(){const{GH,statues:S}=ctx,A=[-790.7,4.6],Z=[-809.1,-4.4],g=GH(-800,2.5),F=wall(A,Z,g,42,1,1),L=F.L,c=L/2,was=stone;stone=[206,199,183];sel(F);
-  const e=5.0,mid=[e,L-e],cols=[[e/2,1.15],[c-3.3,1.35],[c,1.35],[c+3.3,1.35],[L-e/2,1.15]],X=cols.map(q=>q[0]),y=[24.9,31.4,36.9];
-  bake(()=>{st();let s=0;for(const[q,w]of cols){B.panel(F,s,q-w,g-.5,24.7);s=q+w;arched(F,q,w,g-.2,23.9,w,.7,g-.2,24.7)}B.panel(F,s,L,g-.5,24.7);
-    s=0;for(const[q,w]of cols){B.panel(F,s,q-w,24.7,40);s=q+w;arched(F,q,w,25.9,30.3,w,.35,24.7,32.0);arched(F,q,w*.8,32.0,35.6,.5,.3,32,36.9);for(const e of[-1,1])B.panel(F,q+e*w*.9-w*.1,q+e*w*.9+w*.1,32,40);B.panel(F,q-w*.8,q+w*.8,36.9,37.5);cheeks(F,q-w*.8,q+w*.8,37.5,39.2,-.25,0);B.panel(F,q-w*.8,q+w*.8,39.2,40)}B.panel(F,s,L,24.7,40)});
-  cols.forEach(([q,w],i)=>{if(i===2)shopWindow(F,q-w,q+w,g,23.9-w,-.65,{fas:.3,door:0,c:[58,46,32]});else shopWindow(F,q-w,q+w,g,23.9-w,-.65,{fas:.3,c:[58,46,32]});pane(F,q-w,q+w,23.9-w,23.9,-.66,3,BRONZE,w);pane(F,q-w,q+w,25.9,30.3,-.33,3,BRONZE,w);pane(F,q-w*.8,q+w*.8,32,35.6,-.28,0,FRM,.5);pane(F,q-w*.8,q+w*.8,37.5,39.2,-.24,0);
-    fine(F,()=>{sm();for(const[y0,sp,r]of[[g+.6,23.9-w,w],[25.9,30.3-w,w]]){for(const e of[-1,1]){B.box(F,q+e*(r+.15)-.15,q+e*(r+.15)+.15,y0,sp,0,.12,'flr');B.box(F,q+e*(r+.15)-.2,q+e*(r+.15)+.2,sp-.05,sp+.15,0,.2,'flrtb')}for(let k=0;k<12;k++){const t=Math.PI*k/12,u=Math.PI*(k+1)/12,V=(t,r,d=.12)=>[q+Math.cos(t)*r,sp+Math.sin(t)*r,d];B.q(F,V(t,r),V(u,r),V(u,r+.3),V(t,r+.3),[0,0,1]);B.q(F,V(t,r+.3,0),V(u,r+.3,0),V(u,r+.3),V(t,r+.3),[Math.cos((t+u)/2),Math.sin((t+u)/2),0],'s')}slab(F,[[q-.15,sp+r-.1],[q+.15,sp+r-.1],[q+.24,sp+r+.6],[q-.24,sp+r+.6]],0,.3)}
-      B.box(F,q-w*.8-.2,q-w*.8,32,35.7,0,.09,'flr');B.box(F,q+w*.8,q+w*.8+.2,32,35.7,0,.09,'flr');B.mould(F,q-w-.1,q+w+.1,[[0,36.0],[.1,36.05],[.3,36.2],[.34,36.35],[0,36.4]],{m0:EP,m1:EP});st(.95);swag(B,F,q,36.9,w*.8,.3,.12,7);sm();B.box(F,q-w*.8-.15,q+w*.8+.15,37.3,37.5,0,.14,'flrtb')})});
-  // pilasters on every pier, two storeys of them, and the main cornices
-  for(const s of[.5,e-.45,c-1.65,c+1.65,L-e+.45,L-.5]){sm();B.box(F,s-.34,s+.34,g-.3,24.2,0,.16,'flr');if(low){B.box(F,s-.32,s+.32,25.4,31.2,0,.16,'flr');B.box(F,s-.3,s+.3,32.3,39.8,0,.14,'flr')}else fine(F,()=>{ionPilaster(B,F,s,.62,25.5,31.2,.16);ionPilaster(B,F,s,.58,32.4,39.8,.14)})}
-  for(const[y0,x]of[[24.2,.3],[31.15,.28]]){sm();bake(()=>B.mould(F,0,L,[[.16,y0],[.2,y0+.1],[.2,y0+.3],[x+.2,y0+.42],[x+.26,y0+.62],[x+.26,y0+.7],[0,y0+.76]],{m0:1,m1:1}))}
-  sm();bake(()=>B.mould(F,0,L,[[.14,39.75],[.2,39.85],[.2,40.15],[.3,40.25],[.34,40.4],[.95,40.48],[1.0,40.75],[1.1,40.95],[1.1,41.05],[-.4,41.1]],{m0:1,m1:1}));fine(F,()=>{const n=Math.round(L/.55);for(let i=0;i<n;i++){const s=(i+.5)*L/n;B.box(F,s-.11,s+.11,40.25,40.48,.3,.88,'flrb',.85)}});
-  // French roofs: a tall one over each end, a lower one between with its dormers
-  const ps=[[0,e],[L-e,L]];roofs(F,{y:41.06,rise:4.2,run:2.0,dep:8,m0:EP,m1:EP});for(const q of X.slice(1,4))dormer(F,q,{w:.7,y0:41.6,y1:43.5,d:-.6});
-  for(const[a,z]of ps){const q=[F.at(a,-.5),F.at(z,-.5),F.at(z,-.5-(z-a)),F.at(a,-.5-(z-a))].map(v=>v.slice(0,2)),k=[0,1,2,3].map(i=>{const f=new Frame([q[i],q[(i+1)%4]],1,1);f.R=null;return f});bake(()=>k.forEach(f=>{sel(f);set(B,MAT.SLATE,SLAT);B.mould(f,0,f.L,[[0,41.05],[-.35,42.6],[-.85,44.6],[-1.45,46.2]],{m0:1,m1:1});set(B,MAT.LEAD,LEADC);B.mould(f,0,f.L,[[-1.45,46.1],[-1.3,46.25],[-1.35,46.5],[-2.5,46.75]],{m0:1,m1:1})}));dormer(F,(a+z)/2,{w:.75,y0:41.7,y1:43.9,d:-.3,back:-2});if(!low)for(const f of k){set(B,MAT.PLAIN,IRON);for(let i=0;i<6;i++){const s=1.5+(f.L-3)*i/5;B.box(f,s-.025,s+.025,46.45,47.3,-1.5,-1.45,'flrt')}B.box(f,1.45,f.L-1.45,46.95,47.0,-1.5,-1.45,'ft')}}
-  // the small drum beside it, at the corner
-  const d=[-793.6,4.3];B.sel(...d,'hero');sm();bake(()=>lathe(...d,[[2.5,g-.5],[2.5,24.2],[2.8,24.5],[2.8,24.8],[2.45,24.95],[2.45,31.1],[2.75,31.4],[2.75,31.7],[2.4,31.85],[2.4,40.2],[3.1,40.7],[3.15,41.0],[2.2,41.1]],low?10:20));set(B,MAT.LEAD,LEADC);B.lathe(...d,[[2.3,41.05],[2.2,42.4],[1.7,43.9],[.9,44.9],[.25,45.3],[.12,46.6],[0,46.7]],low?10:20);
-  for(let i=0;i<5;i++){const t=(20+i*36)*RAD,p=[d[0]+Math.sin(t)*2.52,d[1]+Math.cos(t)*2.52],f=new Frame([[p[0]-Math.cos(t)*.6,p[1]+Math.sin(t)*.6],[p[0]+Math.cos(t)*.6,p[1]-Math.sin(t)*.6]].reverse());f.R=null;for(const[a,b]of[[g+.9,23.4],[26,29.8],[32.6,35.6],[37.3,39.2]])pane(f,.1,1.1,a,b,.02,0)}
-  for(const s of[c-1.65,c+1.65]){const q=insets(F,s,.55);S.push({k:'circmaid',fig:1,x:q[0],y:q[1],h:31.92,hd:Math.atan2(F.nx,F.ny)*180/Math.PI,s:.86,look:LOOK_S})}
-  stone=was}
 // ---------------------------------------------------------------- put together
-const GONE=new Set([24948,24934,24930,24951,24944]),EDGE={24931:[0,1,2,3,4,5],24992:[15,16,17,18,19],25006:[9,10,11,12],25032:[0],25031:[1,2,3,4],24991:[6,7,8,9,10,11,12,13],24968:[1,2,3,4,5,6,7],24949:[7,8,9,10,11,12,13],24952:[7,8,9,10,0,1],24946:[3]},TOPS={24949:44.5,24952:39.6,24946:41.1};
+const GONE=new Set([24948,24934,24930,24951]),EDGE={24931:[0,1,2,3,4,5],24992:[15,16,17,18,19],25006:[9,10,11,12],25032:[0],25031:[1,2,3,4],24991:[6,7,8,9,10,11,12,13],24968:[1,2,3,4,5,6,7],24949:[7,8,9,10,11,12,13],24952:[7,8,9,10,0,1]},TOPS={24949:44.5,24952:39.6};
 export function plan(ctx){const{D,inst:O}=ctx;for(const b of D.b){const i=b.i;if(GONE.has(i)||GONE.has(b.o)){b.hero='circus';continue}const e=EDGE[i];if(!e)continue;if(i===24952&&!b.moved){b.moved=1;for(let k=4;k<11;k++)b.p[2*k]+=550}for(const k of e){b.e[k]=0;b.nh[k]=99}b.top=TOPS[i]??HC;b.rf='flat';b.up=null;b.sg=null;b.sty={...b.sty,noShop:1,noPlant:1}}
   O.tree=O.tree?.filter(q=>![[-904.86,5.66],[-914.92,2.92],[-918.95,2.02],[-800.97,3.01]].some(t=>Math.hypot(q[0]-t[0],q[1]-t[1])<2.5));
   for(const k in O)if(Array.isArray(O[k])&&k!=='tree')O[k]=O[k].filter(q=>Math.hypot(q[0]-AX[0],q[1]-AX[1])>(k==='person'?9.7:10))}
-export function build(c){ctx=c;B=c.B;low=B.low;stone=PORT;memorial(c);corners();screen();pavilionFront();criterion();B.ao=1}
+export function build(c){ctx=c;B=c.B;low=B.low;stone=PORT;memorial(c);corners();screen();pavilionFront();B.ao=1}

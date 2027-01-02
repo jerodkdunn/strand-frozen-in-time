@@ -2,9 +2,9 @@
 // Measured from two photographs solved together: the Brook Street corner and the Brook's Mews corner, tied to the surveyed outline.
 // Frames: a = Davies Street, s north from the Brook's Mews corner; v = Brook's Mews, s east from the same corner; n = Brook Street, s east from the Davies Street corner.
 // d runs outward to the street; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{glass,sign}from'./facade.js?v=b81dfdda';
-import{lump}from './orders.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{glass,sign}from'./facade.js?v=1696f85c';
+import{lump}from './orders.js?v=1696f85c';
 const KEY='claridges',ID=10578;
 export const AT=[-1729,304];
 const SW=[-1759.83,269.52],NW=[-1773.35,315.29],LA=47.72,LN=77.63,LM=78.63;

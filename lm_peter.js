@@ -3,10 +3,10 @@
 // Measured from matched photographs, the survey outline and the national laser survey.
 // Local axes: the origin is the middle of the portico's front edge; u runs back along the church (north-east), v to the left of it (north-west).
 // Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=b81dfdda';
-import{kit,claim}from'./lm_picc_kit.js?v=b81dfdda';
-import{lump}from'./orders.js?v=b81dfdda';
-import{sign}from'./facade.js?v=b81dfdda';
+import{MAT,Frame}from'./builder.js?v=1696f85c';
+import{kit,claim}from'./lm_picc_kit.js?v=1696f85c';
+import{lump}from'./orders.js?v=1696f85c';
+import{sign}from'./facade.js?v=1696f85c';
 const O=[-1856.52,-1338.855],U=[.70944,.70476],V=[-.70476,.70944],PI=Math.PI,cos=Math.cos,sin=Math.sin;
 const P=(u,v)=>[O[0]+u*U[0]+v*V[0],O[1]+u*U[1]+v*V[1]];
 // stone: warm where it has weathered, paler where the rain washes it; two bricks; copper, lead, slate; gilding
