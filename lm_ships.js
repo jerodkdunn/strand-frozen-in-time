@@ -1,7 +1,7 @@
 // The ships at Temple, Victoria Embankment: HMS Wellington (sloop, 1934) with her pier and pontoon, and the boats at Temple Pier.
-import{MAT}from'./builder.js?v=8b7ed1b1';
-import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=8b7ed1b1';
-import{temple}from'./lm_ships_temple.js?v=8b7ed1b1';
+import{MAT}from'./builder.js?v=4d62eca2';
+import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=4d62eca2';
+import{temple}from'./lm_ships_temple.js?v=4d62eca2';
 const WH=[212,214,213],WG=[196,200,202],BUFF=[226,206,142],GRN=[74,92,78],BLK=[30,31,33],WEED=[56,52,38],STAIN=[208,198,162],RED=[196,36,34],GREY=[150,154,156],IRON=[58,60,62],ROPE=[196,188,166],TEAK=[150,126,98];
 // ---- HMS Wellington: 266 ft long, 36 ft in the beam. x = metres ahead of midships, h = above the water.
 export const WA={o:[713.02,89.3],X:[-.9944,-.1056]};

@@ -42,11 +42,12 @@ cpd /tmp/s/mf $W/mf 1 '+*.py'
 cpd /tmp/s/refs $W/refs 12
 rm -rf $W/sculptors.new;for a in /tmp/s/ag/*/;do k=$(basename $a);d=$W/sculptors/$k;mkdir -p $d; for f in $a*.md $a*.py $a*.json $a*.txt $a*.mjs $a/py/*.py;do [ -f "$f" ]&&[ $(stat -c %s "$f") -lt 300000 ]&&case $(basename $f) in package.json|camfit.py|cmp.mjs|sheet.py|gap.py|farhere.py);;*)cp -u "$f" $d/;;esac;done
 # a landmark still being made has its own source only here
-ls $a/src/lm_$k*.js >/dev/null 2>&1&&[ ! -f $S/src/lm_$k.js ]&&{ mkdir -p $d/src;cp -u $a/src/lm_$k*.js $d/src/;};[ -f $S/src/lm_$k.js ]&&rm -rf $d/src;rmdir $d 2>/dev/null;done
+rm -rf $d/src;for f in $a/src/lm_*.js;do [ -f "$f" ]&&[ ! -f $S/src/$(basename $f) ]&&{ mkdir -p $d/src;cp -p $f $d/src/;};done;rmdir $d 2>/dev/null;done
 git add -A
 if git diff --cached --quiet;then echo "private repo: nothing new";else
 git commit -q -m "${1:-Work in progress: $(date -u +%F' '%H:%M) UTC}
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01EFSHqJFuEm8vYE7fWaxoSB";fi
+git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; echo 'private repo: could not join the other changes, look at it'; exit 1; }
 git push -q -u origin main && echo "private repo pushed: $(git log -1 --format="%h %s")"

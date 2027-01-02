@@ -1,7 +1,7 @@
 // The smaller things at Lord's: the Grace Gates and the wall to St John's Wood Road, Old Father Time, the big screens, the boards round the boundary.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
-import{P,UV,K,mt,sel,face,sheet,box,bar,lathe,hyp,lerp,cl}from'./lm_lords_kit.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
+import{P,UV,K,mt,sel,face,sheet,box,bar,lathe,hyp,lerp,cl}from'./lm_lords_kit.js?v=4d62eca2';
 const WHITE=[232,233,230],STONE=[206,198,178],IRON=[30,32,34],GOLD=Object.assign([206,160,70],{mt:.95}),BRICK=[134,82,60],PI=Math.PI;
 let B,ctx,low;
 // square pier with base, cap and whatever stands on it

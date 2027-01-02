@@ -1,6 +1,6 @@
 // Across Haymarket from the horses: the old stone corner of Coventry Street (ground floor: Angus Steakhouse, black boards between pink granite piers), two brick houses, the yellow block with bays and the white corner block.
 // The stone corner is built here from flattened photographs; the houses beyond keep the fronts measured for the ordinary map and get their shop signs here.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,plain,slab,arc,holed,pane,win,arched,bands,cornice,path,rings,glass,sign}from'./lm_helios_kit.js?v=8b7ed1b1';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,plain,slab,arc,holed,pane,win,arched,bands,cornice,path,rings,glass,sign}from'./lm_helios_kit.js?v=4d62eca2';
 const A=[-704.19,38.53],P=[-723.3,32.1],D=[-724.08,28.34],E=[-716.4,16.7],STONE=[206,196,176];
 const SHOPS=[['WOK AND FIRE',[-713.0,12.3],[-709.9,7.45],[22,22,24],[236,232,222]],['SOUVENIRS',[-716.5,17.4],[-713.2,12.5],[150,28,36],[244,240,230]],['OLE & STEEN',[-717.1,-22.1],[-719.1,-18.6],[26,30,34],[240,236,226]],['FALLOW',[-712.6,-29.9],[-715.1,-25.6],[34,38,34],[222,206,160]]];
 export function rowPlan(ctx){const c=q=>q.map(v=>Math.round(v*100));for(const b of ctx.D.b)if(b.i===28273&&b.p.length===16){b.p.splice(0,4,...c(D),...c(E));b.p.splice(10,6,...c(A),...c(P));b.e.splice(7,1);b.nh.splice(7,1);for(const k of[0,5,6]){b.e[k]=0;b.nh[k]=99}b.top=40.3;b.fs=null;b.sg=null;b.bd=null;b.rf='flat';b.sty={...b.sty,noShop:1}}}

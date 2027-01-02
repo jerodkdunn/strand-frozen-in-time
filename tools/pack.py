@@ -1,28 +1,16 @@
 """pack.py outdir offset ovt_dir laser_dir x0 y0 x1 y1 : the base data of a district beyond the borough, in the layout the borough's own pack has, so area.py can lay it out.
 Streets, outlines, areas and furniture from the open map (Overture, tools/fetch3.py); heights, roofs, ground and unlisted trees from the national laser survey (1 m surface and terrain models)."""
-import sys,os,json,math,gzip,base64,re,numpy as np,shapely,pyarrow.parquet as pq
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import json,math,gzip,base64,re,numpy as np,shapely,pyarrow.parquet as pq
 from shapely.geometry import *
 from shapely.ops import unary_union,substring
 from scipy.ndimage import gaussian_filter,maximum_filter,median_filter,map_coordinates,distance_transform_edt
-from convertbng.cutil import convert_to_osgb36
 O,OFF,OV,LD=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4];X0,Y0,X1,Y1=map(float,sys.argv[5:9]);PAD=60;R=box(X0-PAD,Y0-PAD,X1+PAD,Y1+PAD)
 LAT0,LON0=51.5098,-0.1226;KX=111320*math.cos(math.radians(LAT0))*1.0006;KY=111250
 TO=lambda g:shapely.transform(shapely.force_2d(g),lambda a:(a-[LON0,LAT0])*[KX,KY])
-def en(x,y):
-    x=np.asarray(x,float);y=np.asarray(y,float);s=x.shape;a=convert_to_osgb36((LON0+x/KX).ravel().copy(),(LAT0+y/KY).ravel().copy());return np.array(a[0]).reshape(s),np.array(a[1]).reshape(s)
-# ---- laser grids
-T={}
-for f in os.listdir(LD):
-    m=re.match(r'(dtm|dsm)_(\d+)_(\d+)\.npy',f)
-    if m:T[m[1],int(m[2]),int(m[3])]=np.load(f'{LD}/{f}')
+# ---- laser grids: survey/surface, looked up where each point truly is
 def grid(k,x,y):
-    e,n=en(x,y);o=np.full(e.shape,np.nan);I=np.floor(e/1000).astype(int);J=np.floor(n/1000).astype(int)
-    for (kk,i,j),A in T.items():
-        if kk!=k:continue
-        m=(I==i)&(J==j)
-        if m.any():
-            r=np.clip((n.shape and (j*1000+1000-n[m]))-.0,0,999.99).astype(int);c=np.clip(e[m]-i*1000,0,999.99).astype(int);v=A[r,c];o[m]=np.where(v<-50,np.nan,v)
-    return o
+    from frame import gap;import laser;a,b=gap(x,y);return (laser.ground if k=='dtm' else laser.surface)(x+a,y+b)
 gx=np.arange(X0-PAD-40,X1+PAD+41,1.0);gy=np.arange(Y0-PAD-40,Y1+PAD+41,1.0);GX,GY=np.meshgrid(gx,gy)
 def fill(a):
     b=np.isnan(a)
@@ -48,13 +36,27 @@ def cloud():
     return gaussian_filter(o,.7),np.where(near<2.5,fill(hi),np.nan),no
 CL=cloud() if np.isnan(dt).any() else None
 if CL is not None:dt=np.where(np.isnan(dt),CL[0],dt);ds=np.where(np.isnan(ds),CL[1],ds)
-if os.path.exists(f'{LD}/ground4.json'): # the borough's own 4 m ground reaches here
+if CL is not None and os.path.exists(f'{LD}/ground4.json'): # the borough's own 4 m ground reaches here
     q=json.load(open(f'{LD}/ground4.json'));g=np.frombuffer(gzip.decompress(base64.b64decode(q['data'])),'<i2').reshape(q['ny'],q['nx'])/100.;u=(GX-q['x0'])/q['step'];v=(GY-q['y0'])/q['step'];m=map_coordinates(g,[v,u],order=1,mode='nearest');i=(u<q['nx']-1)&(v<q['ny']-1)&(u>=0)&(v>=0);d0=dt.copy();dt=np.where(i,m,dt)
 dt=fill(dt);KN=~np.isnan(ds);ds=np.where(np.isnan(ds),dt,ds);nh=ds-dt
 at=lambda A,x,y:float(A[int(np.clip(round(y-gy[0]),0,len(gy)-1)),int(np.clip(round(x-gx[0]),0,len(gx)-1))])
 r1=lambda v:round(float(v),1);r2=lambda v:round(float(v),2)
 ring=lambda c,d=2:[round(float(v),d) for p in c for v in p]
-os.makedirs(O,exist_ok=True);W=lambda n,d:json.dump(d,open(f'{O}/{n}.json','w'),separators=(',',':'),ensure_ascii=False)
+os.makedirs(O,exist_ok=True);
+from frame import gap
+import laser
+# what is read from the open map is turned into metres by a plain multiplication (TO); the project's own frame differs from that by a few metres this far out, so everything is moved into it as it is written
+def mv(v):
+    if v and isinstance(v[0],(int,float)):
+        a=np.array(v,float).reshape(-1,2);q=np.c_[gap(a[:,0],a[:,1])];return [round(float(c),2) for c in (a+q).ravel()]
+    return [mv(u) for u in v]
+def true(d,n=''):
+    if n=='river':return mv(d)
+    if n=='tree_rows':return [mv(t[:2])+t[2:] for t in d]
+    if isinstance(d,dict):return {k:(mv(v) if k in('p','at') and isinstance(v,list) else true(v)) for k,v in d.items()}
+    if isinstance(d,list):return [true(v) for v in d]
+    return d
+W=lambda n,d:json.dump(true(d,n),open(f'{O}/{n}.json','w'),separators=(',',':'),ensure_ascii=False)
 def rd(n):
     for r in pq.read_table(f'{OV}/{n}.parquet').to_pylist():
         g=TO(shapely.from_wkb(r['geometry']))
@@ -74,7 +76,7 @@ def shift(g,i=''):
         if Polygon(p).contains(g.representative_point()):return shapely.transform(g,lambda a:a+[dx,dy])
     return g
 # ---- ground, 4 m
-nx,ny=int((X1-X0+2*PAD+80)//4)+1,int((Y1-Y0+2*PAD+80)//4)+1;x0,y0=X0-PAD-40,Y0-PAD-40;g4=gaussian_filter(median_filter(dt,5),1.2)[::4,::4][:ny,:nx]
+nx,ny=int((X1-X0+2*PAD+80)//4)+1,int((Y1-Y0+2*PAD+80)//4)+1;x0,y0=X0-PAD-40,Y0-PAD-40;g4=gaussian_filter(median_filter(fill(laser.ground(GX,GY)),5),1.2)[::4,::4][:ny,:nx] # read where the grid truly stands
 W('ground',dict(x0=x0,y0=y0,step=4,nx=g4.shape[1],ny=g4.shape[0],data=base64.b64encode(gzip.compress(np.round(g4*100).astype('<i2').tobytes())).decode()))
 # ---- buildings
 gr=np.hypot(*np.gradient(gaussian_filter(ds,.6)))
@@ -84,7 +86,7 @@ def meas(d,g):
     rg=g.buffer(2.5).exterior if g.buffer(2.5).geom_type=='Polygon' else g.exterior;P=[rg.interpolate(t).coords[0] for t in np.arange(0,rg.length,3)];G=[at(dt,*p) for p in P] or [float(np.median(D))];gd=float(np.median(G));d['g']=r1(gd)
     k=g.buffer(-.9);m=shapely.contains_xy(k if k.area>6 else g,X,Y)
     if m.sum()<4 or KN[j0:j1,i0:i1][m].mean()<.5:return d
-    z=S[m]-gd
+    z=S[m]-gd;d['_gl']=float((z<1.5).mean())
     if np.percentile(z,70)<2:d['flat_in_lidar']=1;return d
     z=z[z>1.5];d['h'],d['low'],d['top']=r1(np.percentile(z,50)),r1(np.percentile(z,18)),r1(np.percentile(z,96))
     k=g.buffer(-2);m=shapely.contains_xy(k,X,Y)
@@ -104,6 +106,9 @@ for r,g,n in rd('city'):
         if 'h' not in d and not d.get('flat_in_lidar'):
             z=r.get('height') or (r.get('num_floors') or 0)*3.5
             if z:d['h']=d['low']=d['top']=r1(z)
+        # the survey's light goes through glass towers and reads the ground inside them: there the open map's height stands
+        z=r.get('height') or (r.get('num_floors') or 0)*3.5
+        if d.pop('_gl',0)>.2 and z>25 and z>1.3*(d.get('top') or 0):d['h']=d['low']=d['top']=r1(z);d['glass']=1;d.pop('flat_in_lidar',0)
         B.append(d)
 ids={q['id'] for q in B}
 for k,ps in PT.items():
@@ -111,7 +116,7 @@ for k,ps in PT.items():
     for r,g in ps:
         for p in polys(g):
             if p.area<3:continue
-            d=dict(id=r['id'],part_of=k,p=[ring(p.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in p.interiors]);meas(d,p);z=r.get('height') or (r.get('num_floors') or 0)*3.5;d.update(dict.fromkeys(('h','low','top'),r1(z)) if z and 'h' not in d else {});B.append(put(d,**{a:r.get(b) for a,b in OK.items()}))
+            d=dict(id=r['id'],part_of=k,p=[ring(p.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in p.interiors]);meas(d,p);d.pop('_gl',0);z=r.get('height') or (r.get('num_floors') or 0)*3.5;d.update(dict.fromkeys(('h','low','top'),r1(z)) if z and 'h' not in d else {});B.append(put(d,**{a:r.get(b) for a,b in OK.items()}))
 W('buildings',B);SOL=unary_union([Polygon(np.array(q['p'][0]).reshape(-1,2)).buffer(0) for q in B if not q.get('part_of')])
 # ---- streets: a length changes where it rises onto a bridge or goes under
 S=[]

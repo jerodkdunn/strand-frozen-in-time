@@ -1,0 +1,1 @@
+Landmark models: OpenCities (opencities.dev), (c) OpenStreetMap contributors, ODbL 1.0; some shapes from Boris Bikes, MIT. Used for County Hall, Waterloo Station and 47 distant landmarks. Contains Environment Agency information, OGL v3.0.

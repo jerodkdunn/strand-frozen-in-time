@@ -1,7 +1,7 @@
 // Hungerford Bridge where it meets Embankment Station: the railway viaduct and its lattice girders, the two white Golden Jubilee footbridges with their leaning masts,
 // the high walk along the station's south side, and the stair that comes down beside the river front. Lines from the map, levels from the laser survey.
-import{MAT}from'./builder.js?v=8b7ed1b1';
-import{INK,inside}from'./lm_cx_kit.js?v=8b7ed1b1';
+import{MAT}from'./builder.js?v=4d62eca2';
+import{INK,inside}from'./lm_cx_kit.js?v=4d62eca2';
 const PI=Math.PI,hyp=Math.hypot;
 // trees the survey saw where there is only steel
 export const bridgePlan=[[-4.83,-290.17],[1.04,-295.32],[5.93,-299.44],[-8.15,-303.08],[11.8,-304.59],[-4.24,-306.18],[17.66,-309.74],[26.65,-309.97],[33.65,-310.14],[4.58,-313.4],[28.45,-318.01],[12.41,-319.6],[43.11,-290.77]];

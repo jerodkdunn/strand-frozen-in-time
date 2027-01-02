@@ -1,7 +1,7 @@
 // Boadicea and Her Daughters (Thomas Thornycroft, modelled 1856-83, cast and set up 1902; plinth by T. G. Jackson), at the north-west end of Westminster Bridge.
 // Laid out from eight photographs solved together: u runs to the group's own left (east), v forward (south), y up from the top of the bronze base.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
 export const HD=184.8,C=[-79.63,-966.83];
 const a=HD*Math.PI/180,FW=[Math.sin(a),Math.cos(a)],LF=[-Math.cos(a),Math.sin(a)];
 const W=(u,v)=>[C[0]+LF[0]*u+FW[0]*v,C[1]+LF[1]*u+FW[1]*v];

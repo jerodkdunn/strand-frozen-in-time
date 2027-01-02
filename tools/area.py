@@ -64,7 +64,8 @@ RX,RY=np.meshgrid(xs,ys);wet=shapely.contains_xy(river.buffer(3.2),RX,RY);w=(~we
 for s in(1.2,3,8,30):
     a=gaussian_filter(num*(w>0),s);b=gaussian_filter((~wet).astype(float),s);H=np.where(wet&(b>.03)&(w==0),a/np.maximum(b,1e-6),H);w=np.where(wet&(b>.03),1,w)
 H=median_filter(H,3)
-if CFG.get('tile') or sys.argv[1]=='whitehall':
+if os.path.exists(PD+'ground_fill.npy'):H=np.load(PD+'ground_fill.npy')[j0:j1,i0:i1]/100. # worked out once for the whole district (tools/ground_fill.py), so pieces meet
+elif CFG.get('tile') or sys.argv[1]=='whitehall':
     # under and between buildings the survey is guesswork: keep what was read in the open and draw the rest smoothly across
     ok=shapely.contains_xy(shapely.prepared.prep(unary_union([rd.buffer(3.5),trk.buffer(2)]+[g.buffer(3) for q,g in C.foot+C.ped if not q.get('level')]+[C.area('grass','park','garden','wood','pitch','playground').buffer(-3),ballast.buffer(-2.5)])).context,*np.meshgrid(xs,ys))&~shapely.contains_xy(C.solid.buffer(2.2),*np.meshgrid(xs,ys))
     F0=np.where(ok,H,0);W0=ok.astype(float);A_=None;E_=np.full(H.shape,np.nan)

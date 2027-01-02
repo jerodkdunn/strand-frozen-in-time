@@ -1,10 +1,10 @@
 // Two more fronts on Piccadilly by Air Street, from street photographs whose cameras were solved with the hotel next door:
 // Denman House, 19-20 Piccadilly (survey 24929), pale carved stone with two bowed windows under beaded arches and a corner turret;
 // the former Simpsons shop, 203-206 Piccadilly (Joseph Emberton, 1936; survey 24928), bands of stone and glass under a pierced canopy.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{lump}from'./orders.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
-import{kit,claim,E}from'./lm_picc_kit.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{lump}from'./orders.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
+import{kit,claim,E}from'./lm_picc_kit.js?v=4d62eca2';
 const C0=[-937.14,-43.95],C1=[-925.82,-38.48],C2=[-925.37,-36.7],C3=[-928.77,-28.24],C4=[-941.95,-34.01];
 const V=[[-914.32,-76.82],[-921.79,-64.26],[-940.28,-73.47],[-933.15,-85.9],[-930.08,-91.26],[-926.89,-97.35],[-917.21,-115.64],[-901.06,-106.95],[-907.97,-94.27],[-911.54,-87.74],[-917.05,-77.63]];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,IRON=[26,28,30],WHITE=[226,226,222];

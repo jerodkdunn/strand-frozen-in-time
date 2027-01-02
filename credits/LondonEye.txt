@@ -1,0 +1,25 @@
+London Eye and riverside (camera 1) - photo 292392225894866 by laye, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=292392225894866
+London Eye and riverside (camera 2) - photo 920536766268122 by peterleth, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=920536766268122
+London Eye and riverside (camera 3) - photo 704048148520089 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=704048148520089
+London Eye and riverside (camera 4) - photo 3916222858610411 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=3916222858610411
+London Eye and riverside (camera 5) - photo 272482219005664 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=272482219005664
+London Eye and riverside (camera 6) - photo 7170542573034057 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=7170542573034057
+London Eye and riverside (camera A) - photo 496642181376145 by popple 2006, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=496642181376145
+London Eye and riverside (camera B) - photo 515675350293475 by mapeadora 2022, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=515675350293475
+London Eye and riverside (camera G) - photo 3683802765062577 by txllxt 2011, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=3683802765062577
+London Eye and riverside (camera E) - photo 185797043284178 by txllxt 2011, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=185797043284178
+London Eye and riverside (camera F) - photo 460498028565019 by txllxt 2011, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=460498028565019
+London Eye and riverside (camera 8) - photo 1165596408183936 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1165596408183936
+London Eye and riverside (camera 9) - photo 579265054422266 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=579265054422266
+London Eye and riverside (camera 10) - photo 1314531395879126 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1314531395879126
+London Eye and riverside (camera 12) - photo 3668640936758007 by peterleth 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=3668640936758007
+Golden Carousel at night (detail reference) - photo 965435061610201 by thetornado76 2024, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=965435061610201
+Queen's Walk (detail reference) - photo 1720998824933232 by mapeadora 2022, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1720998824933232
+Queen's Walk (detail reference) - photo 683031222918209 by mapeadora 2022, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=683031222918209
+Queen's Walk (detail reference) - photo 1211787339574716 by erias 2022, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1211787339574716
+Riverside stalls (detail reference) - photo 629607419086763 by dsmm 2023, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=629607419086763
+Riverside stalls (detail reference) - photo 211962585130732 by marikocco 2023, Mapillary, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=211962585130732
+Ground levels, trees and roof heights - Environment Agency LIDAR, Open Government Licence v3.0, https://environment.data.gov.uk/survey
+Outlines, paths, stalls and street furniture - OpenStreetMap contributors and Overture Maps Foundation, ODbL 1.0, https://www.openstreetmap.org/copyright
+International Brigade figure - own sculpture (tools/sculpt/brigade.py)
+The comparison sheets out/final_*.jpg contain the photos above and are shared under CC BY-SA 4.0.

@@ -1,16 +1,16 @@
-import{unpack as unpackG}from'./unpack.js?v=8b7ed1b1';
-import{arrived}from'./crowd.js?v=8b7ed1b1';
-import{drawLettering,SW}from'./brands.js?v=8b7ed1b1';
+import{unpack as unpackG}from'./unpack.js?v=4d62eca2';
+import{arrived}from'./crowd.js?v=4d62eca2';
+import{drawLettering,SW}from'./brands.js?v=4d62eca2';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=8b7ed1b1';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=8b7ed1b1';
-import*as S from'./shaders.js?v=8b7ed1b1';
-import{buildInstances}from'./instances.js?v=8b7ed1b1';import{LIFT}from'./trees.js?v=8b7ed1b1';
-import{statues,FIGS}from'./statues.js?v=8b7ed1b1';
-import{ui}from'./ui.js?v=8b7ed1b1';
-import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=8b7ed1b1';
-import{marksIn}from'./marks.js?v=8b7ed1b1';
-import{STANDS}from'./landmarks.js?v=8b7ed1b1';
+import{generate,heights,inPoly}from'./core.js?v=4d62eca2';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=4d62eca2';
+import*as S from'./shaders.js?v=4d62eca2';
+import{buildInstances}from'./instances.js?v=4d62eca2';import{LIFT}from'./trees.js?v=4d62eca2';
+import{statues,FIGS}from'./statues.js?v=4d62eca2';
+import{ui}from'./ui.js?v=4d62eca2';
+import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=4d62eca2';
+import{marksIn}from'./marks.js?v=4d62eca2';
+import{STANDS}from'./landmarks.js?v=4d62eca2';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -97,15 +97,15 @@ function lod(){cam.getWorldPosition(wp);const w0=want.length;for(const m of grou
 function areaLoader({areas,place,H,ftm}){
   let job=null;const queue=[];const NEAR=LOW?210:330,GONE=LOW?380:620,MOST=LOW?5:14;
   // which pieces stand: their plain stand-ins and the plain ground under them step aside
-  const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
+  const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);if(app.farMarks)d[255]=255;for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
   const away=(a,x,y)=>Math.hypot(Math.max(a.box[0]-x,0,x-a.box[2]),Math.max(a.box[1]-y,0,y-a.box[3]));
   const make=(text,low)=>new Promise(async(ok,no)=>{
-    const here=async()=>{const{generateArea}=await import('./area.js?v=8b7ed1b1');const D=unpackG(JSON.parse(text)),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
+    const here=async()=>{const{generateArea}=await import('./area.js?v=4d62eca2');const D=unpackG(JSON.parse(text)),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
     if(EMB||!window.Worker||Q.has('noworker'))return here().then(ok,no);let w;try{w=new Worker('./worker.js'+(window.BUILD?'?v='+BUILD:''),{type:'module'})}catch{return here().then(ok,no)}
     w.onerror=e=>{w.terminate();console.warn('worker',e.message);here().then(ok,no)};w.onmessage=e=>{w.terminate();e.data.error?no(new Error(e.data.error)):ok(e.data)};w.postMessage({text,low,keep:KEEP})});
   async function load(a){a.state=1;job=a;try{const n='area-'+a.name,[text,lm,gl,gp]=await Promise.all([getBlob(n+'.json').then(b=>b.text()),tex(n+'-lm.webp',{flip:false}),tex(n+'-glm.webp',{flip:false,cpu:im=>a.vis=visOf(im,a.box)}),tex(n+'-gp.webp',{flip:false,pick:1})]);
       const D=unpackG(JSON.parse(text));a.D=D;const r=await make(text,LOW);if(r.hc)D.hc=r.hc; // landmarks may have put the survey right about themselves
-        const{areaHeights}=await import('./area.js?v=8b7ed1b1');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
+        const{areaHeights}=await import('./area.js?v=4d62eca2');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
       const u=a.U={...U,tLM:{value:lm||flat(150,120,20)},tGLM:{value:gl||flat(170,120,20)},tGP:{value:gp||flat(0,0,0)},uGB:{value:new THREE.Vector4(x0,y0,1/(x1-x0),1/(y1-y0))},tSign:{value:r.sign?signTex(r.sign):r.signs?.length?signAtlas(r.signs):U.tSign.value}};a.tex=[u.tLM.value,u.tGLM.value,u.tGP.value,...(u.tSign.value===U.tSign.value?[]:[u.tSign.value])];
       const mk2=mkU(u);a.M=mats(mk2);a.sh=[new V3((x0+x1)/2,14,-(y0+y1)/2),(( x1-x0)*.79+(y1-y0)*.62)/2+20,((x1-x0)*.62+(y1-y0)*.79)*.258+95];
       a.meshes=place(r.P,a.M);if(D.lake?.length){const p=[],ix=[];for(const[li,poly]of D.lake.entries()){const q=poly.map(k=>{const o=[];for(let i=0;i<k.length-2;i+=2)o.push([k[i]/100,k[i+1]/100]);return o}),all=q.flat(),b=p.length/3,z=D.lz&&D.lz[li]<1e5?D.lz[li]/100:Math.min(...q[0].map(v=>a.raw(...v)))-.25;for(const v of all)p.push(v[0],z,-v[1]);for(const t of tri(q[0],q.slice(1)))ix.push(...t.map(i=>i+b))}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex(ix);g.computeBoundingSphere();const o=new THREE.Mesh(g,a.M.lake=M.water.clone());o.material.uniforms=U;o.material.side=THREE.DoubleSide;o.matrixAutoUpdate=false;a.meshes.push(o)}
@@ -139,13 +139,13 @@ async function boot(){
   app.joinStandins=()=>{for(const[i,o]of app.standins||[]){const a=areas.find(a=>a.name===STANDS[i]);if(a&&!a.far.includes(o)){a.far.push(o);o.visible=a.state!==3}}};app.joinStandins();const ftm=mk(S.FTREE_V,S.FTREE_F);for(const o of farTrees(cb,H.far,LOW)){o.material=ftm;scene.add(o);if(LOW)app.lows.push(o)}const fg=new THREE.Mesh(farGround(D.hf),M.fground);fg.frustumCulled=false;scene.add(fg);const wt=new THREE.Mesh(new THREE.PlaneGeometry(12800,8600,1,1).rotateX(-Math.PI/2),M.water);wt.position.set(-1400,.9,-300);scene.add(wt);
   const sk=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),M.sky);sk.frustumCulled=false;sk.renderOrder=10;scene.add(sk);
   const sc=await stq;if(sc[0]&&sc[1])await statues({text:sc[0],pic:sc[1],list:G.statues.filter(q=>!q.fig),scene,U,mk,LOW,GH:G.GH}).catch(e=>console.warn('statues',e));await figures(G.statues.filter(q=>q.fig),scene,U,mk,null,G.GH);
-  app.areaAt=(x,y)=>areas.find(a=>a.state===3&&x>a.box[0]&&x<a.box[2]&&y>a.box[1]&&y<a.box[3]);app.GH=(x,y,h)=>(app.areaAt(x,y)?.GH||G.GH)(x,y,h);app.vis=(x,y)=>(app.areaAt(x,y)?.vis||core.vis)(x,y);
+  app.areaAt=(x,y)=>areas.find(a=>a.state===3&&x>=a.box[0]&&x<a.box[2]&&y>=a.box[1]&&y<a.box[3]);app.GH=(x,y,h)=>(app.areaAt(x,y)?.GH||G.GH)(x,y,h);app.vis=(x,y)=>(app.areaAt(x,y)?.vis||core.vis)(x,y);
   areaLoader({areas,place,H,ftm});
   app.inst=buildInstances({blob:blobGeo(0,true),blobM:ftm,THREE,scene,G,D,U,mk,S,LOW,tri,H});prog(.85,'Shadows and sky');await tick();
   shadowInit();app.built=true;post();app.setLook(app.look);
   app.R=R;app.scene=scene;app.cam=cam;app.rig=rig;app.draw=draw;app.U=U;app.M=M;app.post=post;app.LOW=LOW;app.groups=groups;app.inPoly=inPoly;app.THREE=THREE;app.shadows=shadows;
   ui(app);addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();post()});cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
-  draw();prog(1,'Ready');app.ready=true;document.body.classList.add('on');setTimeout(trim,2500);
+  draw();prog(1,'Ready');app.ready=true;document.body.classList.add('on');setTimeout(trim,2500);if(typeof DecompressionStream!=='undefined')app.fm=getBlob('fm.bin').then(blob=>import('./farmarks.js?v=4d62eca2').then(m=>m.farMarks({blob,scene,mk,LOW,on(){app.farMarks=1;U.tOn.value.image.data[255]=255;U.tOn.value.needsUpdate=true}}))).catch(e=>console.warn('distant landmarks',e));
   let last=performance.now();if(!Q.has('still'))R.setAnimationLoop((t,fr)=>{const n=performance.now(),raw=(n-last)/1000,dt=Math.min(R.xr.isPresenting?.1:.05,raw);last=n;pace(raw);app.xrt=R.getRenderTarget();app.tend();app.step(dt,fr);draw();app.fps=(app.fps||60)*.95+.05/Math.max(raw,1e-3)});
 }
 boot().catch(e=>{console.error(e);document.getElementById('lt').textContent='Could not start: '+e.message});

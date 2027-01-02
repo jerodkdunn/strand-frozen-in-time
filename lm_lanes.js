@@ -1,9 +1,9 @@
 // The Lanesborough, Hyde Park Corner: William Wilkins's St George's Hospital of 1827-33.
 // Measured from five photographs whose cameras were solved together against the surveyed ground plan: a runs west along the Knightsbridge front
 // and b south along the front to Hyde Park Corner, both in metres from the north-east corner; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{glass,sign}from'./facade.js?v=8b7ed1b1';
-import{flag}from'./palace.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{glass,sign}from'./facade.js?v=4d62eca2';
+import{flag}from'./palace.js?v=4d62eca2';
 const O=[-2072.78,-785.04],A=[-.94046,-.33991],S=[.31575,-.94884];
 const P=(a,b)=>[O[0]+A[0]*a+S[0]*b,O[1]+A[1]*a+S[1]*b];
 const WH=[238,232,220],STONE=[196,192,182],GREY=[112,114,112],LEAD=[66,69,73],SLATE=[74,78,88],SASH=[240,238,232],IRON=[24,25,27],DARK=[120,118,112];

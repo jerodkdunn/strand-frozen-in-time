@@ -1,10 +1,10 @@
 // The Underground where it meets the street: steps down from the pavement, the gates and roundels over them, names over station doors.
 // What stands where comes from tube_sites.js (street photographs); entrances not gone through yet are drawn from TfL's own list in a general form.
 // A stair whose opening exists in the ground (D.holes) is a real flight; without one the gate, rails and a dark well a hand's breadth deep stand in until the ground is opened.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
-import{ug}from'./lm_ug_kit.js?v=8b7ed1b1';
-import{SITES,DONE}from'./tube_sites.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
+import{ug}from'./lm_ug_kit.js?v=4d62eca2';
+import{SITES,DONE}from'./tube_sites.js?v=4d62eca2';
 const W=[244,243,238],NAVY=[17,24,78],BLUE=[24,44,132],PURP=[74,58,132],BLACK=[20,21,23],IRON=[27,29,31],GREEN=[28,74,58],STEEL=[150,152,152],BRASS=Object.assign([176,138,66],{mt:.95}),COL={navy:NAVY,blue:BLUE,purple:PURP,black:BLACK};
 const at=(G,u,v)=>[G[0]+Math.cos(G[2])*u+Math.sin(G[2])*v,G[1]-Math.sin(G[2])*u+Math.cos(G[2])*v];
 const rad=a=>a*Math.PI/180,hyp=Math.hypot,LU=1/2048;

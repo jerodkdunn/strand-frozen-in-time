@@ -1,9 +1,9 @@
 // The Hilton London Hyde Park with Queensway Station in its foot (survey building 6535): four storeys of sandy stone and red brick with bow windows,
 // a round corner turret, a domed centre and domed end pavilions to Bayswater Road, a wide brick gable to Queensway.
 // Plan from the survey; heights and openings measured on street photographs of 2025 with cameras solved against the plan. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{ug,IVORY,BLACK,E}from'./lm_ug_kit.js?v=8b7ed1b1';
-import{inset}from'./lm_picc_kit.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{ug,IVORY,BLACK,E}from'./lm_ug_kit.js?v=4d62eca2';
+import{inset}from'./lm_picc_kit.js?v=4d62eca2';
 const ST=[188,150,120],STD=[164,128,100],GP=[170,131,90],BR=[112,60,47],LEAD=[150,162,172],LEADD=[96,104,116],SASH=[226,226,218],G=27,PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const Q0=[-4475.23,68.93],Q1=[-4478.5,90.95],S0=[-4488.12,64.15],S1=[-4477.35,65.71],A0=[-4525.39,60.17];
 const on=(p,q,s)=>{const l=hyp(q[0]-p[0],q[1]-p[1]);return[p[0]+(q[0]-p[0])*s/l,p[1]+(q[1]-p[1])*s/l]};

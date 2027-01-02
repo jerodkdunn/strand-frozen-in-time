@@ -1,10 +1,10 @@
 // Mandarin Oriental Hyde Park, formerly Hyde Park Court (Archer and Green, 1888-92), Knightsbridge.
 // Measured from photographs solved together with the surveyed outline.
 // s runs along the Knightsbridge front from its middle (east positive), d outward to the street from the survey line, heights above sea level.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{glass,cornice,band,pediment,balustrade,sign}from'./facade.js?v=8b7ed1b1';
-import{flag}from'./palace.js?v=8b7ed1b1';
-import{lump,ionic,ionPilaster}from'./orders.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{glass,cornice,band,pediment,balustrade,sign}from'./facade.js?v=4d62eca2';
+import{flag}from'./palace.js?v=4d62eca2';
+import{lump,ionic,ionPilaster}from'./orders.js?v=4d62eca2';
 const KEY='mandarin',ID=8236;
 export const AT=[-2595,-840];
 const O=[-2607.75,-865.6],TL=Math.hypot(.9559,.2936),T=[.9559/TL,.2936/TL],N=[T[1],-T[0]],S0=18.25;

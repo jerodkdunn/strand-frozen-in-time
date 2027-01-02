@@ -1,7 +1,7 @@
 // The National Gallery, measured. Heights come from one photograph whose camera was solved against the eight mapped columns, and agree with the aerial laser survey.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{cornice,balustrade,glass}from'./facade.js?v=8b7ed1b1';
-import{corinthian,corPilaster}from'./orders.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{cornice,balustrade,glass}from'./facade.js?v=4d62eca2';
+import{corinthian,corPilaster}from'./orders.js?v=4d62eca2';
 export const FOOT=16.15,TOP=FOOT+11; // foot of the columns, top of the main cornice (metres above sea level)
 const PORT=[212,205,190],DARK=[196,188,170],LEAD=[158,162,164],SCALE=[78,78,75],IRON=[24,25,27],WHITE=[228,226,218];
 const set=(B,m,c)=>{B.m=m;B.c=c};

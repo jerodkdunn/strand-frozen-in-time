@@ -1,8 +1,8 @@
 // The Royal Institution, 21 Albemarle Street: Lewis Vulliamy's screen of fourteen giant Corinthian columns (1838) drawn across a row of older houses.
 // Survey building 25350. Bays, storeys and the order were read off seven street photographs whose cameras stand square to the front.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{kit,claim,E}from'./lm_picc_kit.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{kit,claim,E}from'./lm_picc_kit.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
 const A=[-1391.63,14.34],Z=[-1367.39,-23.28],L=Math.hypot(Z[0]-A[0],Z[1]-A[1]),T=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],P=(s,d)=>[A[0]+T[0]*s+T[1]*d,A[1]+T[1]*s-T[0]*d];
 const RING=[[-1391.63,14.34],[-1367.39,-23.28],[-1352.67,-13.84],[-1363.38,2.77],[-1362.14,3.57],[-1369.15,14.46],[-1375.67,24.56]];
 export const NUM=[25350];

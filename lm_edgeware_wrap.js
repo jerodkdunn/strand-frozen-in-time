@@ -1,8 +1,8 @@
 // The enamelled street wall and tower of the substation on Chapel Street, in the spirit of Jacqueline Poncelet's "Wrapper" (2012): survey buildings 20515 and 20517.
 // The order of the stripes and every figure in them are this model's own; the proportions, the kinds of pattern and the colours follow the real wall.
 // Every figure is a small flat shape of its own, so the pattern stays sharp close by; the headset gets fewer and larger ones.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{claim}from'./lm_ug_kit.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{claim}from'./lm_ug_kit.js?v=4d62eca2';
 export const NUM=[20515,20517];
 const W0=[-3087.9,1111.9],T=[.94302,.33272],N=[.33272,-.94302],LEN=52,at=(s,d=0)=>[W0[0]+T[0]*s+N[0]*d,W0[1]+T[1]*s+N[1]*d];
 // the tower's west face stands 1.6 m further in than the survey draws it: four photographs agree

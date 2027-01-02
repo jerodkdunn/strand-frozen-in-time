@@ -1,9 +1,9 @@
 // The Central London Railway's station at Oxford Circus (1900): a long low arch to Oxford Street and a taller one to Argyll Street, stairs going down inside both,
 // all in buff terracotta; over it the brick floors with their canted bays, the round turret on the corner, the shaped gable and the slate roofs.
-import{MAT}from'./builder.js?v=8b7ed1b1';
-import{ug,claim,IVORY}from'./lm_ug_kit.js?v=8b7ed1b1';
-import{inset,openRing}from'./lm_picc_kit.js?v=8b7ed1b1';
-import{rod,pier,shutOld,NAMES}from'./lm_oxcirc.js?v=8b7ed1b1';
+import{MAT}from'./builder.js?v=4d62eca2';
+import{ug,claim,IVORY}from'./lm_ug_kit.js?v=4d62eca2';
+import{inset,openRing}from'./lm_picc_kit.js?v=4d62eca2';
+import{rod,pier,shutOld,NAMES}from'./lm_oxcirc.js?v=4d62eca2';
 const NUM=25701,G=26.95,PI=Math.PI,hyp=Math.hypot,TC=[150,118,88],TCL=[162,130,98],TCD=[124,96,70],BR=[112,66,51],IR=[30,30,32],WH=[230,228,218];
 const E0=[-1273.99,611.57],O1=[-1283.79,609.18],A0=[-1285.06,606.81],A1=[-1274.90,582.14],CC=[-1283.37,607.45],RC=1.78;
 const OUT=[[-1273.27,600.38],[-1271.69,600.72],E0,O1,[-1284.91,608.01],A0,A1,[-1272.93,579.41],[-1263.38,584.08],[-1268.32,594.37],[-1270.49,593.33]];

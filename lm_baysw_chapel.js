@@ -1,5 +1,5 @@
 // The stone church on the east side of Queensway (Our Lady, Queen of Heaven): two plain bays with pointed lights, and between them a gabled porch of four pointed arches on white columns, reached by steps along the pavement.
-import{MAT}from'./builder.js?v=8b7ed1b1';
+import{MAT}from'./builder.js?v=4d62eca2';
 const ST=[156,146,122],DK=[62,54,44],GL=[44,48,54];
 export function chapel(ctx,K){const{B,low,set,bake,fr,at,fine,box,pl,mld,iron}=K,g=ctx.GH,PI=Math.PI;B.R=null;B.ao=1;B.flag=0;B.emis=0;
   const N=fr([-4488.5,230.05],[-4488.31,225.55]),C=fr([-4487.55,225.55],[-4486.9,219.14]),S=fr([-4487.53,219.06],[-4487.02,214.26]),st=(k=1)=>set(MAT.ASHLAR,ST.map(v=>v*k));

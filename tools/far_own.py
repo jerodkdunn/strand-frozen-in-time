@@ -11,7 +11,7 @@ for i in range(n):
     m=H[i];x,y=X[k:k+m].mean(),Y[k:k+m].mean();t=code(x,y);k+=m;q=12+i*10+6
     for a,z,nm in EX:
         if abs(x-a)<2 and abs(y-z)<2:b[q]=NM.index(nm)+1;c+=1
-    if t or b[q]>=lo:b[q]=t;c+=t>0
+    if b[q]!=255 and (t or b[q]>=lo):b[q]=t;c+=t>0
 o+=tot*4;m=struct.unpack_from('<I',b,o)[0];o+=4;d=0
 for i in range(m):
     x,y,_,w=struct.unpack_from('<4h',b,o+i*8);t=code(x,y)

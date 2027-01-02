@@ -3,11 +3,11 @@
 // gabled buttresses throwing flyers to the clerestory. Blandford Street side: a carved doorway in a gabled bay, a high square-topped transept, an octagonal stair turret, a polygonal apse.
 // Measured from eight street photographs solved together with the survey outline. Local axes: u runs along the church from the east corner to the apse,
 // v runs across it from Blandford Street to George Street; the church is laid out the same on both sides of v = 13.6. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
-import{kit,claim}from'./lm_picc_kit.js?v=8b7ed1b1';
-import{arc,hood,prism}from'./gothic.js?v=8b7ed1b1';
-import{lump}from'./orders.js?v=8b7ed1b1';
-import{sign}from'./facade.js?v=8b7ed1b1';
+import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{kit,claim}from'./lm_picc_kit.js?v=4d62eca2';
+import{arc,hood,prism}from'./gothic.js?v=4d62eca2';
+import{lump}from'./orders.js?v=4d62eca2';
+import{sign}from'./facade.js?v=4d62eca2';
 const PI=Math.PI,O=[-2045.26,942.26],T=[-.990212,.139574],M=[.139574,.990212];
 const P=(u,v)=>[O[0]+T[0]*u-M[0]*v,O[1]+T[1]*u-M[1]*v],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],-(a*M[0]+b*M[1])]},AN=Math.atan2(M[1],M[0]);
 const AX=13.6,mv=(e,v)=>e>0?v:2*AX-v;

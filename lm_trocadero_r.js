@@ -1,7 +1,7 @@
 // East of Rupert Street: the pale corner house with the sweet shop and its little lead dome, the Rialto with its great arched window, and the dark carved house over the burger bar at Wardour Street.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=8b7ed1b1';
-import*as T from'./lm_trocadero_kit.js?v=8b7ed1b1';
-import{lump}from'./orders.js?v=8b7ed1b1';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=4d62eca2';
+import*as T from'./lm_trocadero_kit.js?v=4d62eca2';
+import{lump}from'./orders.js?v=4d62eca2';
 const{words,upright,board,flagSign,roundSign,awning,shop,column,pilaster,broken,shield,carved,storey,spread,balus,roof,chimney,pole,box,INK,STEEL}=T;
 export const A=[-658.92,68.25],Z=[-630.78,77.28],W1=[-662.69,70.54],W2=[-661.82,69.47],CW=[-672.97,92.2],E1=[-629.01,80.2],CE=[-633.9,99.6];
 const L=hyp(Z[0]-A[0],Z[1]-A[1]),t=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],P=(s,d=0)=>[A[0]+t[0]*s+t[1]*d,A[1]+t[1]*s-t[0]*d];

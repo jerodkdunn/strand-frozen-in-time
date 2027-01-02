@@ -1,6 +1,6 @@
-import{VEH_F,VEH_G}from'./vehicles.js?v=8b7ed1b1';
-import{CROWD_G,CROWD_F}from'./crowd.js?v=8b7ed1b1';
-import{LIFT}from'./trees.js?v=8b7ed1b1';
+import{VEH_F,VEH_G}from'./vehicles.js?v=4d62eca2';
+import{CROWD_G,CROWD_F}from'./crowd.js?v=4d62eca2';
+import{LIFT}from'./trees.js?v=4d62eca2';
 export const NOISE=`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -65,6 +65,14 @@ float M(vec2 u,out vec3 a,out float r){
     vec2 q=mod(u*.96,.12),z=abs(q-.06);float g=smoothstep(.043,.039,max(z.x,z.y)),t=h21(mod(floor(u*8.),8.)+3.),n=fbm(u,12.);h=.004-g*.003;a=mix(vec3(.16,.155,.15)*(.7+.6*n),mix(vec3(.50,.54,.52),vec3(.20,.24,.24),smoothstep(.2,.9,t))*(.7+.5*n),g);if(t>.93)a=mix(a,vec3(.30,.29,.28),g);r=mix(.6,.34,g);}
   else if(uL==21){ // cast iron covers: short raised bars, turned a quarter from one to the next, polished on top
     vec2 p=u*16.,c=floor(p),q=fract(p)-.5;if(mod(c.x+c.y,2.)>.5)q=q.yx;float b=smoothstep(.16,.09,abs(q.x))*smoothstep(.44,.36,abs(q.y)),n=fbm(u,10.),n2=fbm(u+.3,40.);h=b*.003+n2*.0006;a=vec3(.5)*(.62+.62*b)*(.7+.5*n)*(.85+.3*n2)*mix(vec3(1.12,1.,.88),vec3(.96,1.,1.03),smoothstep(.35,.65,n));r=mix(.72,.42,b);}
+  else if(uL==22){ // random rag rubble: stones of every size, roughly level, in lime mortar spread up to their faces
+    vec2 R=vec2(13.,30.),p=u*R+vec2(.55,.45)*(vec2(vn(u*20.,vec2(20.)),vn(u*20.+7.,vec2(20.)))-.5)+vec2(.35,.9)*(vec2(vn(u*5.+3.,vec2(5.)),vn(u*5.,vec2(5.)))-.5),i=floor(p),f=fract(p),mg=vec2(0.),mr=vec2(0.);float md=9.,ed=9.;
+    for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=vec2(x,y),c=mod(i+g,R),q=g+vec2(.10,.24)+vec2(.80,.52)*h22(c+3.)-f;float z=h21(c+71.);float d=length(q*vec2(1.,1.15))-.34*z*z;if(d<md){md=d;mg=g;mr=q;}}
+    vec2 id=mod(i+mg,R);for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=mg+vec2(x,y),c=mod(i+g,R),q=g+vec2(.10,.24)+vec2(.80,.52)*h22(c+3.)-f;if(dot(q-mr,q-mr)>1e-4){float z=h21(c+71.),z0=h21(id+71.);ed=min(ed,dot(.5*(mr+q),normalize(q-mr))+.17*(z0*z0-z*z));}}
+    float n=fbm(u,36.),n2=fbm(u+.3,90.),t=h21(id+5.),t2=h21(id+37.),t3=h21(id+91.),w=.055+.07*vn(u*40.,vec2(40.)),e=smoothstep(w*.45,w+.07,ed),dm=smoothstep(0.,.42,ed);
+    h=e*(.008+.011*t3)+dm*.003+n*.009*e+n2*.0025;
+    vec3 st=t<.34?vec3(.97,.98,.96):t<.50?vec3(1.02,.98,.89):t<.76?vec3(.90,.93,.95):t<.82?vec3(1.10,.96,.80):t<.95?vec3(1.18,1.16,1.11):vec3(.64,.63,.62);st*=.72+.46*t2;st*=.74+.42*n+.16*n2;
+    a=mix(vec3(.5)*vec3(1.02,.99,.93)*(.84+.34*n),vec3(.5)*st,e)*(.88+.12*smoothstep(0.,w*1.6,ed));r=.92;}
   else if(uL==11){float n=fbm(u,60.),b=vn(u*vec2(500.,220.),vec2(500.,220.));h=b*.03+n*.02;a=vec3(.5)*(.45+.7*b)*(.7+.5*fbm(u,6.));a*=mix(vec3(1.15,1.,.7),vec3(.9,1.05,.8),fbm(u+.4,8.));r=.95;}
   else if(uL==12){float n=fbm(u*vec2(1.,.5),10.);vec3 v=vor(u*vec2(9.,9.)+n,9.);h=n*.02+v.z*.006;a=vec3(.5)*mix(vec3(.72,.7,.58),vec3(1.25,1.2,1.),step(.45,v.z))*(.7+.5*fbm(u,40.));r=.9;}
   else{float n=fbm(u,30.);h=n*.0006;a=vec3(.5)*(.96+.08*n);r=.5;}
@@ -74,7 +82,7 @@ void main(){vec3 a,d;float r,q;float h=M(vUv,a,r);
   if(uOut==0){o=vec4(sqrt(clamp(a,0.,1.)),r);return;}
   float e=1./1024.;float hx=M(fract(vUv+vec2(e,0)),d,q),hy=M(fract(vUv+vec2(0,e)),d,q);float m=e*uS;
   vec3 n=normalize(vec3(-(hx-h)/m,-(hy-h)/m,1.));o=vec4(n.xy*.5+.5,clamp(h*20.,0.,1.),1.);}`;
-export const TILE=[4.8,3,2.7,4.8,6,2.4,2.4,4,6,2.4,2,3,1.6,6,3.6,6,3,2.4,1.6,4.8,.96,.6];
+export const TILE=[4.8,3,2.7,4.8,6,2.4,2.4,4,6,2.4,2,3,1.6,6,3.6,6,3,2.4,1.6,4.8,.96,.6,4.];
 // ---------------------------------------------------------------- sky (raymarched clouds) baked to an equirect at load
 export const SKYGEN=`precision highp float;in vec2 vUv;out vec4 o;uniform vec3 uSun;uniform int uMode;
 ${NOISE}
@@ -156,7 +164,7 @@ if(texelFetch(tOn,ivec2(int(aLm.x+.5),0),0).r>.5)gl_Position=vec4(2.,2.,2.,1.); 
 export const SOLID_F=`
 float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
 float gpan(vec2 q,float W,float H){float a=W*.5-.042,yt=H-.07-1.6*a,x=abs(q.x);float d=q.y<yt?min(a-x,q.y-.05):min(2.*a-length(vec2(x+a,q.y-yt)),q.y-.05);return min(d,length(vec2(x-a,q.y-yt-a*.35))-a*.3);}
-uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM,tSign;uniform float uTile[22];
+uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM,tSign;uniform float uTile[23];
 in vec3 vW,vN,vC;in vec2 vUv,vLm;in float vA;flat in ivec4 vM;out vec4 o;
 // which way the paving runs here and what it is laid with: of the four nearest spots on the plan, the answer most of them give
 vec2 plan(vec2 w){ivec2 z=textureSize(tGP,0);vec2 u=(vec2(w.x,-w.y)-uGB.xy)*uGB.zw;u.y=1.-u.y;vec2 p=u*vec2(z)-.5,i=floor(p),f=p-i;ivec2 b=ivec2(i),m=z-1;vec2 t[4];float k[4];
@@ -167,7 +175,7 @@ vec2 plan(vec2 w){ivec2 z=textureSize(tGP,0);vec2 u=(vec2(w.x,-w.y)-uGB.xy)*uGB.
 vec2 mend(vec2 q,vec2 cell,vec2 lo,vec2 hi,float often){vec2 c=floor(q/cell);float id=h21(c+17.);if(id>often)return vec2(-1.,0.);vec2 r=h22(c+5.),z=mix(lo,hi,h22(c+91.)),m=(cell-z)*r,p=q-c*cell-m;vec2 d=min(p,z-p);return vec2(min(d.x,d.y),h21(c+43.));}
 // Real depth in joints, bricks and cobbles (parallax occlusion): the eye's ray is followed into the stored relief until it meets the surface, and from there
 // another looks back at the sun. Near to only. PT: how high each material stands, in twentieths of a metre; q: metres on the surface
-const float PT[22]=float[22](.18,0.,.28,.70,0.,.44,0.,.10,.32,.56,0.,0.,0.,.18,.18,.18,0.,.16,.18,.20,0.,0.);
+const float PT[23]=float[23](.18,0.,.28,.70,0.,.44,0.,.10,.32,.56,0.,0.,0.,.18,.18,.18,0.,.16,.18,.20,0.,0.,.46);
 #ifdef LOWQ
 #define PN 5
 #define PR 3.2
@@ -275,7 +283,7 @@ void main(){
   o=fin(c,vW,1.);}`.replace('+.12*g_dummy()','');
 // ---------------------------------------------------------------- windows with parallax interiors
 export const GLASS_F=`
-uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM;uniform float uTile[22];
+uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM;uniform float uTile[23];
 in vec3 vW,vN,vC;in vec2 vUv,vLm;in float vA;flat in ivec4 vM;out vec4 o;
 vec3 gpal(float t){int i=int(t*9.);if(i==0)return vec3(.52,.48,.41);if(i==1)return vec3(.05,.055,.07);if(i==2)return vec3(.33,.25,.17);if(i==3)return vec3(.07,.10,.17);if(i==4)return vec3(.26,.07,.07);if(i==5)return vec3(.60,.58,.54);if(i==6)return vec3(.12,.16,.11);if(i==7)return vec3(.38,.34,.30);return vec3(.44,.33,.14);}
 float bx(vec2 u,vec2 a,vec2 b,vec2 e){vec2 q=smoothstep(a-e,a+e,u)*smoothstep(b+e,b-e,u);return q.x*q.y;}
@@ -336,7 +344,7 @@ void main(){
   o=fin(c,vW,1.);}`;
 // ---------------------------------------------------------------- shader-only facades (LOD + the rest of London)
 export const FAR_F=`
-uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM;uniform float uTile[22];
+uniform sampler2DArray tAlb,tNrm;uniform sampler2D tLM;uniform float uTile[23];
 in vec3 vW,vN,vC;in vec2 vUv,vLm;in float vA;flat in ivec4 vM;out vec4 o;
 void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vW);float fh=float(vM.x)/40.,bw=float(vM.y)/40.,sd=float(vM.z);int fl=vM.w&15,st=vM.w>>4;

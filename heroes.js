@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=8b7ed1b1';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=8b7ed1b1';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=8b7ed1b1';
+import{standins}from'./landmarks.js?v=4d62eca2';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=4d62eca2';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=4d62eca2';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=8b7ed1b1';
-import{MAT,rng,Frame}from'./builder.js?v=8b7ed1b1';
-import{charingPlan,charingShed}from'./charing.js?v=8b7ed1b1';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=8b7ed1b1';
-import{market}from'./market.js?v=8b7ed1b1';
-import{roh}from'./roh.js?v=8b7ed1b1';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=8b7ed1b1';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=8b7ed1b1';
+import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=4d62eca2';
+import{MAT,rng,Frame}from'./builder.js?v=4d62eca2';
+import{charingPlan,charingShed}from'./charing.js?v=4d62eca2';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=4d62eca2';
+import{market}from'./market.js?v=4d62eca2';
+import{roh}from'./roh.js?v=4d62eca2';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=4d62eca2';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=4d62eca2';
 
-import{inPoly}from'./core.js?v=8b7ed1b1';
+import{inPoly}from'./core.js?v=4d62eca2';
 const PORT=[214,207,190],BRONZE=Object.assign([62,72,62],{mt:.8}),GRAN=[176,170,162],LEADC=[132,140,146],GOLD=Object.assign([206,160,64],{mt:.95});
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -157,14 +157,6 @@ function mass(ctx,p,h0,H,st,col,round){const{B,triF}=ctx;const[cx,cy]=cen(p);for
 // ================= St Paul's, the actors' church
 // ================= skyline beyond the walkable area
 function skyline(ctx){const{B,raw}=ctx;B.flag=0;B.bake=false;
-  const T=(x,y,rot,st)=>{B.sel(x,y,'hero');tower(B,x,y,rot,st)};
   // the landmarks of the pieces that load later, in outline
   standins(ctx);
-  // London Eye
-  {const x=208,y=-723,a=.16,ux=Math.sin(a),uy=Math.cos(a),cz=72,Rr=60;B.sel(x,y,'hero');B.m=MAT.PLAIN;B.c=[232,234,238];const bar=(p,q,w)=>{const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...d);let n=Math.abs(d[2])<.9*l?[0,0,1]:[1,0,0];let u=[d[1]*n[2]-d[2]*n[1],d[2]*n[0]-d[0]*n[2],d[0]*n[1]-d[1]*n[0]];let ul=Math.hypot(...u);u=u.map(v=>v/ul);const v=[(d[1]*u[2]-d[2]*u[1])/l,(d[2]*u[0]-d[0]*u[2])/l,(d[0]*u[1]-d[1]*u[0])/l];const C=[[1,1],[-1,1],[-1,-1],[1,-1]];for(let i=0;i<4;i++){const[a0,b0]=C[i],[a1,b1]=C[(i+1)%4];const n2=[(a0+a1)/2,(b0+b1)/2],N=[0,1,2].map(k=>u[k]*n2[0]+v[k]*n2[1]),P=(o,s,t)=>B.v(o[0]+(u[0]*s+v[0]*t)*w,o[1]+(u[1]*s+v[1]*t)*w,o[2]+(u[2]*s+v[2]*t)*w,...N,0,0,1/2048,1/2048,1);const i0=P(p,a0,b0),i1=P(p,a1,b1),i2=P(q,a1,b1),i3=P(q,a0,b0);B.tri(i0,i1,i2);B.tri(i0,i2,i3)}};
-    const pt=(t,r,o)=>[x+ux*Math.cos(t)*r+uy*o,y+uy*Math.cos(t)*r-ux*o,cz+Math.sin(t)*r];for(let i=0;i<64;i++){const t=i*Math.PI/32,u=(i+1)*Math.PI/32;for(const[r,o]of[[Rr,3],[Rr,-3],[Rr-5,0]])bar(pt(t,r,o),pt(u,r,o),.42);bar(pt(t,Rr,3),pt(t,Rr-5,0),.2);bar(pt(t,Rr,-3),pt(t,Rr-5,0),.2);bar(pt(t,Rr-5,0),pt(t,1,i%2?2:-2),.07)}
-    B.c=[196,210,220];for(let i=0;i<32;i++){const c=pt((i+.5)*Math.PI/16,Rr+4.6,0);B.lathe(c[0],c[1],[[0,c[2]-2],[1.6,c[2]-1.4],[2.4,c[2]],[1.6,c[2]+1.4],[0,c[2]+2]],8,{ex:1.3,ey:1.3})}
-    B.c=[232,234,238];bar(pt(0,0,-5),pt(0,0,14),1.6);for(const e of[-1,1])bar([x+uy*18+ux*e*22,y-ux*18+uy*e*22,3],pt(0,0,12),1.1)}
-  // St Paul's Cathedral
-  {const x=1678,y=445,g=16,C=[206,200,186];T(x,y,.1,[{n:12,r:20,h0:g+22,h1:g+36,cor:1,c:C},{n:12,r:16.5,h0:g+37,h1:g+56,cor:1.4,c:C,pil:1.4,op:{w:.4,y:.1,h:.7}},{n:12,r:15.4,h0:g+57,h1:g+62,cor:.8,c:C}]);B.m=MAT.LEAD;B.c=[132,142,150];B.lathe(x,y,[[16,g+62.5],[15.6,g+68],[13.6,g+74],[10,g+79.5],[5.4,g+83],[3.2,g+84],[3.2,g+93],[3.6,g+93.4],[2.2,g+97],[.5,g+100],[1.2,g+101],[1.2,g+102.5],[.2,g+103],[.2,g+108],[0,g+108]],28);for(const[u,v]of[[-94,-12],[-94,14]])T(x+u,y+v,.1,[{r:5.5,h0:g,h1:g+42,cor:1,c:C,pil:1.2},{n:8,r:4,h0:g+43,h1:g+54,cor:.8,c:C,op:{w:.5,y:.1,h:.8}},{n:8,r:2.4,h0:g+55,h1:g+62,cor:.6,c:C}])}
 }

@@ -1,6 +1,6 @@
 // The trees of the borough, each grown to the form of its kind and then set to its own height and spread.
 // 0-2 London plane, 3 broad dome (oak, chestnut, maple), 4 tall oval (lime, ash, beech), 5 upright (pear, ginkgo, hornbeam), 6 small and spreading (cherry, apple, thorn), 7 birch, 8 willow, 9 conifer, 10 purple-leaved
-import{Builder,MAT as K,rng}from'./builder.js?v=8b7ed1b1';
+import{Builder,MAT as K,rng}from'./builder.js?v=4d62eca2';
 export const MODELS=11;
 // each model's own height, crown radius, underside and top of the crown, in metres at scale 1
 export const DIM=[[12,5.4,4.6],[12,5.4,4.6],[12,5.4,4.6],[12,5.7,3],[12,3.8,2.4],[12,3,2.4],[6,3,1.9],[12,3.2,2.3],[12,5,.6],[12,3.2,.8],[6,2.7,1.9]];

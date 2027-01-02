@@ -1,7 +1,7 @@
 // The small pieces of Knightsbridge station: the glass stair house beside the Mandarin Oriental, the railed stair before Harvey Nichols, the two flights at Hans Crescent.
-import{MAT}from'./builder.js?v=8b7ed1b1';
-import{cutOut,mend,well}from'./lm_cx_kit.js?v=8b7ed1b1';
-import{WHITE,BLUE,BLK}from'./lm_kbridge_kit.js?v=8b7ed1b1';
+import{MAT}from'./builder.js?v=4d62eca2';
+import{cutOut,mend,well}from'./lm_cx_kit.js?v=4d62eca2';
+import{WHITE,BLUE,BLK}from'./lm_kbridge_kit.js?v=4d62eca2';
 export const PAV=[[-2619.99,-854.85],[-2623.52,-855.53],[-2620.1,-870.17],[-2616.26,-869.3]];
 const un=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l,l]};
 // a flight or pair of flights: o = middle of the top edge, t = way down, W wide, L long

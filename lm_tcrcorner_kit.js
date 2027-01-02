@@ -1,9 +1,9 @@
 // Small tools for the crossroads at Tottenham Court Road: clear glass, shop windows, posters, makers' marks and round walls.
-import{tools}from'./lm_cx_kit.js?v=8b7ed1b1';
-import{MAT}from'./builder.js?v=8b7ed1b1';
-import{glass,sign}from'./facade.js?v=8b7ed1b1';
-import{putMark}from'./brands.js?v=8b7ed1b1';
-import{MARK,WHO}from'./logos.js?v=8b7ed1b1';
+import{tools}from'./lm_cx_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=4d62eca2';
+import{glass,sign}from'./facade.js?v=4d62eca2';
+import{putMark}from'./brands.js?v=4d62eca2';
+import{MARK,WHO}from'./logos.js?v=4d62eca2';
 export const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,mix=(a,b,t)=>a+(b-a)*t,sh=(c,k)=>c.map(v=>Math.min(255,v*k));
 export const lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)],unit=(a,b)=>{const l=hyp(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
 const h11=p=>{p=p*.1031%1;p*=p+33.33;p*=p+p;return p%1};
