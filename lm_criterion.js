@@ -1,10 +1,10 @@
 // The south side of Piccadilly Circus: the Criterion (Thomas Verity, 1873) with its theatre and restaurant, Lillywhites beside it and round the corner
 // down Regent Street St James's, and the Piccadilly front of the long Portland stone building east of it.
 // Measured from street photographs of 2023 and 2025 with their cameras solved together. Heights are metres above the sea; s runs left to right along each front as one faces it.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{glass,sign}from'./facade.js?v=87c20b03';
-import{corPilaster,lump,swag}from'./orders.js?v=87c20b03';
-import{putMark}from'./brands.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{glass,sign}from'./facade.js?v=bfe8897f';
+import{corPilaster,lump,swag}from'./orders.js?v=bfe8897f';
+import{putMark}from'./brands.js?v=bfe8897f';
 const EP=1e-9,PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min,RAD=PI/180;
 // the setting out: [west along Piccadilly] E-A the eastern building, A-Z the Criterion, Z-L-R-W-J Lillywhites, K its corner in Jermyn Street
 const E=[-754.89,20.5],A=[-789.65,5.1],Z=[-811.65,-5.8],L=[-819.2,-9.65],R=[-814.3,-18.35],W=[-820.95,-22.25],J=[-805.08,-52.15],K=[-792.35,-45.33];

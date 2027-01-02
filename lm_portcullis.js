@@ -1,8 +1,8 @@
 // Portcullis House, Bridge Street and Victoria Embankment (Michael Hopkins and Partners, 1993-2001).
 // Plan from the survey outline; pier spacing, storey levels and the lines of the roof read from photographs whose cameras were solved together (typical miss 2-5 cm on the piers).
 // a runs east along Bridge Street from the middle of the building, b runs north; heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{glass,sign}from'./facade.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{glass,sign}from'./facade.js?v=bfe8897f';
 const MID=[-156.93,-941.80],E=[.99907,-.043115],N=[.043115,.99907],P=(a,b)=>[MID[0]+E[0]*a+N[0]*b,MID[1]+E[1]*a+N[1]*b];
 const PITCH=3.595,DS=26.97,DN=26.95,DE=37.45,CX=-.43,CXN=1,CY=-.4,HALFS=9.5*PITCH,HALFE=6.5*PITCH,EDGE=.62;
 // storeys: foot of the bronze panel, sill, sun shelf, foot and head of the light above it

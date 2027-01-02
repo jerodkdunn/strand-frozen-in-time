@@ -1,6 +1,6 @@
 // Albert Hall Mansions, flats 31 to 48: the block behind, whose canted west end and Dutch gable close the view down the road from the Gore.
 // Levels and window columns measured off the street photograph that shows it beside the front block; its other sides are plain.
-import{claim}from'./lm_picc_kit.js?v=87c20b03';
+import{claim}from'./lm_picc_kit.js?v=bfe8897f';
 const N0=[-3717.28,-966.65],N1=[-3738.27,-969.03],W0=[-3741.9,-973],W1=[-3741.2,-983.3],P=[N0,N1,W0,W1,[-3735.58,-988.4],[-3732.23,-991.54],[-3724.57,-997.42],[-3713.5,-1000.66]],G=15.2,EV=43.3;
 const ROWS=[[19.45,21.75],[22.98,25.7],[27.1,29.8],[31.15,33.75],[35.15,37.7],[39.85,41.75]],BAL=[22.8,26.95,30.98,34.95],{max,round,PI,sin}=Math;
 export const mansions2={plan(c){claim(c,[5142],'kengore',[P])},build(c,K){const B=c.B,low=!!B.low,u=(n,k)=>K.u(n,k),flat=(q,h,up=1)=>B.poly(q,[],h,up,c.triF);

@@ -1,7 +1,7 @@
 // A mason's kit for the Piccadilly buildings: walls with openings, moulded arches, mitred courses, balusters, iron balconies.
 // A wall is a Frame: s runs along it to the right as you face it, d comes out towards you, h is metres above sea level.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{lump}from'./orders.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{lump}from'./orders.js?v=bfe8897f';
 export const E=1e-9;
 export function kit(ctx){
   const B=ctx.B,low=!!B.low,PI=Math.PI,cos=Math.cos,sin=Math.sin;

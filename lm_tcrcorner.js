@@ -1,10 +1,10 @@
 // The crossroads at Tottenham Court Road station: the open corner of the Underground with the building over it, the Dominion Theatre opposite, the striped houses on the north-west corner and the stair in front of the theatre.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{newBuilding,HALL,OUTLINE,inHall,hallDeck}from'./lm_tcrcorner_sp.js?v=87c20b03';
-import{dominion,DOM,stairPlan,stairDeck}from'./lm_tcrcorner_dom.js?v=87c20b03';
-import{northWest,NW,NWID}from'./lm_tcrcorner_nw.js?v=87c20b03';
-import{MAT}from'./builder.js?v=87c20b03';
-import{inside}from'./lm_cx_kit.js?v=87c20b03';
+import{newBuilding,HALL,OUTLINE,inHall,hallDeck}from'./lm_tcrcorner_sp.js?v=bfe8897f';
+import{dominion,DOM,stairPlan,stairDeck}from'./lm_tcrcorner_dom.js?v=bfe8897f';
+import{northWest,NW,NWID}from'./lm_tcrcorner_nw.js?v=bfe8897f';
+import{MAT}from'./builder.js?v=bfe8897f';
+import{inside}from'./lm_cx_kit.js?v=bfe8897f';
 const SP=[31511,31509,31513];
 export const open=(x,y)=>inHall(x,y);
 export function deck(x,y){if(x>-609&&x<-540&&y>650&&y<724)return hallDeck(x,y);return stairDeck(x,y)}

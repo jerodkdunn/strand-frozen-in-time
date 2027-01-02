@@ -1,7 +1,7 @@
 // Tools shared by the red-brick buildings south and east of the Albert Hall: windows under flat arches, curved gables, railings, slate roofs.
-import{MAT}from'./builder.js?v=87c20b03';
-import{glass}from'./facade.js?v=87c20b03';
-import{Kit,LM0}from'./lm_bbc_kit.js?v=87c20b03';
+import{MAT}from'./builder.js?v=bfe8897f';
+import{glass}from'./facade.js?v=bfe8897f';
+import{Kit,LM0}from'./lm_bbc_kit.js?v=bfe8897f';
 const PI=Math.PI,{sin,cos,max,min,round,hypot}=Math;
 export class GK extends Kit{
   constructor(c,look={}){super(c);this.L=look;this.hi='hero'}

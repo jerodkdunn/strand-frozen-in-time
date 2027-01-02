@@ -1,12 +1,12 @@
 // Theatre Royal, Haymarket (John Nash, 1821): six Corinthian columns with gilded capitals standing out over the pavement, the sheer stucco wall behind with its row of rosette windows.
 // The front was measured in one frontal photograph whose camera is solved against the survey outline; rear and roofs follow the survey.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{sign,cornice}from'./facade.js?v=87c20b03';
-import{lump}from'./orders.js?v=87c20b03';
-import{sweep,arc}from'./lm_npg_kit.js?v=87c20b03';
-import{capital,leaf}from'./lm_haymarket_cap.js?v=87c20b03';
-import{arms}from'./lm_haymarket_orn.js?v=87c20b03';
-import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,lit,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{sign,cornice}from'./facade.js?v=bfe8897f';
+import{lump}from'./orders.js?v=bfe8897f';
+import{sweep,arc}from'./lm_npg_kit.js?v=bfe8897f';
+import{capital,leaf}from'./lm_haymarket_cap.js?v=bfe8897f';
+import{arms}from'./lm_haymarket_orn.js?v=bfe8897f';
+import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,lit,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=bfe8897f';
 const G=12.9,CREAM=[216,203,178],TRIM=[222,210,186],WHITE=[236,234,226],GOLD=Object.assign([222,170,58],{mt:.95}),IRON=[22,22,24],SLATE=[104,108,114],LEAD=[150,152,150],WOOD=[36,22,13],GLASS=[236,232,222];
 const N0=[-623.8,-132.72],S0=[-614.47,-150.18],BODY=[N0,S0,[-588.97,-136.38],[-579.75,-131.38],[-591.32,-109.14],[-607.51,-117.94],[-605.13,-122.38]];
 const C=9.9,SP=2.83,R=.42,DP=4.6,CX=[0,1,2,3,4,5].map(i=>C+(i-2.5)*SP),AC=[-2,-1,0,1,2].map(i=>9.72+i*2.62);

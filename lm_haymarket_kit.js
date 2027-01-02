@@ -1,6 +1,6 @@
 // Shared by the three Haymarket buildings: colours, clear glass, walls that carry baked light, and local axes for roofs and tower tops.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{glass}from'./facade.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{glass}from'./facade.js?v=bfe8897f';
 export const hyp=Math.hypot,PI=Math.PI,cos=Math.cos,sin=Math.sin;
 export const S={};                                        // the running build: S.ctx, S.B, S.low
 export const begin=c=>{S.ctx=c;S.B=c.B;S.low=c.B.low?1:0;c.B.R=null;c.B.flag=0;c.B.ao=1;c.B.emis=0};

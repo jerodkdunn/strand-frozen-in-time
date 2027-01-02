@@ -1,5 +1,5 @@
 // Shared tools of the Leicester Square pieces: axes, sloped sweeps along a line, leaves, small street things, signs.
-import{MAT,Frame}from'./builder.js?v=87c20b03';import{kit,inside}from'./lm_marylebone_kit.js?v=87c20b03';import{sign}from'./facade.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';import{kit,inside}from'./lm_marylebone_kit.js?v=bfe8897f';import{sign}from'./facade.js?v=bfe8897f';
 export{MAT,Frame,inside,sign};
 export const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 export const local=(ctx,O=[0,0],deg=0,kind='hero')=>{const K=kit(ctx,O,deg,kind),B=K.B,low=K.low;

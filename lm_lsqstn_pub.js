@@ -1,5 +1,5 @@
 // The Porcupine, Charing Cross Road: the dark brick public house that closes the block north of the station, with its black timber front and gilt name.
-import{MAT}from'./builder.js?v=87c20b03';
+import{MAT}from'./builder.js?v=bfe8897f';
 const P=[[-381.98,214.09],[-381.87,223.03],[-386.42,222.92],[-392.17,217.05],[-392.23,213.92]],BR=[92,82,72],WH=[206,201,188],BK=[24,24,25],GD=[206,168,92],RD=[150,74,46],SASH=[226,222,210],PI=Math.PI;
 export const RING=P;
 export function build(ctx,T){const{B,low,set,bake,fr,at,fine,mld,run,op,wall,jamb,pane,arc,box,poly,slope,pl,say,lump,slab,lantern,teeth,post,tube}=T,K0=B.bake,GH=ctx.GH,br=()=>set(MAT.BRICK,BR),wh=()=>pl(WH),lit=(v,f)=>{B.emis=v;f();B.emis=0};

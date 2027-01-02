@@ -1,9 +1,9 @@
 // The Cumberland, F. J. Wills for J. Lyons & Co., 1933: Portland stone to Oxford Street with three giant orders, each holding an oriel; red brick between stone ends round the corner.
 // s is measured along each side from the corner on the left as you face it, as it was read off the photographs; heights are metres above sea level.
-import{MAT}from'./builder.js?v=87c20b03';
-import{corinthian}from'./orders.js?v=87c20b03';
-import{column,sign}from'./facade.js?v=87c20b03';
-import{claim,inset}from'./lm_picc_kit.js?v=87c20b03';
+import{MAT}from'./builder.js?v=bfe8897f';
+import{corinthian}from'./orders.js?v=bfe8897f';
+import{column,sign}from'./facade.js?v=bfe8897f';
+import{claim,inset}from'./lm_picc_kit.js?v=bfe8897f';
 const A=MAT.ASHLAR,ST=[204,194,174],STD=[190,180,160],BR=[90,57,49],BRD=[80,51,44],BLK=[24,24,26],WH=[240,240,236],DK=[44,46,50],LT=[226,226,220];
 const SW=[-2511.12,412.13],SE=[-2447.35,424.88],ES=[-2446.06,426.62],EN=[-2465.03,493.74],NE=[-2467.6,495.78],NW=[-2532.12,483.89],WN=[-2534.41,480.9],WS=[-2513.35,413.53];
 const OUT=[SW,SE,ES,EN,NE,NW,WN,WS];

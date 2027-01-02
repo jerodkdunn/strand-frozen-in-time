@@ -1,20 +1,20 @@
-import{withKinds}from'./bollards.js?v=87c20b03';
-import{paveBits}from'./pavebits.js?v=87c20b03';
-import{tube,tubePlan}from'./tube.js?v=87c20b03';
-import{placeTree,shade}from'./trees.js?v=87c20b03';
-import{rooftops}from'./rooftops.js?v=87c20b03';
-import{terraces}from'./terraces.js?v=87c20b03';
+import{withKinds}from'./bollards.js?v=bfe8897f';
+import{paveBits}from'./pavebits.js?v=bfe8897f';
+import{tube,tubePlan}from'./tube.js?v=bfe8897f';
+import{placeTree,shade}from'./trees.js?v=bfe8897f';
+import{rooftops}from'./rooftops.js?v=bfe8897f';
+import{terraces}from'./terraces.js?v=bfe8897f';
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{ramps}from'./ramps.js?v=87c20b03';
-import{PATH2}from'./westminster.js?v=87c20b03';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=87c20b03';
-import{building,ground,inPoly}from'./core.js?v=87c20b03';
-import{lettering}from'./brands.js?v=87c20b03';
-import{LANDMARKS}from'./landmarks.js?v=87c20b03';
-import{nameplates,nearestWall}from'./plates.js?v=87c20b03';
-import{bikes}from'./cycle.js?v=87c20b03';
-import{hedges,gardens}from'./garden.js?v=87c20b03';
-import{deckIndex,decks}from'./deck.js?v=87c20b03';import{trueDecks}from'./lm_bridge_kit.js?v=87c20b03';
+import{ramps}from'./ramps.js?v=bfe8897f';
+import{PATH2}from'./westminster.js?v=bfe8897f';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=bfe8897f';
+import{building,ground,inPoly}from'./core.js?v=bfe8897f';
+import{lettering}from'./brands.js?v=bfe8897f';
+import{LANDMARKS}from'./landmarks.js?v=bfe8897f';
+import{nameplates,nearestWall}from'./plates.js?v=bfe8897f';
+import{bikes}from'./cycle.js?v=bfe8897f';
+import{hedges,gardens}from'./garden.js?v=bfe8897f';
+import{deckIndex,decks}from'./deck.js?v=bfe8897f';import{trueDecks}from'./lm_bridge_kit.js?v=bfe8897f';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export function areaHeights(D,marks=[]){

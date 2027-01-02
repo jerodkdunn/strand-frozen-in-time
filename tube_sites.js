@@ -25,9 +25,6 @@ export const SITES=[
   {n:'Marble Arch',k:'stair',at:[-2484.13,226.85],hd:-14.7,w:2,l:4.5,s:'plain',g:'plate',t:'SUBWAY'},
   // Hyde Park Corner
   // Knightsbridge
-  {n:'Knightsbridge',k:'front',at:[-2619.4,-869.5],hd:166.5,b:12652,w:3.7,h:3.6,H:.42,c:'black',t:'KNIGHTSBRIDGE STATION',d:.25,door:3,disc:[1.85,4.95,.4,.25]},
-  {n:'Knightsbridge',k:'front',at:[-2692,-928.2],hd:133.5,b:12673,w:6,h:3.9,H:.55,c:'navy',t:'KNIGHTSBRIDGE STATION',d:.25,door:4,flag:[5.5,5,.45]},
-  {n:'Knightsbridge',k:'stair',at:[-2772.02,-1101.69],hd:-49.5,w:2.4,l:5,s:'plain',g:'plate',t:'KNIGHTSBRIDGE STATION',pole:[1.75,.1,3.3,.42]},
   // Lancaster Gate: one long band, the words over the doors at its right, a roundel on the wall above
   {n:'Lancaster Gate',k:'front',at:[-3657.8,224.2],hd:168.6,b:8140,w:19,h:4.3,H:.52,c:'black',t:'LANCASTER GATE STATION',tx:.75,d:.3,door:6.5,dx:.75,disc:[12.9,6.4,.62]},
   // Paddington

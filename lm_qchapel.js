@@ -3,10 +3,10 @@
 // Set out on the survey's west corner and read off nine street photographs whose cameras were solved together: one square-on elevation to
 // scale for the chapel's west front, one each for the residence's west and south walls and for the garden wall.
 // Local axes: s runs south along the west front from its north corner, e runs east, both in metres; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{sign}from'./facade.js?v=87c20b03';
-import{kit,IRON}from'./lm_stjames_kit.js?v=87c20b03';
-import{wallside}from'./lm_qchapel_wall.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{sign}from'./facade.js?v=bfe8897f';
+import{kit,IRON}from'./lm_stjames_kit.js?v=bfe8897f';
+import{wallside}from'./lm_qchapel_wall.js?v=bfe8897f';
 const PI=Math.PI,O=[-1003.74,-536.06],U=[.49514,-.86881],E=[.86881,.49514];
 export const P=(s,e)=>[O[0]+U[0]*s+E[0]*e,O[1]+U[1]*s+E[1]*e];
 export const inv=(x,y)=>[(x-O[0])*U[0]+(y-O[1])*U[1],(x-O[0])*E[0]+(y-O[1])*E[1]];

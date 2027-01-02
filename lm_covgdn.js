@@ -1,8 +1,8 @@
 // Covent Garden Station, Piccadilly line (Leslie W. Green, 1907), survey building 27835: the ox-blood corner of Long Acre and James Street, with its three later brick storeys.
 // Plan from the survey; every height and opening measured by crossing sight lines from street photographs with solved cameras. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{ug,claim,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=87c20b03';
-import{openRing}from'./lm_picc_kit.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{ug,claim,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=bfe8897f';
+import{openRing}from'./lm_picc_kit.js?v=bfe8897f';
 export const NUM=[27835,32092,32096,32097,32106];
 const GREY=[50,56,58],GREYD=[30,34,36],SKYB=[112,142,188],NAVY=[14,20,58],TFL=[18,32,120],YEL=[214,168,34],BRK=[100,62,52],BRKD=[78,48,41],CREAM=[222,212,184],STEEL=[168,172,174],OX=[84,41,38],OXD=[48,21,20],OXL=[96,48,44],OXF=[76,35,33];
 // the plan: Long Acre from A to Z, James Street from J to V, a short splay between them

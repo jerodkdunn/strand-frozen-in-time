@@ -1,8 +1,8 @@
 // The London Palladium, Argyll Street (Frank Matcham 1910, the temple front kept from the Corinthian Bazaar of 1868): set out from four photographs solved together.
 // Axes: s runs south along the front from the middle of the temple, d stands out towards the street, heights are metres above the pavement G.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{glass}from'./facade.js?v=87c20b03';
-import{lump,corinthian}from'./orders.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{glass}from'./facade.js?v=bfe8897f';
+import{lump,corinthian}from'./orders.js?v=bfe8897f';
 export const NUM=[31769];
 const G=25.3,U=[.45178,-.89206],D=[-.89206,-.45178],O=[-1253.69+U[0]*16.37,540.44+U[1]*16.37],M=(s,d)=>[O[0]+U[0]*s+D[0]*d,O[1]+U[1]*s+D[1]*d];
 const COL=[-9.85,-7.21,-4.37,4.37,7.21,9.85],AX=-.35,WD=-.47,HW=10.12,EF=-.1;

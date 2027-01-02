@@ -1,5 +1,5 @@
 // Bomber Command Memorial, Green Park, 2012: Liam O'Connor, architect; Philip Jackson, sculptor of the crew. Set out from eight photographs solved together.
-import{MAT}from'./builder.js?v=87c20b03';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=87c20b03';
+import{MAT}from'./builder.js?v=bfe8897f';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=bfe8897f';
 // local axes: x along the front (right as seen from the park), y toward Piccadilly, h above the paving
 export const BC={o:[-1830.9,-723.25],X:[.8065,.591],z:16.41};
 const S=[214,207,190],SI=[212,203,183],SD=[196,189,171],SHADE=[150,143,128],IRON=[26,29,28],LEADC=[112,116,120],AL=[132,125,112],BRZ=Object.assign([62,54,45],{mt:.8}),GR=[86,54,54],GRP=[98,63,62];

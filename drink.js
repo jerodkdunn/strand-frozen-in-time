@@ -1,7 +1,7 @@
 // The drinking fountain of 1960 against the west wall of Trafalgar Square.
 // Every radius, height and the niche outline are measured off artfletch's photogrammetry (CC BY 4.0, zenodo.org/records/10344513); u is one scan unit.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{SW,SH}from'./brands.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{SW,SH}from'./brands.js?v=bfe8897f';
 const S=.23,GR=[156,150,140],PI=Math.PI;
 // column, step in, bowl, rim, and back down inside: [radius, height above the rim]
 const TURN=[[.96,-3.74],[.965,-3.38],[.93,-3.32],[.84,-3.25],[.814,-3.12],[.814,-1.19],[.80,-1.15],[.748,-1.13],[.748,-.88],[.90,-.84],[1.03,-.75],[1.12,-.66],[1.18,-.58],[1.24,-.49],[1.29,-.42],[1.37,-.34],[1.49,-.27],[1.53,-.19],[1.55,-.10],[1.585,.02],[1.57,.07],[1.52,.09],[1.27,.07],[1.23,.03],[1.16,-.10],[1.0,-.14],[.2,-.165],[.16,-.10],[.13,-.06],[0,-.05]];

@@ -1,10 +1,10 @@
 // Whiteleys, Queensway (Belcher & Joass 1911, carried north by Curtis Green 1925): the kept stone fronts with the 2020s rebuilding behind and above.
 // F is the whole historic front as one path: Porchester Gardens from west to east, round the south-east corner, north up Queensway, round the north-east corner. Heights are above sea level.
 // The south-east corner (columns, bowed windows, balconies, ground order) is measured from street photographs.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{glass,sign,balustrade}from'./facade.js?v=87c20b03';
-import{lump,swag}from'./orders.js?v=87c20b03';
-import{flag}from'./palace.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{glass,sign,balustrade}from'./facade.js?v=bfe8897f';
+import{lump,swag}from'./orders.js?v=bfe8897f';
+import{flag}from'./palace.js?v=bfe8897f';
 export const NUM=[5973];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;

@@ -14,7 +14,7 @@ import streets as ST
 from streets import L,xy,polys,lines
 WX0,WY0,WX1,WY1=-7800,-4000,5000,4600
 REG=box(-560,-400,500,340);BD=Polygon(xy(L('boundary'))).buffer(0)
-TL=[(json.load(open('tools/areas/'+f)),f[:-5]) for f in sorted(os.listdir('tools/areas')) if f.endswith('.json')]
+TL=[(json.load(open('tools/areas/'+f)),f[:-5]) for f in sorted((f for f in os.listdir('tools/areas') if f.endswith('.json')),key=lambda f:(json.load(open('tools/areas/'+f)).get('order',0),f))]
 def tile(x,y):
     for k,(t,_) in enumerate(TL):
         b=t['box']

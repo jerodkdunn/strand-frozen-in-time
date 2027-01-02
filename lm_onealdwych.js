@@ -1,7 +1,7 @@
 // One Aldwych, built in 1907 as the offices of the Morning Post (Mewes and Davis, a steel frame dressed in Norwegian granite), since 1998 a hotel.
 // A long thin wedge with a round prow. Plan, levels and bays are triangulated from street photographs with solved cameras, the roof from the 1 m survey from the air: see CREDITS.txt.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{sign}from'./facade.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{sign}from'./facade.js?v=bfe8897f';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,LU=1/2048,mix=(a,b,t)=>a+(b-a)*t,RAD=PI/180,brg=b=>[sin(b*RAD),cos(b*RAD)],HOTEL=623;
 const STONE=[181,173,158],PALE=[188,181,167],GRAN=[170,165,156],DARK=[118,112,102],FRAME=[25,28,29],IRON=[29,36,35],COPPER=[118,176,149],COPD=[92,146,124],SLATE=[84,83,77],GILT=Object.assign([206,164,74],{mt:.95}),BLACK=[17,18,20];
 // ---------------------------------------------------------------- the plan: one path round the block, the street on the right hand

@@ -1,7 +1,7 @@
 // Maida Vale Station, Bakerloo line (Stanley A. Heaps, 1915), survey building 17469, with its lower wing along Randolph Avenue (17473, now a restaurant).
 // Plan from the survey; openings, arches, letters and heights measured on photographs with solved cameras. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{ug,claim,OX,OXD,OXL,FAI,NAVY,BLUE,IVORY,BLACK,IRON,E}from'./lm_ug_kit.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{ug,claim,OX,OXD,OXL,FAI,NAVY,BLUE,IVORY,BLACK,IRON,E}from'./lm_ug_kit.js?v=bfe8897f';
 export const NUM=[17469,17473];
 const E0=[-4371.18,2242.34],E1=[-4381.56,2234.87],W0=[-4382.57,2230.92],W1=[-4376.44,2222.35],R1=[-4371.81,2216.05],R2=[-4364.14,2221.56],R3=[-4366.55,2224.68],R4=[-4363.36,2227.26],IN=[-4365.78,2230.22],E9=[-4363.51,2231.9];
 const OUT=[E0,E1,W0,W1,R1,R2,R3,R4,IN,E9];

@@ -1,8 +1,8 @@
 // New Zealand House (Robert Matthew, 1963): a glass tower of thin stone-edged floors standing on a four-storey glass podium.
 // Plan from the survey outlines; storeys, bays and levels measured in two photographs with the survey corners as control.
-import{MAT,Frame}from'./builder.js?v=87c20b03';
-import{sign}from'./facade.js?v=87c20b03';
-import{S,PI,cos,sin,mt,bake,at,near,h1,win,wall,bare,poly,xy,rod,walls,face,apron,flat,round}from'./lm_haymarket_kit.js?v=87c20b03';
+import{MAT,Frame}from'./builder.js?v=bfe8897f';
+import{sign}from'./facade.js?v=bfe8897f';
+import{S,PI,cos,sin,mt,bake,at,near,h1,win,wall,bare,poly,xy,rod,walls,face,apron,flat,round}from'./lm_haymarket_kit.js?v=bfe8897f';
 const G=11,STONE=[164,158,147],WEATH=[148,142,132],BEAM=[138,131,120],DK=[34,35,37],STEEL=[132,128,120],BAR=[92,94,92],GL=[120,126,126],SIL=[196,198,196];
 const T=[[-611.37,-227.22],[-624.79,-201.96],[-642.01,-211.06],[-628.58,-236.33]];            // tower SE, NE, NW, SW
 const P=[[-600.68,-229.89],[-625.70,-184.57],[-633.59,-188.93],[-632.35,-191.17],[-663.7,-208.44],[-639.88,-250.68]];
