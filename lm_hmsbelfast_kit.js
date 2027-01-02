@@ -1,5 +1,5 @@
 // HMS Belfast: the ship's own kit. Frame: x to the bow (west), y to port (south, the Queen's Walk side), h as surveyed afloat (waterline 3.2).
-import{MAT}from'./builder.js?v=89e9b3a4';import{Ship,curve,tab,mix}from'./lm_ships_kit.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';import{Ship,curve,tab,mix}from'./lm_ships_kit.js?v=2b0547ed';
 export{curve,tab,mix};
 export const un=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]},sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 // Admiralty disruptive paint, as it weathers today

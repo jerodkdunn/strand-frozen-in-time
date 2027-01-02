@@ -1,7 +1,7 @@
 // The building over Tottenham Court Road station: a tower with a cut corner between two lower blocks, black steel over stone bands, shops below, and the open corner with its escalators.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=2b0547ed';
 const BLK=[33,34,36],IRN=[46,46,47],DRK=[54,52,50],CRM=[201,191,174],PANE=[30,32,34],WHT=[194,206,211],BRZ=Object.assign([168,159,149],{mt:.8}),BLUE=[38,34,104],TILE=[196,210,202];
 // ---- plan, seen from above; every front is walked with the street on the right
 export const A=[-550.9,714.7],BB=[-559.4,723.25],R7=[-542.76,670.11],O1=[-590.2,722.4],O2=[-608.5,719.5];

@@ -1,7 +1,7 @@
 // The gateway stair outside 140 Park Lane, with the big roundel through its beam, and the old concrete subway pavilion on the island.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{cutOut,mend,fillHole,well,inside}from'./lm_cx_kit.js?v=89e9b3a4';
-import{claim}from'./lm_picc_kit.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{cutOut,mend,fillHole,well,inside}from'./lm_cx_kit.js?v=2b0547ed';
+import{claim}from'./lm_picc_kit.js?v=2b0547ed';
 const PV=[[-2482.61,354.61],[-2491.42,352.8],[-2489.8,344.93],[-2491.81,344.52],[-2490.07,336.02],[-2478.05,338.48],[-2479.58,345.92],[-2480.77,345.67]];
 // stair: s runs down it from the top step (south-south-east end), t across from the kerb side; the kerb side is the surveyed railing
 const Q0=[-2464.39,382.59],Q1=[-2466.19,388.85],LN=Math.hypot(Q1[0]-Q0[0],Q1[1]-Q0[1]),U=[(Q1[0]-Q0[0])/LN,(Q1[1]-Q0[1])/LN],V=[U[1],-U[0]],X=(s,t)=>[Q0[0]+U[0]*s+V[0]*t,Q0[1]+U[1]*s+V[1]*t];

@@ -1,11 +1,11 @@
 // Lyceum Theatre, Wellington Street: Samuel Beazley's Corinthian portico of 1834, the stucco fronts either side of it, the attic storeys behind, the long stucco flank,
 // the striped brick corner with its two tiers of arches, the brick range along Exeter Street and the stage back on Burleigh Street.
 // Measured from street photographs with solved cameras (points found in two to five of them at once, see CREDITS.txt). The play on its boards is invented.
-import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face,sweep,arc,line,axes,cross,pl,oc,rect,words,foldWord,letters,rakeOn,lean,band,louvre,h01,play,poster,plain}from'./lm_lyceum_kit.js?v=89e9b3a4';
-import{begin,bake,at,win,poly,flat,rim,walls,sheet}from'./lm_haymarket_kit.js?v=89e9b3a4';
-import{dentils,pila}from'./lm_npg_kit.js?v=89e9b3a4';
-import{capital}from'./lm_haymarket_cap.js?v=89e9b3a4';
-import{pub,pubPlan}from'./lm_lyceum_pub.js?v=89e9b3a4';
+import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face,sweep,arc,line,axes,cross,pl,oc,rect,words,foldWord,letters,rakeOn,lean,band,louvre,h01,play,poster,plain}from'./lm_lyceum_kit.js?v=2b0547ed';
+import{begin,bake,at,win,poly,flat,rim,walls,sheet}from'./lm_haymarket_kit.js?v=2b0547ed';
+import{dentils,pila}from'./lm_npg_kit.js?v=2b0547ed';
+import{capital}from'./lm_haymarket_cap.js?v=2b0547ed';
+import{pub,pubPlan}from'./lm_lyceum_pub.js?v=2b0547ed';
 // axes: P the portico (s from the first column towards Exeter Street), A the flank, H the cut corner, X Exeter Street, U Burleigh Street
 const P=axes([210.79,194.96],[-.5103,.86]),A=axes([199.2,207.03],[-.84,.5426]),V1=A(16.62,.1),V2=[183.04,216.27],H=axes(V1,[V2[0]-V1[0],V2[1]-V1[1]]),HL=hyp(V2[0]-V1[0],V2[1]-V1[1]),X=axes(V2,[-.863,-.505]);
 const UC=[141.87,192.19],U=axes(UC,[.522,-.853]),XL=X.inv(UC)[0],BACK=[162,159.3],UL=U.inv(BACK)[0];

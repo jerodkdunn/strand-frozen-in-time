@@ -2,9 +2,9 @@
 // iron frame with the lettered board and the roundel; the roundel on its mast, the news stand and the bollards before the arcade in Bridge Street;
 // the souvenir stalls at the foot of the bridge; and the dwarf wall with its tall railing on the south side, where no steps come up any more.
 // Every place was found from street photographs with known cameras.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{tools,cutOut,mend,well,off,mix,INK,RED,BLUE,WHITE,STEEL}from'./lm_cx_kit.js?v=89e9b3a4';
-import{shutOld}from'./lm_oxcirc.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{tools,cutOut,mend,well,off,mix,INK,RED,BLUE,WHITE,STEEL}from'./lm_cx_kit.js?v=2b0547ed';
+import{shutOld}from'./lm_oxcirc.js?v=2b0547ed';
 const hyp=Math.hypot,PI=Math.PI,cos=Math.cos,sin=Math.sin;
 // l/r = left and right as one walks down; 0 = the top step under the frame, 1 = the far end
 const WELLS=[

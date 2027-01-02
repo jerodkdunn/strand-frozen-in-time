@@ -1,9 +1,9 @@
 // Bedford Chambers (Henry Clutton for the ninth Duke of Bedford, 1877-79), the arcaded block on the north side of the Covent Garden piazza.
 // s runs along the piazza front from its west end and up James Street from the corner, d outward from the face of the stone piers, heights above sea level.
 // Bay width, levels and setbacks come from six photographs solved together with the map outline and the laser survey.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{glass,sign}from'./facade.js?v=89e9b3a4';
-import{kit}from'./lm_mch_kit.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{glass,sign}from'./facade.js?v=2b0547ed';
+import{kit}from'./lm_mch_kit.js?v=2b0547ed';
 const PI=Math.PI,NUM=175,W=[-77.35,252.67],E=[-47.13,274.22],N=[-58.38,290.83];
 const BACK=[[-68.56,283.55],[-65.93,279.44],[-68.53,277.9],[-67.49,276.39],[-77.62,269.02],[-86.05,264.53]];
 // bays

@@ -1,9 +1,9 @@
 // Cellar Door (the glass pavilion over the stairs of the old public lavatory at Aldwych) and Wellington Street as it is now, from Aldwych to Exeter Street:
 // the two-way cycle track C10, tarmac near Aldwych and grey blocks beyond, flush with the pavement, with its markings, bollards, round planters and cycle hire dock.
 // Every place and size is measured off street photographs with solved cameras: see CREDITS.txt.
-import{MAT,Frame,rng}from'./builder.js?v=89e9b3a4';
-import{tools,cutOut,mend,well,inside}from'./lm_cx_kit.js?v=89e9b3a4';
-import{sign}from'./facade.js?v=89e9b3a4';
+import{MAT,Frame,rng}from'./builder.js?v=2b0547ed';
+import{tools,cutOut,mend,well,inside}from'./lm_cx_kit.js?v=2b0547ed';
+import{sign}from'./facade.js?v=2b0547ed';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,LU=1/2048,mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/100,a[i+1]/100]);return r};
 // ---------------------------------------------------------------- the street: s metres from Aldwych along the middle line, d metres to the hotel's side of it
 const CP=[[232.3,174.2],[230.6,177],[226.7,183.2],[222.7,189.4],[218.3,196],[213.9,202.8],[210.6,207.9],[206.8,212.3],[202,216.5],[196.5,220.4],[190,224]];

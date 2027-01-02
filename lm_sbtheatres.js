@@ -1,6 +1,6 @@
 // The National Theatre, which stands in the eastern piece of the map. The rest of the South Bank theatres are in lm_sbtheatres_w.js.
-import{clearSite}from'./lm_sbtheatres_site.js?v=89e9b3a4';
-import{nt}from'./lm_sbtheatres_nt.js?v=89e9b3a4';
+import{clearSite}from'./lm_sbtheatres_site.js?v=2b0547ed';
+import{nt}from'./lm_sbtheatres_nt.js?v=2b0547ed';
 const ROWS=[231,...Array.from({length:16},(_,i)=>1077+i)].map(i=>400000+i),MINE=new Set(ROWS);
 export function plan(ctx){for(const b of ctx.D.b)if(MINE.has(b.i)||b.o!=null&&MINE.has(b.o))b.hero='sbtheatres';clearSite(ctx)}
 export function build(ctx){nt(ctx)}

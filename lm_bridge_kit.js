@@ -1,6 +1,6 @@
 // Three Thames road bridges on their true line: where each stands, how its roadway rises and falls, how it lands, and the plates, bars and ribs they are all drawn with.
 // s runs along the bridge from the middle of the river, minus toward Westminster; d is to the right of someone walking away from Westminster (upstream); h is metres above the sea.
-import{bikes}from'./cycle.js?v=89e9b3a4';import{MAT,Frame}from'./builder.js?v=89e9b3a4';
+import{bikes}from'./cycle.js?v=2b0547ed';import{MAT,Frame}from'./builder.js?v=2b0547ed';
 export const mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>{t=clamp(t);return t*t*(3-2*t)};
 const tab=(T,s)=>{if(s<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(s<=T[i][0]){const a=T[i-1],b=T[i],p=T[Math.max(0,i-2)],q=T[Math.min(T.length-1,i+1)],L=b[0]-a[0],u=(s-a[0])/L,m0=(b[1]-p[1])/(b[0]-p[0])*L,m1=(q[1]-a[1])/(q[0]-a[0])*L,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[1]+(u3-u2)*m1}return T[T.length-1][1]};
 // c: the middle; a: map direction in degrees; W: half the width between the parapets; k: kerb each side [left,right]; q: where the parapets end and the land takes the bridge; e: where the roadway has come down to the street

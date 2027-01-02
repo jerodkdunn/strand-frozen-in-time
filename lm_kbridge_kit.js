@@ -1,7 +1,7 @@
 // Shared pieces for the junction at Knightsbridge station: bays that carry their mouldings round them, gables, dormers, chimneys, slate slopes.
 // A wall is a Frame: s to the right as you face it, d towards you, h metres above sea level.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{mk}from'./lm_marblest_kit.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{mk}from'./lm_marblest_kit.js?v=2b0547ed';
 export const SLATE=[92,96,104],LEADC=[132,136,136],SASH=[228,226,218],BLK=[24,25,27],GREY=[74,78,84],WHITE=[240,240,236],BLUE=[24,34,120],RED=[206,32,36];
 export const kitFor=ctx=>{const K=mk(ctx),{B,low,set,bake,at,fr,wall,op,box,fine,pl,slab,poly,sub,face}=K,PI=Math.PI;
   // on the headset a window is its glass set flush in the opening, and the small strings are left out

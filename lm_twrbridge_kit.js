@@ -1,8 +1,8 @@
 // Tower Bridge: its true line, levels and curves, and the shapes every part of it is drawn with.
 // s runs north along the bridge from the middle of the river, d is to the right (east, downstream), h is metres above the sea.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{kit,mix,clamp,ease}from'./lm_bridge_kit.js?v=89e9b3a4';
-import{gwin,arc}from'./gothic.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{kit,mix,clamp,ease}from'./lm_bridge_kit.js?v=2b0547ed';
+import{gwin,arc}from'./gothic.js?v=2b0547ed';
 export{mix,clamp,ease,MAT,Frame};
 export const tab=(T,s)=>{if(s<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(s<=T[i][0]){const a=T[i-1],b=T[i],p=T[Math.max(0,i-2)],q=T[Math.min(T.length-1,i+1)],L=b[0]-a[0],u=(s-a[0])/L,m0=(b[1]-p[1])/(b[0]-p[0])*L,m1=(q[1]-a[1])/(q[0]-a[0])*L,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[1]+(u3-u2)*m1}return T[T.length-1][1]};
 export const lin=(T,s)=>{if(s<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(s<=T[i][0])return mix(T[i-1][1],T[i][1],(s-T[i-1][0])/(T[i][0]-T[i-1][0]));return T[T.length-1][1]};

@@ -1,12 +1,12 @@
 // His Majesty's Theatre (C. J. Phipps, 1897): French Renaissance front of two wings and a five-bay loggia under a square dome.
 // Front levels and bays come from three photographs solved together with the survey outline and the floors of New Zealand House; the far end of the Charles II Street side and the rear are inferred.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{sign}from'./facade.js?v=89e9b3a4';
-import{lump}from'./orders.js?v=89e9b3a4';
-import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=89e9b3a4';
-import{capital,leaf,volute}from'./lm_haymarket_cap.js?v=89e9b3a4';
-import{frond,band as strap,scroll,boss,badge,cartouche,mask,arms}from'./lm_haymarket_orn.js?v=89e9b3a4';
-import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{sign}from'./facade.js?v=2b0547ed';
+import{lump}from'./orders.js?v=2b0547ed';
+import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=2b0547ed';
+import{capital,leaf,volute}from'./lm_haymarket_cap.js?v=2b0547ed';
+import{frond,band as strap,scroll,boss,badge,cartouche,mask,arms}from'./lm_haymarket_orn.js?v=2b0547ed';
+import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=2b0547ed';
 const ST=[188,181,168],LT=[200,193,179],SH=[160,151,135],DK=[150,141,126],LEAD=[66,68,72],SLATE=[98,103,106],IRON=[24,25,27],GOLD=Object.assign([222,172,62],{mt:.95}),GRAN=[100,78,71],WOOD=[56,41,27],WH=[226,224,216],CAN=[92,98,100];
 const SE=[-625.70,-184.57],NE=[-638.75,-161.01],NW=[-677.58,-183.82],SW=[-663.7,-208.44],P5=[-632.35,-191.17],P6=[-633.59,-188.93];
 const C=13.2,CW=7.0,DC=.35,CX=[-3.68,-1.24,1.24,3.68].map(v=>C+v),BX=[-4.92,-2.46,0,2.46,4.92].map(v=>C+v),G=11.9;

@@ -1,13 +1,13 @@
 // Embankment Station (H. W. Ford, 1914): the stone pavilion between Villiers Street and the river, its two fronts, the ticket hall you can walk through,
 // the kiosks and bollards outside. Measured from street photographs with solved cameras (see CREDITS.txt), the city's laser survey and the map.
 // x east, y north, h metres above sea level. u runs along the passage from the Villiers Street door to the river door, v to the right of it.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{claim,E}from'./lm_ug_kit.js?v=89e9b3a4';
-import{openRing}from'./lm_picc_kit.js?v=89e9b3a4';
-import{tools,fillHole,inside,INK,STEEL,WHITE}from'./lm_cx_kit.js?v=89e9b3a4';
-import{bollard,castBollard}from'./lm_bollard.js?v=89e9b3a4';
-import{hungerford,noTree,stairH}from'./lm_embstn_bridge.js?v=89e9b3a4';
-import{hungerfordHouse,HH}from'./lm_embstn_hh.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{claim,E}from'./lm_ug_kit.js?v=2b0547ed';
+import{openRing}from'./lm_picc_kit.js?v=2b0547ed';
+import{tools,fillHole,inside,INK,STEEL,WHITE}from'./lm_cx_kit.js?v=2b0547ed';
+import{bollard,castBollard}from'./lm_bollard.js?v=2b0547ed';
+import{hungerford,noTree,stairH}from'./lm_embstn_bridge.js?v=2b0547ed';
+import{hungerfordHouse,HH}from'./lm_embstn_hh.js?v=2b0547ed';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 export const NUM=[1383,1379,1378,1381,28016,28011,28012,28013];
 const S_V=[[188,181,164],[170,163,146],[200,193,177]],S_R=[[166,158,141],[150,142,126],[180,172,155]],SOOT=[104,98,87],TILE=[226,221,206],BLK=[26,26,28],NAVY=[20,26,74],SIGNB=[24,38,128],YEL=[226,176,30],BRK=[150,126,92];

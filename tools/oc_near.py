@@ -8,11 +8,40 @@ b=open(f'{S}/glb/{ID}.glb','rb').read();l=struct.unpack_from('<I',b,12)[0];j=jso
 def acc(i):
     a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];n=a['count']*{'SCALAR':1,'VEC3':3}[a['type']];return np.frombuffer(b,{5126:'<f4',5123:'<u2',5125:'<u4'}[a['componentType']],n,o+v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(a['count'],-1)
 look_glass=lambda n:n.split()[0] in('glass','lit') or n.split('#')[1] in('39434b','38424a','414c54')
-FC=[];MT=[]
+FC=[];MT=[];WN=0
+def wind(P,T,n,A):
+    """some makers wind a closed solid inside out, or a face against its neighbours (their viewer draws both sides): every shell is made to agree with itself and closed ones to face out"""
+    T=T.copy();n=n.copy();e={}
+    for t,(a,c,d) in enumerate(T):
+        for u,v in((a,c),(c,d),(d,a)):e.setdefault((min(u,v),max(u,v)),[]).append((t,u<v))
+    nb=[[] for _ in T]
+    for r in e.values():
+        if len(r)==2:(t,a),(u,b)=r;nb[t].append((u,a==b));nb[u].append((t,a==b))
+    seen=np.full(len(T),-1);flip=np.zeros(len(T),bool);shells=[]
+    for s in range(len(T)):
+        if seen[s]>=0:continue
+        q=[s];seen[s]=len(shells);k=0
+        while k<len(q):
+            t=q[k];k+=1
+            for u,same in nb[t]:
+                if seen[u]<0:seen[u]=seen[s];flip[u]=flip[t]^same;q.append(u)
+        q=np.array(q);f=flip[q];
+        if A[q][f].sum()>A[q][~f].sum():flip[q]=~f
+        shells.append(q)
+    Z=np.where(flip[:,None],T[:,::-1],T);op=np.zeros(len(shells),bool)
+    for r in e.values():
+        if len(r)%2:
+            for t,_ in r:op[seen[t]]=True
+    for i,q in enumerate(shells):
+        g=P[Z[q]]-P[Z[q]].mean((0,1));v=np.einsum('ij,ij->i',np.cross(g[:,0],g[:,1]),g[:,2]).sum()/6
+        if not op[i] and v<-1e-6:flip[q]=~flip[q]
+    T[flip]=T[flip][:,::-1];n[flip]*=-1;return T,n,int(flip.sum())
 for q in j['meshes'][0]['primitives']:
     nm=j['materials'][q['material']]['name'];MT.append(nm);p=acc(q['attributes']['POSITION']).astype(float);p=np.c_[p[:,0]+m['x'],-p[:,2]+m['y'],p[:,1]+m['z']];ix=acc(q['indices']).ravel().astype(int)
     r,iv=np.unique(np.round(p*100).astype(int),axis=0,return_inverse=True);P=r/100;T=iv.ravel()[ix].reshape(-1,3);n=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]);A=np.linalg.norm(n,axis=1);k=A>2e-4;T=T[k];n=n[k]/A[k,None];A=A[k]/2
-    gl=look_glass(nm);e={};I=[];J=[] # panes may be wound either way round: taken as one, and turned to face out with their wall
+    gl=look_glass(nm)
+    if not gl:T,n,wn=wind(P,T,n,A);WN+=wn
+    e={};I=[];J=[] # panes may be wound either way round: taken as one, and turned to face out with their wall
     for t,(a,c,d) in enumerate(T):
         for u,v in((a,c),(c,d),(d,a)):
             f=(min(u,v),max(u,v))
@@ -67,7 +96,7 @@ V=[];X=[];G=[]
 for f in FC:
     V.append(np.round((f['p']-[x0,y0,z0])*100).astype('<i2'));X.append(f['t'].astype('<u2'));G+=[f['m']|(256 if f['a']>.9 else 0)|(512 if f['dbl'] else 0),f['w'],len(f['p']),len(f['t'])]
 E=lambda a:base64.b64encode(a.tobytes()).decode();open(f'src/oc_{NM}.js','w').write(f"// {m['name']}: shapes from OpenCities (opencities.dev, {m['made_by']}), (c) OpenStreetMap contributors, {m['licence']}; made by tools/oc_near.py\nexport default"+json.dumps(dict(o=[x0,y0,z0],m=MT,w=[[*[round(float(v),2) for v in(*a,*c,z0_,z1_)]] for a,c,z0_,z1_,_,_ in W],g=E(np.array(G,'<i2')),v=E(np.concatenate(V)),t=E(np.concatenate(X))),separators=(',',':'))+';\n')
-print('panes turned',FL);print(ID,'faces',len(FC),'walls with light',len(W),'of',sum(f['w']>=0 for f in FC),'big for headset',sum(len(f['t']) for f in FC if f['a']>.9),'of',sum(len(f['t']) for f in FC));import os;print(os.path.getsize(f'src/oc_{NM}.js')//1024,'KB');A=sorted(W,key=lambda w:-np.hypot(*(w[1]-w[0])));print([(np.hypot(*(w[1]-w[0])).round(1),round(w[3]-w[2],1)) for w in A[:12]])
+print('faces turned',WN,'panes turned',FL);print(ID,'faces',len(FC),'walls with light',len(W),'of',sum(f['w']>=0 for f in FC),'big for headset',sum(len(f['t']) for f in FC if f['a']>.9),'of',sum(len(f['t']) for f in FC));import os;print(os.path.getsize(f'src/oc_{NM}.js')//1024,'KB');A=sorted(W,key=lambda w:-np.hypot(*(w[1]-w[0])));print([(np.hypot(*(w[1]-w[0])).round(1),round(w[3]-w[2],1)) for w in A[:12]])
 if '-v' in sys.argv:
     d=[];
     for f in FC:

@@ -1,14 +1,15 @@
 # Where the Underground comes up: TfL's own list of station entrances, each matched to its flight of steps or to the front it opens through -> data/tube.json
 import json,math,sys,os
+# PACK=name writes packs/<name>/tube.json for that district alone
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from streets import *
 LAT0,LON0=51.5098,-0.1226;KX=111320*math.cos(math.radians(LAT0))*1.0006;KY=111250
-d=json.load(open('/tmp/s/tfl/tube.json'));E_={}
+d=json.load(open('/tmp/s/tfl/tube.json'));E_={};x0,y0,x1,y1=json.load(open(PD+'meta.json'))['box'] if PACK else(-6700,-2900,900,3600)
 def walk(s,top,modes):
     m=s.get('modes') or modes
     if s['stopType'] in('NaptanMetroEntrance','NaptanRailEntrance'):
         n=(s.get('commonName') or top).replace(' Underground Station','').replace(' Station','').replace('(London)','').strip();x,y=(s['lon']-LON0)*KX,(s['lat']-LAT0)*KY
-        if -6700<x<900 and -2900<y<3600:E_.setdefault((round(x),round(y)),[n,x,y,s.get('indicator'),sorted(m)])
+        if x0<x<x1 and y0<y<y1:E_.setdefault((round(x),round(y)),[n,x,y,s.get('indicator'),sorted(m)])
     for c in s.get('children',[]):walk(c,top,m)
 for s in (d.get('stopPoints',d) if isinstance(d,dict) else d):walk(s,s['commonName'],s.get('modes'))
 B=[(i,g) for i,q,g in BG()];BT=STRtree([g for _,g in B])
@@ -30,7 +31,7 @@ for n,x,y,ind,modes in E_.values():
         if r:
             g=R[r[0][1]][1];t=g.project(p);a=g.interpolate(max(0,t-2)).coords[0];b=g.interpolate(min(g.length,t+2)).coords[0];l=math.dist(a,b) or 1;o['d']=[round((b[0]-a[0])/l,3),round((b[1]-a[1])/l,3)]
     out.append(o)
-json.dump(out,open('data/tube.json','w'))
+json.dump(out,open(PD+'tube.json' if PACK else 'data/tube.json','w'))
 import collections;print(len(out),collections.Counter(o['k'] for o in out))
 for o in sorted(out,key=lambda o:o['n']):
-    if -6000<o['x']<700:print(o['n'],o['k'],o['x'],o['y'],o.get('b',''),o.get('w',''),[round(math.dist(a,b),1) for a,b in zip(o.get('l',[]),o.get('l',[])[1:])],ind or '')
+    if PACK or -6000<o['x']<700:print(o['n'],o['k'],o['x'],o['y'],o.get('b',''),o.get('w',''),[round(math.dist(a,b),1) for a,b in zip(o.get('l',[]),o.get('l',[])[1:])],ind or '')

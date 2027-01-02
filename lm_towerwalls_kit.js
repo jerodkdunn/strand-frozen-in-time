@@ -1,7 +1,7 @@
 // Kit for the curtain walls of the Tower of London: ragstone faces whose colour wanders, weathered copings that step and rake, battlements, loops in pale frames, towers of any outline.
-import*as W from'./lm_whitetower_kit.js?v=89e9b3a4';
-export*from'./lm_whitetower_kit.js?v=89e9b3a4';
-import{MAT,Frame,rng,B,low,ctx,set,mul,bake,at,wall,bare,topOf,PI,cos,sin,sqrt,abs,max,min,hyp,PALE,LEAD,EP}from'./lm_whitetower_kit.js?v=89e9b3a4';
+import*as W from'./lm_whitetower_kit.js?v=2b0547ed';
+export*from'./lm_whitetower_kit.js?v=2b0547ed';
+import{MAT,Frame,rng,B,low,ctx,set,mul,bake,at,wall,bare,topOf,PI,cos,sin,sqrt,abs,max,min,hyp,PALE,LEAD,EP}from'./lm_whitetower_kit.js?v=2b0547ed';
 export const RAGM=MAT.RAG,RAGK=1; // random rubble, drawn by the shared shader
 export const KENT=[166,155,134],DARKR=[142,133,116],GREYR=[176,167,148],DRESS=[214,203,176],COPE=[140,133,117],COPED=[96,92,84],ROOFC=[112,116,120];
 const hs=(i,j)=>{const t=Math.sin(i*127.1+j*311.7)*43758.5453;return t-Math.floor(t)};

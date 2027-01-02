@@ -1,5 +1,5 @@
 // HMS Belfast: bridge, directors, funnels, both lattice masts, rigging and dressing lines.
-import{MAT}from'./builder.js?v=89e9b3a4';import{un,sub,cr,sm,D,L,A,G,W,M,BLK,MAST,FB,FD,FP,DECK,CANV,RAIL,RED,mix,ell}from'./lm_hmsbelfast_kit.js?v=89e9b3a4';import{TOP,SHEER}from'./lm_hmsbelfast_lines.js?v=89e9b3a4';import{turret,drum,bofors,hacs}from'./lm_hmsbelfast_guns.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';import{un,sub,cr,sm,D,L,A,G,W,M,BLK,MAST,FB,FD,FP,DECK,CANV,RAIL,RED,mix,ell}from'./lm_hmsbelfast_kit.js?v=2b0547ed';import{TOP,SHEER}from'./lm_hmsbelfast_lines.js?v=2b0547ed';import{turret,drum,bofors,hacs}from'./lm_hmsbelfast_guns.js?v=2b0547ed';
 // outline of the bridge, anticlockwise from the starboard after corner
 const FR=[[14.9,-4.35],[16,-3.3],[16.8,-2.1],[17.2,-.9],[17.25,.3],[17,1.4],[16.5,2.4],[15.6,3.2],[14.3,3.95]];
 export const BR=[[-3.8,-4.7],[10,-4.75],[13.6,-4.7],...FR,[12.5,4.15],[6,4.1],[-3.8,3.9]];

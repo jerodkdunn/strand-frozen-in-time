@@ -1,9 +1,9 @@
 // Chiltern Court (C. W. Clark, 1929) over Baker Street station, survey building 21590, with Farley Court (21604) which carries the same front on to
 // Allsop Place, and the small stone lodge over the subway (21588). Set out from matched street photographs and the laser survey.
 // Each street front is a Frame: s runs to the right as you face it, d comes out towards the street, heights are metres above sea level.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{claim,inset}from'./lm_picc_kit.js?v=89e9b3a4';
-import{ug}from'./lm_ug_kit.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{claim,inset}from'./lm_picc_kit.js?v=2b0547ed';
+import{ug}from'./lm_ug_kit.js?v=2b0547ed';
 const W1=[-2443.11,1483.59],W0=[-2418.03,1398.04],E0=[-2293.71,1433.44],E1=[-2302.22,1460.73],E2=[-2311.23,1484.23];
 const RING=[W0,E0,E1,E2,[-2324.13,1491.23],[-2330.39,1477.1],[-2325.01,1474.74],[-2316.75,1448.72],[-2313.94,1449.6],[-2311.72,1441.77],[-2319.26,1439.73],[-2321.84,1448],[-2401.72,1425.7],[-2410.37,1457.9],[-2419.12,1491.2],[-2426.78,1488.45],[-2424.46,1480.77],[-2431.09,1478.9],[-2433.15,1486.18],W1];
 const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),LS=len(W0,E0),T=[(E0[0]-W0[0])/LS,(E0[1]-W0[1])/LS],N=[T[1],-T[0]],C=LS/2;

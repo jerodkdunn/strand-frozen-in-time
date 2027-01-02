@@ -1,6 +1,6 @@
 // What Tower Bridge stands on and what runs over it: river piers with their terraces and cabins, the road and pavements from bank to bank, the approach viaducts, stairs, railings and lamps.
-import{MAT,C,H,pt,sd,mix,ease,lin,tab,edge,kerb,KERB,EB,PC,HP,TER,NOSE,reach,terrace,level,END,SIDE,WELL,FLIGHT,arch}from'./lm_twrbridge_kit.js?v=89e9b3a4';
-import{lump}from'./orders.js?v=89e9b3a4';
+import{MAT,C,H,pt,sd,mix,ease,lin,tab,edge,kerb,KERB,EB,PC,HP,TER,NOSE,reach,terrace,level,END,SIDE,WELL,FLIGHT,arch}from'./lm_twrbridge_kit.js?v=2b0547ed';
+import{lump}from'./orders.js?v=2b0547ed';
 const PL=MAT.PLAIN;
 // ---------------------------------------------------------------- road and pavements
 export function roadway(K){const{B,low,set,F,ctx}=K,raw=ctx.raw,Z=s=>level(s,raw),V=(p,h,n=[0,0,1],ao=1)=>{const[x,y]=pt(p[0],p[1]);return B.v(x,y,h,n[0],n[1],n[2],x,y,1/2048,1/2048,ao)},quad=(a,b,c,d,n,ao)=>{const q=[a,b,c,d].map(p=>V(p,p[2],n,ao));B.tri(q[0],q[1],q[2]);B.tri(q[0],q[2],q[3])};

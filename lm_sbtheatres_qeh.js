@@ -1,7 +1,7 @@
 // Queen Elizabeth Hall and Purcell Room (1967): ribbed windowless halls, low foyers under deep concrete hoods, a yellow stair,
 // and beneath them the undercroft with its mushroom columns, painted over by skaters. All the wall paintings are our own.
-import{SB,MAT,CONC,CONL,COND,DARK,WHITE,STEEL,PAVE,RIB,YEL,rib,ribs,beams,h1}from'./lm_sbtheatres_kit.js?v=89e9b3a4';
-import{grass}from'./lm_sbtheatres_nt.js?v=89e9b3a4';
+import{SB,MAT,CONC,CONL,COND,DARK,WHITE,STEEL,PAVE,RIB,YEL,rib,ribs,beams,h1}from'./lm_sbtheatres_kit.js?v=2b0547ed';
+import{grass}from'./lm_sbtheatres_nt.js?v=2b0547ed';
 export const QF=[429.98,-388.54,26];
 const D=8.5,SO=7.55,R=13.95;
 const FO=[[0,0],[7.3,1.8],[8.1,-1.3],[22,-.6],[24.5,-20],[24.5,-53],[18.9,-59.5],[-16.8,-44.2],[-16.5,-40.1],[-18.6,-31.7],[-13.6,-29.1],[-8.2,-19.1],[-7.6,-14.7],[-6.3,-11.6]];

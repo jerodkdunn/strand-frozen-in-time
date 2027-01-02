@@ -1,7 +1,7 @@
 // The gates: Middle Tower, Byward Tower, Bloody and Wakefield Towers, St Thomas's Tower with Traitors' Gate, and the Cradle, Well and Develin Towers along the moat.
-import{MAT,B,ctx,low,PI,cos,sin,sqrt,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,flat,arch,fill,sides,ring,quoins,face,cope,back,crenel,rhythm,loop,slit,pipe,win,tower,turret,block,box4,circle,walls,proud,stack,roof,sdir,pane,KENT,GREYR,DRESS,COPE,COPED,ROOFC,SLATE,OAK,IRON}from'./lm_towerwalls_kit.js?v=89e9b3a4';
-import{CRADLE,WAKE}from'./lm_towerwalls_data.js?v=89e9b3a4';
-import{lane,moat}from'./lm_towerwalls_ground.js?v=89e9b3a4';
+import{MAT,B,ctx,low,PI,cos,sin,sqrt,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,flat,arch,fill,sides,ring,quoins,face,cope,back,crenel,rhythm,loop,slit,pipe,win,tower,turret,block,box4,circle,walls,proud,stack,roof,sdir,pane,KENT,GREYR,DRESS,COPE,COPED,ROOFC,SLATE,OAK,IRON}from'./lm_towerwalls_kit.js?v=2b0547ed';
+import{CRADLE,WAKE}from'./lm_towerwalls_data.js?v=2b0547ed';
+import{lane,moat}from'./lm_towerwalls_ground.js?v=2b0547ed';
 const PAL=[172,161,138],ASH=[218,213,198],BYC=[196,188,170],HONEY=[184,162,122],TIM=[62,52,44],NOG=[170,84,62],PLAS=[222,214,194];
 const w1=(P,deg,y,h,w,C,o={})=>({o:o.r?arch(sdir(P,deg,C),w,y,y+h):flat(sdir(P,deg,C),w,y,y+h),n:1,...o}),w2=(P,deg,y,h,w,C,o={})=>({o:o.pt?arch(sdir(P,deg,C),w,y,y+h,{sp:y+h-w*1.1,point:1}):flat(sdir(P,deg,C),w,y,y+h),n:2,...o});
 const wl=(...a)=>ctx.colliders.push(['w',...a]);

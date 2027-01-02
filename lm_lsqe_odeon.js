@@ -1,8 +1,8 @@
 // Odeon, Leicester Square (Weedon and Mather, 1937; rebuilt inside and at street level 2018), measured from matched street photographs.
 // s runs south along the front from the corner with the purple house, d comes out into the square, h is metres above sea level.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{sign}from'./facade.js?v=89e9b3a4';
-import{putMark}from'./brands.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{sign}from'./facade.js?v=2b0547ed';
+import{putMark}from'./brands.js?v=2b0547ed';
 const BLK=[86,90,97],BLK2=[66,69,76],JET=[34,36,40],GOLD=Object.assign([206,182,118],{mt:.95}),GOLD2=[176,152,92],LILAC=[206,158,226],BLUE=[58,54,232],ALU=[226,228,232],PI=Math.PI;
 const mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));return a.map((q,i)=>q+(b[i]-q)*t)};
 // dusk over a bay, for a film that does not exist

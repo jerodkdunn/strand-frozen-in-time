@@ -1,8 +1,8 @@
 // The inner curtain wall and the thirteen towers on it, Bell round to Lanthorn, with the houses between Beauchamp and Devereux.
-import{MAT,B,ctx,low,PI,cos,sin,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,flat,arch,fill,sides,sashw,quoins,face,cope,back,crenel,rhythm,prof,loop,slit,pipe,win,tower,turret,block,box4,circle,walls,proud,stack,roof,sdir,lights,KENT,DARKR,GREYR,DRESS,COPE,COPED,ROOFC,SLATE,LEAD}from'./lm_towerwalls_kit.js?v=89e9b3a4';
-import{FLINT,BOWYER,BRICK,CONST,ARROW,SALT,LANT,BEAU}from'./lm_towerwalls_data.js?v=89e9b3a4';
-import{lane}from'./lm_towerwalls_ground.js?v=89e9b3a4';
-import{deck as ward}from'./lm_whitetower_ground.js?v=89e9b3a4';
+import{MAT,B,ctx,low,PI,cos,sin,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,flat,arch,fill,sides,sashw,quoins,face,cope,back,crenel,rhythm,prof,loop,slit,pipe,win,tower,turret,block,box4,circle,walls,proud,stack,roof,sdir,lights,KENT,DARKR,GREYR,DRESS,COPE,COPED,ROOFC,SLATE,LEAD}from'./lm_towerwalls_kit.js?v=2b0547ed';
+import{FLINT,BOWYER,BRICK,CONST,ARROW,SALT,LANT,BEAU}from'./lm_towerwalls_data.js?v=2b0547ed';
+import{lane}from'./lm_towerwalls_ground.js?v=2b0547ed';
+import{deck as ward}from'./lm_whitetower_ground.js?v=2b0547ed';
 const PAL=[172,160,136],PALN=[166,154,130],PALE_=[176,160,129],RED=[98,54,42];
 const gr=(x,y)=>ward(x,y)??lane(x,y);
 // curtain: outer face a to b (outside on the right), t thick; walk, parapet, feet outside and inside from the ground

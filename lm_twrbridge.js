@@ -1,11 +1,11 @@
 // Tower Bridge (Horace Jones and John Wolfe Barry, 1886-94): two gothic towers on river piers, lifting leaves between them, walkways above, side spans hung from curved lattice chains, abutment towers and approaches.
-import{clearBridge}from'./lm_bridge_kit.js?v=89e9b3a4';
-import{tools,deck,pt,sd,H,level,kerb,edge,END,PC}from'./lm_twrbridge_kit.js?v=89e9b3a4';
-import{tower}from'./lm_twrbridge_tower.js?v=89e9b3a4';
-import{gate}from'./lm_twrbridge_gate.js?v=89e9b3a4';
-import{chains,sideParapets,sideUnder,bascules,walkways}from'./lm_twrbridge_iron.js?v=89e9b3a4';
-import{roadway,railings,piers,pierRails,lamps,approaches}from'./lm_twrbridge_land.js?v=89e9b3a4';
-import{rng}from'./builder.js?v=89e9b3a4';
+import{clearBridge}from'./lm_bridge_kit.js?v=2b0547ed';
+import{tools,deck,pt,sd,H,level,kerb,edge,END,PC}from'./lm_twrbridge_kit.js?v=2b0547ed';
+import{tower}from'./lm_twrbridge_tower.js?v=2b0547ed';
+import{gate}from'./lm_twrbridge_gate.js?v=2b0547ed';
+import{chains,sideParapets,sideUnder,bascules,walkways}from'./lm_twrbridge_iron.js?v=2b0547ed';
+import{roadway,railings,piers,pierRails,lamps,approaches}from'./lm_twrbridge_land.js?v=2b0547ed';
+import{rng}from'./builder.js?v=2b0547ed';
 export{deck};
 const ROWS=new Set([200772,200777,200778,200797,200798,200799,200800,201331,201332]);for(let i=201245;i<=201254;i++)ROWS.add(i);for(let i=201261;i<=201268;i++)ROWS.add(i);
 export function plan(ctx){const{D}=ctx;for(const b of D.b)if(ROWS.has(b.i)||ROWS.has(b.o))b.hero='twrbridge';

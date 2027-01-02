@@ -1,8 +1,8 @@
 // Royal Festival Hall (1951, river front 1965): a stone and glass river front bowed a little, the curved roof of the auditorium riding above it,
 // the broad terrace with shops below. Heights from the laser survey, the bands of the fronts triangulated from photographs.
-import{SB,MAT,Frame,glass,sign,CONC,CONL,COND,DARK,WHITE,STEEL,PAVE,BLACK,h1}from'./lm_sbtheatres_kit.js?v=89e9b3a4';
-import{shift}from'./lm_bbc_kit.js?v=89e9b3a4';
-import{brand,putMark}from'./brands.js?v=89e9b3a4';
+import{SB,MAT,Frame,glass,sign,CONC,CONL,COND,DARK,WHITE,STEEL,PAVE,BLACK,h1}from'./lm_sbtheatres_kit.js?v=2b0547ed';
+import{shift}from'./lm_bbc_kit.js?v=2b0547ed';
+import{brand,putMark}from'./brands.js?v=2b0547ed';
 const ST=[186,183,175],STL=[198,195,187],MUL=[150,152,150],GREY=[92,92,96],COP=[126,150,134],YEL=[238,196,20],GLASSY=[120,150,146];
 const Y={t:8.5,s0:11.05,g0:12,g1:18.8,b1:21,l1:25.85,r:26.95,top:27.4};
 const bow=a=>.85-1.95*(1-((a-16.7)/37.8)**2);

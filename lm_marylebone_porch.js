@@ -1,8 +1,8 @@
 // The glazed iron porch over Melcombe Place and the covered way to the hotel: lattice girders on fluted columns, arched ribs, patent glazing.
 // Set out in the hotel's axes: u along the street, v away from the hotel. The roof's section is from the laser survey, the ironwork from a photograph.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{kit}from'./lm_marylebone_kit.js?v=89e9b3a4';
-import{HO,HD}from'./lm_marylebone_hotel.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{kit}from'./lm_marylebone_kit.js?v=2b0547ed';
+import{HO,HD}from'./lm_marylebone_hotel.js?v=2b0547ed';
 const PI=Math.PI,CR=[180,172,150],RD=[92,26,32],DK=[40,42,46],GL=[196,210,212];
 export function porch(c){
   const K=kit(c,HO,HD),{B,low}=K,mt=K.mt,cr=(k=1)=>mt(MAT.PLAIN,CR,k),GH=c.GH;

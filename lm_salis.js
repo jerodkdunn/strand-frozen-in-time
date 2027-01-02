@@ -2,10 +2,10 @@
 // Survey buildings 470 (the corner), 457 (the gabled half over the white stone shops) and 458 (the brick house next door with the stone bay).
 // Levels and widths were read from eight street photographs of October 2024 whose cameras were levelled and solved together.
 // E runs north along St Martin's Lane, C crosses the corner, S runs west along St Martin's Court; s metres along, d out, h above the sea.
-import{MAT}from'./builder.js?v=89e9b3a4';
-import{kit,claim}from'./lm_picc_kit.js?v=89e9b3a4';
-import{pub}from'./lm_salis_pub.js?v=89e9b3a4';
-import{next}from'./lm_salis_next.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
+import{kit,claim}from'./lm_picc_kit.js?v=2b0547ed';
+import{pub}from'./lm_salis_pub.js?v=2b0547ed';
+import{next}from'./lm_salis_next.js?v=2b0547ed';
 export const NUM=[470,457,458];
 const line=(o,t)=>(s,d=0)=>[o[0]+t[0]*s+t[1]*d,o[1]+t[1]*s-t[0]*d],dir=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
 const P0=[-313.67,115.04],P1=[-315.36,127.33],P2=[-317.66,128.86],P3=[-327.58,127.43],W1=[-326.95,120.34],W2=[-326.44,113.93];

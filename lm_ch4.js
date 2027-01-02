@@ -2,9 +2,9 @@
 // stair drums; a stack of glazed meeting rooms to the left, and to the right its twin with the red duct, the outside lifts and the flues; in front, on the stepped forecourt, the big "4".
 // Everything about the entrance and the "4" measured from photographs whose cameras were solved together (corners agree to a few centimetres); the far sides of the wings follow the survey outline.
 // Entrance frame: p runs in along the axis of symmetry, q to its left (north). Heights above sea level.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{glass}from'./facade.js?v=89e9b3a4';
-import{set,lit,bare,flat,run,clear,inPoly,bx}from'./lm_parklane_kit.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{glass}from'./facade.js?v=2b0547ed';
+import{set,lit,bare,flat,run,clear,inPoly,bx}from'./lm_parklane_kit.js?v=2b0547ed';
 export const AT=[-698,-1541];
 const KEY='ch4',IDS=new Set([23554,23555]);
 const STL=[74,78,82],PAN=[112,117,120],LGT=[146,151,153],RED=[98,46,35],DRK=[52,55,58],GFR=[74,80,84],CONC=[150,149,143],PAV=[196,195,188],BLK=[34,34,36],SS=[196,198,198],FOUR=[66,70,74],FACE=[138,143,147],ROOF=[138,140,140];

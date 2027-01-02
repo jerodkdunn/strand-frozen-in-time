@@ -1,6 +1,6 @@
 // London Bridge (1967-72; Lord Holford, Mott Hay & Anderson): three shallow spans of post-tensioned concrete boxes on two granite-faced piers. Granite panels and a polished steel rail for parapets, steel guards along the kerbs, tall twin-armed lamps down the middle.
 // Line, levels and the curve of the underside are measured (survey/landmark_scans, london_bridge); the north side span is the south one mirrored, as built.
-import{MAT,Frame,rng}from'./builder.js?v=89e9b3a4';import{sign}from'./facade.js?v=89e9b3a4';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=89e9b3a4';
+import{MAT,Frame,rng}from'./builder.js?v=2b0547ed';import{sign}from'./facade.js?v=2b0547ed';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=2b0547ed';
 const b=BR['London Bridge'],W=b.W,OUT=16.05,FAC=15.1,AB=132.6,PIER=[-51.8,51.8],PT=1.25;
 // underside, metres above the sea, against distance from mid river
 const MAIN=[[0,12.55],[5,12.6],[10,12.52],[15,12.33],[20,12.02],[25,11.61],[30,11.08],[35,10.45],[40,9.72],[45,8.95],[50.4,8.62]],SIDE=[[53.2,8.62],[57,8.86],[62,9.23],[67,9.55],[72,9.85],[77,10.11],[82,10.33],[87,10.52],[92,10.67],[97,10.79],[102,10.87],[107,10.92],[112,10.93],[117,10.91],[122,10.85],[127,10.75],[132.6,10.62]];

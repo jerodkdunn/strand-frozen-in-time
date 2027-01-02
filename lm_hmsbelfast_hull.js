@@ -1,6 +1,6 @@
 // HMS Belfast: hull, decks, cable deck, ports, side gear, ensign and jack.
-import{MAT}from'./builder.js?v=89e9b3a4';import{un,sub,cr,sm,D,L,A,G,W,M,BOOT,BLK,DECK,WOOD,RED,CANV,RAIL,MAST,mix,ell}from'./lm_hmsbelfast_kit.js?v=89e9b3a4';
-import{BD,HK,SHEER,BRK,low as lo,upp,shift,PAINT}from'./lm_hmsbelfast_lines.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';import{un,sub,cr,sm,D,L,A,G,W,M,BOOT,BLK,DECK,WOOD,RED,CANV,RAIL,MAST,mix,ell}from'./lm_hmsbelfast_kit.js?v=2b0547ed';
+import{BD,HK,SHEER,BRK,low as lo,upp,shift,PAINT}from'./lm_hmsbelfast_lines.js?v=2b0547ed';
 export const topAt=(x,s)=>x>BRK[s]?SHEER(x):HK(x);
 export const edge=(x,s)=>x>BRK[s]?upp(x,SHEER(x)):Math.max(0,lo(x,HK(x)));
 // point on the side and its outward normal

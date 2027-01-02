@@ -1,8 +1,8 @@
 // The Prince of Wales Theatre (Robert Cromie, 1937): cream artificial stone, a round tower on the corner of Oxendon Street with a bow of lit windows, a curved show board, a slit lantern and the name on a drum.
 // The show on the boards is invented, as is its picture.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=89e9b3a4';
-import*as T from'./lm_trocadero_kit.js?v=89e9b3a4';
-import{lump}from'./orders.js?v=89e9b3a4';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=2b0547ed';
+import*as T from'./lm_trocadero_kit.js?v=2b0547ed';
+import{lump}from'./orders.js?v=2b0547ed';
 const{curved,words,upright,board,shop,storey,spread,roof,pole,box,INK,STEEL}=T;
 const C=[-661.95,46.42],CR=[212,203,183],N0=[-656.5,50.55],W0=[-660.85,44.6],W1=[-637.28,7.56],FACE=279,NIGHT=[20,62,88],GOLD=[240,196,84],VERD=[46,66,60];
 const ring=(r,a,b,n)=>ringPts(C,r,a,b,low?max(4,Math.ceil(n/2)):n),RINGA=FACE+84,RINGB=FACE-84;

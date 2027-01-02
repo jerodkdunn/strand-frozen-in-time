@@ -38,4 +38,4 @@ for i,(q,g) in enumerate(S):
             k=j
         k+=1
 json.dump(dict(decks=out,cut={i:[[rd(c[:2]) for c in l.coords] for l in v] for i,v in cut.items()},tracks=[[rd(p) for p in t] for t in tracks],water=[]),open(PD+'decks.json','w'))
-H=np.concatenate([d['h'] for d in out[1:]]);print(len(out),'decks, rail height',np.percentile(H,[0,10,50,90,100]).round(1),'tracks',len(tracks))
+H=np.concatenate([d['h'] for d in out[1:]] or [[0]]);print(len(out),'decks, rail height',np.percentile(H,[0,10,50,90,100]).round(1),'tracks',len(tracks))

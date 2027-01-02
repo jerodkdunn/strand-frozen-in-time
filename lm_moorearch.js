@@ -1,5 +1,5 @@
 // The Arch (Henry Moore, 1980): travertine, 6 m high, on the east bank of the Long Water. The form is taken from the outlines of seven solved street photographs (tools/sculpt/moorearch.py).
-import{MAT}from'./builder.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';
 const FEET=[[-.65,1.35,.55],[.35,1.35,.55],[0,-1.15,.55],[.8,-1.15,.55]],X=-3511.98,Y=-239.54;
 // the spear railing beside the path, from the camera track of the photographs
 const RAIL=[[-3504.6,-203],[-3503.9,-214],[-3503.4,-224],[-3502.9,-233],[-3501.2,-240],[-3498.6,-249],[-3496.2,-260]];

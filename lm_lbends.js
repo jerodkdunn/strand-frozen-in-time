@@ -2,7 +2,7 @@
 // Adelaide House (Burnet, Tait & Lorne, 1925): white stone, a field of plain windows between heavy corner towers, a gallery under a great hollow cornice, attic over it.
 // Fishmongers' Hall (Henry Roberts, 1834): Greek temple front of six Ionic columns on a terrace over the wharf. No. 1 London Bridge (John S. Bonnington, 1986): polished brown granite, square windows, a corner cut away to the height of nine floors behind one free-standing leg.
 // Rhythms and proportions from the survey photographs taken on and under the bridge; heights from the laser survey. Sides the photographs do not show repeat the ones they do.
-import{MAT}from'./builder.js?v=89e9b3a4';import{kit}from'./lm_picc_kit.js?v=89e9b3a4';import{sign as signs}from'./facade.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';import{kit}from'./lm_picc_kit.js?v=2b0547ed';import{sign as signs}from'./facade.js?v=2b0547ed';
 const A=[[2466,-89.7],[2503.4,-97.9],[2509.9,-69.6],[2505,-68.4],[2504,-72.3],[2490.3,-69.1],[2494.2,-53.2],[2499.8,-54.4],[2504.3,-37],[2478.2,-30.9]];
 const FH=[[2401.1,-66.6],[2429.2,-73.4],[2432.4,-60.7],[2433.2,-60.9],[2438.7,-36.3],[2437.8,-36.1],[2440.8,-23.8],[2415.1,-18.1],[2412.8,-27.6],[2416.8,-28.5],[2410.4,-57.2],[2403.5,-57.6]];
 const T=[[2452.4,-341.1],[2413,-332.9],[2405,-372],[2423.3,-375.8],[2448.9,-359],[2450.1,-353]],E2=[[2493.9,-356],[2475.1,-347.9],[2457.5,-354.5],[2450.2,-371.8],[2461.5,-376.7],[2490.4,-365.1]];

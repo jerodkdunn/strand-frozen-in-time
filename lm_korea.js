@@ -1,6 +1,6 @@
 // The Korean War Memorial, Victoria Embankment Gardens (2014): a wedge-backed obelisk of Portland stone on Welsh slate, with Philip Jackson's bronze soldier.
 // Every size was solved together with the cameras of seven photographs. Local axes: x to the right as you face it, y into the stone, h up from the paving.
-import{MAT}from'./builder.js?v=89e9b3a4';import{Kit,rect}from'./lm_hydecorner_kit.js?v=89e9b3a4';import{Face,curve,jag,HILLS,PEAKS,COAST,ISLES,JEJU,LANDS}from'./lm_korea_relief.js?v=89e9b3a4';import{near,SPOTS}from'./lm_korea_near.js?v=89e9b3a4';
+import{MAT}from'./builder.js?v=2b0547ed';import{Kit,rect}from'./lm_hydecorner_kit.js?v=2b0547ed';import{Face,curve,jag,HILLS,PEAKS,COAST,ISLES,JEJU,LANDS}from'./lm_korea_relief.js?v=2b0547ed';import{near,SPOTS}from'./lm_korea_near.js?v=2b0547ed';
 const O=[-93.40,-674.20],X=[.1564,.9877],Z0=4.76,HD=99,BRONZE=[[.066,.078,.068,.42],[.135,.185,.155,.6],0,190],BLUE=[[.056,.074,.084,.42],[.115,.160,.170,.6],0,170];
 const STONE=[222,213,193],SLATE=[62,58,66],GR=[176,174,166],YORK=[165,149,122],DARK=[120,112,96],FLAG=[110,105,107];
 const loc=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*X[0]+b*X[1],a*X[1]-b*X[0]]};   // east and north to local x and forward

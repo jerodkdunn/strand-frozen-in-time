@@ -1,16 +1,16 @@
-import{unpack as unpackG}from'./unpack.js?v=89e9b3a4';
-import{arrived}from'./crowd.js?v=89e9b3a4';
-import{drawLettering,SW}from'./brands.js?v=89e9b3a4';
+import{unpack as unpackG}from'./unpack.js?v=2b0547ed';
+import{arrived}from'./crowd.js?v=2b0547ed';
+import{drawLettering,SW}from'./brands.js?v=2b0547ed';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=89e9b3a4';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=89e9b3a4';
-import*as S from'./shaders.js?v=89e9b3a4';
-import{buildInstances}from'./instances.js?v=89e9b3a4';import{LIFT}from'./trees.js?v=89e9b3a4';
-import{statues,FIGS}from'./statues.js?v=89e9b3a4';
-import{ui}from'./ui.js?v=89e9b3a4';
-import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=89e9b3a4';
-import{marksIn}from'./marks.js?v=89e9b3a4';
-import{STANDS}from'./landmarks.js?v=89e9b3a4';
+import{generate,heights,inPoly}from'./core.js?v=2b0547ed';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=2b0547ed';
+import*as S from'./shaders.js?v=2b0547ed';
+import{buildInstances}from'./instances.js?v=2b0547ed';import{LIFT}from'./trees.js?v=2b0547ed';
+import{statues,FIGS}from'./statues.js?v=2b0547ed';
+import{ui}from'./ui.js?v=2b0547ed';
+import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=2b0547ed';
+import{marksIn}from'./marks.js?v=2b0547ed';
+import{STANDS}from'./landmarks.js?v=2b0547ed';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -100,12 +100,12 @@ function areaLoader({areas,place,H,ftm}){
   const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);if(app.farMarks)d[255]=255;for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
   const away=(a,x,y)=>Math.hypot(Math.max(a.box[0]-x,0,x-a.box[2]),Math.max(a.box[1]-y,0,y-a.box[3]));
   const make=(text,low)=>new Promise(async(ok,no)=>{
-    const here=async()=>{const{generateArea}=await import('./area.js?v=89e9b3a4');const D=unpackG(JSON.parse(text)),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
+    const here=async()=>{const{generateArea}=await import('./area.js?v=2b0547ed');const D=unpackG(JSON.parse(text)),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
     if(EMB||!window.Worker||Q.has('noworker'))return here().then(ok,no);let w;try{w=new Worker('./worker.js'+(window.BUILD?'?v='+BUILD:''),{type:'module'})}catch{return here().then(ok,no)}
     w.onerror=e=>{w.terminate();console.warn('worker',e.message);here().then(ok,no)};w.onmessage=e=>{w.terminate();e.data.error?no(new Error(e.data.error)):ok(e.data)};w.postMessage({text,low,keep:KEEP})});
   async function load(a){a.state=1;job=a;try{const n='area-'+a.name,[text,lm,gl,gp]=await Promise.all([getBlob(n+'.json').then(b=>b.text()),tex(n+'-lm.webp',{flip:false}),tex(n+'-glm.webp',{flip:false,cpu:im=>a.vis=visOf(im,a.box)}),tex(n+'-gp.webp',{flip:false,pick:1})]);
       const D=unpackG(JSON.parse(text));a.D=D;const r=await make(text,LOW);if(r.hc)D.hc=r.hc; // landmarks may have put the survey right about themselves
-        const{areaHeights}=await import('./area.js?v=89e9b3a4');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;if(r.inst?.lift){const up=new Set(r.inst.lift);a.iGH=(x,y)=>up.has(x+','+y)?h.GH(x,y):h.iGH(x,y)} // people a bridge's module stood on its deck
+        const{areaHeights}=await import('./area.js?v=2b0547ed');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;if(r.inst?.lift){const up=new Set(r.inst.lift);a.iGH=(x,y)=>up.has(x+','+y)?h.GH(x,y):h.iGH(x,y)} // people a bridge's module stood on its deck
        a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
       const u=a.U={...U,tLM:{value:lm||flat(150,120,20)},tGLM:{value:gl||flat(170,120,20)},tGP:{value:gp||flat(0,0,0)},uGB:{value:new THREE.Vector4(x0,y0,1/(x1-x0),1/(y1-y0))},tSign:{value:r.sign?signTex(r.sign):r.signs?.length?signAtlas(r.signs):U.tSign.value}};a.tex=[u.tLM.value,u.tGLM.value,u.tGP.value,...(u.tSign.value===U.tSign.value?[]:[u.tSign.value])];
       const mk2=mkU(u);a.M=mats(mk2);a.sh=[new V3((x0+x1)/2,14,-(y0+y1)/2),(( x1-x0)*.79+(y1-y0)*.62)/2+20,((x1-x0)*.62+(y1-y0)*.79)*.258+95];
@@ -146,7 +146,7 @@ async function boot(){
   shadowInit();app.built=true;post();app.setLook(app.look);
   app.R=R;app.scene=scene;app.cam=cam;app.rig=rig;app.draw=draw;app.U=U;app.M=M;app.post=post;app.LOW=LOW;app.groups=groups;app.inPoly=inPoly;app.THREE=THREE;app.shadows=shadows;
   ui(app);addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();post()});cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
-  draw();prog(1,'Ready');app.ready=true;document.body.classList.add('on');setTimeout(trim,2500);if(typeof DecompressionStream!=='undefined')app.fm=getBlob('fm.bin').then(blob=>import('./farmarks.js?v=89e9b3a4').then(m=>m.farMarks({blob,scene,mk,LOW,on(){app.farMarks=1;U.tOn.value.image.data[255]=255;U.tOn.value.needsUpdate=true}}))).catch(e=>console.warn('distant landmarks',e));
+  draw();prog(1,'Ready');app.ready=true;document.body.classList.add('on');setTimeout(trim,2500);if(typeof DecompressionStream!=='undefined')app.fm=getBlob('fm.bin').then(blob=>import('./farmarks.js?v=2b0547ed').then(m=>m.farMarks({blob,scene,mk,LOW,on(){app.farMarks=1;U.tOn.value.image.data[255]=255;U.tOn.value.needsUpdate=true}}))).catch(e=>console.warn('distant landmarks',e));
   let last=performance.now();if(!Q.has('still'))R.setAnimationLoop((t,fr)=>{const n=performance.now(),raw=(n-last)/1000,dt=Math.min(R.xr.isPresenting?.1:.05,raw);last=n;pace(raw);app.xrt=R.getRenderTarget();app.tend();app.step(dt,fr);draw();app.fps=(app.fps||60)*.95+.05/Math.max(raw,1e-3)});
 }
 boot().catch(e=>{console.error(e);document.getElementById('lt').textContent='Could not start: '+e.message});

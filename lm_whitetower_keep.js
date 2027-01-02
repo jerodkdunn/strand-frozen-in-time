@@ -1,6 +1,6 @@
 // The White Tower. Wall lines and roofs from the laser survey, storey heights and every opening measured off photographs whose four cameras were solved together.
 // Everything is set out in the keep's own axes: u runs east along the south wall, v north along the west wall, metres from the south-west corner.
-import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,RAD,EP,PALE,PALE2,BUFF,LEAD,LEADD,OAK,IRON,GILT,GLAZ,RAG,set,mul,bake,at,wall,bare,arch,holed,sides,fill,pane,ring,quoins,clear,rubble,mortar,band,battlements,rod,bar,beam,inner}from'./lm_whitetower_kit.js?v=89e9b3a4';
+import{MAT,Frame,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,RAD,EP,PALE,PALE2,BUFF,LEAD,LEADD,OAK,IRON,GILT,GLAZ,RAG,set,mul,bake,at,wall,bare,arch,holed,sides,fill,pane,ring,quoins,clear,rubble,mortar,band,battlements,rod,bar,beam,inner}from'./lm_whitetower_kit.js?v=2b0547ed';
 const SW=[3212.22,-206.59],T=5.56*RAD,EX=[cos(T),-sin(T)],NO=[sin(T),cos(T)];
 export const P=(u,v)=>[SW[0]+u*EX[0]+v*NO[0],SW[1]+u*EX[1]+v*NO[1]];
 export const local=(x,y)=>[(x-SW[0])*EX[0]+(y-SW[1])*EX[1],(x-SW[0])*NO[0]+(y-SW[1])*NO[1]];

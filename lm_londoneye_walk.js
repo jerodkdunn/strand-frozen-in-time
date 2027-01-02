@@ -1,6 +1,6 @@
 // The Queen's Walk: river wall, railing, dolphin lamps on their granite blocks, festoon bulbs, tree pits, banner masts, queue barriers.
-import{MAT,rng}from'./builder.js?v=89e9b3a4';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,inv,add,un,lerp,mt,WHITE,STEEL}from'./lm_londoneye_kit.js?v=89e9b3a4';
+import{MAT,rng}from'./builder.js?v=2b0547ed';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,inv,add,un,lerp,mt,WHITE,STEEL}from'./lm_londoneye_kit.js?v=2b0547ed';
 const GRAN=[150,147,140],CAPS=[168,165,157],IRON=mt([26,27,30],.35),BLUE=mt([26,62,128],.2),TIMB=[96,44,30];
 export const LAMPS=[[191.9,-910.7],[193.4,-898.6],[191.7,-871.9],[192.8,-863.6],[194,-854.9],[195.1,-846.7],[203.6,-821.3],[205.2,-809.4],[206.7,-797.4],[208.2,-785.5],[209.7,-773.5],[211.1,-761.6],[212.65,-749.6],[214.3,-737.5],[215.8,-725.4],[217.35,-713.5],[218.9,-701.2],[220.6,-689.3],[222.1,-677.1],[223.7,-666.1],[227.2,-647.7],[230.5,-629.7],[234.5,-611.8],[239.3,-593.7]];
 const Q=[[249.3,-560.5],[238.9,-594.4],[230.2,-630.3],[223.4,-666.8],[220.7,-687.5],[212.56,-750.5],[203.3,-822.2],[203,-824],[198,-823.4],[188.4,-894.6],[188.2,-897.7],[193.1,-898.4],[190.47,-919.5]];

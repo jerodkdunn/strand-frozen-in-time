@@ -1,7 +1,7 @@
 // The Landmark London, built 1899 as the Great Central Hotel (R. W. Edis), set out from matched photographs and the laser survey.
 // Local axes: u along Marylebone Road from the Harewood Avenue corner, v back towards the station. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{kit}from'./lm_marylebone_kit.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{kit}from'./lm_marylebone_kit.js?v=2b0547ed';
 export const HO=[-2802.82,1288.17],HD=16.67;
 const BR=[146,74,48],TC=[200,146,86],SL=[74,76,82],LD=[120,126,132],IR=[30,28,28],PI=Math.PI;
 const W=60.25,CR=[[0,0],[W,0],[58.25,77.6],[-13.4,77.67]];

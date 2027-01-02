@@ -1,7 +1,7 @@
 // The Waterloo Block of 1845 and the officers' mess beside it (now the Fusiliers' museum): squared ragstone, honey stone dressings, battlements.
 // Lengths come from the surveyed outlines moved on to the laser; storey heights and bays were read off photographs laid square on.
-import{MAT,Frame,B,ctx,low,PI,cos,sin,sqrt,abs,max,min,hyp,RAD,EP,PALE,LEAD,IRON,GILT,SLATE,HON,HON2,set,mul,bake,at,wall,bare,arch,flat,holed,sides,fill,ring,archRing,quoins,sqrag,battlements,lights,roof,stack,bar,beam,rod,inner}from'./lm_whitetower_kit.js?v=89e9b3a4';
-import{level}from'./lm_whitetower_ground.js?v=89e9b3a4';
+import{MAT,Frame,B,ctx,low,PI,cos,sin,sqrt,abs,max,min,hyp,RAD,EP,PALE,LEAD,IRON,GILT,SLATE,HON,HON2,set,mul,bake,at,wall,bare,arch,flat,holed,sides,fill,ring,archRing,quoins,sqrag,battlements,lights,roof,stack,bar,beam,rod,inner}from'./lm_whitetower_kit.js?v=2b0547ed';
+import{level}from'./lm_whitetower_ground.js?v=2b0547ed';
 const TERR=[172,164,146],DARKCAP=[112,104,90],D=[18,17,18];
 const string=(F,s0,s1,y,t=.3,x=.16,d=0,c=HON2)=>bake(()=>{at(F,'hero',(s0+s1)/2);set(MAT.STUCCO,c);B.mould(F,s0,s1,[[d,y-.1],[d+x*.5,y],[d+x,y+.05],[d+x,y+t*.45],[d+.01,y+t]])});
 // beast's head spout

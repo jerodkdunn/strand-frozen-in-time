@@ -1,5 +1,5 @@
 // The ticket booth on the south side of the garden: a stone octagon under deep bracketed eaves with lamps, tiled roof and a clock turret, on a terrace with three steps.
-import{MAT,Frame,local,PI,cos,sin,hyp,rnd,sign}from'./lm_lsqs_kit.js?v=89e9b3a4';
+import{MAT,Frame,local,PI,cos,sin,hyp,rnd,sign}from'./lm_lsqs_kit.js?v=2b0547ed';
 const O=[-506.7,33.9],A=15.26*PI/180,CA=cos(A),SA=sin(A),loc=(x,y)=>[(x-O[0])*CA+(y-O[1])*SA,-(x-O[0])*SA+(y-O[1])*CA];
 export const T0=18.36;const ST0=-2,ST1=7.2,RMP=16;
 // level of the terrace, its steps and the slope at its east end; null elsewhere

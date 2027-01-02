@@ -1,9 +1,9 @@
 // The garden wall of Marlborough House along Marlborough Road, its two carriage gates, and the Queen Alexandra Memorial
 // (Sir Alfred Gilbert, unveiled 1932): bronze on granite, two lantern piers and a canted open screen about a canopied group of Faith, Hope and Love.
 // Sizes come from two frontal photographs and one oblique one solved together as a mirror-symmetric whole (see lm_qchapel.js for the axes).
-import{MAT,Frame}from'./builder.js?v=89e9b3a4';
-import{sign}from'./facade.js?v=89e9b3a4';
-import{IRON}from'./lm_stjames_kit.js?v=89e9b3a4';
+import{MAT,Frame}from'./builder.js?v=2b0547ed';
+import{sign}from'./facade.js?v=2b0547ed';
+import{IRON}from'./lm_stjames_kit.js?v=2b0547ed';
 const RELIEF=[[[0,662],[0,700],[0,748]],[[4,664],[12,673],[24,663]],[[4,684],[18,676],[35,679]],[[3,692],[16,685],[39,697]],[[4,700],[14,691],[28,692],[40,706]],[[5,714],[10,700],[20,696],[24,704]],[[12,718],[16,705],[25,713]],[[8,720],[24,720],[41,720]],[[4,729],[14,735],[30,723]],[[3,740],[16,733],[26,738]],[[2,750],[14,742],[24,744]],[[17,774],[20,757],[10,747]],[[30,774],[30,746],[41,746]],[[24,774],[25,760]],[[3,672],[9,680],[5,690]],[[28,684],[34,688],[41,687]]];
 const PI=Math.PI,STK=[124,104,76],COPE=[166,162,150],STONE=[212,206,192],BZ=[31,32,34],GR=[60,82,80],GRAN=[196,160,148];
 export const AX=41.385; // the memorial's axis along the wall
