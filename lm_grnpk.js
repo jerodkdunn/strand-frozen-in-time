@@ -2,8 +2,8 @@
 // fossils in the Portland stone and the rings in the granite paving are John Maine's "Sea Strata"), its two open stairs and the lift, the low walls, the substation,
 // the way in from the park with its ramp, and what stands on the pavements. Set out from street photographs solved together (see CREDITS.txt).
 // x east, y north, h metres above sea level. Here: s runs south-west along Piccadilly, d towards the street; the park has d < 0.
-import{MAT,Frame,rng}from'./builder.js?v=bfe8897f';
-import{cutOut,mend,fillHole,well,inside,round,tools,mix,STEEL,INK,WHITE,RED}from'./lm_cx_kit.js?v=bfe8897f';
+import{MAT,Frame,rng}from'./builder.js?v=8b7ed1b1';
+import{cutOut,mend,fillHole,well,inside,round,tools,mix,STEEL,INK,WHITE,RED}from'./lm_cx_kit.js?v=8b7ed1b1';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,hyp=Math.hypot,min=Math.min,max=Math.max,clamp=(t,a=0,b=1)=>max(a,min(b,t));
 const E0=[-1373.1,-331.63],TX=-.78613,TY=-.61807,P=(s,d)=>[E0[0]+TX*s+TY*d,E0[1]+TY*s-TX*d],X=(s,d,h)=>[...P(s,d),h],SD=(x,y)=>{const a=x-E0[0],b=y-E0[1];return[a*TX+b*TY,a*TY-b*TX]};
 const NS=[TY,-TX],NW=[TX,TY],NN=[-TY,TX],NE=[-TX,-TY],HN=Math.atan2(TY,-TX)*180/PI,HW=Math.atan2(TX,TY)*180/PI;// looking at the street; looking south-west

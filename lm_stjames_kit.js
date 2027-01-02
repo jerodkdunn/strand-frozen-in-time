@@ -1,8 +1,8 @@
 // Shared parts for St James's Palace and its neighbours: walls with real openings, sash and mullioned windows, battlements, stacks, roofs.
 // Every opening is cut through the wall and lined; levels are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{glass}from'./facade.js?v=bfe8897f';
-import{arc}from'./gothic.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{glass}from'./facade.js?v=8b7ed1b1';
+import{arc}from'./gothic.js?v=8b7ed1b1';
 const PI=Math.PI;
 export const WHITE=[238,237,230],IRON=[24,25,27],STONE=[160,145,116],PALE=[146,127,97],GAUGE=[100,58,46],SILL=[190,184,168],LEADC=[104,110,118],GOLD=Object.assign([222,176,70],{mt:.95}),POT=[98,58,47];
 export function kit(ctx){

@@ -1,10 +1,10 @@
 // St James's Palace: Henry VIII's gatehouse at the foot of St James's Street, the Chapel Royal beside it, and the brick ranges round
 // Colour Court, Engine Court, Ambassadors' Court and Friary Court. North side set out from three matched photographs taken on Pall Mall.
 // Local axes of the north front: s runs west from the corner of Marlborough Road, d runs out towards Pall Mall.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{sign,glass}from'./facade.js?v=bfe8897f';
-import{prism,hood}from'./gothic.js?v=bfe8897f';
-import{kit,WHITE,IRON,STONE,PALE,GAUGE,SILL,LEADC,GOLD,POT}from'./lm_stjames_kit.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{sign,glass}from'./facade.js?v=8b7ed1b1';
+import{prism,hood}from'./gothic.js?v=8b7ed1b1';
+import{kit,WHITE,IRON,STONE,PALE,GAUGE,SILL,LEADC,GOLD,POT}from'./lm_stjames_kit.js?v=8b7ed1b1';
 const Q=.35,PI=Math.PI,O=[-1030.28,-519.17],C=Math.cos(33.2*PI/180),S=Math.sin(33.2*PI/180);
 const P=(s,d)=>[O[0]-s*C-d*S,O[1]-s*S+d*C];
 const BR=[78,64,57],BR2=[84,73,62],RED=[84,60,54],RED2=[86,66,58],YEL=[106,92,74],WEST=[84,67,60],BATT=[96,84,69],CHIM=[106,92,75],LEAD=[108,112,116],SLATE=[82,84,88];

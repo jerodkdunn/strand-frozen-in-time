@@ -1,31 +1,31 @@
-import{looks}from'./looks.js?v=bfe8897f';
-import{withKinds}from'./bollards.js?v=bfe8897f';
-import{paveBits}from'./pavebits.js?v=bfe8897f';
-import{gardens}from'./garden.js?v=bfe8897f';
-import{measured,stretches}from'./measured.js?v=bfe8897f';
-import{deck,bridge,bridgeProps}from'./bridge.js?v=bfe8897f';
-import{bikes}from'./cycle.js?v=bfe8897f';
-import{MAT,rng,Builder,Frame}from'./builder.js?v=bfe8897f';
-import{frontsPlan,fronts}from'./fronts.js?v=bfe8897f';
-import{embank,embankGround,embankDeck}from'./embank.js?v=bfe8897f';
-import{lawns}from'./lawns.js?v=bfe8897f';
-import{drink}from'./drink.js?v=bfe8897f';
-import{coutts,couttsPlan}from'./coutts.js?v=bfe8897f';
-import{lamps}from'./lamps.js?v=bfe8897f';
-import{charing}from'./charing.js?v=bfe8897f';
-import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=bfe8897f';import{rowStyle}from'./terraces.js?v=bfe8897f';
-import{heroes,preHero}from'./heroes.js?v=bfe8897f';
-import{props}from'./props.js?v=bfe8897f';
-import{arch,archPlan}from'./arch.js?v=bfe8897f';
-import{somerset,courtGround,courtSink}from'./somerset.js?v=bfe8897f';
-import{marketGround,marketIn,marketPit}from'./market.js?v=bfe8897f';
-import{rohPlan}from'./roh.js?v=bfe8897f';
-import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=bfe8897f';
-import{places}from'./places.js?v=bfe8897f';
-import{lettering}from'./brands.js?v=bfe8897f';
-import{nash,isNash}from'./nash.js?v=bfe8897f';
-import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=bfe8897f';
-import{church,isChurch}from'./church.js?v=bfe8897f';
+import{looks}from'./looks.js?v=8b7ed1b1';
+import{withKinds}from'./bollards.js?v=8b7ed1b1';
+import{paveBits}from'./pavebits.js?v=8b7ed1b1';
+import{gardens}from'./garden.js?v=8b7ed1b1';
+import{measured,stretches}from'./measured.js?v=8b7ed1b1';
+import{deck,bridge,bridgeProps}from'./bridge.js?v=8b7ed1b1';
+import{bikes}from'./cycle.js?v=8b7ed1b1';
+import{MAT,rng,Builder,Frame}from'./builder.js?v=8b7ed1b1';
+import{frontsPlan,fronts}from'./fronts.js?v=8b7ed1b1';
+import{embank,embankGround,embankDeck}from'./embank.js?v=8b7ed1b1';
+import{lawns}from'./lawns.js?v=8b7ed1b1';
+import{drink}from'./drink.js?v=8b7ed1b1';
+import{coutts,couttsPlan}from'./coutts.js?v=8b7ed1b1';
+import{lamps}from'./lamps.js?v=8b7ed1b1';
+import{charing}from'./charing.js?v=8b7ed1b1';
+import{facade,styleOf,glass,cornice,band,pediment}from'./facade.js?v=8b7ed1b1';import{rowStyle}from'./terraces.js?v=8b7ed1b1';
+import{heroes,preHero}from'./heroes.js?v=8b7ed1b1';
+import{props}from'./props.js?v=8b7ed1b1';
+import{arch,archPlan}from'./arch.js?v=8b7ed1b1';
+import{somerset,courtGround,courtSink}from'./somerset.js?v=8b7ed1b1';
+import{marketGround,marketIn,marketPit}from'./market.js?v=8b7ed1b1';
+import{rohPlan}from'./roh.js?v=8b7ed1b1';
+import{savoy,savoyPlan,savoyGround}from'./savoy.js?v=8b7ed1b1';
+import{places}from'./places.js?v=8b7ed1b1';
+import{lettering}from'./brands.js?v=8b7ed1b1';
+import{nash,isNash}from'./nash.js?v=8b7ed1b1';
+import{rampHole,rampAt,rampNear,rampCut,rampPlan,underpass}from'./underpass.js?v=8b7ed1b1';
+import{church,isChurch}from'./church.js?v=8b7ed1b1';
 export function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
@@ -43,7 +43,7 @@ export function heights(D){
   return{GH,raw,raw0,far,floor}
 }
 export function generate(D,triF,opt={}){
-  const B=Object.assign(new Builder(),{resK:1.12}),{GH:GH0,raw,raw0,floor}=heights(D),MD=(opt.marks||[]).filter(m=>m.deck),GH=(x,y,e=0)=>{for(const m of MD){const h=m.deck(x,y,raw);if(h!=null)return h}return GH0(x,y,e)};B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
+  const B=Object.assign(new Builder(),{resK:1,shelves:[]}),{GH:GH0,raw,raw0,floor}=heights(D),MD=(opt.marks||[]).filter(m=>m.deck),GH=(x,y,e=0)=>{for(const m of MD){const h=m.deck(x,y,raw);if(h!=null)return h}return GH0(x,y,e)};B.bakeCol=[];B.low=!!opt.low;const colliders=[],shopEm=[],LT=lettering(),signs=LT.list;
   const ctx={B,D,GH,raw,raw0,floor,triF,signs,colliders,shopEm,un,area,opt,txt:LT.txt,fit:LT.fit,plate:LT.plate,glyph:LT.glyph,logo:LT.logo,fr:[],front:[]};
   const T0=Date.now();
   if(!D.arch){D.arch=1;D.pt.bollard=withKinds(D.pt.bollard,[-560,-400,500,340]);const b=D.b.find(b=>b.i===1661);if(b){b.hero='arch';archPlan(D,b)}savoyPlan(D);rampPlan(D);rohPlan(D);frontsPlan(D);couttsPlan(D);for(const b of D.b)if(b.i===546||b.i===547||b.i===642||b.i===549)b.hero='som';D.fence=D.fence.filter(([,l])=>!l.some(p=>courtSink(...p)));D.mk=D.mk.filter(([,c])=>{const p=un(c);return!p.some(q=>courtSink(...q))});D.road=D.road.filter(r=>!un(r[0]).every(q=>courtSink(...q)))}
@@ -72,7 +72,7 @@ function offsetRing(p,d){const n=p.length,o=[];for(let i=0;i<n;i++){
     const p0=[b[0]+n0[0]*d0,b[1]+n0[1]*d0],p1=[b[0]+n1[0]*d1,b[1]+n1[1]*d1],t=((p1[0]-p0[0])*e1[1]/l1-(p1[1]-p0[1])*e1[0]/l1)/x;o.push([p0[0]+e0[0]/l0*t,p0[1]+e0[1]/l0*t])}
   return o}
 function okRing(p,q){const A=area(p),a=area(q);if(!(a>A*.3))return false;for(let i=0;i<p.length;i++){const j=(i+1)%p.length,e=[p[j][0]-p[i][0],p[j][1]-p[i][1]],f=[q[j][0]-q[i][0],q[j][1]-q[i][1]];if(e[0]*f[0]+e[1]*f[1]<0)return false;if(Math.hypot(q[i][0]-p[i][0],q[i][1]-p[i][1])>9)return false}return true}
-function ringSkirt(B,P,Q,h0,h1,ao=1){for(let i=0,n=P.length;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j],c=Q[j],d=Q[i];let ex=b[0]-a[0],ey=b[1]-a[1];const l=Math.hypot(ex,ey);if(l<.02)continue;ex/=l;ey/=l;
+function ringSkirt(B,P,Q,h0,h1,ao=1,one){for(let i=0,n=one?1:P.length;i<n;i++){const j=(i+1)%P.length,a=P[i],b=P[j],c=Q[j],d=Q[i];let ex=b[0]-a[0],ey=b[1]-a[1];const l=Math.hypot(ex,ey);if(l<.02)continue;ex/=l;ey/=l;
     const run=(a[0]+b[0]-c[0]-d[0])/2*ey-(a[1]+b[1]-c[1]-d[1])/2*ex,rise=h1-h0,L=Math.hypot(run,rise)||1,nh=run/L,no=rise/L,nx=ey*no,ny=-ex*no;
     const s=(a[0]*ex+a[1]*ey),u=p=>p[0]*ex+p[1]*ey-s,sky=[1/2048,1/2048];
     const i0=B.v(a[0],a[1],h0,nx,ny,nh,u(a),h0,...sky,ao*.8),i1=B.v(b[0],b[1],h0,nx,ny,nh,u(b),h0,...sky,ao*.8),i2=B.v(c[0],c[1],h1,nx,ny,nh,u(c),h0+L,...sky,ao),i3=B.v(d[0],d[1],h1,nx,ny,nh,u(d),h0+L,...sky,ao);
@@ -114,7 +114,7 @@ export function building(ctx,b){
     const F=new Frame(pts,mk(ip,(ip+n-1)%n),mk(im,im));
     let g0=1e9,gm=0;for(let s=0;s<=4;s++){const q=F.at(F.L*s/4,.3),h=GH(q[0],q[1]);g0=Math.min(g0,h);gm+=h/5}
     F.hb=g0-.25;const h0=gm,H=top-h0;const mid=F.at(F.L/2,0);
-    F.R=B.rect(F.L,top+1.4-F.hb,(kind===2?.62:1.3)*(B.resK||1));F.R.y0=F.hb;F.R.pts=pts;
+    F.R=B.rect(F.L,top+1.4-F.hb,(kind===2?.62:B.shelves&&(b.i>=40000||b.up)?1.5:1.3)*(B.resK||1));F.R.y0=F.hb;F.R.pts=pts;
     const fl=Math.max(1,b.f),fhh=(H-4.6)/Math.max(1,fl-1);
     const inr=kind===1&&st.inner&&b.fx;farQuad(B,F,kind===2||inr?'lo':'mid',mid[0],mid[1],h0,top+.9,st.col,Math.max(2.4,fhh),st.bw,b.i*13+ip,st.fst??FST[b.s],fl);
     if(inr){B.sel(mid[0],mid[1],'hi');facade(B,F,b,st,{r,H,h0,hb:F.hb,f:fl,seed:b.i*13+ip,shops:[],inner:1,clip:hg+Math.min(...R.map(i=>E[i].nh))-.3,ctx})}
@@ -125,13 +125,19 @@ export function building(ctx,b){
   }
   // a floor, so flying in through a wall never shows the river under the house; drawn live, outside the baked light
   if(!b.top&&!b.inner&&st.roof!=='none'){const bk=B.bake,rr=B.R;B.R=null;B.bake=false;B.sel(cx,cy,'base');B.flag=0;B.m=MAT.PLAIN;B.c=[46,44,42];B.poly(p,[],hg-.04,1,ctx.triF);B.bake=bk;B.R=rr}
+  // courtyards and light wells: paved at the height the laser found their floor
+  if(b.cf){B.sel(cx,cy,'base');B.bake=true;for(const[h,q]of b.cf){B.m=h>1?MAT.LEAD:MAT.SLABS;B.c=h>1?[112,112,110]:[126,124,118];B.poly(un(q),[],hg+h,1,ctx.triF)}B.bake=false}
   roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy);if(b.up)raised(ctx,b,hg,top,st,cx,cy)
 }
 // fly towers, set-back floors and plant rooms, as the roof survey found them
 function raised(ctx,b,hg,top,st,cx,cy){
-  const{B,un,triF}=ctx,m=st.mat;let k=0;for(const[h,q]of b.up){const p=un(q),t=hg+h,[mx,my]=p.reduce((a,v)=>[a[0]+v[0]/p.length,a[1]+v[1]/p.length],[0,0]);let b0=top-.3;for(const[g,w]of b.up)if(g<h-1&&inPoly(un(w),mx,my))b0=Math.max(b0,hg+g-.3);
-    B.sel(cx,cy,'base');B.bake=true;B.m=m;B.c=st.col.map(v=>v*(m===MAT.BRICK?.95:.93));ringSkirt(B,p,p,b0,t+.5);
-    const i=offsetRing(p,p.map(()=>-.35));if(okRing(p,i)){B.m=MAT.STUCCO;B.c=st.trim||st.col;ringSkirt(B,p,i,t+.5,t+.52);B.m=MAT.LEAD;B.c=[[120,118,114],[128,128,126],[110,112,114]][k++%3];B.poly(i,[],t+.3,1,triF);if(b.fm&&!b.hero&&!st.noPlant)(ctx.roofs??=[]).push({p:i,h:t+.3,i:b.i+k*.37,s:b.s,up:b.up.filter(v=>v[0]>h+1).map(v=>un(v[1]))})}else{B.m=MAT.LEAD;B.c=[120,118,114];B.poly(p,[],t+.5,1,triF)}B.bake=false}
+  const{B,un,triF}=ctx,m=st.mat;let k=0;for(const[h,q,o]of b.up){const p=un(q),t=hg+h,hs=(o?.q||[]).map(q=>un(q));let b0=top-.3;
+    if(o)b0=Math.max(b0,o.b?hg+o.b-.3:0);else{const[mx,my]=p.reduce((a,v)=>[a[0]+v[0]/p.length,a[1]+v[1]/p.length],[0,0]);for(const[g,w]of b.up)if(g<h-1&&inPoly(un(w),mx,my))b0=Math.max(b0,hg+g-.3)}
+    const col=st.col.map(v=>v*(m===MAT.BRICK?.95:.93)),rise=t+.5-b0,R=[p,...hs];B.sel(cx,cy,'base');B.bake=true;B.m=m;B.c=col;
+    // long tall sides are floors with windows
+    for(const p of R)for(let i=0,N=p.length;i<N;i++){const a=p[i],c=p[(i+1)%N],l=Math.hypot(c[0]-a[0],c[1]-a[1]);if(l<.05)continue;if(B.shelves&&rise>2.9&&l>3.4&&st.bw){const F=new Frame([a,c]);F.hb=b0;F.R=B.rect(l,rise,1.4*(B.resK||1));F.R.y0=b0;F.R.pts=[a,c];const nf=Math.max(1,Math.round((t-b0)/3.3)),M=F.at(l/2,0);farQuad(B,F,'mid',M[0],M[1],b0,t+.5,col,Math.max(2.4,(t-b0)/nf),st.bw,b.i*13+i,FST[b.s],nf);B.sel(cx,cy,'base');B.bake=true;B.m=m;B.c=col}else ringSkirt(B,[a,c],[a,c],b0,t+.5,1,1)}
+    const I=R.map(p=>offsetRing(p,p.map(()=>-.35))),ok=okRing(p,I[0]);B.m=MAT.STUCCO;B.c=st.trim||st.col;if(ok)R.forEach((p,j)=>ringSkirt(B,p,I[j],t+.5,t+.52));
+    B.m=MAT.LEAD;B.c=[[120,118,114],[128,128,126],[110,112,114]][k++%3];B.poly(ok?I[0]:p,ok?I.slice(1):hs,t+(ok?.3:.5),1,triF);if(ok&&b.fm&&!b.hero&&!st.noPlant)(ctx.roofs??=[]).push({p:I[0],h:t+.3,i:b.i+k*.37,s:b.s,up:b.up.filter(v=>v[0]>h+1).map(v=>un(v[1])).concat(hs)});B.bake=false}
 }
 function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
   const{B,triF}=ctx,n=p.length;B.sel(cx,cy,'base');B.bake=true;
@@ -148,7 +154,7 @@ function roof(ctx,b,p,E,T,st,top,ds,r,route,cx,cy){
           glass(B,F,c-hw,c+hw,y0,y1,-.72,st.bars,(b.i*5+j*11)&255,st.frame);B.m=MAT.LEAD;B.c=[126,132,138];
           if(b.i%2)B.box(F,c-hw-.22,c+hw+.22,y1,y1+.16,-2.3,-.5,'flrtb');else pediment(B,F,c-hw-.22,c+hw+.22,y1,.2,-.72,b.i%4===0,.42),B.box(F,c-hw-.16,c+hw+.16,y1,y1+.2,-2.4,-.72,'lrt')}}
       break}}
-  if(!done){B.m=MAT.LEAD;B.c=pick(r,[[120,118,114],[104,104,106],[136,132,124]]);B.sel(cx,cy,'base');B.bake=true;const ho=(b.q?[]:[]);{const e=E.reduce((a,b)=>b.l>a.l?b:a);B.flag=3;B.p2=b.i&255;B.poly(p,ho,top-.25,1,triF,{rot:[(e.c[0]-e.a[0])/e.l,(e.c[1]-e.a[1])/e.l]});B.flag=0;B.p2=0}B.bake=false;
+  if(!done){B.m=MAT.LEAD;B.c=pick(r,[[120,118,114],[104,104,106],[136,132,124]]);B.sel(cx,cy,'base');B.bake=true;const ho=[];{const e=E.reduce((a,b)=>b.l>a.l?b:a);B.flag=3;B.p2=b.i&255;B.poly(p,ho,top-.25,1,triF,{rot:[(e.c[0]-e.a[0])/e.l,(e.c[1]-e.a[1])/e.l]});B.flag=0;B.p2=0}B.bake=false;
     const A=area(p);if(st.roof==='step'||st.roof==='plant'||A>300){let up=false;const q=offsetRing(p,D(3.4)),q2=offsetRing(p,E.map(e=>e.e?-3.4:-.5));if(st.roof!=='flat'&&okRing(p,q)&&!b.up){up=true;B.m=st.roof==='step'?st.mat:MAT.PLAIN;B.c=st.roof==='step'?st.col:[128,130,130];B.bake=true;ringSkirt(B,q,q,top-.25,top+3.1);B.m=MAT.LEAD;B.c=[118,118,116];B.poly(q,[],top+3.1,1,triF);B.bake=false}
       // plant
       if(!up)top3(top-.25,p);const nP=b.fm||b.up||st.noPlant?0:Math.min(7,Math.floor(A/220)+1);for(let i=0;i<nP;i++){const k=Math.floor(r()*n),t=r()*.6+.1,x=p[k][0]*(1-t)*.6+cx*(t+(1-t)*.4),y=p[k][1]*(1-t)*.6+cy*(t+(1-t)*.4);const e=E[0],dx=(e.c[0]-e.a[0])/e.l,dy=(e.c[1]-e.a[1])/e.l,s=1+r()*2.2,F=new Frame([[x-dx*s,y-dy*s],[x+dx*s,y+dy*s]]);B.m=MAT.PLAIN;B.c=pick(r,[[150,152,150],[120,124,126],[172,170,164]]);const h=top+(up?3.1:-.3),H=1.2+r()*1.8,d=1+r()*2;B.box(F,0,2*s,h-.5,h+H,-d,0,'flrt');B.q(F,[0,h-.5,-d],[2*s,h-.5,-d],[2*s,h+H,-d],[0,h+H,-d],[0,0,-1])}}}

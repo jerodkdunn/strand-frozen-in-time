@@ -24,6 +24,10 @@ export class Builder{
   // ---- lightmap rect allocation (shelf packer); first 4 rows are the constant "open sky" texel
   rect(L,H,res){
     const w=Math.max(2,Math.min(LMW-4,Math.ceil(L/res)+1)),h=Math.max(2,Math.min(120,Math.ceil(H/res)+1));
+    if(this.shelves){ // the crowded first district keeps a shelf open for every height of wall
+      let S=null;for(const q of this.shelves)if(q.h>=h&&q.h<=h*1.15+2&&q.x+w+2<=LMW&&(!S||q.h<S.h))S=q;
+      if(!S){const y=this.shy+this.shh+(this.shh?1:0);if(y+h<=LMH){const H_=Math.min(LMH-y,h+(h>>4));S={y,h:H_,x:0};this.shy=y;this.shh=H_;this.shelves.push(S)}else{for(const q of this.shelves)if(q.h>=h&&q.x+w+2<=LMW&&(!S||q.h<S.h))S=q;if(!S)throw new Error('lightmap atlas full')}}
+      const r={x:S.x,y:S.y,w,h,L,H};S.x+=w+1;this.rects.push(r);return r}
     if(this.shx+w+2>LMW){this.shx=0;this.shy+=this.shh+1;this.shh=0}
     const r={x:this.shx,y:this.shy,w,h,L,H};this.shx+=w+1;this.shh=Math.max(this.shh,h);
     if(this.shy+h>LMH)throw new Error('lightmap atlas full');

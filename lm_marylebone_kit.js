@@ -1,7 +1,7 @@
 // Small kit shared by the Marylebone landmarks: local axes, storeys of walls with openings, surrounds, canted bays, shaped gables, mansards, chimneys.
 // Local axes: u runs along the main front, v runs back from it; walls are walked anticlockwise so that they face outwards.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{glass}from'./facade.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{glass}from'./facade.js?v=8b7ed1b1';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin;
 export function kit(c,O,deg,kind='hero'){
   const B=c.B,low=!!B.low,t=deg*PI/180,U=[cos(t),sin(t)],V=[-sin(t),cos(t)],K={B,low,ctx:c,U,V,deg,seed:1};

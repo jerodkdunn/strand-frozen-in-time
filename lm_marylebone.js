@@ -1,8 +1,8 @@
 // Marylebone station with its glazed porch, and the old Great Central Hotel facing it.
-import{claim}from'./lm_marylebone_kit.js?v=bfe8897f';
-import{hotel}from'./lm_marylebone_hotel.js?v=bfe8897f';
-import{porch}from'./lm_marylebone_porch.js?v=bfe8897f';
-import{station,walk}from'./lm_marylebone_station.js?v=bfe8897f';
+import{claim}from'./lm_marylebone_kit.js?v=8b7ed1b1';
+import{hotel}from'./lm_marylebone_hotel.js?v=8b7ed1b1';
+import{porch}from'./lm_marylebone_porch.js?v=8b7ed1b1';
+import{station,walk}from'./lm_marylebone_station.js?v=8b7ed1b1';
 export const NUM=[20767,20768,20769,19803,19804,19805,19806,19807,19811,19802];
 export function plan(c){claim(c,NUM,'marylebone')}
 export function deck(x,y){return walk(x,y)}

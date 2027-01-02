@@ -1,7 +1,7 @@
 // North of the cinema: the glass drum of the corner house with Burger King below, the pale Pizza Hut house, the green Market Place and the small purple Jollibee.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{sign}from'./facade.js?v=bfe8897f';
-import{putMark}from'./brands.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{sign}from'./facade.js?v=8b7ed1b1';
+import{putMark}from'./brands.js?v=8b7ed1b1';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,JET=[30,31,34],mid=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 // advance widths of a heavy face, so that words can follow a curve letter by letter
 const AD={I:.40,' ':.34,L:.64,E:.72,F:.68,J:.66,M:.98,N:.9,S:.78,W:1.1};

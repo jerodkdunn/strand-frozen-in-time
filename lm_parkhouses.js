@@ -1,8 +1,8 @@
 // 93 to 99 Park Lane: the row of bow-fronted houses of the 1820s north of Grosvenor House, each bulging towards the park on its survey outline,
 // with iron balconies, tented canopies and slate mansards. Outlines and heights are the survey's; the dressing of each front is typical, not measured.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{cornice,glass}from'./facade.js?v=bfe8897f';
-import{bx,set,lit,bare,flat,clear,inPoly,open,front,ring}from'./lm_parklane_kit.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{cornice,glass}from'./facade.js?v=8b7ed1b1';
+import{bx,set,lit,bare,flat,clear,inPoly,open,front,ring}from'./lm_parklane_kit.js?v=8b7ed1b1';
 const WHT=[232,227,214],CRM=[222,211,186],GRY=[206,202,192],BRK=[150,132,104],SLT=[92,96,104],IRN=[34,34,36],FRM=[242,240,234];
 // front = the bowed side from north to south; back = the rest of the outline, going on round; door: which bay; top: cornice above ground; k: canopy colour, or 0
 const H=[

@@ -1,10 +1,10 @@
 // Royal College of Music, Prince Consort Road (Arthur Blomfield, 1890-94), opposite the south steps of the Albert Hall.
 // Measured off two square-on photographs and a street photograph whose cameras were solved together.
 // Front line: u metres westward from the centre of the doorway, d metres out (north) from the line of the two towers. Levels above the sea.
-import{MAT}from'./builder.js?v=bfe8897f';
-import{sign,pediment,glass}from'./facade.js?v=bfe8897f';
-import{GK}from'./lm_gore_kit.js?v=bfe8897f';
-import{claim}from'./lm_picc_kit.js?v=bfe8897f';
+import{MAT}from'./builder.js?v=8b7ed1b1';
+import{sign,pediment,glass}from'./facade.js?v=8b7ed1b1';
+import{GK}from'./lm_gore_kit.js?v=8b7ed1b1';
+import{claim}from'./lm_picc_kit.js?v=8b7ed1b1';
 const LOOK={brick:[MAT.BRICK,[100,60,46]],red:[MAT.PLAIN,[106,60,46]],stone:[MAT.ASHLAR,[186,168,136]],st:[MAT.PLAIN,[188,170,138]],white:[MAT.PLAIN,[186,168,136]],slate:[MAT.SLATE,[68,72,76]],lead:[MAT.LEAD,[104,110,116]],iron:[MAT.PLAIN,[32,33,36]],frame:[MAT.PLAIN,[40,42,46]],black:[MAT.PLAIN,[46,54,60]],oak:[MAT.PLAIN,[66,42,31]],step:[MAT.YORK,[186,178,162]]};
 const A=[-3752.18,-1111.05],E_=[-3813.62,-1117.72],L0=Math.hypot(E_[0]-A[0],E_[1]-A[1]),T=[(E_[0]-A[0])/L0,(E_[1]-A[1])/L0],O=[T[1],-T[0]],UC=33.13;
 export const P=(u,d=0)=>[A[0]+T[0]*(UC+u)+O[0]*d,A[1]+T[1]*(UC+u)+O[1]*d];

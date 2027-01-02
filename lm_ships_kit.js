@@ -1,5 +1,5 @@
 // A small shipwright's kit: hulls lofted from a few lines, deckhouses, rails, rigging, boats. Local frame: x towards the bow, y to port, h above the water.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';import{Kit}from'./lm_hydecorner_kit.js?v=bfe8897f';import{glass}from'./facade.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';import{Kit}from'./lm_hydecorner_kit.js?v=8b7ed1b1';import{glass}from'./facade.js?v=8b7ed1b1';
 const un=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]},sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 export const WL=.9,mix=(a,b,t)=>a+(b-a)*t;
 // piecewise linear or eased table: [[x,v],...]

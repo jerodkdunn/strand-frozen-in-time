@@ -1,7 +1,7 @@
 // The Empire, Leicester Square (1928): cream stucco screen with a great coffered arch over the balcony, Ionic columns, and the gold canopy of today.
 // Frame F: s from the west party wall, d out from the plane of the piers. The street width here is the survey's (13.6 m); the photographs give about 15.5 m, so widths are drawn in by an eighth.
-import{ionic}from'./orders.js?v=bfe8897f';
-import*as K from'./lm_lsqn_kit.js?v=bfe8897f';
+import{ionic}from'./orders.js?v=8b7ed1b1';
+import*as K from'./lm_lsqn_kit.js?v=8b7ed1b1';
 const{MAT,S,PI,cos,sin,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet,sweep,arc,line,frond,boss,badge,strap,curl,bx,mo,rect,oc,oval,ring,P3,text,casement,balus,rings,inset,plain,share}=K;
 const CR=[238,232,218],CS=[226,218,202],DK=[46,40,40],PAT=[52,66,70],OCH=[208,176,104],GOLDC=[168,130,82],GOLDS=[118,98,68],BRN=[92,58,46];
 const P0=[-547.02,112.35],T=[.858,.5137],N=[.5137,-.858],ST=(s,d=0)=>[P0[0]+T[0]*(s+.9)+N[0]*d,P0[1]+T[1]*(s+.9)+N[1]*d];

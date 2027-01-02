@@ -1,8 +1,8 @@
 // Two towers of the Victoria Street skyline: Portland House, Bressenden Place (1963), and Westminster City Hall, 64 Victoria Street (1966).
 // Plans, storeys and window grids come from street photographs whose cameras were solved together with the surveyed outlines. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{glass,sign}from'./facade.js?v=bfe8897f';
-import{flag}from'./palace.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{glass,sign}from'./facade.js?v=8b7ed1b1';
+import{flag}from'./palace.js?v=8b7ed1b1';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const fr=(B,a,b,res,h0,h1)=>{const F=new Frame([a,b]);if(res){F.R=B.rect(F.L,h1-h0,res);F.R.y0=h0;F.R.pts=F.p}else F.R=null;return F};
 const bare=p=>{const F=new Frame(p);F.R=null;return F};

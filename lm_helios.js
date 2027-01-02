@@ -1,10 +1,10 @@
 // The corner of Piccadilly Circus and Haymarket: the Horses of Helios and the Daughters of Helios (Rudy Weller, 1992) with the building that holds them,
 // and the buildings facing it over Haymarket and Coventry Street. Measured from street photographs of 2010 to 2026 whose cameras were solved together.
 // The Piccadilly front of this building is in lm_criterion.js; its courses, cornice, attic and roof run on here at the same heights.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,RAD,ROSE,IRON,WHITE,LEADC,SLAT,GILT,BRZ,B,ctx,low,init,stone,set,st,sm,at,bake,fine,wall,plain,slab,disc,arc,holed,cheeks,pane,win,arched,bands,wedges,cornice,frame,path,rings,glass,sign}from'./lm_helios_kit.js?v=bfe8897f';
-import{corner,poles,fountain,crown,DIVERS,P,H,Q,C}from'./lm_helios_bow.js?v=bfe8897f';
-import{row,rowPlan}from'./lm_helios_row.js?v=bfe8897f';
-import{HORSES}from'./lm_helios_pose.js?v=bfe8897f';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,RAD,ROSE,IRON,WHITE,LEADC,SLAT,GILT,BRZ,B,ctx,low,init,stone,set,st,sm,at,bake,fine,wall,plain,slab,disc,arc,holed,cheeks,pane,win,arched,bands,wedges,cornice,frame,path,rings,glass,sign}from'./lm_helios_kit.js?v=8b7ed1b1';
+import{corner,poles,fountain,crown,DIVERS,P,H,Q,C}from'./lm_helios_bow.js?v=8b7ed1b1';
+import{row,rowPlan}from'./lm_helios_row.js?v=8b7ed1b1';
+import{HORSES}from'./lm_helios_pose.js?v=8b7ed1b1';
 const S0=[-731.19,-3.43],S1=[-734.76,-5.68],S2=[-732.85,-9.32],W0=[-771.67,-31.3];
 const CO=[[0,37.95],[.1,38.0],[.1,38.1],[.25,38.18],[.25,38.66],[.92,38.68],[.92,38.88],[1.0,38.94],[1.08,39.12],[1.08,39.22],[-.35,39.32]],COL=[[0,38.0],[.25,38.3],[.25,38.66],[.95,38.68],[1.05,39.2],[-.35,39.32]];
 const DARK=[.072,.064,.056,.55],BRONZE=[[.011,.0102,.0095,.50],[.034,.031,.027,.42],0,110],GOLD=[[.62,.40,.12,.62],[.86,.60,.22,.35],0,150];

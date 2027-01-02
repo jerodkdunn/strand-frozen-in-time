@@ -1,8 +1,8 @@
 // The Knightsbridge Estate block between Sloane Street and Hooper's Court: the old stone corner with its slated turret (Burberry), two gabled stone fronts with the main entrance
 // of the station under the second, the red brick range over the arcade of Apple, and the rusticated stone building of On with the arched way into Hooper's Court and UGG.
-import{MAT}from'./builder.js?v=bfe8897f';
-import{SLATE,SASH,BLK,WHITE,BLUE}from'./lm_kbridge_kit.js?v=bfe8897f';
-import{inset}from'./lm_picc_kit.js?v=bfe8897f';
+import{MAT}from'./builder.js?v=8b7ed1b1';
+import{SLATE,SASH,BLK,WHITE,BLUE}from'./lm_kbridge_kit.js?v=8b7ed1b1';
+import{inset}from'./lm_picc_kit.js?v=8b7ed1b1';
 const CR=[210,203,184],UP=[207,204,193],BR=[150,70,52],CS=[212,190,154],RU=[206,199,182];
 export const C0=[-2626.75,-908.5],C1=[-2678.75,-945.75],C2=[-2688,-954.25],C3=[-2696.5,-965.5],BACK=[[-2688.5,-971.25],[-2679,-981.5],[-2675.75,-977.75],[-2680.25,-972.75],[-2678,-970.5],[-2649,-1003],[-2620.25,-962.5],[-2613,-958.25]],D0=[-2612.25,-955.5],D1=[-2620.5,-915.25],D2=[-2623,-909.75];
 export const BLOCK=[C0,C1,C2,C3,...BACK,D0,D1,D2];

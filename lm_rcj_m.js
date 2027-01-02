@@ -1,7 +1,7 @@
 // The Temple Bar memorial (Horace Jones, 1880) in the middle of Fleet Street: a stone pier on a granite plinth, the Queen and the Prince of Wales in niches, the City's dragon on top.
-import{MAT}from'./builder.js?v=bfe8897f';
-import{sign}from'./facade.js?v=bfe8897f';
-import{K,P,AN,fr,ngon,mt,at,wall,sweep,lathe,face,lump,mldg}from'./lm_rcj_k.js?v=bfe8897f';
+import{MAT}from'./builder.js?v=8b7ed1b1';
+import{sign}from'./facade.js?v=8b7ed1b1';
+import{K,P,AN,fr,ngon,mt,at,wall,sweep,lathe,face,lump,mldg}from'./lm_rcj_k.js?v=8b7ed1b1';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,CU=85.35,CV=-18.6,PST=[170,159,139],CRV=[150,138,118],BRZ=Object.assign([58,50,40],{mt:.8}),GRN=[118,108,98],GRB=[112,92,80];
 export const MC=P(CU,CV);
 // four faces of a block with half sizes a (along the street) and b; mitred corners

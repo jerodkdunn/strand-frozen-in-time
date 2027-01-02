@@ -1,7 +1,7 @@
 // The stands at Lord's. Each is a section swept along its own front wall: lower terrace, balcony or boxes, upper tier, then a roof of its own kind.
-import{MAT,Frame}from'./builder.js?v=bfe8897f';
-import{glass,sign}from'./facade.js?v=bfe8897f';
-import{pane,P,UV,K,mt,sel,face,sheet,patch,box,bar,lathe,poly,Line,tier,hyp,lerp,cl}from'./lm_lords_kit.js?v=bfe8897f';
+import{MAT,Frame}from'./builder.js?v=8b7ed1b1';
+import{glass,sign}from'./facade.js?v=8b7ed1b1';
+import{pane,P,UV,K,mt,sel,face,sheet,patch,box,bar,lathe,poly,Line,tier,hyp,lerp,cl}from'./lm_lords_kit.js?v=8b7ed1b1';
 const WHITE=[232,233,230],SEAT=[226,227,224],CONC=[166,162,152],PALE=[206,204,196],STEEL=[200,204,205],NAVY=[32,48,66],DARK=[40,42,44],SHADE=[84,86,88],PI=Math.PI;
 let B,ctx,low,TURF;
 const between=(F,a,b)=>{const near=p=>F.reduce((m,q,i)=>{const d=hyp(q[0]-p[0],q[1]-p[1]);return d<m[0]?[d,i]:m},[1e9,0])[1];return F.slice(near(a),near(b)+1)};

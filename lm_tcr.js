@@ -1,8 +1,8 @@
 // Tottenham Court Road station: the plaza under Centre Point with its two glass wedges over the stairs, their gates, name bands and roundels, the dark slabs, the long seats and the steel posts.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=bfe8897f';
-import{cutOut,mend,fillHole,well,inside,tools,mix,STEEL,INK,GRAN,WHITE,RED}from'./lm_cx_kit.js?v=bfe8897f';
-import{centrePoint,link,outernet}from'./lm_tcr_cp.js?v=bfe8897f';
+import{MAT,Frame,rng}from'./builder.js?v=8b7ed1b1';
+import{cutOut,mend,fillHole,well,inside,tools,mix,STEEL,INK,GRAN,WHITE,RED}from'./lm_cx_kit.js?v=8b7ed1b1';
+import{centrePoint,link,outernet}from'./lm_tcr_cp.js?v=8b7ed1b1';
 const PI=Math.PI,hyp=Math.hypot;
 const BAND=[38,34,104],BRZ=Object.assign([54,54,57],{mt:.8}),SIL=[198,194,184],MUL=[46,49,50],FRO=[76,85,87];
 const inBox=(p,a,b,c,d)=>p[0]>a&&p[0]<c&&p[1]>b&&p[1]<d;
