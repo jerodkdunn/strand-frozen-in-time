@@ -1,13 +1,13 @@
 // Leicester Square station. Leslie Green's ox-blood corner block of 1906 between Charing Cross Road and Cranbourn Street: eight half-round windows, white glazed
 // bands, and the brick and Portland stone offices set on top of it. Two of the ways down are doorways in it. The way in of 1935 over the road, and the one under
 // the Hippodrome's canopy, are in lm_lsqstn_cx.js. Set out from eleven street photographs whose cameras were solved together with the survey outline.
-import{MAT}from'./builder.js?v=3c857997';
-import{claim,OXD,OXL}from'./lm_ug_kit.js?v=3c857997';
-import{inset,openRing}from'./lm_picc_kit.js?v=3c857997';
-import{tools}from'./lm_cx_kit.js?v=3c857997';
-import{ionPilaster}from'./orders.js?v=3c857997';
-import*as PUB from'./lm_lsqstn_pub.js?v=3c857997';
-import*as CX from'./lm_lsqstn_cx.js?v=3c857997';
+import{MAT}from'./builder.js?v=b81dfdda';
+import{claim,OXD,OXL}from'./lm_ug_kit.js?v=b81dfdda';
+import{inset,openRing}from'./lm_picc_kit.js?v=b81dfdda';
+import{tools}from'./lm_cx_kit.js?v=b81dfdda';
+import{ionPilaster}from'./orders.js?v=b81dfdda';
+import*as PUB from'./lm_lsqstn_pub.js?v=b81dfdda';
+import*as CX from'./lm_lsqstn_cx.js?v=b81dfdda';
 const N0=[-392.28,213.87],CW=[-392.58,188.42],CE=[-390.79,187.80],E0=[-362.09,206.22],KEY='lsqstn',NUM=45;
 const OUT=[N0,CW,CE,E0,[-362.97,207.88],[-362.96,213.22],[-370.01,213.2],[-372.92,212.34],[-375.55,205.82],[-375.64,202.56],[-376.73,201.55],[-382.13,201.5],[-381.98,214.09]];
 const OX=[51,23,24],OXH=[61,28,28],WT=[228,225,214],ST=[204,199,187],STL=[214,210,198],BR=[104,60,47],BLK=[20,20,22],SASH=[232,230,222],NEON=[255,46,34],SP=25.04,R=2.06,G=19.2,hyp=Math.hypot;

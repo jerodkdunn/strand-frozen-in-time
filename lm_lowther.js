@@ -1,10 +1,10 @@
 // Lowther Lodge, now the Royal Geographical Society: Norman Shaw's red house of 1873-75 round its forecourt on Kensington Gore, and the lecture
 // hall of 1930 on the corner of Exhibition Road with Shackleton and Livingstone in their niches.
 // Measured off pairs of street panoramas: u metres westward from the foot of the east wing, v metres out (north) from the back of the forecourt.
-import{MAT}from'./builder.js?v=3c857997';
-import{sign,glass}from'./facade.js?v=3c857997';
-import{GK}from'./lm_gore_kit.js?v=3c857997';
-import{claim,inset}from'./lm_picc_kit.js?v=3c857997';
+import{MAT}from'./builder.js?v=b81dfdda';
+import{sign,glass}from'./facade.js?v=b81dfdda';
+import{GK}from'./lm_gore_kit.js?v=b81dfdda';
+import{claim,inset}from'./lm_picc_kit.js?v=b81dfdda';
 const LOOK={brick:[MAT.BRICK,[166,92,64]],red:[MAT.PLAIN,[170,92,62]],dark:[MAT.BRICK,[104,68,56]],drk:[MAT.PLAIN,[94,60,50]],pier:[MAT.BRICK,[126,84,66]],stack:[MAT.BRICK,[120,82,62]],rib:[MAT.PLAIN,[122,80,58]],cap:[MAT.PLAIN,[150,144,130]],stone:[MAT.ASHLAR,[206,198,180]],st:[MAT.PLAIN,[206,198,180]],white:[MAT.PLAIN,[234,230,220]],cream:[MAT.PLAIN,[224,206,160]],tile:[MAT.SLATE,[112,88,66]],slate:[MAT.SLATE,[66,66,70]],lead:[MAT.LEAD,[128,132,122]],soot:[MAT.PLAIN,[96,92,84]],iron:[MAT.PLAIN,[30,30,33]],blue:[MAT.PLAIN,[34,58,78]],black:[MAT.PLAIN,[38,40,42]],tar:[MAT.ASPHALT,[104,102,100]],grav:[MAT.CONCRETE,[196,178,146]],york:[MAT.YORK,[176,170,158]],glas:[MAT.PLAIN,[150,178,168]]};
 const O=[-3661.41,-931.79],E=[-.98838,-.15198],N=[-.15198,.98838];
 export const P=(u,v)=>[O[0]+E[0]*u+N[0]*v,O[1]+E[1]*u+N[1]*v],UV=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*E[0]+b*E[1],a*N[0]+b*N[1]]};

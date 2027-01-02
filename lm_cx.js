@@ -1,9 +1,9 @@
 // The street in front of Charing Cross: the Underground stairs at the Strand and Villiers Street, the forecourt with its piers, globe lamps and railings,
 // the sushi bar on the corner with the office tower over it, the cast-iron bollards, and the other stairs down to the same station round Trafalgar Square.
 // Measured from street photographs (see CREDITS.txt), the city's laser survey and the map. x east, y north, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=3c857997';
-import{bollard,castBollard,stoneBollard}from'./lm_bollard.js?v=3c857997';
-import{cutOut,mend,fillHole,well,inside,off,round,tools,mix,STEEL,INK,STONE,GRAN,WHITE}from'./lm_cx_kit.js?v=3c857997';
+import{MAT,Frame,rng}from'./builder.js?v=b81dfdda';
+import{bollard,castBollard,stoneBollard}from'./lm_bollard.js?v=b81dfdda';
+import{cutOut,mend,fillHole,well,inside,off,round,tools,mix,STEEL,INK,STONE,GRAN,WHITE}from'./lm_cx_kit.js?v=b81dfdda';
 const PI=Math.PI,hyp=Math.hypot,smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 // ---- the two stairs of Villiers Street: u to the right as you go down, v along the way down
 const SF=(o,e)=>{const r=[e[1],-e[0]];return{o,e,r,W:(u,v,h)=>h==null?[o[0]+e[0]*v+r[0]*u,o[1]+e[1]*v+r[1]*u]:[o[0]+e[0]*v+r[0]*u,o[1]+e[1]*v+r[1]*u,h],hd:Math.atan2(e[0],e[1])*180/PI}};

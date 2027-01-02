@@ -1,9 +1,9 @@
 // The Sanctuary (Sir George Gilbert Scott, 1852-54), the Gothic range with the gateway to Dean's Yard, and in front of it the Westminster Scholars' war memorial column (Scott and J. B. Philip, 1861).
 // The fronts are set out from flattened street photos with solved cameras (Mapillary, CC BY-SA 4.0), good to about 0.2 m; the column was fixed by crossing sightlines from four of them.
 // Local axes: u runs east along the front, v runs north out of it; origin in the middle of the gateway. Backs are not seen in any photo.
-import{kit}from'./lm_mch_kit.js?v=3c857997';
-import{arc,ghole,gwin,hood,butt,pinnacle,prism,pan,plain}from'./gothic.js?v=3c857997';
-import{glass}from'./facade.js?v=3c857997';
+import{kit}from'./lm_mch_kit.js?v=b81dfdda';
+import{arc,ghole,gwin,hood,butt,pinnacle,prism,pan,plain}from'./gothic.js?v=b81dfdda';
+import{glass}from'./facade.js?v=b81dfdda';
 const O=[-456.75,-1167.95],C=[-454.35,-1144.05],NUM=[23378,23373],within=i=>NUM.includes(i)||i>=29783&&i<=29793||i>=29911&&i<=29916||i===29961||i===29962;
 const OCHRE=[214,184,134],PALE=[220,206,170],SL=[66,64,60],LEADC=[138,145,152],IRON=[28,29,31],OAK=[70,50,34],RED=[124,101,92],PORT=[214,206,184],FR=[70,66,58];
 const Z={g:2.4,pl:4.5,s1:8.35,s2:12.55,s3:16.45,pa:19.35,pt:20.3};

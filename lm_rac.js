@@ -1,9 +1,9 @@
 // The Royal Automobile Club, 89 Pall Mall, by Mewes and Davis with E. Keynes Purchase (1908-11): sixty-eight metres of Portland stone,
 // a channelled arcade, a colonnade of engaged Corinthian columns over two storeys, and a pedimented frontispiece with the motoring group.
 // The street front is measured from matched photographs; ends, back and the roofs behind the parapet are plain and set from the survey.
-import{MAT}from'./builder.js?v=3c857997';
-import{glass}from'./facade.js?v=3c857997';
-import{kit,carve,sh,level}from'./lm_clubs_kit.js?v=3c857997';
+import{MAT}from'./builder.js?v=b81dfdda';
+import{glass}from'./facade.js?v=b81dfdda';
+import{kit,carve,sh,level}from'./lm_clubs_kit.js?v=b81dfdda';
 const NUM=[24893],CR=[163,158,148],DK=[120,112,102],LEAD=[112,116,118],SLATE=[88,94,102],WHITE=[236,234,226],IRON=[24,26,27],BRZ=[58,56,52];
 const OUT=[[-823.8,-382.23],[-883.01,-415.73],[-867.72,-442.2],[-853.62,-435.04],[-850.44,-440.41],[-819.73,-422.96],[-822.78,-417.26],[-808.38,-409.19]];
 const inP=(p,[x,y])=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};

@@ -1,9 +1,9 @@
 // The Wallace Collection, Hertford House, Manchester Square (1776-88, remodelled by Thomas Ambler 1872-75).
 // The front was measured off solved street photographs and the laser survey; u runs east along it, v back from the survey's front line, heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{kit,claim,inside}from'./lm_marylebone_kit.js?v=3c857997';
-import{corPilaster}from'./orders.js?v=3c857997';
-import{SW,SH}from'./brands.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{kit,claim,inside}from'./lm_marylebone_kit.js?v=b81dfdda';
+import{corPilaster}from'./orders.js?v=b81dfdda';
+import{SW,SH}from'./brands.js?v=b81dfdda';
 // lettering turned to read upwards
 const rise=(B,F,s0,s1,h0,h1,d,e,col)=>{const m=B.m,k=B.c,g=B.flag;B.m=MAT.PLAIN;B.c=col;B.flag=2;const u0=(e.x+1.5)/SW,u1=(e.x+e.w-1.5)/SW,v1=(e.y+1.5)/SH,v0=(e.y+62.5)/SH,q=[[u0,v1],[u0,v0],[u1,v0],[u1,v1]],i=[[s0,h0],[s1,h0],[s1,h1],[s0,h1]].map((p,j)=>B.fv(F,p[0],p[1],d,0,0,1,q[j][0],q[j][1],1));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3]);B.m=m;B.c=k;B.flag=g};
 const PI=Math.PI,O=[-2120.83,825.07],DG=17,C=18.75,VF=2.74;

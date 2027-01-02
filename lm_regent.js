@@ -1,10 +1,10 @@
 // The Quadrant of Regent Street: Blomfield's two curved Portland fronts, the Hotel Cafe Royal among them, with the arches over Air Street and Swallow Street.
 // One function per kind of bay; both sides of the street are laid out from a list of bays along the surveyed curve.
 // Heights are metres above sea level. Within a bay, d=0 is the face of the wall; the great cornice stands about a metre forward of it.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{ionic,lump}from'./orders.js?v=3c857997';
-import{column,sign}from'./facade.js?v=3c857997';
-import{kit,claim,openRing}from'./lm_picc_kit.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{ionic,lump}from'./orders.js?v=b81dfdda';
+import{column,sign}from'./facade.js?v=b81dfdda';
+import{kit,claim,openRing}from'./lm_picc_kit.js?v=b81dfdda';
 const E=1e-9,PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const PORT=[193,188,176],FRM=[226,224,214],DARK=[38,36,34],IRON=[26,27,29],SLAT=[88,92,96],LEADC=[118,124,128],GILT=[206,160,64],RAIL=[196,194,186],BRONZE=[58,46,36];
 const SB=28.72,ST=29.16,BAND=39.15,TOP=41; // string course, head of the wall, top of the cornice

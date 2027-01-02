@@ -1,8 +1,8 @@
 // The National Portrait Gallery, Henry Irving outside it, and South Africa House.
-import{northWing,duveen,porch,lowWing,flank,roofs}from'./lm_npg_gallery.js?v=3c857997';
-import{forecourt,irving,inSite,IRV,at}from'./lm_npg_site.js?v=3c857997';
-import{build as sahouse}from'./lm_npg_sah.js?v=3c857997';
-export{deck}from'./lm_npg_site.js?v=3c857997';
+import{northWing,duveen,porch,lowWing,flank,roofs}from'./lm_npg_gallery.js?v=b81dfdda';
+import{forecourt,irving,inSite,IRV,at}from'./lm_npg_site.js?v=b81dfdda';
+import{build as sahouse}from'./lm_npg_sah.js?v=b81dfdda';
+export{deck}from'./lm_npg_site.js?v=b81dfdda';
 const GONE=new Set([503,393,394]);
 export function plan(ctx){const{D}=ctx;for(const b of D.b)if(GONE.has(b.i)||GONE.has(b.o))b.hero='npg';clear(ctx)}
 // what stands inside the new forecourt, the railed areas or the plinth goes; trees beside the steps stay

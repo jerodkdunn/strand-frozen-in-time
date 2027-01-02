@@ -2,9 +2,9 @@
 // vents standing among long glass walls that step back floor by floor, a lecture theatre hanging over the entrance steps, and the Tower Tavern on its north corner.
 // Measured from street photographs solved together with the surveyed outline.
 // Plan: u runs east along New Cavendish Street from the south-west corner, n runs north; h is metres above sea level.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{sign}from'./facade.js?v=3c857997';
-import{kit,claim,openRing}from'./lm_picc_kit.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{sign}from'./facade.js?v=b81dfdda';
+import{kit,claim,openRing}from'./lm_picc_kit.js?v=b81dfdda';
 const KEY='unireg',ID=26013,PUB=26014;
 const P=(u,n)=>[-1247.9+.9635*u-.2677*n,1197.8+.2677*u+.9635*n],loc=(x,y)=>{const a=x+1247.9,b=y-1197.8;return[a*.9635+b*.2677,-.2677*a+.9635*b]};
 const PW=.05,WE=1.6,FL=28.78,G0=26.95,T1=[37.9,42.45],ME=58.75,EU=70.54,ST=3.46;       // west end, forecourt, street, stair tower, end of the long wing, east block, its storey

@@ -1,6 +1,6 @@
 // Twinings, 216 Strand: a house one window wide with the little doorway of 1787, its lion and its two Chinese merchants.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{glass,sign}from'./facade.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{glass,sign}from'./facade.js?v=b81dfdda';
 const ID=28784,Q=[[676.18,389.72],[673.60,388.41],[677.46,381.58],[679.97,383.01]],WH=[226,221,208],BR=[126,100,78],GILT=[206,164,78];
 export const TWN=[ID];
 export function twinings(ctx){const B=ctx.B,low=!!B.low,g=ctx.GH(674.6,390.0),H=22.1,F=new Frame([Q[0],Q[1]],0,0),L=F.L,c=L/2,mt=(m,k)=>{B.m=m;B.c=k;B.flag=0;B.p2=0};B.sel(674.9,389,'hero');B.R=null;B.ao=1;const R=B.rect(L,H,.6);R.y0=g;R.pts=F.p;F.R=R;

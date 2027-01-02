@@ -1,9 +1,9 @@
 // Liberty House, 208-222 Regent Street (E. T. and E. S. Hall, 1924-26): set out from three photographs solved together with the surveyed outline.
 // Axes: u runs south along the Regent Street front, d stands out towards the street, heights are metres above the pavement G.
 // The building is symmetrical about u=UC: pavilions at the ends, hollow corner bays at 45 degrees, and between the pavilions a concave screen of eight Ionic columns above a straight shop front.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{glass,sign}from'./facade.js?v=3c857997';
-import{lump}from'./orders.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{glass,sign}from'./facade.js?v=b81dfdda';
+import{lump}from'./orders.js?v=b81dfdda';
 export const NUM=[25618];
 const G=23.6,A=[-1273.18,429.16],U=[.489895,-.871781],D=[-.871781,-.489895],M=(u,d)=>[A[0]+U[0]*u+D[0]*d,A[1]+U[1]*u+D[1]*d];
 const UC=26.83,UN=-.79,US=54.45,D0=-.5,PW=9.72,SAG=3.85,HALF=17.45;

@@ -62,7 +62,7 @@ export const SITES=[
   {n:'Westbourne Park',k:'front',at:[-5415.6,1237],hd:63.5,b:2620,w:7,h:3.75,H:.34,c:'navy',t:'WESTBOURNE PARK STATION',d:.12,door:4,flag:[.5,4.75,.45]},
   // Tottenham Court Road
   {n:'Tottenham Court Road',k:'stair',at:[-526,752.1],hd:176,w:3.1,l:5.8,s:'gilt',g:'picc',t:PSX},
-  {n:'Tottenham Court Road',k:'fascia',path:[[-549.2,704],[-549.7,716.3],[-557.9,723.5],[-576,723.2]],out:.35,h:4.3,H:.7,c:'navy',t:['','TOTTENHAM COURT ROAD STATION','TOTTENHAM COURT ROAD STATION'],flag:1,gate:[1,.67,6.2,3.3]},
+  {n:'Tottenham Court Road',k:'fascia',path:[[-549.2,704],[-549.7,716.3],[-557.9,723.5],[-576,723.2]],out:.35,h:2.9,H:.38,c:'navy',t:['','TOTTENHAM COURT ROAD STATION','TOTTENHAM COURT ROAD STATION'],flag:1,gate:[1,.67,6.2,3.3]},
   {n:'Tottenham Court Road',k:'front',at:[-795,672.5],hd:65.5,b:26476,w:10,h:4.3,H:.6,c:'purple',t:'TOTTENHAM COURT ROAD STATION',d:.15,door:7,flag:[9.4,5.4,.5]}];
 // stations gone through with the photographs: whatever the list of entrances says about them beyond the lines above is not there (or has a file of its own)
 export const DONE=/^(Piccadilly Circus|Westminster|Green Park|Victoria|Bond Street|Marble Arch|Hyde Park Corner|Knightsbridge|Lancaster Gate|Queensway|Bayswater|Paddington|Edgware Road|Regent.s Park|Warwick Avenue|St John.s Wood|Pimlico|Temple|Royal Oak|Westbourne Park|Tottenham Court Road|Great Portland Street|St James.s Park|Baker Street|Maida Vale|Marylebone|Goodge Street|Kilburn Park)\b/;

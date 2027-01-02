@@ -1,9 +1,9 @@
 // Whitehall Court (Archer and Green, 1884-87) with the Royal Horseguards, and the National Liberal Club (Alfred Waterhouse, 1887) at its north end.
 // Local axes: u across the block from the Whitehall Court street to the river, v along it from Horse Guards Avenue to Whitehall Place; heights above sea level.
-import{MAT,Frame}from'./builder.js?v=3c857997';
-import{glass,sign}from'./facade.js?v=3c857997';
-import{lump}from'./orders.js?v=3c857997';
-import{kit}from'./lm_mch_kit.js?v=3c857997';
+import{MAT,Frame}from'./builder.js?v=b81dfdda';
+import{glass,sign}from'./facade.js?v=b81dfdda';
+import{lump}from'./orders.js?v=b81dfdda';
+import{kit}from'./lm_mch_kit.js?v=b81dfdda';
 const KEY='whct',O=[-142.05,-532.47],DEG=14.287,PI=Math.PI;
 const STN=[186,178,162],STD=[168,160,145],SLT=[66,64,61],SLG=[100,101,91],LEA=[126,134,140],IRN=[30,34,35],FRM=[214,210,198],INN=[150,146,136],POT=[170,98,62],TER=[150,146,132];
 // levels: lower string, first string, main cornice, attic string, pavilion cornice, tower cornice
