@@ -30,8 +30,6 @@ export const SITES=[
   {n:'Knightsbridge',k:'stair',at:[-2772.02,-1101.69],hd:-49.5,w:2.4,l:5,s:'plain',g:'plate',t:'KNIGHTSBRIDGE STATION',pole:[1.75,.1,3.3,.42]},
   // Lancaster Gate: one long band, the words over the doors at its right, a roundel on the wall above
   {n:'Lancaster Gate',k:'front',at:[-3657.8,224.2],hd:168.6,b:8140,w:19,h:4.3,H:.52,c:'black',t:'LANCASTER GATE STATION',tx:.75,d:.3,door:6.5,dx:.75,disc:[12.9,6.4,.62]},
-  {n:'Queensway',k:'front',at:[-4480.4,86],hd:81.7,b:6535,w:6.4,h:3.7,H:.5,c:'navy',t:'QUEENSWAY STATION',d:.3,door:4,flag:[5.9,6.2,.52]},
-  {n:'Bayswater',k:'front',at:[-4510.8,283.2],hd:83,b:6417,w:9,h:3.75,H:.5,c:'navy',t:'BAYSWATER STATION',d:2.3,door:5,roof:1,flag:[8.5,5,.45]},
   // Paddington
   {n:'Paddington',k:'front',at:[-3675,635],hd:-40.7,b:7556,w:11,h:3.9,H:.8,c:'blue',t:'PADDINGTON STATION',d:1.7,door:7,flag:[.7,5.1,.5]},
   {n:'Paddington',k:'stair',at:[-3641.72,696.96],hd:138.5,w:2.4,l:5,s:'plain',g:'plate',t:'PADDINGTON UNDERGROUND STATION'},

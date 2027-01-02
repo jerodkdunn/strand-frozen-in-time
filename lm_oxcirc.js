@@ -1,9 +1,9 @@
 // Oxford Circus station at street level, the circus itself: four flights of steps down from the corners, each between stone pedestals with iron lamps, a railed
 // well lined in white tile, the lit name over the top step; the blue posts with their roundels; and the pavements as they were widened about them.
 // The ox-blood building at the Argyll Street corner stands in lm_oxcirc_green.js, the terracotta one across the way in lm_argyll.js.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{ug}from'./lm_ug_kit.js?v=aeb3b9e0';
-import*as green from'./lm_oxcirc_green.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{ug}from'./lm_ug_kit.js?v=87c20b03';
+import*as green from'./lm_oxcirc_green.js?v=87c20b03';
 const R=Math.PI/180,hyp=Math.hypot,NAME=/^Oxford Circus/;
 // middle of the top step, the way one walks down, width between the lamps, length from lamps to end posts
 export const WELLS=[['SE',-1327.9,599.66,218.9,2.8,5.55],['NE',-1336.64,628.17,120.3,2.8,5.5],['SW',-1357.48,593.92,117.8,2.86,5.7],['NW',-1359.74,624.33,211.4,2.8,5.58]].map(([k,x,y,hd,w,l])=>{const ux=Math.sin(hd*R),uy=Math.cos(hd*R),P=(u,v)=>[x+uy*u+ux*v,y-ux*u+uy*v];return{k,x,y,hd,w,l,ux,uy,P,uv:(X,Y)=>[(X-x)*uy-(Y-y)*ux,(X-x)*ux+(Y-y)*uy],i:w/2-.2}});

@@ -1,6 +1,6 @@
 // Helios kit: the wall, moulding and window helpers shared by the corner building and the buildings facing it.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{glass,sign}from'./facade.js?v=87c20b03';
 export const EP=1e-9,PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min,RAD=PI/180,ROSE=[213,199,189],IRON=[26,27,29],WHITE=[236,234,226],LEADC=[84,94,90],SLAT=[92,98,97],BRZ=[48,38,34],GILT=[222,176,84],BLACK=[24,25,26];
 export let B,ctx,low,col=ROSE,mat=MAT.ASHLAR;
 export const init=c=>{ctx=c;B=c.B;low=B.low;B.ao=1;B.R=null;B.emis=0;B.flag=0;SD=5},stone=(c,m)=>{col=c;mat=m};

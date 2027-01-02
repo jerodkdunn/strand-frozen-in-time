@@ -5,6 +5,15 @@ from shapely.geometry import *
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 P='/tmp/s/wm/pack/'
+# a district beyond the borough keeps its own base data in packs/<name>/ ("pack" in its tools/areas file); everything else reads the borough's
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _pack():
+    for a in __import__('sys').argv[1:]:
+        m=__import__('re').match(r'(?:.*/area[_-])?([a-z0-9_]+)(?:\.json)?$',a);f=m and f'{ROOT}/tools/areas/{m[1]}.json'
+        if f and os.path.exists(f):return json.load(open(f)).get('pack')
+    return os.environ.get('PACK')
+PACK=_pack();PD=f'{ROOT}/packs/{PACK}/' if PACK else ROOT+'/data/';OFF=0
+if PACK:P=PD;OFF=json.load(open(PD+'meta.json'))['off']
 def polys(g):
     if g.is_empty:return []
     if g.geom_type=='Polygon':return [g]
@@ -16,28 +25,28 @@ def lines(g):
 xy=lambda p:np.array(p,float).reshape(-1,2)
 @functools.lru_cache(None)
 def L(n):return json.load(open(P+n+'.json'))
-NEW='/tmp/s/wm/new/'
+NEW=PD if PACK else '/tmp/s/wm/new/'
 @functools.lru_cache(None)
 def LN(n):return json.load(open(NEW+n+'.json'))
 @functools.lru_cache(None)
-def TR():return [[round(t[0]+.9,2),round(t[1]-.3,2),*t[2:]] if t[5]==0 else t for t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/trees.json')))] # laser-only trees were placed that much too far north-west
+def TR():return [[round(t[0]+.9,2),round(t[1]-.3,2),*t[2:]] if t[5]==0 else t for t in json.load(open(PD+('tree_rows.json' if PACK else 'trees.json')))] # laser-only trees were placed that much too far north-west
 @functools.lru_cache(None)
 def prof():return {r['i']:r for r in LN('roads')}
 @functools.lru_cache(None)
 def SG():
     # every street and road of the borough, then those just beyond it from the open map
-    a=[(dict(q,_i=i),LineString(xy(q['p']))) for i,q in enumerate(L('streets')) if len(q['p'])>3];f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/outroads.json')
+    a=[(dict(q,_i=i),LineString(xy(q['p']))) for i,q in enumerate(L('streets')) if len(q['p'])>3];f=PD+'outroads.json'
     a=a+([(q,LineString(xy(q['p']))) for q in json.load(open(f)) if len(q['p'])>3] if os.path.exists(f) else [])
     for k,(q,g) in enumerate(a):q['_k']=k
     return a
 # corrections measured against photographs: outlines the survey has slightly off, trees that do not stand there
 @functools.lru_cache(None)
 def FIX():
-    f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/fix.json');return json.load(open(f)) if os.path.exists(f) else {}
+    f=PD+'fix.json';return json.load(open(f)) if os.path.exists(f) else {}
 # where the laser survey puts each building (tools/outline.py): every corner of an outline with its move
 @functools.lru_cache(None)
 def OUTL():
-    f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/outline.json');return json.load(open(f)) if os.path.exists(f) else {}
+    f=PD+'outline.json';return json.load(open(f)) if os.path.exists(f) else {}
 def mv(i,g):
     o=OUTL().get(str(i))
     if not o:return g
@@ -54,7 +63,7 @@ def mvpt(i,x,y):
             if e<b[0]:b=(e,au+t*(cu-au),av+t*(cv-av))
     return x+b[1]/100,y+b[2]/100
 @functools.lru_cache(None)
-def BG():return [(i,q,mv(i,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0))) for i,q in enumerate(L('buildings'))]
+def BG():return [(i,q,mv(i,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0))) for i,q in enumerate(L('buildings'),OFF)]
 W=dict(motorway=7,trunk=5.2,primary=4.6,secondary=4.4,tertiary=3.9,residential=3.0,unclassified=3.1,living_street=2.8,service=1.9)
 class City:
     def __init__(s,box_,pad=40):

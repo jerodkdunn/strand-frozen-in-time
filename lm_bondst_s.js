@@ -1,9 +1,9 @@
 // The street at Bond Street station: numbered lamp columns, recycling bins, signals, square posts, the ice-cream kiosk in the mouth of South Molton Street,
 // the souvenir stall by the lodge, grey slabs on the pavements and setts up the side street.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{cutOut,mend}from'./lm_cx_kit.js?v=aeb3b9e0';
-import{hyp,PL,BLK,WH}from'./lm_bondst_kit.js?v=aeb3b9e0';
-import{bollard}from'./lm_bollard.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{cutOut,mend}from'./lm_cx_kit.js?v=87c20b03';
+import{hyp,PL,BLK,WH}from'./lm_bondst_kit.js?v=87c20b03';
+import{bollard}from'./lm_bollard.js?v=87c20b03';
 const LAMPS=[[-1850.3,511.95,'57'],[-1834.55,514.76,'59'],[-1833.85,506.0,'58'],[-1885.6,496.4,'56',0,4.1],[-1816.7,518.65,0,167,2.3],[-1814.6,510.0,0,347,2.7]],BINS=[[-1816.65,510.25,167],[-1799.5,514.25,167],[-1824.1,516.75,347],[-1837.0,504.7,200],[-1870.9,499.9,169]],
   SIG=[[-1848.33,502.14,257],[-1838.2,505.1,20],[-1836.1,520.05,200],[-1827,516.1,167],[-1847.95,512.4,347],[-1858.8,510.55,257],[-1857.4,502.55,77]],POSTS=[[-1835.04,505.99],[-1849.4,512.25],[-1865.6,500.7]];
 const K0=[[-1833.84,497.91],[-1836.16,497.35],[-1835.16,493.42],[-1832.85,494.01]].map(p=>[p[0]-.72,p[1]-.45]);

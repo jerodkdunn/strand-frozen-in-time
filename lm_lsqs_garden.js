@@ -1,5 +1,5 @@
 // Leicester Square garden: dark granite paths and ring, lawns in low kerbs, granite seats winding round beds outside a steel blade fence, mirror-steel gates, benches, masts.
-import{MAT,Frame,local,inside,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=aeb3b9e0';import{GR}from'./lm_lsqs_g.js?v=aeb3b9e0';
+import{MAT,Frame,local,inside,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=87c20b03';import{GR}from'./lm_lsqs_g.js?v=87c20b03';
 const C=[-519.32,64.14],PATH=[84,87,92],LIGHT=[190,186,176],GRA=[134,136,138];
 const m2=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i]/100,r[i+1]/100]);return o};
 export function gardenPlan(ctx){const D=ctx.D,inst=ctx.inst,In=(x,y)=>inside(GR.area,x,y);

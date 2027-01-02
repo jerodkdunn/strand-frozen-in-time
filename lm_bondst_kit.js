@@ -1,9 +1,9 @@
 // Shared tools for the corner at Bond Street station: windows, canted bays, lit shop windows, halls, blocks of building behind the fronts.
 // A wall is a Frame: s to the right as you face it, d towards you, h metres above sea level.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{tools}from'./lm_cx_kit.js?v=aeb3b9e0';
-import{putMark}from'./brands.js?v=aeb3b9e0';
-import{sign}from'./facade.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{tools}from'./lm_cx_kit.js?v=87c20b03';
+import{putMark}from'./brands.js?v=87c20b03';
+import{sign}from'./facade.js?v=87c20b03';
 export const hyp=Math.hypot,PL=MAT.PLAIN;
 export const BLK=[22,22,24],WH=[240,240,236],NAVY=[26,28,96];
 export function kitOf(ctx){const T=tools(ctx),{B,low,set,bake,fr,at,fine,op,wall,jamb,pane,box,pl,disc,words,face,poly,slab}=T;

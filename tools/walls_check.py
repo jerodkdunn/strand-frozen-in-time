@@ -2,7 +2,9 @@
 import json,sys,os,math,numpy as np
 from shapely.geometry import Polygon,Point
 from shapely.strtree import STRtree
-B=json.load(open('/tmp/s/wm/pack/buildings.json'));B=B if isinstance(B,list) else next(v for v in B.values() if isinstance(v,list));P=[]
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import streets
+B=streets.L('buildings');B=B if isinstance(B,list) else next(v for v in B.values() if isinstance(v,list));P=[]
 for b in B:
     r=[[(q[i],q[i+1]) for i in range(0,len(q)-1,2)] for q in b['p']];P.append(Polygon(r[0],r[1:]).buffer(0))
 T=STRtree(P);top=lambda x,y,d,G:max([B[i].get('g',G)+(B[i].get('h') or 9) for i in T.query(Point(x,y).buffer(d),predicate='intersects')],default=-99)

@@ -1,9 +1,9 @@
 // Between Great Cumberland Place and Edgware Road: One Great Cumberland Place (stone and brown brick, 1920s, steep stone attics) and Marble Arch Place
 // (Rafael Vinoly, 2021): a curved stone front of piers and splayed fins over tall shops, with a round-ended tower of glass and white bands behind.
-import{MAT}from'./builder.js?v=aeb3b9e0';
-import{corinthian}from'./orders.js?v=aeb3b9e0';
-import{column}from'./facade.js?v=aeb3b9e0';
-import{claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{MAT}from'./builder.js?v=87c20b03';
+import{corinthian}from'./orders.js?v=87c20b03';
+import{column}from'./facade.js?v=87c20b03';
+import{claim,inset}from'./lm_picc_kit.js?v=87c20b03';
 const A=MAT.ASHLAR,ST=[205,195,175],PALE=[214,206,190],BR=[98,80,68],DK=[34,36,40],WH=[240,240,236],BLK=[22,23,25];
 const G0=[-2559.41,401.87],G1=[-2536.23,406.5],G2=[-2533.89,409.96],G3=[-2546.26,450.15],G4=[-2556.32,447.64],G5=[-2554.73,441.86],G6=[-2567.85,438];
 const MAP=[[-2595.51,437.96],[-2599.2,428.82],[-2601.12,422.67],[-2602.06,417.71],[-2602.2,413.12],[-2600.89,408.19],[-2597.22,402.39],[-2593.83,399.92],[-2590.07,398.24],[-2586.25,397.58],[-2582.93,397.73],G0],BACK=[G6,[-2573.32,436.99],[-2583.04,436.31],[-2593.44,437.33]];

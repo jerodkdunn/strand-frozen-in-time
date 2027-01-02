@@ -6,7 +6,7 @@ from shapely.geometry import *
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import streets,paint
-SV=[w for w in json.load(open(H+'/../data/survey.json'))['words'] if 'LOOK' in w[3]]
+SV=[w for w in json.load(open(streets.PD+'survey.json'))['words'] if 'LOOK' in w[3]] if os.path.exists(streets.PD+'survey.json') else []
 WAY=[(q,g,paint.oneway(q)) for q,g in streets.SG() if q.get('t')=='road' and q.get('c') in streets.W or 'outroads' in str(q.get('_i',''))or q.get('c') in streets.W]
 T=STRtree([g for _,g,_ in WAY])
 def way(p,d):

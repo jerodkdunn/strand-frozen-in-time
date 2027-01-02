@@ -1,11 +1,11 @@
 // Kensington Gore beside the Albert Hall: Albert Hall Mansions, nos 1-30 (Norman Shaw, 1879-86), measured off street panoramas whose cameras
 // were solved together: twelve window groups 5.46 m apart along 66.8 m of front, three gabled pavilions, two double loggias.
 // N front: s metres westward from the north-east corner, d metres out from it. Levels are heights above the sea.
-import{MAT}from'./builder.js?v=aeb3b9e0';
-import{GK,inP}from'./lm_gore_kit.js?v=aeb3b9e0';
-import{claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
-import{lerp,dist}from'./lm_bbc_kit.js?v=aeb3b9e0';
-import{mansions2}from'./lm_kengore_b.js?v=aeb3b9e0';
+import{MAT}from'./builder.js?v=87c20b03';
+import{GK,inP}from'./lm_gore_kit.js?v=87c20b03';
+import{claim,inset}from'./lm_picc_kit.js?v=87c20b03';
+import{lerp,dist}from'./lm_bbc_kit.js?v=87c20b03';
+import{mansions2}from'./lm_kengore_b.js?v=87c20b03';
 const LOOK={brick:[MAT.BRICK,[176,94,62]],red:[MAT.PLAIN,[194,100,64]],stone:[MAT.ASHLAR,[204,194,172]],white:[MAT.PLAIN,[232,230,222]],slate:[MAT.SLATE,[96,94,92]],lead:[MAT.LEAD,[122,130,136]],iron:[MAT.PLAIN,[38,37,38]],pipe:[MAT.PLAIN,[44,40,40]]};
 const NE=[-3687.44,-919.08],NW=[-3753.85,-925.99],LN=66.77,T=[(NW[0]-NE[0])/LN,(NW[1]-NE[1])/LN],O=[T[1],-T[0]],W=(s,d=0)=>[NE[0]+T[0]*s+O[0]*d,NE[1]+T[1]*s+O[1]*d];
 const SW=[-3751.65,-947.13],{max,min,round,sin,cos}=Math,G0=17.2,P5=5.464,gc=i=>33.385+(i-5.5)*P5; // group centres, 0 at the east end

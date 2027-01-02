@@ -1,8 +1,8 @@
 // Shared tools for the north side of Marble Arch: whole blocks walked round wall by wall, with breaks forward, rounded corners and mitred courses.
 // A wall is a Frame: s to the right as you face it, d towards you, h metres above sea level. Every piece of wall keeps the measure of its side: c = place along the side as measured on the photographs.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{kitOf}from'./lm_bondst_kit.js?v=aeb3b9e0';
-import{inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{kitOf}from'./lm_bondst_kit.js?v=87c20b03';
+import{inset}from'./lm_picc_kit.js?v=87c20b03';
 const hyp=Math.hypot,PI=Math.PI;export{inset};
 export const mk=ctx=>{const K=kitOf(ctx),{B,low,set,bake,at,wall,jamb,pane,op,box,fine,pl}=K;
   const line=(a,b)=>{const L=hyp(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[t[1],-t[0]];return{a,b,L,t,n,P:(s,d=0)=>[a[0]+t[0]*s+n[0]*d,a[1]+t[1]*s+n[1]*d]}};

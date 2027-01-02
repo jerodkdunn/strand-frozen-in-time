@@ -1,8 +1,8 @@
 // The Prince Edward Theatre, Old Compton Street (E. A. Stone, 1930), and the small houses of Soho round it: Frith Street on both sides with Ronnie Scott's and Bar Italia,
 // Old Compton Street and the corner of Greek Street. Read from street photographs of 2026 whose cameras were solved together against the survey walls; levels are metres above the sea.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{kit,claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
-import{sign}from'./facade.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{kit,claim,inset}from'./lm_picc_kit.js?v=87c20b03';
+import{sign}from'./facade.js?v=87c20b03';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const line=(a,b)=>{const l=hyp(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d=0)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;return P};
 // ---- the theatre's ground plan

@@ -1,8 +1,8 @@
 // John Lewis, Oxford Street. Plan from the survey outline; bays, levels and depths from street panoramas whose cameras were solved together (typical miss 1-3 cm on the walls facing them).
 // Set out wall by wall: s metres along a front from its left-hand corner seen from the street, d metres out from the survey line (minus = behind it), h metres above sea level.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{glass}from'./facade.js?v=aeb3b9e0';
-import{flag}from'./palace.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{glass}from'./facade.js?v=87c20b03';
+import{flag}from'./palace.js?v=87c20b03';
 const OX=[[-1597.53,569.84],[-1516.06,585.93]],HO=[[-1516.036,585.833],[-1539.956,680.653]]/* the survey line moved .1 m south, as both ends of the street show it */,CA=[[-1539.98,680.75],[-1619.61,659.11]],OC=[CA[1],OX[0]];
 const OUT=[OX[0],OX[1],CA[0],CA[1]];
 const P=(w,s,d=0)=>{const[a,b]=w,l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/l,y=(b[1]-a[1])/l;return[a[0]+x*s+y*d,a[1]+y*s-x*d]};

@@ -1,9 +1,9 @@
 // Ornamental lamps: the scanned three-lantern standard with the cherubs on the south corners of Trafalgar Square,
 // and the ship-topped standards before Admiralty Arch, modelled from two photographs of them.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{ring,disc}from'./stmartin.js?v=aeb3b9e0';
-import{lump}from'./orders.js?v=aeb3b9e0';
-import{archLampAt}from'./arch.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{ring,disc}from'./stmartin.js?v=87c20b03';
+import{lump}from'./orders.js?v=87c20b03';
+import{archLampAt}from'./arch.js?v=87c20b03';
 const BLK=[24,26,27],BRZ=Object.assign([62,66,56],{mt:.8}),set=(B,m,c)=>{B.m=m;B.c=c};
 export const ORNATE=[[-421.6,-229.6,40],[-335.1,-227.6,-30]];
 const glowing=(B,fn,e=165,c=[255,238,204])=>{set(B,MAT.PLAIN,c);B.flag=6;B.emis=e;fn();B.flag=0;B.emis=0};

@@ -1,8 +1,8 @@
 // Inside Victoria Station: the Brighton concourse under its ridge-and-furrow glass, the two arched Chatham sheds, platforms, tracks and trains,
 // and the plain range along Wilton Road. Roof heights from the laser survey, platform edges from the map.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{sign}from'./facade.js?v=aeb3b9e0';
-import*as K from'./lm_vickit.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{sign}from'./facade.js?v=87c20b03';
+import*as K from'./lm_vickit.js?v=87c20b03';
 const{PI,cos,sin,mt,tone,bake,op,wall,corn,strg,P,at,F2,poly,rod,solid,Q3,SV}=K;
 let B,ctx,low;
 const lerp=(L,x)=>{let i=1;while(i<L.length-1&&x>L[i][0])i++;const a=L[i-1],b=L[i],k=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*k};

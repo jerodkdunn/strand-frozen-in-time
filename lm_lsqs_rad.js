@@ -1,5 +1,5 @@
 // Radisson Blu on the south-east corner: red brick and buff stone, big banded arches with round lights, a curved corner with the columned porch and a shaped gable, canted stone bays to the north.
-import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=aeb3b9e0';import{union}from'./lm_clubs_kit.js?v=aeb3b9e0';
+import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=87c20b03';import{union}from'./lm_clubs_kit.js?v=87c20b03';
 const E0=[-478.52,13.28],E1=[-487.86,20.2],N0=[-490.31,21.17],N1=[-514.33,16.01],SW=[-510.2,-5],SE=[-479.22,1.55];
 const BR=[106,76,64],ST=[180,166,138],PO=[204,190,172],RED=[134,74,58],DK=[34,36,40],G=17.35,Z1=24.36,Z2=24.92,CO=35.3,TOP=42;
 export function radBuild(ctx){const K=local(ctx,[0,0],0,'hero'),{B,low}=K,X=walls(K),br=()=>K.mt(MAT.BRICK,BR),st=()=>K.mt(MAT.ASHLAR,ST),po=()=>K.mt(MAT.STUCCO,PO);K.bare=(a,b)=>new Frame([a,b]);

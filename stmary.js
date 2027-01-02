@@ -1,9 +1,9 @@
 // St Mary-le-Strand, measured from one frontal photograph (camera solved on the columns, pediment, porch and vane; 1.9 px over 17 points), with the flank bays from a second and the plan from the map.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=aeb3b9e0';
-import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
-import{gablet as gablet0,recess}from'./gallery.js?v=aeb3b9e0';
-import{archHole,ring,disc}from'./stmartin.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=87c20b03';
+import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=87c20b03';
+import{gablet as gablet0,recess}from'./gallery.js?v=87c20b03';
+import{archHole,ring,disc}from'./stmartin.js?v=87c20b03';
 // the ladder of levels, metres above sea level
 const G=14.55,FL=16.36,L1=21.66,L2=23.07,FU=24.3,CU=29.3,TB=30.57,BT=31.87;export const TOP=TB;
 const PORT=[216,208,190],PANEL=[204,195,175],LEAD=[142,148,152],GOLD=Object.assign([222,170,72],{mt:.95}),DK=[30,30,30],IRON=[22,23,24];

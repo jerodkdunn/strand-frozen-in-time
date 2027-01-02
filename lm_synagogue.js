@@ -1,10 +1,10 @@
 // West London Synagogue (Davis & Emanuel, 1870): the stone gatehouse front on Upper Berkeley Street with its great coffered arch, two
 // towers, open gallery and iron gates; the sanctuary under its pyramid roof on the back land; and the brick community building of 33 Seymour Place.
 // Front path F runs west to east, s along it, d out into the street, heights above sea level. All sizes read off two matched photographs.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{glass}from'./facade.js?v=aeb3b9e0';
-import{kit,level}from'./lm_clubs_kit.js?v=aeb3b9e0';
-import{claim}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{glass}from'./facade.js?v=87c20b03';
+import{kit,level}from'./lm_clubs_kit.js?v=87c20b03';
+import{claim}from'./lm_picc_kit.js?v=87c20b03';
 const PI=Math.PI,A=[-2744.64,601.46],Z=[-2734.58,604.12],C=[-2702.73,630.24],E=[-2710.41,659.74],OUT=[[-2702.73,630.24],[-2710.41,659.74],[-2720.55,657.17],[-2754.05,648.17],[-2751.73,639.61],[-2752.77,639.33],[-2749.08,625.68],[-2750.78,625.22],[-2749.61,620.89],[-2744.64,601.46],[-2734.58,604.12],[-2737.94,617.41],[-2739.24,622.13],[-2728.53,624.81],[-2727.7,621.57],[-2722.82,622.8],[-2723.68,626.19],[-2715.74,628.19],[-2715.31,626.91],[-2708.86,628.54]];
 const G=26.8,G2=26.83,CX=5.205,XI=1.655,STONE=[188,181,165],WARM=[188,160,128],DK=[130,121,104],WET=[92,88,79],STOCK=[146,124,94],RED=[98,65,55],DRESS=[212,203,186],IRON=[27,31,38],SL=[96,101,110];
 const pave=level([[C,E,-.5,30.9,-6,6.6,()=>G2],[C,E,-7,-.4,1.3,6.6,()=>G2],[C,E,30.8,35.5,2.2,6.6,()=>G2]]);

@@ -1,5 +1,5 @@
 // Small kit shared by the buildings round Broad Sanctuary: local axes, closed outlines with mitred corners, pierced walls, roofs laid on an outline.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
 const PI=Math.PI;
 export function kit(c,O,deg,kind='hero'){
   const B=c.B,low=!!B.low,t=deg*PI/180,U=[Math.cos(t),-Math.sin(t)],V=[Math.sin(t),Math.cos(t)];

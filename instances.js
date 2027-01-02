@@ -1,10 +1,10 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
-import{fleet}from'./vehicles.js?v=aeb3b9e0';
-import{crowd}from'./crowd.js?v=aeb3b9e0';
-import{tree,MODELS,crown,LIFT}from'./trees.js?v=aeb3b9e0';
-import{KIT,KITS}from'./street_kit.js?v=aeb3b9e0';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=aeb3b9e0';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=87c20b03';
+import{fleet}from'./vehicles.js?v=87c20b03';
+import{crowd}from'./crowd.js?v=87c20b03';
+import{tree,MODELS,crown,LIFT}from'./trees.js?v=87c20b03';
+import{KIT,KITS}from'./street_kit.js?v=87c20b03';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=87c20b03';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12,STOP:13};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};

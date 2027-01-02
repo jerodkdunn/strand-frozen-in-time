@@ -2,9 +2,9 @@
 // whose cameras were solved together (Parliament Square twice, Little Sanctuary once); then placed and levelled on street photos with solved cameras and their measured
 // points (Mapillary, CC BY-SA 4.0), which also give the whole south side. North side and the court are not seen in any of them.
 // Local axes: u runs out towards Parliament Square, v runs north along the front; the entrance is on v=1.95. Heights are metres above sea level.
-import{kit}from'./lm_mch_kit.js?v=aeb3b9e0';
-import{sign,glass}from'./facade.js?v=aeb3b9e0';
-import{ghole,gwin,hood,prism,pan,plain,arc}from'./gothic.js?v=aeb3b9e0';
+import{kit}from'./lm_mch_kit.js?v=87c20b03';
+import{sign,glass}from'./facade.js?v=87c20b03';
+import{ghole,gwin,hood,prism,pan,plain,arc}from'./gothic.js?v=87c20b03';
 const O=[-367.5,-1041.55],NUM=[23364,29441,29510,29511],AX=1.95,PI=Math.PI,UP=.6; // UP: every level below is written this much lower than it stands
 const STONE=[226,220,204],SL=[97,93,88],LEADC=[140,147,154],IRON=[26,27,29],OAK=[70,46,30],FR=[30,33,34];
 const Z={g:3.0,pl:5.45,g0:5.65,g1:8.0,st:8.27,a0:9.6,a1:12.1,b0:13.78,b1:16.13,co:17.05,pa:19.5,ds:17.9,ridge:25.2};

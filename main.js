@@ -1,15 +1,16 @@
-import{arrived}from'./crowd.js?v=aeb3b9e0';
-import{drawLettering,SW}from'./brands.js?v=aeb3b9e0';
+import{unpack as unpackG}from'./unpack.js?v=87c20b03';
+import{arrived}from'./crowd.js?v=87c20b03';
+import{drawLettering,SW}from'./brands.js?v=87c20b03';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=aeb3b9e0';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=aeb3b9e0';
-import*as S from'./shaders.js?v=aeb3b9e0';
-import{buildInstances}from'./instances.js?v=aeb3b9e0';import{LIFT}from'./trees.js?v=aeb3b9e0';
-import{statues,FIGS}from'./statues.js?v=aeb3b9e0';
-import{ui}from'./ui.js?v=aeb3b9e0';
-import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=aeb3b9e0';
-import{marksIn}from'./marks.js?v=aeb3b9e0';
-import{STANDS}from'./landmarks.js?v=aeb3b9e0';
+import{generate,heights,inPoly}from'./core.js?v=87c20b03';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=87c20b03';
+import*as S from'./shaders.js?v=87c20b03';
+import{buildInstances}from'./instances.js?v=87c20b03';import{LIFT}from'./trees.js?v=87c20b03';
+import{statues,FIGS}from'./statues.js?v=87c20b03';
+import{ui}from'./ui.js?v=87c20b03';
+import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=87c20b03';
+import{marksIn}from'./marks.js?v=87c20b03';
+import{STANDS}from'./landmarks.js?v=87c20b03';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -99,12 +100,12 @@ function areaLoader({areas,place,H,ftm}){
   const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
   const away=(a,x,y)=>Math.hypot(Math.max(a.box[0]-x,0,x-a.box[2]),Math.max(a.box[1]-y,0,y-a.box[3]));
   const make=(text,low)=>new Promise(async(ok,no)=>{
-    const here=async()=>{const{generateArea}=await import('./area.js?v=aeb3b9e0');const D=JSON.parse(text),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
+    const here=async()=>{const{generateArea}=await import('./area.js?v=87c20b03');const D=unpackG(JSON.parse(text)),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
     if(EMB||!window.Worker||Q.has('noworker'))return here().then(ok,no);let w;try{w=new Worker('./worker.js'+(window.BUILD?'?v='+BUILD:''),{type:'module'})}catch{return here().then(ok,no)}
     w.onerror=e=>{w.terminate();console.warn('worker',e.message);here().then(ok,no)};w.onmessage=e=>{w.terminate();e.data.error?no(new Error(e.data.error)):ok(e.data)};w.postMessage({text,low,keep:KEEP})});
   async function load(a){a.state=1;job=a;try{const n='area-'+a.name,[text,lm,gl,gp]=await Promise.all([getBlob(n+'.json').then(b=>b.text()),tex(n+'-lm.webp',{flip:false}),tex(n+'-glm.webp',{flip:false,cpu:im=>a.vis=visOf(im,a.box)}),tex(n+'-gp.webp',{flip:false,pick:1})]);
-      const D=JSON.parse(text);a.D=D;const r=await make(text,LOW);if(r.hc)D.hc=r.hc; // landmarks may have put the survey right about themselves
-        const{areaHeights}=await import('./area.js?v=aeb3b9e0');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
+      const D=unpackG(JSON.parse(text));a.D=D;const r=await make(text,LOW);if(r.hc)D.hc=r.hc; // landmarks may have put the survey right about themselves
+        const{areaHeights}=await import('./area.js?v=87c20b03');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
       const u=a.U={...U,tLM:{value:lm||flat(150,120,20)},tGLM:{value:gl||flat(170,120,20)},tGP:{value:gp||flat(0,0,0)},uGB:{value:new THREE.Vector4(x0,y0,1/(x1-x0),1/(y1-y0))},tSign:{value:r.sign?signTex(r.sign):r.signs?.length?signAtlas(r.signs):U.tSign.value}};a.tex=[u.tLM.value,u.tGLM.value,u.tGP.value,...(u.tSign.value===U.tSign.value?[]:[u.tSign.value])];
       const mk2=mkU(u);a.M=mats(mk2);a.sh=[new V3((x0+x1)/2,14,-(y0+y1)/2),(( x1-x0)*.79+(y1-y0)*.62)/2+20,((x1-x0)*.62+(y1-y0)*.79)*.258+95];
       a.meshes=place(r.P,a.M);if(D.lake?.length){const p=[],ix=[];for(const[li,poly]of D.lake.entries()){const q=poly.map(k=>{const o=[];for(let i=0;i<k.length-2;i+=2)o.push([k[i]/100,k[i+1]/100]);return o}),all=q.flat(),b=p.length/3,z=D.lz&&D.lz[li]<1e5?D.lz[li]/100:Math.min(...q[0].map(v=>a.raw(...v)))-.25;for(const v of all)p.push(v[0],z,-v[1]);for(const t of tri(q[0],q.slice(1)))ix.push(...t.map(i=>i+b))}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex(ix);g.computeBoundingSphere();const o=new THREE.Mesh(g,a.M.lake=M.water.clone());o.material.uniforms=U;o.material.side=THREE.DoubleSide;o.matrixAutoUpdate=false;a.meshes.push(o)}
@@ -127,7 +128,7 @@ async function boot(){
   app.look=Q.get('look')||'sun';if(!LOOK[app.look])app.look='sun';prog(.04,'Reading the map');
   const sn='sculpt'+(LOW||EMB?'-lo':''),stq=Promise.all([getBlob(sn+'.txt').then(b=>b.text()).catch(()=>null),tex(sn+'.webp',{flip:false})]);
   const[cj,cb,lm,gl,gp,cl,AR]=await Promise.all([getBlob('core.json').then(b=>b.text()),(EMB?getBlob('city.bin').then(b=>b.arrayBuffer()):getBlob('city.json').then(b=>b.text()).then(t=>Uint8Array.from(atob(JSON.parse(t).join('')),c=>c.charCodeAt(0)).buffer)),tex('lm.webp',{flip:false}),tex('glm.webp',{flip:false,cpu:im=>{core.vis=visOf(im,[-560,-400,500,340])}}),tex('gp.webp',{flip:false,pick:1}),tex('ground.png'),getBlob('areas.json').then(b=>b.text()).then(JSON.parse).catch(()=>[])]);
-  const D=JSON.parse(cj);app.D=D;prog(.2,'Raising the Strand');await tick();
+  const D=unpackG(JSON.parse(cj));app.D=D;prog(.2,'Raising the Strand');await tick();
   const G=generate(D,tri,{low:LOW,marks:await marksIn([-560,-400,500,340])});app.GH=G.GH;app.G=G;prog(.5,'Laying brick and Portland stone');await tick();
   U.tLM.value=lm||flat(150,120,20);U.tGLM.value=gl||flat(170,120,20);U.tGP.value=gp||flat(0,0,0);U.tCls.value=cl||flat(0,0,0);if(cl){cl.minFilter=cl.magFilter=THREE.NearestFilter}
   const place=(P,M,own)=>{const by={},K=KIND(M),out=[];for(const p of P){const kind=p.key.split('|')[0],o=new THREE.Mesh(p.z?stub(p.s):geo(p),K[kind]);if(p.z){o.userData.z=p;o.userData.up=0;o.visible=false}o.matrixAutoUpdate=false;o.userData.cast=!['ground','marks','lo','clear'].includes(kind);o.userData.kind=kind;{const q=kind.match(/^(?:stand|sglass)(\d+)$/);if(q){(app.standins??=[]).push([+q[1],o]);o.userData.cast=false;o.userData.farOnly=true}}(groups[kind]??=[]).push(o);by[p.key]=o;out.push(o)}

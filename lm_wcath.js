@@ -1,8 +1,8 @@
 // Westminster Cathedral (J. F. Bentley, 1895-1903) and its piazza, set out from matched photographs and the laser survey.
 // Local axes: u runs in from the west front along the nave, w runs across it (+ = north, the campanile's side). Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
-import{sign,glass,column}from'./facade.js?v=aeb3b9e0';
-import{corinthian,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{MAT,Frame}from'./builder.js?v=87c20b03';
+import{sign,glass,column}from'./facade.js?v=87c20b03';
+import{corinthian,lump,swag}from'./orders.js?v=87c20b03';
 const O=[-1198+.8426*.7,-1505.2+.5386*.7],U=[.53857,-.84258],V=[.84258,.53857],P=(u,w)=>[O[0]+U[0]*u+V[0]*w,O[1]+U[1]*u+V[1]*w];
 const BRICK=[122,73,59],STONE=[202,196,180],GRAN=[178,176,170],LEAD=[120,124,126],DOME=[104,114,126],COPPER=[138,152,140],SLATE=[88,90,94],DARK=[26,26,28],IRON=[28,29,31],BRZ=Object.assign([50,38,31],{mt:.8}),SOOT=[112,108,100];
 let ctx,B,low;const PI=Math.PI,cos=Math.cos,sin=Math.sin,TW=[16.95,19.45];

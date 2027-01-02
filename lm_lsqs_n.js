@@ -1,5 +1,5 @@
 // Number One Leicester Square: seven ribbons of steel windows between white bands, turned round the corner to Swiss Court, over dark shopfronts.
-import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=aeb3b9e0';import{putMark}from'./brands.js?v=aeb3b9e0';
+import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=87c20b03';import{putMark}from'./brands.js?v=87c20b03';
 const P=[[-556.7,127.63],[-581.04,113.61],[-574.83,100.83],[-573.41,99.55],[-570.48,98.81],[-568.53,99.45],[-545.69,111.73],[-554.4,127.25],[-555.96,126.34]];
 const WH=[222,216,205],DK=[40,42,46],FR=[62,66,70],G=19.4,B0=26.7,TP=53.9,PI0=3.58;
 export function numberOneBuild(ctx){const K=local(ctx,[0,0],0,'hero'),{B,low}=K,wh=(k=1)=>K.mt(MAT.STUCCO,WH,k),dk=(k=1)=>K.mt(MAT.PLAIN,DK,k);K.bare=(a,b)=>{const F=new Frame([a,b]);F.R=null;return F};

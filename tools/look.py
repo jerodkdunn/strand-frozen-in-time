@@ -90,8 +90,8 @@ def main():
             # small roofs behind the houses: plain brick
             if a<45 and H<7:z='G';cc=cc or [148,132,108]
             v=[z,fl if fl and 1<=fl<60 else 0,cc]
-            if str(i) in HAND:g=HAND[str(i)];v=[g[0],g[1] if len(g)>1 and g[1] else v[1],g[2] if len(g)>2 else 0]
-            out[i]=v
-    json.dump(out,open('data/look.json','w'),separators=(',',':'))
+            if not PACK and str(i) in HAND:g=HAND[str(i)];v=[g[0],g[1] if len(g)>1 and g[1] else v[1],g[2] if len(g)>2 else 0]
+            out[i+OFF]=v
+    json.dump(out,open(PD+'look.json','w'),separators=(',',':'))
     import collections;print(len(out),collections.Counter(v[0] for v in out.values()),'rows',sum(len(m)>2 for m in grp.values()))
 if __name__=='__main__':main()

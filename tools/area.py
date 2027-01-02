@@ -8,7 +8,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));NAME=sys.a
 CFG=json.load(open(f'tools/areas/{NAME}.json'));X0,Y0,X1,Y1=CFG['box'];REG=box(*CFG['box'])
 C=City(REG)
 # what a bridge carries leaves the ground: those lengths of street go to the deck, and the kerbs are found for the rest
-DK=json.load(open('data/decks.json')) if CFG.get('tile') and os.path.exists('data/decks.json') else dict(decks=[],cut={},tracks=[],water=[]);CUT={int(k):unary_union([LineString(l).buffer(1.6,cap_style=2) for l in v if len(l)>1]) for k,v in DK['cut'].items()}
+DK=json.load(open(PD+'decks.json')) if CFG.get('tile') and os.path.exists(PD+'decks.json') else dict(decks=[],cut={},tracks=[],water=[]);CUT={int(k):unary_union([LineString(l).buffer(1.6,cap_style=2) for l in v if len(l)>1]) for k,v in DK['cut'].items()}
 def uncut(A):
     o=[]
     for q,g in A:
@@ -48,7 +48,7 @@ for q in CFG.get('flush',[]):
             if z.contains(Point(q)):FL.append(z);rd=rd.union(z.buffer(.02));break
 # the kerbs as the street photographs show them
 SVY=None
-if CFG.get('tile') and os.path.exists('data/survey.json'):
+if CFG.get('tile') and os.path.exists(PD+'survey.json'):
     import survey;SVY=survey.Survey(REG);rd,trk,isl=SVY.roads(rd,trk,C)
 rnd2=lambda r:[int(round(float(v)*100)) for p in r for v in p]
 # ---- ground heights
@@ -56,7 +56,7 @@ G4=L('ground');GV=np.frombuffer(gzip.decompress(base64.b64decode(G4['data'])),'<
 def gh(x,y):
     u=(x-G4['x0'])/4;v=(y-G4['y0'])/4;i,j=int(u),int(v);a,b=u-i,v-j;return (GV[j,i]*(1-a)+GV[j,i+1]*a)*(1-b)+(GV[j+1,i]*(1-a)+GV[j+1,i+1]*a)*b
 i0,j0=int((X0-24-G4['x0'])//4),int((Y0-24-G4['y0'])//4);i1,j1=int((X1+28-G4['x0'])//4),int((Y1+28-G4['y0'])//4)
-river=unary_union([Polygon(xy(p[0]),[xy(h) for h in p[1:]]) for p in json.load(open('data/river.json'))]).intersection(REG.buffer(60)).buffer(0);lake=unary_union([g for q,g in C.A if q['c'] in('lake','basin','pond','canal','reservoir') or q['c']=='water' and g.area>40]).buffer(0).difference(river);ballast=C.area('railway').buffer(0)
+river=unary_union([Polygon(xy(p[0]),[xy(h) for h in p[1:]]) for p in json.load(open(PD+'river.json'))]).intersection(REG.buffer(60)).buffer(0);lake=unary_union([g for q,g in C.A if q['c'] in('lake','basin','pond','canal','reservoir') or q['c']=='water' and g.area>40]).buffer(0).difference(river);ballast=C.area('railway').buffer(0)
 H=GV[j0:j1,i0:i1].copy();xs=G4['x0']+4*np.arange(i0,i1);ys=G4['y0']+4*np.arange(j0,j1)
 from scipy.ndimage import gaussian_filter,median_filter
 # the survey dips to the water at the embankment wall: carry the quay's level out to the wall and past it
@@ -76,7 +76,7 @@ if CFG.get('tile') or sys.argv[1]=='whitehall':
         nr=shapely.contains_xy(shapely.prepared.prep(rd.buffer(13)).context,*np.meshgrid(xs,ys))&~ok&~wet&(np.abs(H2-H)>.25);print('level kept under walls at',int(nr.sum()),'points, up to',round(float(np.abs(H2-H)[nr].max()) if nr.any() else 0,2),'m');ix=np.argwhere(nr);print([(int(xs[i]),int(ys[j]),round(float((H2-H)[j,i]),1)) for j,i in ix[:400:6]]);H2=np.where(nr,H2,H)
     H=H2
 # ramps into tunnels (data/ramps.json): the survey looks down into them, so the street beside is carried across
-RAMP=[r for r in json.load(open('data/ramps.json')) if Polygon(r['L']+r['R'][::-1]).buffer(6).intersects(REG)] if os.path.exists('data/ramps.json') else []
+RAMP=[r for r in json.load(open(PD+'ramps.json')) if Polygon(r['L']+r['R'][::-1]).buffer(6).intersects(REG)] if os.path.exists(PD+'ramps.json') else []
 if RAMP:
     from scipy.spatial import cKDTree
     RX,RY=np.meshgrid(xs,ys)
@@ -87,7 +87,7 @@ if RAMP:
 # ---- buildings
 CORE=[Polygon(np.array(b['p']).reshape(-1,2)/100).buffer(0) for b in json.load(open('dist/core.json'))['b']];ct=STRtree(CORE)
 def incore(g):return sum(CORE[k].intersection(g).area for k in ct.query(g))>.4*g.area
-ST={**CFG.get('style',{}),**FIX().get('style',{})};LK=json.load(open('data/look.json')) if os.path.exists('data/look.json') else None;SKIP=set(CFG.get('skip',[]))|set(FIX().get('skip',[]));HERO={int(k):v for k,v in CFG.get('hero',{}).items()}
+ST={**CFG.get('style',{}),**FIX().get('style',{})};LK=json.load(open(PD+'look.json')) if os.path.exists(PD+'look.json') else None;SKIP=set(CFG.get('skip',[]))|set(FIX().get('skip',[]));HERO={int(k):v for k,v in CFG.get('hero',{}).items()}
 byid={q['id']:(i,q,g) for i,q,g in C.B};parts={}
 for i,q,g in C.B:
     if q.get('part_of'):parts.setdefault(q['part_of'],[]).append((i,q,g))
@@ -251,7 +251,7 @@ for b in B:
     b['H']=round(max(3.2,w),1);f=b['f'];sh=b['H']/f if f else 0
     b['F']=f if f and 2.9<=sh<=6.5 else max(1,round((b['H']-4.8)/(4.6 if b['s'] in'PQ' else 3.65))+1)
 # where the street front was measured off a photograph, the wall is as tall as it was read; what the laser saw above it is a roof, or a block standing further back
-FR_=json.load(open('data/fronts.json')) if os.path.exists('data/fronts.json') else {};nfr=0
+FR_=json.load(open(PD+'fronts.json')) if os.path.exists(PD+'fronts.json') else {};nfr=0
 for b in B:
     v=FR_.get(str(b['i']))
     if not v or b['hero'] or not v['over'].get('pa'):continue
@@ -283,12 +283,12 @@ free=REG.difference(river.buffer(.02)).difference(lake).difference(unary_union([
 drv=unary_union([g.buffer(1.7) for q,g in C.drive]+[Polygon()]).difference(solid.buffer(.4))
 # the Underground: a flight of steps in the pavement, a name over the door of a building, or a sign on a post
 HOLE_=[];TUBE=[]
-if os.path.exists('data/tube.json') and NAME!='core':
+if os.path.exists(PD+'tube.json') and NAME!='core':
     from streets import BG as BG_
     walkable=free.difference(rd).difference(trk).difference(unary_union([b['g'].buffer(.5) for b in B]+[g.buffer(.5) for _,_,g in BG_() if g.distance(REG)<8 and g.distance(REG.boundary)<8]))
     def rect(x,y,a,w,l):
         u=(math.sin(a),math.cos(a));r=(u[1],-u[0]);return Polygon([(x+r[0]*p_*w/2+u[0]*q_*l,y+r[1]*p_*w/2+u[1]*q_*l) for p_,q_ in((-1,0),(1,0),(1,1),(-1,1))])
-    for t in json.load(open('data/tube.json')):
+    for t in json.load(open(PD+'tube.json')):
         x,y=t['x'],t['y']
         if not(X0<=x<X1 and Y0<=y<Y1) or any(math.dist((x,y),z[:2])<4.5 for z in HOLE_) or any(math.dist((x,y),z[:2])<4.5 for z in TUBE):continue
         best=None
@@ -324,7 +324,7 @@ def surf(q,R):
     # the map's own note; what the photographs show; for a mews without a note, what the rest of it is noted as
     n=q.get('n') or '';i=q.get('_i')
     if not _sf:
-        P=json.load(open('data/paving.json'));_sf.update(ids=P['ids'],ph={m:k for k in('sett','paving_stones','asphalt') for m in P[k]},mw={})
+        P=json.load(open(PD+'paving.json'));_sf.update(ids=P['ids'],ph={m:k for k in('sett','paving_stones','asphalt') for m in P[k]},mw={})
         for r in R.values():
             t=(r.get('tags') or {}).get('surface')
             if t and 'Mews' in (r.get('n') or ''):_sf['mw'].setdefault(r['n'],t)
@@ -476,7 +476,7 @@ gates=[[round(v,2) for v in f['at']] for f in fur('gate')]
 # clipped hedges inside the railings of the garden squares, where the street photographs show them (data/hedges.json: height, line); paths and gates go through
 _hg=unary_union([g.buffer(1.5) for q,g in C.foot if not q.get('level')]+[Point(p).buffer(1.7) for p in gates]+[low.buffer(.6),solid.buffer(.9)])
 _mh=[(f,LineString(f[1])) for f in fen if f[0]==2];_hg=_hg.union(unary_union([g.buffer(2.6) for _,g in _mh]+[Polygon()]))
-for h,c in json.load(open('data/hedges.json')):
+for h,c in (json.load(open(PD+'hedges.json')) if os.path.exists(PD+'hedges.json') else []):
     l=LineString(c)
     if not l.intersects(REG):continue
     for f,g in _mh:

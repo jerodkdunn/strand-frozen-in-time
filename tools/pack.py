@@ -1,0 +1,137 @@
+"""pack.py outdir offset ovt_dir laser_dir x0 y0 x1 y1 : the base data of a district beyond the borough, in the layout the borough's own pack has, so area.py can lay it out.
+Streets, outlines, areas and furniture from the open map (Overture, tools/fetch3.py); heights, roofs, ground and unlisted trees from the national laser survey (1 m surface and terrain models)."""
+import sys,os,json,math,gzip,base64,re,numpy as np,shapely,pyarrow.parquet as pq
+from shapely.geometry import *
+from shapely.ops import unary_union,substring
+from scipy.ndimage import gaussian_filter,maximum_filter,median_filter,map_coordinates,distance_transform_edt
+from convertbng.cutil import convert_to_osgb36
+O,OFF,OV,LD=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4];X0,Y0,X1,Y1=map(float,sys.argv[5:9]);PAD=60;R=box(X0-PAD,Y0-PAD,X1+PAD,Y1+PAD)
+LAT0,LON0=51.5098,-0.1226;KX=111320*math.cos(math.radians(LAT0))*1.0006;KY=111250
+TO=lambda g:shapely.transform(shapely.force_2d(g),lambda a:(a-[LON0,LAT0])*[KX,KY])
+def en(x,y):
+    x=np.asarray(x,float);y=np.asarray(y,float);s=x.shape;a=convert_to_osgb36((LON0+x/KX).ravel().copy(),(LAT0+y/KY).ravel().copy());return np.array(a[0]).reshape(s),np.array(a[1]).reshape(s)
+# ---- laser grids
+T={}
+for f in os.listdir(LD):
+    m=re.match(r'(dtm|dsm)_(\d+)_(\d+)\.npy',f)
+    if m:T[m[1],int(m[2]),int(m[3])]=np.load(f'{LD}/{f}')
+def grid(k,x,y):
+    e,n=en(x,y);o=np.full(e.shape,np.nan);I=np.floor(e/1000).astype(int);J=np.floor(n/1000).astype(int)
+    for (kk,i,j),A in T.items():
+        if kk!=k:continue
+        m=(I==i)&(J==j)
+        if m.any():
+            r=np.clip((n.shape and (j*1000+1000-n[m]))-.0,0,999.99).astype(int);c=np.clip(e[m]-i*1000,0,999.99).astype(int);v=A[r,c];o[m]=np.where(v<-50,np.nan,v)
+    return o
+gx=np.arange(X0-PAD-40,X1+PAD+41,1.0);gy=np.arange(Y0-PAD-40,Y1+PAD+41,1.0);GX,GY=np.meshgrid(gx,gy)
+def fill(a):
+    b=np.isnan(a)
+    if not b.any():return a
+    i=distance_transform_edt(b,return_distances=False,return_indices=True);return a[tuple(i)]
+dt=fill(grid('dtm',GX,GY));ds=grid('dsm',GX,GY);ds=np.where(np.isnan(ds),dt,ds);nh=ds-dt
+at=lambda A,x,y:float(A[int(np.clip(round(y-gy[0]),0,len(gy)-1)),int(np.clip(round(x-gx[0]),0,len(gx)-1))])
+r1=lambda v:round(float(v),1);r2=lambda v:round(float(v),2)
+ring=lambda c,d=2:[round(float(v),d) for p in c for v in p]
+os.makedirs(O,exist_ok=True);W=lambda n,d:json.dump(d,open(f'{O}/{n}.json','w'),separators=(',',':'),ensure_ascii=False)
+def rd(n):
+    for r in pq.read_table(f'{OV}/{n}.parquet').to_pylist():
+        g=TO(shapely.from_wkb(r['geometry']))
+        if g.intersects(R):yield r,g,((r.get('names') or {}).get('primary') if r.get('names') else None)
+def put(d,**k):
+    for a,b in k.items():
+        if b is not None and b!='' and b!=[]:d[a]=b
+    return d
+polys=lambda g:[g] if g.geom_type=='Polygon' else [p for q in getattr(g,'geoms',[]) for p in polys(q)]
+lins=lambda g:[g] if g.geom_type=='LineString' else [p for q in getattr(g,'geoms',[]) for p in lins(q)]
+FIX=json.load(open(f'{O}/shift.json')) if os.path.exists(f'{O}/shift.json') else [] # [[outline], dx, dy]: blocks the open map has misplaced
+def shift(g):
+    for p,dx,dy in FIX:
+        if Polygon(p).contains(g.representative_point()):return shapely.transform(g,lambda a:a+[dx,dy])
+    return g
+# ---- ground, 4 m
+nx,ny=int((X1-X0+2*PAD+80)//4)+1,int((Y1-Y0+2*PAD+80)//4)+1;x0,y0=X0-PAD-40,Y0-PAD-40;g4=gaussian_filter(median_filter(dt,5),1.2)[::4,::4][:ny,:nx]
+W('ground',dict(x0=x0,y0=y0,step=4,nx=g4.shape[1],ny=g4.shape[0],data=base64.b64encode(gzip.compress(np.round(g4*100).astype('<i2').tobytes())).decode()))
+# ---- buildings
+gr=np.hypot(*np.gradient(gaussian_filter(ds,.6)))
+def meas(d,g):
+    a,b,c,e=g.bounds;i0,i1=max(0,int(a-gx[0])),min(len(gx),int(c-gx[0])+2);j0,j1=max(0,int(b-gy[0])),min(len(gy),int(e-gy[0])+2)
+    X,Y=GX[j0:j1,i0:i1],GY[j0:j1,i0:i1];D,S,Q=dt[j0:j1,i0:i1],ds[j0:j1,i0:i1],gr[j0:j1,i0:i1]
+    rg=g.buffer(2.5).exterior if g.buffer(2.5).geom_type=='Polygon' else g.exterior;P=[rg.interpolate(t).coords[0] for t in np.arange(0,rg.length,3)];G=[at(dt,*p) for p in P] or [float(np.median(D))];gd=float(np.median(G));d['g']=r1(gd)
+    k=g.buffer(-.9);m=shapely.contains_xy(k if k.area>6 else g,X,Y)
+    if m.sum()<4:return d
+    z=S[m]-gd
+    if np.percentile(z,70)<2:d['flat_in_lidar']=1;return d
+    z=z[z>1.5];d['h'],d['low'],d['top']=r1(np.percentile(z,50)),r1(np.percentile(z,18)),r1(np.percentile(z,96))
+    k=g.buffer(-2);m=shapely.contains_xy(k,X,Y)
+    if m.sum()>8:s=math.degrees(math.atan(float(np.median(Q[m]))));d['slope']=round(s);d['roof']='pitched' if s>18 else 'flat' if s<9 else 'mixed'
+    return d
+OK=dict(osm_height='height',osm_num_floors='num_floors',osm_class='class',osm_roof_shape='roof_shape',osm_roof_material='roof_material',osm_facade_material='facade_material',osm_roof_color='roof_color',osm_facade_color='facade_color',osm_min_height='min_height',osm_roof_height='roof_height')
+B=[];PT={}
+for r,g,n in rd('parts'):
+    if not r.get('is_underground'):PT.setdefault(r['building_id'],[]).append((r,shift(g)))
+for r,g,n in rd('city'):
+    if r.get('is_underground') or (r.get('level') or 0)<0:continue
+    g=shift(g)
+    for p in polys(g):
+        if p.area<6:continue
+        d=put(dict(id=r['id']),n=n);d['p']=[ring(p.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in p.interiors];meas(d,p);put(d,**{a:r.get(b) for a,b in OK.items()});ps=PT.get(r['id'],[])
+        if ps:d['parts_cover']=r2(min(1,unary_union([q for _,q in ps]).intersection(p).area/p.area))
+        B.append(d)
+ids={q['id'] for q in B}
+for k,ps in PT.items():
+    if k not in ids:continue
+    for r,g in ps:
+        for p in polys(g):
+            if p.area<3:continue
+            d=dict(id=r['id'],part_of=k,p=[ring(p.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in p.interiors]);meas(d,p);B.append(put(d,**{a:r.get(b) for a,b in OK.items()}))
+W('buildings',B);SOL=unary_union([Polygon(np.array(q['p'][0]).reshape(-1,2)).buffer(0) for q in B if not q.get('part_of')])
+# ---- streets: a length changes where it rises onto a bridge or goes under
+S=[]
+for r,g,n in rd('roads'):
+    cut={0.,1.};lv=r.get('level_rules') or [];fl=(r.get('road_flags') or [])+(r.get('rail_flags') or [])
+    for q in lv+fl:
+        if q.get('between'):cut|=set(q['between'])
+    cut=sorted(cut)
+    for a,b in zip(cut,cut[1:]):
+        if b-a<1e-6:continue
+        m=(a+b)/2;on=lambda q:not q.get('between') or q['between'][0]<=m<=q['between'][1];s=substring(g,a,b,normalized=True)
+        if s.length<.3:continue
+        for l in lins(s.intersection(R)):
+            d=put(dict(t=r['subtype'],c=r.get('class')),sub=r.get('subclass'),n=n,level=next((q['value'] for q in lv if on(q) and q['value']),None),flags=sorted({v for q in fl if on(q) for v in(q.get('values') or [])}),surface=next((q['value'] for q in(r.get('road_surface') or []) if on(q)),None),width=next((q['value'] for q in(r.get('width_rules') or []) if on(q)),None));d['p']=ring(l.coords);S.append(d)
+W('streets',S);W('roads',[])
+# ---- areas, lines, single things
+A=[]
+for f,k in(('landuse','land_use'),('land','land'),('water','water')):
+    for r,g,n in rd(f):
+        if r['class'] in('land','archipelago','island') or g.area>6e6 and r['class']!='river':continue
+        for p in polys(shift(g).intersection(R.buffer(400))):
+            if p.area>4:A.append(put(dict(c=r['class'],k=k),n=n)|dict(p=[ring(p.exterior.coords,1)]+[ring(h.coords,1) for h in p.interiors]))
+W('areas',A)
+RV=unary_union([Polygon(np.array(q['p'][0]).reshape(-1,2),[np.array(h).reshape(-1,2) for h in q['p'][1:]]).buffer(0) for q in A if q['k']=='water' and q['c'] in('river','water') and (q.get('n')=='River Thames' or q['c']=='river')]);W('river',[[ring(p.exterior.coords)]+[ring(h.coords) for h in p.interiors] for p in polys(RV) if p.area>5000])
+E=[];F={}
+for r,g,n in rd('infra'):
+    c=r['class'];tg=dict(r.get('source_tags') or []);g=shift(g);h=r.get('height')
+    if g.geom_type=='Point':F.setdefault(c,[]).append(put(dict(at=[r2(g.x),r2(g.y)],g=r1(at(dt,g.x,g.y))),n=n,**{k:tg.get(k) for k in('barrier','artwork_type','material','ref','colour','bollard','backrest')}))
+    elif c in('fence','wall','kerb','retaining_wall','hedge','gate','guard_rail','platform','bridge','pier','city_wall'):
+        for l in(lins(g) or [LineString(p.exterior) for p in polys(g)]):E.append(put(dict(c={'city_wall':'wall'}.get(c,c)),n=n,h=h,material=tg.get('material'),fence_type=tg.get('fence_type'))|dict(p=ring(l.coords)))
+    elif polys(g):q=g.centroid;F.setdefault(c,[]).append(put(dict(at=[r2(q.x),r2(q.y)],g=r1(at(dt,q.x,q.y))),n=n))
+W('edges',E);W('furniture',F)
+PL=[]
+for r,g,n in rd('places'):
+    if r.get('operating_status') not in(None,'open') or not n:continue
+    c=(r.get('categories') or {}).get('primary') or r.get('basic_category');a=((r.get('addresses') or [{}])[0] or {});PL.append(put(dict(n=n,c=c,at=[r1(g.x),r1(g.y)]),a=a.get('freeform'),pc=(a.get('postcode') or '')[:5],conf=r2(r.get('confidence') or 0)))
+W('places',PL)
+# ---- trees: those on the map, then crowns the laser sees clear of every building, bridge and mast
+TM=[(r2(g.x),r2(g.y)) for r,g,n in rd('land') if r['class']=='tree' and g.geom_type=='Point'];MM=MultiPoint(TM) if TM else Point(1e9,1e9)
+bad=shapely.contains_xy(shapely.prepared.prep(unary_union([SOL.buffer(1.8),RV.buffer(-1.5)]+[LineString(np.array(q['p']).reshape(-1,2)).buffer(9) for q in S if q.get('level',0)>0 and len(q['p'])>3])).context,GX,GY)
+sm=gaussian_filter(np.where(bad,0,np.clip(nh,0,40)),1.1);rough=gaussian_filter((ds-gaussian_filter(ds,1.5))**2,2)**.5;pk=(sm==maximum_filter(sm,7))&(sm>3.6)&(rough>.35)&~bad
+LT=[(GX[j,i],GY[j,i],float(nh[max(0,j-1):j+2,max(0,i-1):i+2].max())) for j,i in np.argwhere(pk)];rn=lambda x,y:abs(math.sin(x*12.9898+y*78.233)*43758.5453)%1
+T_=[]
+for x,y in TM:
+    h=float(nh[max(0,int(y-gy[0])-2):int(y-gy[0])+3,max(0,int(x-gx[0])-2):int(x-gx[0])+3].max());r=rn(x,y);h=h if 3<h<34 else 7+5*r;k=0 if h>16 else 4 if r<.5 else 3;T_.append([x,y,k,r1(max(3,h*(.62+.2*r))),r1(h),1])
+P0=[t[:2] for t in T_]
+for x,y,h in sorted(LT,key=lambda t:-t[2]):
+    if any((x-a)**2+(y-b)**2<(4.2+.12*h)**2 for a,b in P0) or h>34:continue
+    r=rn(x,y);P0.append([x,y]);T_.append([r2(x),r2(y),0 if h>17 else 4 if r<.45 else 3 if r<.7 else 6 if h<9 else 5,r1(max(2.6,h*(.55+.2*r))),r1(h),0])
+W('tree_rows',T_);W('meta',dict(off=OFF,box=[X0,Y0,X1,Y1]))
+print('buildings',len(B),'with height',sum('h' in q for q in B),'streets',len(S),'areas',len(A),'edges',len(E),'furniture',sum(map(len,F.values())),'places',len(PL),'trees',len(TM),'+',len(T_)-len(TM),'ground',g4.min(),g4.max())
