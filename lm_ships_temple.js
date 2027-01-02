@@ -1,7 +1,7 @@
 // Temple Pier, Victoria Embankment: The Bar at Temple (a two-masted schooner), The Yacht London, and the pontoon and covered gangway between them.
-import{MAT}from'./builder.js?v=2d380640';
-import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=2d380640';
-const WH=[212,212,208],CREAM=[208,204,192],BLK=[24,25,28],BROWN=[112,66,38],DKBR=[64,42,32],RED=[116,22,30],GOLD=[206,160,76],BOOT=[92,40,38],TEAK=[142,112,82],GREY=[120,124,128],NAVY=[26,42,84],STEEL=[46,48,52],ROPE=[70,70,70],BELT=[222,70,40];
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{Ship,tab,curve,mix}from'./lm_ships_kit.js?v=aeb3b9e0';
+const WH=[212,212,208],CREAM=[208,204,192],BLK=[24,25,28],BROWN=[112,66,38],DKBR=[64,42,32],RED=[116,22,30],GOLD=Object.assign([206,160,76],{mt:.95}),BOOT=[92,40,38],TEAK=[142,112,82],GREY=[120,124,128],NAVY=[26,42,84],STEEL=[46,48,52],ROPE=[70,70,70],BELT=[222,70,40];
 const un=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},line=(a,b,n)=>[...Array(n+1)].map((_,i)=>mix(a,b,i/n));
 const ring=(k,p,n)=>{k.col(BELT);k.turn(p,n,[[.24,-.05],[.38,-.05],[.38,.05],[.24,.05],[.24,-.05]],k.low?6:10)};
 const pile=(k,x,y,t,r,c)=>{k.kind('hero',x,y);k.col(c);k.turn([x,y,-2.5],[0,0,1],[[r,0],[r,t+2.5],[0,t+2.5]],k.low?8:16,{smooth:1});k.col([176,178,178]);k.turn([x,y,1.35],[0,0,1],[[r+.05,0],[r+.28,0],[r+.28,.3],[r+.05,.3]],k.low?8:12)};

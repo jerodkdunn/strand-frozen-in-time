@@ -2,11 +2,11 @@
 // and Cabbell Street: survey buildings 20397 (station), 20410 (Edgware House, its upper floor and side), 20403 (canopy) and 20411 (brick substation behind).
 // The enamelled "Wrapper" further along Chapel Street (20515, 20517) is in lm_edgeware_wrap.js.
 // Plan: corners found from five street photographs with solved cameras, checked against the survey; heights from flattened photographs. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{tools}from'./lm_cx_kit.js?v=2d380640';
-import{claim}from'./lm_ug_kit.js?v=2d380640';
-import{bollard}from'./lm_bollard.js?v=2d380640';
-import*as WRAP from'./lm_edgeware_wrap.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{tools}from'./lm_cx_kit.js?v=aeb3b9e0';
+import{claim}from'./lm_ug_kit.js?v=aeb3b9e0';
+import{bollard}from'./lm_bollard.js?v=aeb3b9e0';
+import*as WRAP from'./lm_edgeware_wrap.js?v=aeb3b9e0';
 export const NUM=[20397,20410,20403,20411];
 const V1=[-3164.35,1115.9],V2=[-3162.2,1111.5],V3=[-3150.72,1094.72],V4=[-3147,1093.62],V5=[-3139.3,1096.1],BR=[-3138.5,1096.36],E1=[-3140.66,1103.61],J=[-3149,1101.05],K=[-3159.24,1119.2];
 const LOW=[E1,[-3135.7,1107.27],[-3130.76,1110.91],[-3131.17,1111.72],[-3126.25,1115.1],[-3127.81,1117.1],[-3116.07,1125.6],[-3121.73,1144.5],[-3140.03,1137.25],[-3136.11,1131.74],[-3137.92,1130.44],[-3142.39,1136.2],[-3156.14,1129.8],[-3152.26,1124.65],K,J];
@@ -188,4 +188,4 @@ export function build(ctx){
   for(const[x,y,hd]of[[-3168.3,1128.5,18],[-3130,1140.6,285]]){const g=GH(x,y);B.sel(x,y,'hero');pl([222,222,218]);bx(x,y,hd,4.3,.7,g-.6,g+2.7,'k');bake(true,()=>{pl([128,104,74]);bx(x,y,hd,4.6,.55,g+2.7,g+10.4,'ktb')});pl([206,208,208]);for(const e of[-1,1]){const a=hd*Math.PI/180;bx(x-Math.cos(a)*e*2.3,y+Math.sin(a)*e*2.3,hd,.12,.62,g+2.65,g+10.45,'kt')}
     const a=hd*Math.PI/180,n=[Math.sin(a),Math.cos(a)],q=[-n[1],n[0]],F0=new Frame([[x+n[0]*.3+q[0]*2.2,y+n[1]*.3+q[1]*2.2],[x+n[0]*.3-q[0]*2.2,y+n[1]*.3-q[1]*2.2]]),F=F0.nx*n[0]+F0.ny*n[1]>0?F0:new Frame([F0.p[1],F0.p[0]]);F.R=null;pl([34,30,74]);B.emis=70;box(F,0,F.L,g+2.9,g+10.2,-.03,0,'f');pl([236,150,70]);disc(F,F.L/2,g+8.1,1.05,.01,24);pl([34,30,74]);disc(F,F.L/2+.42,g+8.4,.9,.014,24);B.emis=110;words(F,'NIGHT BUS',F.L/2,g+6,1.05,.02,[240,236,226],'deco',3.6);words(F,'a new moon every month',F.L/2,g+5.1,.5,.02,[150,200,214],'hum',3.5);words(F,'on a stage near you',F.L/2,g+4.5,.5,.02,[150,200,214],'hum',3.1);B.emis=0}
   B.sel(...V4,'hero');WRAP.build(ctx,T)}
-import*as SG from'./facade.js?v=2d380640';
+import*as SG from'./facade.js?v=aeb3b9e0';

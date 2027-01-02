@@ -1,17 +1,17 @@
 // Fortnum & Mason, 181 Piccadilly (Wimperis, Simpson & Guthrie, 1926-28) with the older red house to the east that belongs to it, and the clock of 1964
 // from which Mr Fortnum and Mr Mason step out on the hour. Survey building 24828.
 // Levels are metres above the sea, measured from three photographs solved together (tools/fort_measure.py); the scale was fixed by the brick courses.
-import{MAT}from'./builder.js?v=2d380640';
-import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;return P};
 // S: along Piccadilly from the east end to the Duke Street corner, d out into the street. W: down Duke Street. J: along Jermyn Street
 const S=line([-1075.51,-143.06],[-1105.95,-158.09]),X0=10.05,X1=33.95,C2=S(35.85,-1.9),W=line(C2,[-1087.85,-203.56]),JS=[-1084.13,-204.43],J=line(JS,[-1052.57,-187.17]),WL=W.L,JL=J.L;
 export const NUM=[24828];
 const BACK=[[-1062.28,-168.73],[-1065.1,-163.38],[-1069.59,-154.85]];
 const MAIN=[S(X0,0),S(X1,0),C2,W(WL,0),JS,J(JL,0),...BACK,S(X0,-13.4)];
-const STONE=[178,172,158],BRK=[86,59,51],RED=[142,90,64],WHITE=[222,222,216],NIL=[136,150,133],NILD=[104,119,104],TILE=[56,80,80],LEAD=[100,106,110],SLATE=[70,74,80],GILT=[206,164,82],IRON=[22,24,26],BRONZE=[62,52,38],MAHOG=[58,26,20];
+const STONE=[178,172,158],BRK=[86,59,51],RED=[142,90,64],WHITE=[222,222,216],NIL=[136,150,133],NILD=[104,119,104],TILE=[56,80,80],LEAD=[100,106,110],SLATE=[70,74,80],GILT=Object.assign([206,164,82],{mt:.95}),IRON=[22,24,26],BRONZE=Object.assign([62,52,38],{mt:.8}),MAHOG=[58,26,20];
 export function plan(ctx){claim(ctx,NUM,'fortnum',[[S(0,.3),S(X1,.3),W(0,.4),W(WL,.3),[-1084,-204.7],J(JL,.2),...BACK]])}
 export function build(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,op,wall,jamb,back,pane,arc,disc,box,teeth,iron,poly,post,lump}=K;

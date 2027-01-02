@@ -22,9 +22,7 @@ export const SITES=[
   {n:'Bond Street',k:'front',at:[-1820.6,404],hd:73,b:10660,w:10,h:4.3,H:.6,c:'purple',t:'BOND STREET STATION',d:.15,door:7,flag:[9.4,5.4,.5]},
   {n:'Bond Street',k:'front',at:[-1532.5,474.5],hd:-16.5,b:25760,w:10,h:4.3,H:.6,c:'purple',t:'BOND STREET STATION',d:.15,door:7,flag:[9.4,5.4,.5]},
   // Marble Arch: the black gateway with the big roundel through its beam; the plain subway in the park
-  {n:'Marble Arch',k:'stair',at:[-2463.4,382.3],hd:-17.2,w:2.4,l:7.9,fit:1,s:'bars',g:'portal'},
   {n:'Marble Arch',k:'stair',at:[-2484.13,226.85],hd:-14.7,w:2,l:4.5,s:'plain',g:'plate',t:'SUBWAY'},
-  {n:'Marble Arch',k:'front',at:[-2488,353.6],hd:-12,b:9424,w:4,h:2.9,H:.34,c:'navy',t:'MARBLE ARCH STATION',d:.1,flag:[3.7,2.75,.34]},
   // Hyde Park Corner
   // Knightsbridge
   {n:'Knightsbridge',k:'front',at:[-2619.4,-869.5],hd:166.5,b:12652,w:3.7,h:3.6,H:.42,c:'black',t:'KNIGHTSBRIDGE STATION',d:.25,door:3,disc:[1.85,4.95,.4,.25]},

@@ -1,8 +1,8 @@
 // Piccadilly Circus: the Shaftesbury Memorial, the lit screen, and the fronts round about, with Regent Street's Quadrant.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign,column}from'./facade.js?v=2d380640';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{gablet}from'./gallery.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign,column}from'./facade.js?v=aeb3b9e0';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{gablet}from'./gallery.js?v=aeb3b9e0';
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const TN=Math.tan(Math.PI/8),RAD=Math.PI/180;
 // ---- the memorial. Its axis, and the compass bearing of one face of the octagon.
@@ -33,7 +33,7 @@ function memorial(ctx){const{B,GH,statues:S,colliders:C}=ctx,low=B.low;B.sel(...
 // ================================================================ the stone fronts
 // Heights are metres above the sea, read from rectified photographs: the string over the shops, the top of the great cornice, the attic.
 const HS=29.1,HC=41.5,HA=46.85,EP=1e-9;
-const PORT=[193,188,176],DARKS=[38,36,34],FRM=[226,224,214],LEADC=[118,124,128],SLAT=[88,92,96],IRON=[26,27,29],COPPER=[138,172,120],BRONZE=[62,54,42];
+const PORT=[193,188,176],DARKS=[38,36,34],FRM=[226,224,214],LEADC=[118,124,128],SLAT=[88,92,96],IRON=[26,27,29],COPPER=[138,172,120],BRONZE=Object.assign([62,54,42],{mt:.8});
 const LOOK_S=[[.50,.47,.40,1],[.60,.56,.48,.7],1,110];
 let B,ctx,low,stone=PORT;
 const st=(k=1)=>set(B,MAT.ASHLAR,k===1?stone:stone.map((v,i)=>v*k*[1,.985,.955][i])),sm=(k=1)=>{st(k);B.m=MAT.STUCCO};

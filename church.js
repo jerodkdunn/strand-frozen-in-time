@@ -1,16 +1,16 @@
 // The borough's churches, chapels, synagogues and mosques, each built from its own outline. A church is a set of roof volumes (nave, aisles, chancel...) laid over the plan;
 // its walls rise from the outline to whatever roof stands above them, and towers, spires, porticoes and domes are added from measured positions and heights.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{glass,cornice,pediment,balustrade,column,urn}from'./facade.js?v=2d380640';
-import{ghole,gwin,hood,prism,pinnacle,strg,arc}from'./gothic.js?v=2d380640';
-import{ionic,corinthian,ionPilaster,corPilaster,lump}from'./orders.js?v=2d380640';
-import{ring,disc,gibbs}from'./stmartin.js?v=2d380640';
-import{CH,isTable}from'./churches.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{glass,cornice,pediment,balustrade,column,urn}from'./facade.js?v=aeb3b9e0';
+import{ghole,gwin,hood,prism,pinnacle,strg,arc}from'./gothic.js?v=aeb3b9e0';
+import{ionic,corinthian,ionPilaster,corPilaster,lump}from'./orders.js?v=aeb3b9e0';
+import{ring,disc,gibbs}from'./stmartin.js?v=aeb3b9e0';
+import{CH,isTable}from'./churches.js?v=aeb3b9e0';
 const A=MAT.ASHLAR,BK=MAT.BRICK,ST=MAT.STUCCO,PL=MAT.PLAIN;
 // walling: material, colour, and the stone that goes with it for dressings
 const WALL={rag:[A,[142,138,124],[194,184,160]],bath:[A,[198,187,162],[208,198,175]],port:[A,[214,207,190],[222,215,199]],grey:[A,[178,172,158],[202,196,180]],stock:[BK,[164,144,108],[206,194,164]],dark:[BK,[124,106,84],[196,182,150]],red:[BK,[134,76,58],[206,190,156]],plum:[BK,[98,70,58],[200,186,154]],pink:[BK,[176,122,94],[206,190,160]],stuc:[ST,[226,220,204],[232,227,213]],conc:[MAT.CONCRETE,[186,180,168],[186,180,168]],verdi:[MAT.LEAD,[74,118,102],[88,130,114]],leadw:[MAT.LEAD,[150,152,150],[166,168,166]],white:[A,[226,224,216],[232,230,222]]};
 const ROOF={slate:[MAT.SLATE,[86,92,102]],tile:[MAT.SLATE,[124,74,56]],lead:[MAT.LEAD,[122,126,128]],green:[MAT.LEAD,[126,162,142]],felt:[MAT.LEAD,[118,116,112]],zinc:[MAT.LEAD,[150,154,154]]};
-const GOLD=[226,172,64],DK=[30,30,32],WOOD=[70,48,34],LM=[1/2048,1/2048];
+const GOLD=Object.assign([226,172,64],{mt:.95}),DK=[30,30,32],WOOD=[70,48,34],LM=[1/2048,1/2048];
 const set=(B,m,c)=>{B.m=m;B.c=c},mul=(c,k)=>c.map(v=>Math.min(255,v*k)),lerp=(a,b,t)=>a+(b-a)*t;
 const inP=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 const cut=(P,a,b,c)=>{const o=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],f=a*p[0]+b*p[1]+c,g=a*q[0]+b*q[1]+c;if(f>=0)o.push(p);if((f>0&&g<0)||(f<0&&g>0)){const t=f/(f-g);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return o};

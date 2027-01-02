@@ -1,7 +1,7 @@
 // St John's, Smith Square (Thomas Archer, 1713-28; now Smith Square Hall). English Baroque in Portland stone: two porticoes with broken
 // pediments, four round belfries on the corners, quadrants between, a clock or a niche in the gable of each arm.
 // Own axes: u east, v north, turned 6 degrees; heights in metres above sea level. Sizes measured from photographs with solved cameras.
-import{MAT,Frame}from'./builder.js?v=2d380640';import{glass}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';import{glass}from'./facade.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,A6=PI/30,CO=cos(A6),SI=sin(A6),O=[-308.34,-1536.1];
 const P=(u,v)=>[O[0]+CO*u-SI*v,O[1]+SI*u+CO*v],inv=(x,y)=>[CO*(x-O[0])+SI*(y-O[1]),-SI*(x-O[0])+CO*(y-O[1])];
 // half sizes: portico Px by Py, arms Ex by Ey, quadrant radii; tower centres

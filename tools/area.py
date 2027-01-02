@@ -64,13 +64,17 @@ RX,RY=np.meshgrid(xs,ys);wet=shapely.contains_xy(river.buffer(3.2),RX,RY);w=(~we
 for s in(1.2,3,8,30):
     a=gaussian_filter(num*(w>0),s);b=gaussian_filter((~wet).astype(float),s);H=np.where(wet&(b>.03)&(w==0),a/np.maximum(b,1e-6),H);w=np.where(wet&(b>.03),1,w)
 H=median_filter(H,3)
-if CFG.get('tile'):
+if CFG.get('tile') or sys.argv[1]=='whitehall':
     # under and between buildings the survey is guesswork: keep what was read in the open and draw the rest smoothly across
     ok=shapely.contains_xy(shapely.prepared.prep(unary_union([rd.buffer(3.5),trk.buffer(2)]+[g.buffer(3) for q,g in C.foot+C.ped if not q.get('level')]+[C.area('grass','park','garden','wood','pitch','playground').buffer(-3),ballast.buffer(-2.5)])).context,*np.meshgrid(xs,ys))&~shapely.contains_xy(C.solid.buffer(2.2),*np.meshgrid(xs,ys))
     F0=np.where(ok,H,0);W0=ok.astype(float);A_=None;E_=np.full(H.shape,np.nan)
     for s_ in(.8,1.6,3,6,12,30,90):
         w_=gaussian_filter(W0,s_);v_=gaussian_filter(F0,s_)/np.maximum(w_,1e-9);E_=np.where(np.isnan(E_)&(w_>.12),v_,E_)
-    E_=np.where(np.isnan(E_),H,E_);E_=gaussian_filter(E_,1.0);k_=gaussian_filter(ok.astype(float),.7);H=np.where(ok,H,E_*(1-k_*.5)+H*k_*.5)
+    E_=np.where(np.isnan(E_),H,E_);E_=gaussian_filter(E_,1.0);k_=gaussian_filter(ok.astype(float),.7);H2=np.where(ok,H,E_*(1-k_*.5)+H*k_*.5)
+    # the oldest piece keeps its survey but where a pavement would run down under a wall
+    if not CFG.get('tile'):
+        nr=shapely.contains_xy(shapely.prepared.prep(rd.buffer(13)).context,*np.meshgrid(xs,ys))&~ok&~wet&(np.abs(H2-H)>.25);print('level kept under walls at',int(nr.sum()),'points, up to',round(float(np.abs(H2-H)[nr].max()) if nr.any() else 0,2),'m');ix=np.argwhere(nr);print([(int(xs[i]),int(ys[j]),round(float((H2-H)[j,i]),1)) for j,i in ix[:400:6]]);H2=np.where(nr,H2,H)
+    H=H2
 # ramps into tunnels (data/ramps.json): the survey looks down into them, so the street beside is carried across
 RAMP=[r for r in json.load(open('data/ramps.json')) if Polygon(r['L']+r['R'][::-1]).buffer(6).intersects(REG)] if os.path.exists('data/ramps.json') else []
 if RAMP:
@@ -682,9 +686,9 @@ def retail(b):
         d=sorted((_rs[i][0].distance(m),_rs[i][1]) for i in _rt.query(m.buffer(15)))
         if d and d[0][0]<15 and d[0][1] in RET_:o.append(k)
     return o
-from streets import FIX as FIX_
 def fsh(i,fs):
-    d=FIX_().get('shift',{}).get(str(i));return [dict(f,w=[v+round(d[k%2]*100) for k,v in enumerate(f['w'])]) for f in fs] if d else fs
+    # a measured front goes where its wall went
+    return [dict(f,w=[round(c*10) for k in(0,2) for c in mvpt(i,f['w'][k]/10,f['w'][k+1]/10)]) for f in fs] if OUTL().get(str(i)) else fs
 for b in B:
     o=dict(i=b['i'],o=b['own'],p=rnd2(b['r']),s=b['s'],f=b['F'],h=b['H'],e=b['e'],nh=[round(float(x),1) for x in b['nh']])
     if b['roof']:o['rf']=b['roof']

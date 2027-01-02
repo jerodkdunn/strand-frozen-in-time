@@ -1,7 +1,7 @@
 // Victoria Coach Station, the departures building (Wallis, Gilbert & Partners 1932): set out from nine street photographs solved together.
 // Axes: P is the Buckingham Palace Road front, K the corner, E Elizabeth Street; s runs left to right facing the wall, d stands out to the street, heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
 export const NUM=[13614,28955,28956,28957,28959,28960,28977];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;

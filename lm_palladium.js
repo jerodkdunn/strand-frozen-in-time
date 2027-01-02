@@ -1,12 +1,12 @@
 // The London Palladium, Argyll Street (Frank Matcham 1910, the temple front kept from the Corinthian Bazaar of 1868): set out from four photographs solved together.
 // Axes: s runs south along the front from the middle of the temple, d stands out towards the street, heights are metres above the pavement G.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass}from'./facade.js?v=2d380640';
-import{lump,corinthian}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass}from'./facade.js?v=aeb3b9e0';
+import{lump,corinthian}from'./orders.js?v=aeb3b9e0';
 export const NUM=[31769];
 const G=25.3,U=[.45178,-.89206],D=[-.89206,-.45178],O=[-1253.69+U[0]*16.37,540.44+U[1]*16.37],M=(s,d)=>[O[0]+U[0]*s+D[0]*d,O[1]+U[1]*s+D[1]*d];
 const COL=[-9.85,-7.21,-4.37,4.37,7.21,9.85],AX=-.35,WD=-.47,HW=10.12,EF=-.1;
-const CREAM=[226,216,194],GOLD=[80,67,41],GREEN=[24,44,42],WOOD=[50,25,17],FRAME=[17,29,29],IRON=[24,25,26],LEADC=[112,116,120],WHITE=[236,232,222],BRICKC=[150,112,84];
+const CREAM=[226,216,194],GOLD=Object.assign([80,67,41],{mt:.95}),GREEN=[24,44,42],WOOD=[50,25,17],FRAME=[17,29,29],IRON=[24,25,26],LEADC=[112,116,120],WHITE=[236,232,222],BRICKC=[150,112,84];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;
 const mt=(m,c)=>{B.m=m;B.c=c;B.flag=0},paint=(k=1)=>mt(MAT.STUCCO,CREAM.map(v=>v*k)),gold=(k=1)=>mt(MAT.PLAIN,GOLD.map(v=>v*k)),bake=(b,f)=>{const o=B.bake;B.bake=b;f();B.bake=o};

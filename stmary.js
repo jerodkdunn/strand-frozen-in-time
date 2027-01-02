@@ -1,12 +1,12 @@
 // St Mary-le-Strand, measured from one frontal photograph (camera solved on the columns, pediment, porch and vane; 1.9 px over 17 points), with the flank bays from a second and the plan from the map.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=2d380640';
-import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{gablet as gablet0,recess}from'./gallery.js?v=2d380640';
-import{archHole,ring,disc}from'./stmartin.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{cornice as cornice0,balustrade,glass,pediment as pediment0}from'./facade.js?v=aeb3b9e0';
+import{corinthian,corPilaster,ionic,ionPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{gablet as gablet0,recess}from'./gallery.js?v=aeb3b9e0';
+import{archHole,ring,disc}from'./stmartin.js?v=aeb3b9e0';
 // the ladder of levels, metres above sea level
 const G=14.55,FL=16.36,L1=21.66,L2=23.07,FU=24.3,CU=29.3,TB=30.57,BT=31.87;export const TOP=TB;
-const PORT=[216,208,190],PANEL=[204,195,175],LEAD=[142,148,152],GOLD=[222,170,72],DK=[30,30,30],IRON=[22,23,24];
+const PORT=[216,208,190],PANEL=[204,195,175],LEAD=[142,148,152],GOLD=Object.assign([222,170,72],{mt:.95}),DK=[30,30,30],IRON=[22,23,24];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,W);
 // Portland stone in the lee of the rain turns black: cornices and hoods are painted with it, the flanks are browner than the west front
 const SOOT=[116,110,100],dirty=(f,q=1)=>(B,...a)=>{const C=B.c;B.c=C.map((v,i)=>v*(1-q)+SOOT[i]*q);f(B,...a);B.c=C};let W=PORT;

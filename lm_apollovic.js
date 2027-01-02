@@ -1,8 +1,8 @@
 // Apollo Victoria Theatre, built as the New Victoria Cinema (E. Wamsley Lewis, 1930): two nearly equal fronts, Wilton Road (west) and Vauxhall Bridge Road (east).
 // Levels and windows of the stage end come from street photographs flattened on the survey line. u runs from the stage end (south) to the entrance end (north) on both fronts, heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
 export const NUM=[24609];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;
@@ -24,7 +24,7 @@ const ring=(x,y,r)=>Array.from({length:24},(_,i)=>[x+cos(i*PI/12)*r,y+sin(i*PI/1
 function fill(F,pts,d,ao=1){const c=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]),V=p=>B.fv(F,p[0],p[1],d,0,0,1,p[0],p[1],ao),m=V(c),v=pts.map(V);for(let i=0;i<v.length;i++)B.tri(m,v[i],v[(i+1)%v.length])}
 const flat=(pts,h,up=1)=>B.poly(pts,[],h,up,ctx.triF);
 const SW=[-1391.58,-1610.43],SE=[-1360.31,-1597.07],NE=[-1379.85,-1549.92],NW=[-1409.06,-1561.13];
-const CREAM=[216,206,184],LOW=[178,166,146],BLACK=[24,24,27],STEEL=[70,72,70],BRONZE=[62,54,44],GREEN=[22,122,62],LIME=[92,170,58],DKG=[14,46,30],CAP=[150,150,144],ROOFC=[120,122,120];
+const CREAM=[216,206,184],LOW=[178,166,146],BLACK=[24,24,27],STEEL=[70,72,70],BRONZE=Object.assign([62,54,44],{mt:.8}),GREEN=[22,122,62],LIME=[92,170,58],DKG=[14,46,30],CAP=[150,150,144],ROOFC=[120,122,120];
 // Everything hangs on the lowest lip of the triple string, SB: 8.1 on Vauxhall Bridge Road, 9.15 on Wilton Road, whose pavement is higher.
 const K=1.05,WIN=[1.4,5.45,9.6,13.7],WW=.77,TE=14.5,RR=.95,REC=-.16;let SB=8.1;
 const Z=h=>SB+(h-7.8)*K,LINE=k=>Z(9.7+1.235*k),GLOW=[150,255,200];

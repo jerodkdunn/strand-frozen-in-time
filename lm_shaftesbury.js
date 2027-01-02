@@ -1,9 +1,9 @@
 // Four theatres on the north side of Shaftesbury Avenue, west to east: the Lyric (C. J. Phipps, 1888), the Apollo (Lewen Sharp, 1901), the Gielgud with the
 // stone block beside it (W. G. R. Sprague, 1906) and the Sondheim (Sprague, 1907; front rebuilt 1959 by Westwood and Casson). Survey buildings 27125, 24953,
 // 27131, 27132 (the shop on the corner of Rupert Street), 27162, 27133 and 27161. Levels are metres above the sea, read from street photographs whose cameras were solved together against the survey walls.
-import{MAT}from'./builder.js?v=2d380640';
-import{kit,claim}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{kit,claim}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 export const NUM=[27125,24953,27131,27132,27162,27133,27161];
 const PI=Math.PI,rad=a=>a*PI/180,cos=Math.cos,sin=Math.sin;
 const line=(a,b,s0=0)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d=0)=>[a[0]+t[0]*(s-s0)+t[1]*d,a[1]+t[1]*(s-s0)-t[0]*d];P.L=l;P.a=s0;P.z=s0+l;return P};
@@ -17,7 +17,7 @@ const OUT=[[[-798.67,161.41],[-790.64,147.15],[-783.89,128.65],[-780.76,127.87],
   [[-745.52,245.86],[-724.98,205.14],[-722.56,204.1],[-711.79,211.58],[-695.66,221.86],[-688.35,227.6],[-687.76,229.33],[-688.51,232.82],[-717.57,273.7],[-730.91,260.46]]];
 export function plan(ctx){claim(ctx,NUM,'shaftesbury',OUT)}
 // ---- colours
-const LB=[108,76,67],LC=[206,194,174],LCD=[190,180,160],AC=[206,187,168],ACD=[184,166,147],GS=[178,160,142],GSD=[156,139,122],RB=[106,72,64],WH=[206,202,192],SB=[84,81,81],SLT=[88,90,96],LEAD=[120,126,130],IRON=[20,21,23],PLN=[18,18,19],OAK=[128,78,42],MAH=[84,30,24],FRM=[222,220,212],DRK=[17,17,18],GILT=[206,164,84],STAR=[226,226,220],BLU=[30,52,104],PINK=[196,40,112];
+const LB=[108,76,67],LC=[206,194,174],LCD=[190,180,160],AC=[206,187,168],ACD=[184,166,147],GS=[178,160,142],GSD=[156,139,122],RB=[106,72,64],WH=[206,202,192],SB=[84,81,81],SLT=[88,90,96],LEAD=[120,126,130],IRON=[20,21,23],PLN=[18,18,19],OAK=[128,78,42],MAH=[84,30,24],FRM=[222,220,212],DRK=[17,17,18],GILT=Object.assign([206,164,84],{mt:.95}),STAR=[226,226,220],BLU=[30,52,104],PINK=[196,40,112];
 export function build(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,wall,jamb,back,pane,arc,ring,disc,box,teeth,balusters,balustrade,iron,poly,slope,lump}=K;
   B.R=null;B.ao=1;B.flag=0;B.emis=0;B.sel(-740,205,'hero');

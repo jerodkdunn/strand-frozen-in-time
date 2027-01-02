@@ -1,14 +1,14 @@
 // The south side of Piccadilly Circus: the Criterion (Thomas Verity, 1873) with its theatre and restaurant, Lillywhites beside it and round the corner
 // down Regent Street St James's, and the Piccadilly front of the long Portland stone building east of it.
 // Measured from street photographs of 2023 and 2025 with their cameras solved together. Heights are metres above the sea; s runs left to right along each front as one faces it.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{corPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{putMark}from'./brands.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{corPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{putMark}from'./brands.js?v=aeb3b9e0';
 const EP=1e-9,PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min,RAD=PI/180;
 // the setting out: [west along Piccadilly] E-A the eastern building, A-Z the Criterion, Z-L-R-W-J Lillywhites, K its corner in Jermyn Street
-const E=[-751.06,22.2],A=[-789.65,5.1],Z=[-811.65,-5.8],L=[-819.2,-9.65],R=[-814.3,-18.35],W=[-820.95,-22.25],J=[-805.08,-52.15],K=[-792.35,-45.33];
-const CREAM=[236,231,219],PORT=[197,188,176],ROSE=[191,178,168],SLAT=[104,108,108],LEADC=[112,117,120],IRON=[26,27,29],WHITE=[236,234,226],BRZ=[48,38,34],MAROON=[31,18,20],GOLD=[188,142,62],GREEN=[52,96,44];
+const E=[-754.89,20.5],A=[-789.65,5.1],Z=[-811.65,-5.8],L=[-819.2,-9.65],R=[-814.3,-18.35],W=[-820.95,-22.25],J=[-805.08,-52.15],K=[-792.35,-45.33];
+const CREAM=[236,231,219],PORT=[197,188,176],ROSE=[213,199,189],SLAT=[104,108,108],LEADC=[112,117,120],IRON=[26,27,29],WHITE=[236,234,226],BRZ=Object.assign([48,38,34],{mt:.8}),MAROON=[31,18,20],GOLD=Object.assign([188,142,62],{mt:.95}),GREEN=[52,96,44];
 const LOOK=[[.9,.87,.81,1],[.95,.92,.86,.7],1,110],EYE=[-795,25];
 let B,ctx,low,col=CREAM,mat=MAT.STUCCO;
 const set=(m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},st=(k=1)=>set(mat,k===1?col:col.map((v,i)=>v*k*[1,.985,.955][i])),sm=(k=1)=>{st(k);B.m=MAT.STUCCO};
@@ -260,7 +260,7 @@ function lilly(){col=PORT;mat=MAT.ASHLAR;const P=[Z,L,R,W,J,K],T=i=>turn(P[i-1],
     const in3=i=>{const f=f5[i];return[f.at(0,-3),f.at(f.L,-3)]},pts=[f5[0].at(0,-3).slice(0,2)];for(let i=1;i<n;i++){const k=f5[i].k0,q=f5[i].at(k*3,-3);pts.push([q[0],q[1]])}pts.push(f5[n-1].at(f5[n-1].L,-3).slice(0,2));const back=[[-806.81,-18.48],[-802.85,-16.36]];set(MAT.LEAD,LEADC);B.sel(-810,-25,'hero');bake(()=>{B.poly([...pts,...back],[],45.2,1,ctx.triF);const C=[pts[pts.length-1],...back,pts[0]];set(MAT.BRICK,[150,136,114]);for(let i=0;i<C.length-1;i++){const f=plain(C[i],C[i+1]);B.panel(f,0,f.L,38,45.25)}});{const f=f5[n-1];at(f);set(MAT.STUCCO,[170,160,146]);const P=[[-3,38],[-3,45.2],[-2.9,45],[-.9,41.2],[-.5,41.2],[-.5,38]],I=P.map(([d,h])=>B.fv(f,f.L,h,d,1,0,0,d,h,.85));for(let i=1;i<5;i++){B.tri(I[0],I[i],I[i+1]);B.tri(I[0],I[i+1],I[i])}}set(MAT.PLAIN,[150,152,150]);{const f=plain([-808,-34],[-804.5,-40.6]);B.box(f,0,f.L,45.2,47.2,-4.2,0,'flrt');const b=plain([-804.5,-40.6],[-808,-34]);b.R=null;B.box(b,0,b.L,45.2,47.2,0,4.2,'f')}}}
 
 // ================================================================ the long front east of the Criterion, four wide bays and the narrow one against it
-function eastern(){const F=wall(E,A,49),g=F.g;col=ROSE;mat=MAT.ASHLAR;const P=8.84,ox=F.L-2.66,X=[0,1,2,3].map(i=>F.L-8.1-i*P),N=[F.L-2.7,...X.slice(0,3).map(c=>c-P/2),X[3]-P/2+.2].filter(s=>s>1.2),cols=[...X.map(c=>[c,1.3,1]),...N.map(c=>[c,.5,0])].sort((a,b)=>a[0]-b[0]);at(F);
+function eastern(){const F=wall(E,A,49),g=F.g;col=ROSE;mat=MAT.ASHLAR;const P=8.84,ox=F.L-2.66,X=[0,1,2,3].map(i=>F.L-6.97-i*P),N=[F.L-2.7,...X.slice(0,3).map(c=>c-P/2),X[3]-P/2+.2].filter(s=>s>1.2),cols=[...X.map(c=>[c,1.3,1]),...N.map(c=>[c,.5,0])].sort((a,b)=>a[0]-b[0]);at(F);
   const H1=[[27.0,34.65],[36.2,37.65]],H0=[[27.4,29.5],[31.8,33.75],[36.4,37.9]],AT1=[[40.45,41.85]],AT0=[[40.5,41.95]];
   bake(()=>{st(.86);let s=0;for(const[c,w,big]of cols){B.panel(F,s,c-w,26.3,38.2);B.panel(F,c-w,c+w,26.3,(big?H1:H0)[0][0]);if(big){arched(F,c,w,27,34.65,.5,.4,26.3,36.2);B.panel(F,c-w,c+w,37.65,38.2)}else holed(F,c-w,c+w,26.3,38.2,[[c,w,H0]]);s=c+w}B.panel(F,s,F.L,26.3,38.2);
     // street storey: wide arches from the pavement, a door or a round window between
@@ -282,7 +282,7 @@ function eastern(){const F=wall(E,A,49),g=F.g;col=ROSE;mat=MAT.ASHLAR;const P=8.
   cornice(F,0,F.L,low?[[0,38.0],[.25,38.3],[.25,38.66],[.95,38.68],[1.05,39.2],[-.35,39.32]]:[[0,37.95],[.1,38.0],[.1,38.1],[.25,38.18],[.25,38.66],[.92,38.68],[.92,38.88],[1.0,38.94],[1.08,39.12],[1.08,39.22],[-.35,39.32]],{m0:EP,m1:EP,b:{p:.74,w:.34,y0:38.3,y1:38.66,d0:.25,d1:.8}});
   cornice(F,0,F.L,[[-.3,42.85],[-.18,42.9],[-.1,43.05],[-.1,43.22],[-.9,43.3]],{m0:EP,m1:EP});
   // slate, with a round dormer under a rolled hood over each wide bay and a plain round one between; a crest of iron
-  const o=plain(E,A);bake(()=>{set(MAT.SLATE,[92,98,97]);B.mould(o,0,F.L,[[-.8,43.2],[-1.9,46.2],[-3.0,48.2]],{m0:EP,m1:EP});set(MAT.LEAD,[84,94,90]);B.mould(o,0,F.L,[[-3.0,48.2],[-2.9,48.3],[-2.9,48.5],[-3.3,48.6],[-9.5,48.8]],{m0:EP,m1:EP});B.q(o,[0,43,-9.5],[F.L,43,-9.5],[F.L,48.8,-9.5],[0,48.8,-9.5],[0,0,-1]);for(const[s,n]of[[0,-1],[F.L,1]]){set(MAT.LEAD,[84,94,90]);const q=[[-.8,43.2],[-1.9,46.2],[-3.0,48.2],[-3.3,48.6],[-9.5,48.8],[-9.5,43]].map(([d,h])=>B.fv(o,s,h,d,n,0,0,d,h,.9));for(let i=1;i<5;i++)B.tri(q[0],q[i],q[i+1])}set(MAT.LEAD,[70,74,76]);B.box(o,F.L-9,F.L-.2,48.5,51.2,-9.3,-6.4,'flrt');B.box(o,F.L-9.3,F.L,51.2,51.4,-9.4,-6.1,'flrtb')});crest(o,0,F.L-6,48.55,-3.1,.7);
+  const o=plain(E,A);bake(()=>{set(MAT.SLATE,[92,98,97]);B.mould(o,2.6,F.L,[[-.8,43.2],[-1.9,46.2],[-3.0,48.2]],{m0:EP,m1:EP});set(MAT.LEAD,[84,94,90]);B.mould(o,2.6,F.L,[[-3.0,48.2],[-2.9,48.3],[-2.9,48.5],[-3.3,48.6],[-9.5,48.8]],{m0:EP,m1:EP});B.q(o,[2.6,43,-9.5],[F.L,43,-9.5],[F.L,48.8,-9.5],[2.6,48.8,-9.5],[0,0,-1]);for(const[s,n]of[[2.6,-1],[F.L,1]]){set(MAT.LEAD,[84,94,90]);const q=[[-.8,43.2],[-1.9,46.2],[-3.0,48.2],[-3.3,48.6],[-9.5,48.8],[-9.5,43]].map(([d,h])=>B.fv(o,s,h,d,n,0,0,d,h,.9));for(let i=1;i<5;i++)B.tri(q[0],q[i],q[i+1])}set(MAT.LEAD,[70,74,76]);B.box(o,F.L-9,F.L-.2,48.5,51.2,-9.3,-6.4,'flrt');B.box(o,F.L-9.3,F.L,51.2,51.4,-9.4,-6.1,'flrtb')});crest(o,2.6,F.L-6,48.55,-3.1,.7);
   const eye=(c,r,y,hood)=>{const n=low?8:14,d=-.95;at(o,'hero',c);set(MAT.LEAD,[78,90,86]);const q=hood?r+.78:r+.28;arc(o,c,y,r,q,-3,d,n,hood?0:0,hood?PI:2*PI,{out:0});if(hood){for(const e of[-1,1])B.box(o,min(c+e*r,c+e*q),max(c+e*r,c+e*q),43.25,y,-3,d,'flr');const p=o.at(c,0);arc(o,c,y+q,.0,.38,d-2.6,d+.35,low?6:10,0,2*PI);set(MAT.PLAIN,[222,196,128],12);disc(o,c,y+q,.33,d+.37,10);B.flag=0}set(MAT.PLAIN,[44,50,52]);disc(o,c,y,r,d-.3,n);pane(o,c-r*.7,c+r*.7,y-r*.7,y+r*.7,d-.27,0);set(MAT.PLAIN,WHITE);arc(o,c,y,r-.13,r,d-.3,d-.2,n,0,2*PI);for(const u of[-.34,.34]){B.box(o,c+u*r-.04,c+u*r+.04,y-r*.9,y+r*.9,d-.29,d-.21,'f')}B.box(o,c-r*.95,c+r*.95,y-.04,y+.04,d-.29,d-.21,'f')};for(const c of X)eye(c-.3,1.2,45.3,1);for(const c of N.slice(1))eye(c,.9,45.0,0)}
 // the shops under the wide arches, west to east
 function shopEast(F,c,i,g){const r=2.25,y=22.35,d=-.62,T=ctx.txt;at(F,'hero',c);pane(F,c-r,c+r,22.65,23.1+r,d,1,WHITE,r);set(MAT.PLAIN,[34,33,33]);B.box(F,c-r,c+r,21.95,22.7,d-.1,d+.12,'ftb');const n=3,w=2*r/n;for(let k=0;k<n;k++)pane(F,c-r+k*w,c-r+(k+1)*w,g,21.95,d-.02,k===1?5:2,BRZ);if(!low){set(MAT.PLAIN,[34,33,33]);for(let k=0;k<=n;k++)B.box(F,c-r+k*w-.07,c-r+k*w+.07,g-.2,21.95,d-.05,d+.1,'flr')}

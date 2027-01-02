@@ -1,10 +1,10 @@
 // Tottenham Court Road station: the plaza under Centre Point with its two glass wedges over the stairs, their gates, name bands and roundels, the dark slabs, the long seats and the steel posts.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{cutOut,mend,fillHole,well,inside,tools,mix,STEEL,INK,GRAN,WHITE,RED}from'./lm_cx_kit.js?v=2d380640';
-import{centrePoint,link,outernet}from'./lm_tcr_cp.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{cutOut,mend,fillHole,well,inside,tools,mix,STEEL,INK,GRAN,WHITE,RED}from'./lm_cx_kit.js?v=aeb3b9e0';
+import{centrePoint,link,outernet}from'./lm_tcr_cp.js?v=aeb3b9e0';
 const PI=Math.PI,hyp=Math.hypot;
-const BAND=[38,34,104],BRZ=[54,54,57],SIL=[198,194,184],MUL=[46,49,50],FRO=[76,85,87];
+const BAND=[38,34,104],BRZ=Object.assign([54,54,57],{mt:.8}),SIL=[198,194,184],MUL=[46,49,50],FRO=[76,85,87];
 const inBox=(p,a,b,c,d)=>p[0]>a&&p[0]<c&&p[1]>b&&p[1]<d;
 // u to the right as you go in, v along the way in
 const SF=(o,e)=>{const r=[e[1],-e[0]];return{o,e,r,W:(u,v,h)=>{const q=[o[0]+e[0]*v+r[0]*u,o[1]+e[1]*v+r[1]*u];if(h!=null)q.push(h);return q},hd:Math.atan2(e[0],e[1])*180/PI}};

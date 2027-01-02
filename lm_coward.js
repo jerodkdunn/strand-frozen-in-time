@@ -1,10 +1,10 @@
 // Two theatres back to back by W. G. R. Sprague: the Noël Coward in St Martin's Lane (1903, first called the New) and Wyndham's in Charing Cross Road (1899).
 // Survey buildings 28193 and 28198 (471 and 476 in the first map). Every level and width was read from street photographs whose cameras were solved together against
 // the survey walls. s runs along a front to the right as you face it, d comes out towards you, h is metres above the sea.
-import{MAT}from'./builder.js?v=2d380640';
-import{kit,claim}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{SW,SH}from'./brands.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{kit,claim}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{SW,SH}from'./brands.js?v=aeb3b9e0';
 export const NUM=[28193,28198],CORE=[471,476];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max;
 const line=(o,t)=>(s,d=0)=>[o[0]+t[0]*s+t[1]*d,o[1]+t[1]*s-t[0]*d];
@@ -18,7 +18,7 @@ export function plan(ctx){if(mine(ctx.D).length)claim(ctx,ctx.D.name?NUM:CORE,'c
 const ABC={N:[.8,[.1,0,.1,1,.07],[.08,1,.72,0,.15],[.72,0,.72,1,.07],[0,0,.2,0,.05],[0,1,.16,1,.05],[.62,1,.82,1,.05]],E:[.62,[.12,0,.12,1,.14],[.12,1,.56,1,.06],[.12,.52,.46,.52,.06],[.12,0,.58,0,.06]],L:[.6,[.12,0,.12,1,.14],[.12,0,.58,0,.06],[0,1,.24,1,.05]],
   O:[.9,'o',.45,.5,.4,.47,0,360],C:[.82,'o',.46,.5,.4,.47,48,312],D:[.82,[.12,0,.12,1,.14],'o',.3,.5,.46,.48,-90,90],W:[1.1,[.05,1,.32,0,.15],[.32,0,.55,.95,.07],[.5,1,.78,0,.15],[.78,0,1.04,1,.07],[0,1,.16,1,.05],[.94,1,1.12,1,.05]],A:[.84,[.06,0,.4,1,.07],[.4,1,.76,0,.15],[.18,.34,.62,.34,.06],[0,0,.18,0,.05],[.62,0,.86,0,.05]],
   R:[.78,[.12,0,.12,1,.14],[.36,.5,.74,0,.14],[.02,0,.24,0,.05],'o',.3,.745,.3,.235,-90,90],Y:[.8,[.06,1,.4,.48,.14],[.4,.48,.74,1,.07],[.4,0,.4,.48,.14],[.3,0,.5,0,.05]],H:[.86,[.12,0,.12,1,.14],[.72,0,.72,1,.14],[.12,.52,.72,.52,.06],[.02,0,.22,0,.05],[.62,0,.82,0,.05]],M:[1.02,[.1,0,.14,1,.07],[.14,1,.5,.08,.15],[.5,.08,.84,1,.07],[.86,1,.92,0,.14],[.02,0,.2,0,.05],[.8,0,1.02,0,.05]],S:[.62,'o',.32,.73,.25,.24,40,275,'o',.3,.27,.27,.25,-140,95]};
-const ST=[214,206,190],ST2=[203,194,178],WY=[187,178,164],WY2=[174,164,149],WD=[46,31,21],WD2=[30,18,13],WH=[228,226,218],IRON=[22,23,25],LEAD=[92,98,106],RED=[196,38,34],GILT=[206,164,84];
+const ST=[214,206,190],ST2=[203,194,178],WY=[187,178,164],WY2=[174,164,149],WD=[46,31,21],WD2=[30,18,13],WH=[228,226,218],IRON=[22,23,25],LEAD=[92,98,106],RED=[196,38,34],GILT=Object.assign([206,164,84],{mt:.95});
 export function build(ctx){
   if(!mine(ctx.D).length)return;
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,wall,jamb,back,pane,arc,ring,disc,box,teeth,balusters,balustrade,poly,slope,lump,op}=K;

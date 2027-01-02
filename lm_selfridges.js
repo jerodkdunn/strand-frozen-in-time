@@ -1,13 +1,13 @@
 // Selfridges, Oxford Street. Plan from the survey outline; bays, columns and storey levels from five photographs whose cameras were solved together (typical miss 3-4 cm in the near bays).
 // Set out front by front: s metres along the front from a corner, d metres out from the survey line, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const SW=[-2157.01,469.49],SE=[-2004.83,498.40],NE=[-2043.06,618.20],NW=[-2185.02,569.55],BACK=[NE,[-2104.74,600.11],[-2106.24,592.85],[-2138.4,583.07],[-2151.46,579.09],[-2151.14,577.9],NW];
 const PITCH=6.575,C0=77.45,WR=49.6;                     // column spacing; middle of the long front; depth of the columned returns
 const LED=28.72,HB=29.42,HN=41.24,AR=42.0,FZ=42.85,CO=45.3,TOP=46.5,BAL=48.95;
-const PORT=[197,192,180],PORTD=[182,176,163],BR=[34,29,28],BRL=[47,40,36],BRD=[25,22,21],GOLD=[206,158,60],ROOF=[118,120,120],BLK=[24,24,26],DARK=[14,14,16],GRAN=[60,60,64];
+const PORT=[197,192,180],PORTD=[182,176,163],BR=[34,29,28],BRL=[47,40,36],BRD=[25,22,21],GOLD=Object.assign([206,158,60],{mt:.95}),ROOF=[118,120,120],BLK=[24,24,26],DARK=[14,14,16],GRAN=[60,60,64];
 let B,low,ctx,sd;
 const set=(m,c)=>{B.m=m;B.c=c},stone=(c=PORT)=>set(MAT.ASHLAR,c),metal=(c=BR)=>set(MAT.PLAIN,c);
 const at=(F,s,k='hi',d=0)=>{const p=F.at(s,d);B.sel(p[0],p[1],k)};

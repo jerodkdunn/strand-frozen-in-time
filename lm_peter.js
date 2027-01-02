@@ -3,14 +3,14 @@
 // Measured from matched photographs, the survey outline and the national laser survey.
 // Local axes: the origin is the middle of the portico's front edge; u runs back along the church (north-east), v to the left of it (north-west).
 // Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim}from'./lm_picc_kit.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 const O=[-1856.52,-1338.855],U=[.70944,.70476],V=[-.70476,.70944],PI=Math.PI,cos=Math.cos,sin=Math.sin;
 const P=(u,v)=>[O[0]+u*U[0]+v*V[0],O[1]+u*U[1]+v*V[1]];
 // stone: warm where it has weathered, paler where the rain washes it; two bricks; copper, lead, slate; gilding
-const BATH=[170,146,106],PALE=[186,171,140],GREY=[160,151,131],GAULT=[160,150,124],STOCK=[157,147,115],DRESS=[136,123,95],LEAD=[134,142,148],SLATE=[96,102,112],COPPER=[98,128,110],DARK=[34,36,40],IRON=[22,23,25],GOLD=[222,178,84];
+const BATH=[170,146,106],PALE=[186,171,140],GREY=[160,151,131],GAULT=[160,150,124],STOCK=[157,147,115],DRESS=[136,123,95],LEAD=[134,142,148],SLATE=[96,102,112],COPPER=[98,128,110],DARK=[34,36,40],IRON=[22,23,25],GOLD=Object.assign([222,178,84],{mt:.95});
 const W=10.55,FL=8.59,HC=18.98,HA=20.06,HB=21.27,HT=21.7,RIDGE=24.4;      // body half width; floor, capital top, architrave top, frieze top, cornice top
 const BODY=[[-.1,-11.3],[34.4,-10.9],[34.4,-15.72],[48.62,-15.72],[48.6,-12],[54.7,-12],[54.7,10.4],[48.85,10.4],[48.85,14.8],[43.1,14.8],[43.1,15.84],[34.0,15.84],[34.0,10.9],[-.1,11.3]];
 const FENCE=[[-12.3,16],[-10.9,-22.1],[54.3,-22.05]];

@@ -2,15 +2,15 @@
 // Set out from eight street photographs whose cameras were solved together with the surveyed outline (tools/measure/solve_devonshire.py).
 // Ground plan: x runs east along Piccadilly from the Stratton Street corner (0..60.7), y runs back to Mayfair Place (0..48.5). Heights are metres above the sea.
 // Four six-storey wings stand on the corners; between and behind them rises the tall block, a T in plan. A two-storey front with a shop order runs all the way round.
-import{MAT}from'./builder.js?v=2d380640';
-import{claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{ug}from'./lm_ug_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{ug}from'./lm_ug_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 export const NUM=[25274];
 const CS=[-1409.47,-328],CE=[-1361.6,-290.67],CN=[-1390.68,-252.1],CW=[-1439.66,-289.72],X=60.7,Y=48.5;
 const Q=(x,y)=>{const a=x/X,b=y/Y;return[0,1].map(i=>(CS[i]*(1-a)+CE[i]*a)*(1-b)+(CW[i]*(1-a)+CN[i]*a)*b)};
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l];return(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d]};
-const STONE=[206,199,183],STONEL=[212,206,191],STONED=[176,169,153],LEAD=[104,108,110],METAL=[25,25,27],BRONZE=[38,37,36],SASH=[26,27,29],PAVE=[150,145,134];
+const STONE=[206,199,183],STONEL=[212,206,191],STONED=[176,169,153],LEAD=[104,108,110],METAL=[25,25,27],BRONZE=Object.assign([38,37,36],{mt:.8}),SASH=[26,27,29],PAVE=[150,145,134];
 // levels
 const G=19,SP0=22.87,SP1=23.57,SH=25.4,FR0=25.6,FR1=26.4,CR=27.52,M0=28.12,M1=29.35,ST=30.15,PB=30.5,PT=31.4,FL=[[30.85,32.86],[34.2,36.1],[37.52,39.33],[40.66,42.48],[44.38,46.06],[47.9,49.45]],WC=39.98,WT=40.78,WA=44.0,HC=51.15,HT=53,HA=56.35;
 // plan

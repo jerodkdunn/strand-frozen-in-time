@@ -1,8 +1,8 @@
 // Covent Garden Station, Piccadilly line (Leslie W. Green, 1907), survey building 27835: the ox-blood corner of Long Acre and James Street, with its three later brick storeys.
 // Plan from the survey; every height and opening measured by crossing sight lines from street photographs with solved cameras. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{ug,claim,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=2d380640';
-import{openRing}from'./lm_picc_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{ug,claim,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=aeb3b9e0';
+import{openRing}from'./lm_picc_kit.js?v=aeb3b9e0';
 export const NUM=[27835,32092,32096,32097,32106];
 const GREY=[50,56,58],GREYD=[30,34,36],SKYB=[112,142,188],NAVY=[14,20,58],TFL=[18,32,120],YEL=[214,168,34],BRK=[100,62,52],BRKD=[78,48,41],CREAM=[222,212,184],STEEL=[168,172,174],OX=[84,41,38],OXD=[48,21,20],OXL=[96,48,44],OXF=[76,35,33];
 // the plan: Long Acre from A to Z, James Street from J to V, a short splay between them
@@ -184,7 +184,7 @@ export function build(ctx){
   on(FL,0,.75);on(FL,4.9,FL.L);on(FJ,0,19.1);on(FJ,23.2,FJ.L);on(FC,0,FC.L);col([-115.6,363.5],[-113.4,361.7]);col([-113.4,361.7],[-112.1,362.5]);col([-112.1,362.5],[-107.5,362.5]);col([-107.5,362.5],[-107.0,363.3]);for(const[p,q]of backs)col(p,q);
   for(const c of[[-117,356.5,3.9],[-110.5,355.5,5.6],[-105,353,4.1],[-111,346,5.2],[-103,347.8,3.3]])ctx.colliders.push(c)}
 // ---- pavement: litter bins, paper box, crossing beacon, finger post, the black bin pair on James Street --------------------------------------------------
-function street(ctx,K,rod){const{B,low,pl,box,say,at}=K,GH=ctx.GH,GOLD=[176,138,64],hdL=[-.74705,-.66477];
+function street(ctx,K,rod){const{B,low,pl,box,say,at}=K,GH=ctx.GH,GOLD=Object.assign([176,138,64],{mt:.95}),hdL=[-.74705,-.66477];
   const crate=(c,t,w,l,y0,y1)=>{const n=[-t[1],t[0]],C=(u,v)=>[c[0]+t[0]*u+n[0]*v,c[1]+t[1]*u+n[1]*v],q=[C(-l/2,-w/2),C(l/2,-w/2),C(l/2,w/2),C(-l/2,w/2)];return q.map((p,i)=>{const F=new Frame([p,q[(i+1)%4]]);F.R=null;B.sel(c[0],c[1],'hi');B.panel(F,0,F.L,y0,y1);return F})};
   {const c=LA(10.75,4.7),g=GH(...c);pl([26,28,29]);const f=crate(c,hdL,.5,.52,g-.05,g+1.02);for(const F of f){pl(GOLD);box(F,0,F.L,g+.14,g+.17,0,.006,'f');box(F,0,F.L,g+.92,g+.95,0,.006,'f');if(!low){pl([14,16,16]);B.panel(F,.1,F.L-.1,g+.99,g+1.0,.004)}}pl([40,42,42]);const t=crate(c,hdL,.44,.46,g+1.02,g+1.1);for(const F of t){B.q(F,[0,g+1.12,0],[F.L,g+1.12,0],[F.L-.14,g+1.26,-.14],[.14,g+1.24,-.14],[0,.7,.7])}B.poly(t.map(F=>F.at(.14,-.14).slice(0,2)),[],g+1.26,1,ctx.triF);ctx.colliders.push([c[0],c[1],.42])}
   {const c=LA(4.42,4.35),g=GH(...c);pl([20,64,150]);const f=crate(c,hdL,.5,.5,g+.08,g+1.08),F=f[0];pl([232,234,236]);for(const q of f){B.panel(q,.06,.44,g+.72,g+1.0,.006);say(q,'CITY',.19,g+.86,.14,.01,[20,30,60],'hum',.8);say(q,'AM',.37,g+.86,.14,.01,[40,120,190],'hum',.7)}pl([16,46,110]);for(const q of f)B.q(q,[0,g+1.08,0],[q.L,g+1.08,0],[q.L,g+1.14,-.25],[0,g+1.14,-.25],[0,.95,.3]);ctx.colliders.push([c[0],c[1],.38])}

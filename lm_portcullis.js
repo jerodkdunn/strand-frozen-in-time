@@ -1,14 +1,14 @@
 // Portcullis House, Bridge Street and Victoria Embankment (Michael Hopkins and Partners, 1993-2001).
 // Plan from the survey outline; pier spacing, storey levels and the lines of the roof read from photographs whose cameras were solved together (typical miss 2-5 cm on the piers).
 // a runs east along Bridge Street from the middle of the building, b runs north; heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
 const MID=[-156.93,-941.80],E=[.99907,-.043115],N=[.043115,.99907],P=(a,b)=>[MID[0]+E[0]*a+N[0]*b,MID[1]+E[1]*a+N[1]*b];
 const PITCH=3.595,DS=26.97,DN=26.95,DE=37.45,CX=-.43,CXN=1,CY=-.4,HALFS=9.5*PITCH,HALFE=6.5*PITCH,EDGE=.62;
 // storeys: foot of the bronze panel, sill, sun shelf, foot and head of the light above it
 const ST=[[12.25,13.25,15.59,15.72,16.7],[16.75,17.7,19.47,19.57,20.4],[20.43,21.43,23.17,23.25,24.07],[24.13,25.15,26.85,26.95,27.41]];
 const CAP=[11.98,16.45,20.18,23.9],HW=[.59,.5,.43,.365,.3],PTOP=27.6,GUT=28.07,ATT=30.35,RID=36,RI=4.6,AI=.75,FI=10,CI=14.9,T=44.55,FL=8.05;
-const SAND=[[186,160,140],[178,152,133],[193,168,146],[174,149,133]],CAPC=[222,214,198],BRZ=[76,76,71],BRD=[38,37,35],ROOF=[70,67,60],ROOFD=[58,56,51],DARK=[16,16,17],STEP=[176,164,146];
+const SAND=[[186,160,140],[178,152,133],[193,168,146],[174,149,133]],CAPC=[222,214,198],BRZ=Object.assign([76,76,71],{mt:.8}),BRD=[38,37,35],ROOF=[70,67,60],ROOFD=[58,56,51],DARK=[16,16,17],STEP=[176,164,146];
 let B,ctx,low,sd;
 const mt=(c,m=MAT.PLAIN)=>{B.m=m;B.c=c;B.flag=0},big=f=>{const b=B.bake;B.bake=true;f();B.bake=b};
 const sel=(F,s,k='hero',d=0)=>{const p=F.at(s,d);B.sel(p[0],p[1],k)};

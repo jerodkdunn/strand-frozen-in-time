@@ -1,10 +1,10 @@
 // St Martin-in-the-Fields, measured from one photograph (camera solved on the six columns, both pediment corners, the vane and the laser survey's ridge and tip).
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{cornice,balustrade,glass,urn}from'./facade.js?v=2d380640';
-import{corinthian,corPilaster}from'./orders.js?v=2d380640';
-import{gablet,recess,hood}from'./gallery.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{cornice,balustrade,glass,urn}from'./facade.js?v=aeb3b9e0';
+import{corinthian,corPilaster}from'./orders.js?v=aeb3b9e0';
+import{gablet,recess,hood}from'./gallery.js?v=aeb3b9e0';
 export const FOOT=15.55,CAP=26.16,TOP=28.1;
-const PORT=[214,207,190],LEAD=[128,132,134],GOLD=[222,170,72],DK=[34,34,33],BLUE=[44,92,138];
+const PORT=[214,207,190],LEAD=[128,132,134],GOLD=Object.assign([222,170,72],{mt:.95}),DK=[34,34,33],BLUE=[44,92,138];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT);
 // James Gibbs's own window: big blocks breaking the frame, three-part keystone
 export function gibbs(B,F,a,z,y0,y1,arch,x=.13){const c=(a+z)/2,w=(z-a)/2,sp=arch?y1-w:y1,n=Math.max(2,Math.round((sp-y0)/.44)),h=(sp-y0)/n;

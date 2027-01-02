@@ -1,12 +1,12 @@
 // The Royal Institution, 21 Albemarle Street: Lewis Vulliamy's screen of fourteen giant Corinthian columns (1838) drawn across a row of older houses.
 // Survey building 25350. Bays, storeys and the order were read off seven street photographs whose cameras stand square to the front.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 const A=[-1391.63,14.34],Z=[-1367.39,-23.28],L=Math.hypot(Z[0]-A[0],Z[1]-A[1]),T=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],P=(s,d)=>[A[0]+T[0]*s+T[1]*d,A[1]+T[1]*s-T[0]*d];
 const RING=[[-1391.63,14.34],[-1367.39,-23.28],[-1352.67,-13.84],[-1363.38,2.77],[-1362.14,3.57],[-1369.15,14.46],[-1375.67,24.56]];
 export const NUM=[25350];
-const STUC=[205,187,148],IRON=[24,26,28],GOLD=[204,160,62],SLATE=[92,96,102],BRK=[150,128,98],WHITE=[222,216,200];
+const STUC=[205,187,148],IRON=[24,26,28],GOLD=Object.assign([204,160,62],{mt:.95}),SLATE=[92,96,102],BRK=[150,128,98],WHITE=[222,216,200];
 const W=-.3,N=13,E0=.95,BP=(L-2*E0)/N,AX=W+.6,R=.52;                       // wall plane, bays, first column from the end, column axis and radius
 const G=21.3,PL=22.66,CB=31.3,CT=33.02;                                    // pavement, top of the pedestals, capital
 export function plan(ctx){claim(ctx,NUM,'royalinst',[[P(-.2,1.25),P(L+.2,1.25),...RING.slice(2),P(-.2,0)]])}

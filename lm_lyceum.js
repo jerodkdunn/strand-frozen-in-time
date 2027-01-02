@@ -1,16 +1,16 @@
 // Lyceum Theatre, Wellington Street: Samuel Beazley's Corinthian portico of 1834, the stucco fronts either side of it, the attic storeys behind, the long stucco flank,
 // the striped brick corner with its two tiers of arches, the brick range along Exeter Street and the stage back on Burleigh Street.
 // Measured from street photographs with solved cameras (points found in two to five of them at once, see CREDITS.txt). The play on its boards is invented.
-import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face,sweep,arc,line,axes,cross,pl,oc,rect,words,foldWord,letters,rakeOn,lean,band,louvre,h01,play,poster,plain}from'./lm_lyceum_kit.js?v=2d380640';
-import{begin,bake,at,win,poly,flat,rim,walls,sheet}from'./lm_haymarket_kit.js?v=2d380640';
-import{dentils,pila}from'./lm_npg_kit.js?v=2d380640';
-import{capital}from'./lm_haymarket_cap.js?v=2d380640';
-import{pub,pubPlan}from'./lm_lyceum_pub.js?v=2d380640';
+import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face,sweep,arc,line,axes,cross,pl,oc,rect,words,foldWord,letters,rakeOn,lean,band,louvre,h01,play,poster,plain}from'./lm_lyceum_kit.js?v=aeb3b9e0';
+import{begin,bake,at,win,poly,flat,rim,walls,sheet}from'./lm_haymarket_kit.js?v=aeb3b9e0';
+import{dentils,pila}from'./lm_npg_kit.js?v=aeb3b9e0';
+import{capital}from'./lm_haymarket_cap.js?v=aeb3b9e0';
+import{pub,pubPlan}from'./lm_lyceum_pub.js?v=aeb3b9e0';
 // axes: P the portico (s from the first column towards Exeter Street), A the flank, H the cut corner, X Exeter Street, U Burleigh Street
 const P=axes([210.79,194.96],[-.5103,.86]),A=axes([199.2,207.03],[-.84,.5426]),V1=A(16.62,.1),V2=[183.04,216.27],H=axes(V1,[V2[0]-V1[0],V2[1]-V1[1]]),HL=hyp(V2[0]-V1[0],V2[1]-V1[1]),X=axes(V2,[-.863,-.505]);
 const UC=[141.87,192.19],U=axes(UC,[.522,-.853]),XL=X.inv(UC)[0],BACK=[162,159.3],UL=U.inv(BACK)[0];
 const LW=-2.85,RW=-3.38,CX=[0,1.13,3.93,6.69,9.49,10.62],CC=5.31,BEND=cross(P,RW+.06,A,.2),BW=P.inv(BEND)[0],BE=cross(P,RW-.05,A,0),BS=P.inv(BE)[0],AS=A.inv(BE)[0];
-const CREAM=[226,214,186],TRIM=[230,219,193],SHADE=[206,193,164],BLACK=[19,23,21],LEADC=[126,132,136],BUFF=[156,136,110],BROWN=[150,124,102],RED=[132,72,56],GOLD=[206,160,70],PANEL=[184,152,86],ST=MAT.STUCCO,BR=MAT.BRICK;
+const CREAM=[226,214,186],TRIM=[230,219,193],SHADE=[206,193,164],BLACK=[19,23,21],LEADC=[126,132,136],BUFF=[156,136,110],BROWN=[150,124,102],RED=[132,72,56],GOLD=Object.assign([206,160,70],{mt:.95}),PANEL=[184,152,86],ST=MAT.STUCCO,BR=MAT.BRICK;
 const SO=24.66,TOP=26.56;                                  // soffit of the entablature and top of its cornice
 const ENT=[[-.3,.004],[0,.004],[0,.17],[.035,.18],[.035,.36],[.07,.37],[.07,.43],[.12,.49],[.12,.54],[0,.56],[0,1.12],[.05,1.17],[.05,1.2],[.06,1.2],[.06,1.38],[.18,1.4],[.22,1.46],[.22,1.66],[.62,1.66],[.62,1.76],[.67,1.79],[.74,1.87],[.74,1.9],[0,1.93]];
 let sd=40;

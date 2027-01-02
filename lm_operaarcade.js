@@ -1,14 +1,14 @@
 // The Royal Opera Arcade (John Nash and G. S. Repton, 1816-18): a vaulted passage lit from above, bow-fronted shops along its west side, a stone arch at each end.
 // Survey outline replaced: 28361. The entrance and the vaults are measured off two photographs; the Pall Mall end repeats the Charles II Street one, and the walls behind the shops are inferred.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=2d380640';
-import{scroll}from'./lm_haymarket_orn.js?v=2d380640';
-import{S,PI,cos,sin,hyp,begin,mt,bake,at,near,win,wall,bare,xy,rod,flat,rim,disc,face}from'./lm_haymarket_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=aeb3b9e0';
+import{scroll}from'./lm_haymarket_orn.js?v=aeb3b9e0';
+import{S,PI,cos,sin,hyp,begin,mt,bake,at,near,win,wall,bare,xy,rod,flat,rim,disc,face}from'./lm_haymarket_kit.js?v=aeb3b9e0';
 const A=[-677.58,-183.82],L=76.76,U=[.49116,-.87107],V=[U[1],-U[0]],P=(t,x)=>[A[0]+U[0]*t+V[0]*x,A[1]+U[1]*t+V[1]*x];
 const XC=3.0,HW=2.0,CL=1.7,T0=1.6,N=18,PI2=PI*2,BP=(L-2*T0)/N,IM=3.85,W=10.62;                 // passage centre and half widths from the east side; end blocks, bays, impost
 const zf=t=>11.99-1.68*Math.max(-.02,Math.min(1.02,t/L));                                   // the paving falls gently to Pall Mall
-const BLUE=[190,203,206],CREAM=[214,211,200],NAVY=[20,23,34],STONE=[186,172,152],GOLD=[206,160,62],STUC=[226,221,204];
+const BLUE=[190,203,206],CREAM=[214,211,200],NAVY=[20,23,34],STONE=[186,172,152],GOLD=Object.assign([206,160,62],{mt:.95}),STUC=[226,221,204];
 export function deck(x,y){const a=x-A[0],b=y-A[1],t=a*U[0]+b*U[1],d=a*V[0]+b*V[1];return t>-.05&&t<L+.05&&d>.9&&d<5.1?zf(t)+.02:null}
 export function plan(c){const D=c.D;D.b=D.b.filter(b=>b.i!==28361&&b.o!==28361);const ins=(x,y)=>{const a=x-A[0],b=y-A[1],t=a*U[0]+b*U[1],d=a*V[0]+b*V[1];return t>-.3&&t<L+.3&&d>-.2&&d<W};if(D.pt?.tree){const k=D.pt.tree.map(t=>!ins(t[0],t[1]));if(D.th)D.th=D.th.filter((_,i)=>k[i]!==false);D.pt.tree=D.pt.tree.filter((_,i)=>k[i])}for(const k of['person','lamp','bench','car','bin','cab','bike'])if(c.inst?.[k])c.inst[k]=c.inst[k].filter(q=>!ins(q[0],q[1]))}
 const K2=.97;

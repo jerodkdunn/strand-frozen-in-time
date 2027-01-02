@@ -1,16 +1,16 @@
 // The Royal Albert Hall and the Albert Memorial, Kensington Gore.
 // The Hall's plan is an ellipse fitted to the survey (half axes 36.45 and 41.85 m); its bays, storeys and carving were read off photographs
 // whose cameras were solved together and then unrolled onto that ellipse. S runs round the wall from the north porch, westward.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{corPilaster}from'./orders.js?v=2d380640';
-import{ring}from'./stmartin.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{corPilaster}from'./orders.js?v=aeb3b9e0';
+import{ring}from'./stmartin.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const LM0=1/2048,E=1e-9,TAU=Math.PI*2;
 // carved bosses, cut with flat facets so they stay crisp: a six-petalled flower where it is round, a folded leaf where it is long. t turns it
 function lump(B,F,s,h,rs,rh,d,x=0,t=0){const c=Math.cos(t),n=Math.sin(t),q=Math.min(rs,rh)/Math.max(rs,rh),P=q>.84?Array.from({length:12},(_,i)=>{const a=i*TAU/12+.26,k=i%2?.52:1;return[Math.cos(a)*rs*k,Math.sin(a)*rh*k,i%2?0:.3*d]}):rs>rh?[[-rs,0,.25*d],[-rs*.55,-rh*.9,0],[rs*.3,-rh*.85,0],[rs,0,.35*d],[rs*.3,rh*.85,0],[-rs*.55,rh*.9,0]]:[[0,-rh,.25*d],[rs*.9,-rh*.55,0],[rs*.85,rh*.3,0],[0,rh,.45*d],[-rs*.85,rh*.3,0],[-rs*.9,-rh*.55,0]],W=P.map(p=>[s+p[0]*c-p[1]*n,h+p[0]*n+p[1]*c,x+p[2]]),m=[s,h,x+d];
   for(let i=0;i<W.length;i++){const a=W[i],b=W[(i+1)%W.length],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[m[0]-a[0],m[1]-a[1],m[2]-a[2]],N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...N)||1;B.tri(B.fv(F,...a,N[0]/l,N[1]/l,N[2]/l,0,0,.5),B.fv(F,...b,N[0]/l,N[1]/l,N[2]/l,.1,0,.5),B.fv(F,...m,N[0]/l,N[1]/l,N[2]/l,.05,.1,1))}}
-const TC=[178,153,120],TCD=[176,144,98],TCL=[222,196,146],BR=[98,50,43],BRD=[118,42,34],DARK=[24,25,28],IRON=[26,27,30],LEAD=[128,134,140],ALU=[196,200,200],GOLD=[226,172,64],FRAME=[58,74,78],BUFF=[206,178,124],PURP=[76,56,57];
+const TC=[178,153,120],TCD=[176,144,98],TCL=[222,196,146],BR=[98,50,43],BRD=[118,42,34],DARK=[24,25,28],IRON=[26,27,30],LEAD=[128,134,140],ALU=[196,200,200],GOLD=Object.assign([226,172,64],{mt:.95}),FRAME=[58,74,78],BUFF=[206,178,124],PURP=[76,56,57];
 let B,ctx,low;
 const set=(m,c)=>{B.m=m;B.c=c},tc=(k=1)=>set(MAT.ASHLAR,TC.map(v=>v*k)),brick=()=>set(MAT.BRICK,BR),dk=(c,k)=>c.map(v=>v*k);
 const bake=(v,f)=>{const b=B.bake;B.bake=v;f();B.bake=b};
@@ -332,7 +332,7 @@ const inMem=(x,y,m=0)=>{const a=x-MC[0],b=y-MC[1],u=a*CA+b*SA,v=-a*SA+b*CA;retur
 // The Albert Memorial. Everything here was measured on a laser-like scan of the whole monument (levels, plans cut at twenty heights, colours), then
 // drawn clean. e east, n north on its own axes; h metres above the pavement. The sculpture comes from the scans themselves (tools/sculpt/albert.py).
 const MH=22.45,M=(e,n)=>[MC[0]+e*CA-n*SA,MC[1]+e*SA+n*CA],mf=(a,b)=>{const F=new Frame([M(...a),M(...b)]);F.R=null;return F},mz=p=>p.map(([d,h])=>[d,h+MH]);
-const PINK=[88,67,59],GREYG=[66,66,63],DGRAN=[78,76,76],STONE=[152,144,128],MARB=[160,158,151],LEADB=[48,43,44],MOS=[166,126,70],NAVY=[34,44,80],BRZ=[46,43,42],SHAFT=[124,98,90];
+const PINK=[88,67,59],GREYG=[66,66,63],DGRAN=[78,76,76],STONE=[152,144,128],MARB=[160,158,151],LEADB=[48,43,44],MOS=[166,126,70],NAVY=[34,44,80],BRZ=Object.assign([46,43,42],{mt:.8}),SHAFT=[124,98,90];
 const gold=(k=1)=>{B.m=MAT.PLAIN;B.flag=12;B.c=GOLD.map(v=>v*k)},plain=(m,c)=>{B.flag=0;B.m=m;B.c=c};
 // profile carried round a closed plan (corners listed anticlockwise, outside on the right), mitred
 function rg(pts,pr,o={}){const n=pts.length,N=o.open?n-1:n,D=[];for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);D.push([(b[0]-a[0])/l,(b[1]-a[1])/l])}const mit=i=>{const p=D[(i-1+n)%n],q=D[i%n];return Math.tan(Math.atan2(p[0]*q[1]-p[1]*q[0],p[0]*q[0]+p[1]*q[1])/2)||E},z=mz(pr);for(let i=0;i<N;i++){if(o.skip?.includes(i))continue;const F=mf(pts[i],pts[(i+1)%n]);(o.exact?B.mould.bind(B):mld)(F,0,F.L,z,{m0:mit(i),m1:mit(i+1)})}}

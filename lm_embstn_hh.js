@@ -1,7 +1,7 @@
 // Hungerford House, the low stone pavilion beside the river front of Embankment Station: its arched door up six steps, globe lamps, balustrade, slate roof.
 // Measured with the same cameras as the station; it sets the station's scale, so it stands here at its true height.
-import{MAT}from'./builder.js?v=2d380640';
-import{INK}from'./lm_cx_kit.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{INK}from'./lm_cx_kit.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin;
 export const HH=[[34.95,-278.55],[41.25,-281.82],[50.12,-264.42],[43.9,-261.35]];
 export function hungerfordHouse(ctx,K){const{B,low,set,pl,fr,at,mld,run,op,wall,jamb,back,pane,arc,box,slab,bake,face,tube,sheet,post,lump,balusters,GH}=K,S=[188,179,160],SL=[199,191,173],SD=[166,158,141];B.flag=0;

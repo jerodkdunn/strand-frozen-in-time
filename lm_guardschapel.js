@@ -2,12 +2,12 @@
 // an undercut west porch of narrow slots and wide openings, and the low brick-and-copper memorial cloister that runs out from it towards the street.
 // North and west fronts and the cloister measured from a street panorama of April 2024; the south side, the east end and everything behind the trees are supposed.
 // Local frame: u runs east along the north wall from its west corner, d north out of it. Heights above sea level.
-import{MAT}from'./builder.js?v=2d380640';
-import{glass}from'./facade.js?v=2d380640';
-import{set,lit,bare,flat,run,clear,inPoly,bx,open}from'./lm_parklane_kit.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{glass}from'./facade.js?v=aeb3b9e0';
+import{set,lit,bare,flat,run,clear,inPoly,bx,open}from'./lm_parklane_kit.js?v=aeb3b9e0';
 export const AT=[-886,-1048];
 const KEY='guardschapel',IDS=new Set([23661,23662]);
-const WHT=[222,217,202],WHD=[204,199,186],CON=[172,168,158],BRK=[146,124,98],COP=[150,186,166],BRZ=[62,58,52],DKF=[44,44,46],LEA=[150,152,152],MAR=[222,219,210],YK=[176,172,160],ASH=[104,104,106];
+const WHT=[222,217,202],WHD=[204,199,186],CON=[172,168,158],BRK=[146,124,98],COP=[150,186,166],BRZ=Object.assign([62,58,52],{mt:.8}),DKF=[44,44,46],LEA=[150,152,152],MAR=[222,219,210],YK=[176,172,160],ASH=[104,104,106];
 const NW=[-915.05,-1043.58],NE=[-860.46,-1034.64],L=55.32,D=17.2,T=20.75,t=[(NE[0]-NW[0])/L,(NE[1]-NW[1])/L],P=(u,d)=>[NW[0]+t[0]*u-t[1]*d,NW[1]+t[1]*u+t[0]*d];
 // cloister: along its west wall from the street end to the chapel
 const C0=[-910.3,-1023.2],C1=[-907.1,-1042.3],CL=19.37,c=[(C1[0]-C0[0])/CL,(C1[1]-C0[1])/CL],Q=(a,e)=>[C0[0]+c[0]*a-c[1]*e,C0[1]+c[1]*a+c[0]*e];   // e: east into it

@@ -2,12 +2,12 @@
 // fourteen Corinthian columns and a sharp fourteen-sided spire, set at an angle before a plain galleried nave.
 // Measured from matched street panoramas and the survey outline. Local axes: the middle of the porch is the origin, u runs back along
 // the nave, v to the left of it (north-west). Angles are degrees from u. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,inset}from'./lm_picc_kit.js?v=2d380640';
-import{corinthian,lump}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{corinthian,lump}from'./orders.js?v=aeb3b9e0';
 const PI=Math.PI,RAD=PI/180,AX=[-1425.19,915.10],CA=Math.cos(60.6*RAD),SA=Math.sin(60.6*RAD);
 const P=(u,v)=>[AX[0]+u*CA-v*SA,AX[1]+u*SA+v*CA],inv=(x,y)=>{const a=x-AX[0],b=y-AX[1];return[a*CA+b*SA,-a*SA+b*CA]},Q=(r,a)=>P(r*Math.cos(a*RAD),r*Math.sin(a*RAD));
-const BATH=[197,170,141],PALE=[207,183,155],DARK=[46,46,48],SLATE=[92,98,106],LEAD=[128,132,134],GOLD=[224,176,78];
+const BATH=[197,170,141],PALE=[207,183,155],DARK=[46,46,48],SLATE=[92,98,106],LEAD=[128,132,134],GOLD=Object.assign([224,176,78],{mt:.95});
 const N=14,ST=360/N,COL=[...Array(12).keys()].map(k=>180+ST*(k-5.5)),FL=28.3,W0=6.06,WB=33.95,VN=12.87,VS=-12.79;
 const BODY=[[W0,VS],[29.55,VS],[29.55,-9.84],[WB,-9.84],[WB,10.05],[29.45,10.05],[29.45,VN],[W0,VN]];
 const STEPS=[...Array(7).keys()].map(i=>[8.2+.37*i,FL-.15*i]),RS=10.42,RG=11.6,FOOT=27.3;

@@ -3,15 +3,15 @@
 // windows, a second pavilion. All four share this code; only lengths, window paint and shops differ. Levels and bay lines were read off street photographs whose cameras
 // were solved together (one set of levels for all four).
 // A wall is a Frame: s to the right as you face it, d towards you from the wall face (the pilasters stand .3 in front of it), h metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{ug,claim,E}from'./lm_ug_kit.js?v=2d380640';
-import{inset}from'./lm_picc_kit.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{putMark}from'./brands.js?v=2d380640';
-import{nameplates}from'./plates.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{ug,claim,E}from'./lm_ug_kit.js?v=aeb3b9e0';
+import{inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{putMark}from'./brands.js?v=aeb3b9e0';
+import{nameplates}from'./plates.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
-const STONE=[184,176,166],WORN=[160,152,142],SHADE=[168,161,149],SLATE=[93,93,85],LEAD=[66,68,69],LEADL=[92,94,93],IRON=[30,34,34],WHITE=[226,225,218],DARK=[40,39,37],BLACK=[22,22,23],BRONZE=[72,58,44];
+const STONE=[184,176,166],WORN=[160,152,142],SHADE=[168,161,149],SLATE=[93,93,85],LEAD=[66,68,69],LEADL=[92,94,93],IRON=[30,34,34],WHITE=[226,225,218],DARK=[40,39,37],BLACK=[22,22,23],BRONZE=Object.assign([72,58,44],{mt:.8});
 const Y={head:31.7,fas:32.7,led:33.05,w1:[33.1,36.05],pan:[36.3,37.0],w2:[37.4,39.8],w3:[41.22,42.72],ent:43.25,cor:44.85,at:[45.35,46.75],ac:47.0,bal:47.38,top:48.36,slope:[47.42,53.05]},PX=.3;
 const SB=.5,ST=2.4,slopeD=y=>-SB-(ST-SB)*(y-Y.slope[0])/(Y.slope[1]-Y.slope[0]);
 // ---- the plan: outer face of the pilasters. arrises as solved from the photographs, far ends from the survey

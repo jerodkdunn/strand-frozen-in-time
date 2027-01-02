@@ -1,13 +1,13 @@
 // The Coutts block: Nash's four round corners with their "pepperpot" domes, and the tall glass front let into the Strand side.
 // Corner circles come from the map outline, dome heights and the glazed gap from the laser survey.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-const ST=[230,225,212],LEAD=[132,137,138],BRZ=[62,52,42],PI=Math.PI;
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+const ST=[230,225,212],LEAD=[132,137,138],BRZ=Object.assign([62,52,42],{mt:.8}),PI=Math.PI;
 export function couttsPlan(D){const b=D.b.find(b=>b.i===418);if(!b||b.pots)return;b.pots=1;if(b.up?.[1])b.up[1][1]=b.up[1][1].slice(0,-2);
   // the gap for the glass front: one straight wall three metres back, in place of the jogs between points 4 and 11
   const q=b.p,k=[-190,229],P=[q[8],q[9],q[8]+k[0],q[9]+k[1],q[22]+k[0],q[23]+k[1],q[22],q[23]];b.p=[...q.slice(0,8),...P,...q.slice(24)];b.e=[...b.e.slice(0,4),1,1,1,...b.e.slice(11)];b.nh=[...b.nh.slice(0,4),0,0,0,...b.nh.slice(11)]}
 function pot(B,x,y,top){const set=(m,c)=>{B.m=m;B.c=c},r=2.72,z=top-4.7,seg=B.low?20:40,dr=z+2.75;B.sel(x,y,'hero');set(MAT.STUCCO,ST);
-  B.lathe(x,y,[[r+.42,z-.6],[r+.42,z+.12],[r+.3,z+.2],[r+.2,z+.26],[r-.16,z+.28],[r-.16,dr-.42]],seg);
+  B.lathe(x,y,[[r+.42,z-3.2],[r+.42,z+.12],[r+.3,z+.2],[r+.2,z+.26],[r-.16,z+.28],[r-.16,dr-.42]],seg);
   B.lathe(x,y,[[r-.17,dr-.425],[r+.02,dr-.42],[r+.06,dr-.3],[r+.06,dr-.1],[r+.14,dr-.06],[r+.36,dr+.02],[r+.42,dr+.12],[r+.42,dr+.2],[r+.1,dr+.26]],seg);
   const N=12;for(let i=0;i<N;i++){const f=(a,w,q)=>{const c=[x+Math.cos(a)*q,y+Math.sin(a)*q],t=[-Math.sin(a),Math.cos(a)];return new Frame([[c[0]-t[0]*w,c[1]-t[1]*w],[c[0]+t[0]*w,c[1]+t[1]*w]])},a=(i+.5)*2*PI/N,b=i*2*PI/N;
     // paired half-columns between round-headed openings

@@ -1,11 +1,11 @@
 // The Connaught (Isaacs & Florence, 1894-96) on the curve of Carlos Place, with Tadao Ando's "Silence" (2011) in front of it.
 // Measured from five street panoramas solved together, four photographs and the surveyed outline; every level is above the sea.
 // One long front frame runs from Mount Street round the curve and up Carlos Place; d is outward from the brick wall.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign,column}from'./facade.js?v=2d380640';
-import{lump,ionic}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign,column}from'./facade.js?v=aeb3b9e0';
+import{lump,ionic}from'./orders.js?v=aeb3b9e0';
 const KEY='mayfair',IDS=[10760,11320,11321,11322,11323,11324],AT=[-1868,38];
-const BRK=[134,79,58],BRD=[116,70,52],STN=[168,160,145],STW=[188,183,171],CRM=[200,192,173],IRN=[30,31,34],BLK=[20,21,23],GILT=[186,146,66],LEA=[116,120,124],SLT=[84,90,98],GRN=[34,37,40],MAR=[222,222,220],AWN=[64,142,196],BRZ=[44,38,32],POT=[172,98,62];
+const BRK=[134,79,58],BRD=[116,70,52],STN=[168,160,145],STW=[188,183,171],CRM=[200,192,173],IRN=[30,31,34],BLK=[20,21,23],GILT=Object.assign([186,146,66],{mt:.95}),LEA=[116,120,124],SLT=[84,90,98],GRN=[34,37,40],MAR=[222,222,220],AWN=[64,142,196],BRZ=Object.assign([44,38,32],{mt:.8}),POT=[172,98,62];
 let B,low,ctx,GH,UP=0,SC=STN,BC=BRK;
 const set=(m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},bk=()=>set(MAT.BRICK,BC),sn=(k=1)=>set(MAT.PLAIN,SC.map(v=>v*k)),as=()=>set(MAT.ASHLAR,SC),cr=(k=1)=>set(MAT.PLAIN,CRM.map(v=>v*k)),ir=()=>set(MAT.PLAIN,IRN),bl=()=>set(MAT.PLAIN,BLK),ld=()=>set(MAT.LEAD,LEA);
 const baked=f=>{B.bake=true;f();B.bake=false},m0={m0:0,m1:0};

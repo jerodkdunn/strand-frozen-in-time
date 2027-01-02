@@ -1,8 +1,8 @@
 // Chelsea Bridge (1937; Rendel, Palmer and Tritton with G. Topham Forrest and E. P. Wheeler): a self-anchored suspension bridge in white steel with red hexagonal cables, violet railings, and golden galleons on the lamp standards at either end.
-import{MAT,Frame}from'./builder.js?v=2d380640';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=aeb3b9e0';
 const b=BR['Chelsea Bridge'],W=b.W;
 const TW=54,CD=8.25,TOP=28.6,LOWC=15.5,AN=91.6,END=112,GP=4.909,RP=GP/3,GT=1,PT=5.9;
-const WHITE=[194,191,184],WHITE2=[176,176,171],RED=[118,44,40],NAVY=[40,42,62],VIO=[62,58,110],BLUEG=[116,128,140],GREY=[104,108,112],STEEL=[150,152,152],GRN=[78,73,71],GRD=[72,70,62],WET=[50,54,42],GOLD=[168,136,74];
+const WHITE=[194,191,184],WHITE2=[176,176,171],RED=[118,44,40],NAVY=[40,42,62],VIO=[62,58,110],BLUEG=[116,128,140],GREY=[104,108,112],STEEL=[150,152,152],GRN=[78,73,71],GRD=[72,70,62],WET=[50,54,42],GOLD=Object.assign([168,136,74],{mt:.95});
 export function plan(ctx){clearBridge(ctx,b)}
 // height of the cable: between the towers, and down to its anchorage in the stiffening girder
 const ANH=()=>b.H(AN)+1.55,cab=s=>{const a=Math.abs(s);if(a<=TW)return LOWC+(TOP-LOWC)*(a/TW)**2;const u=(a-TW)/(AN-TW);return mix(TOP,ANH(),u)-4*1.35*u*(1-u)};

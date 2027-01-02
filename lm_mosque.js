@@ -1,6 +1,6 @@
 // London Central Mosque (Frederick Gibberd, 1977). Measured from six photographs solved together with the surveyed plan.
 // Axes: a runs along the qibla (119 degrees) from the middle of the prayer hall, b to its left; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
 const O=[-2918.98,2117.64],A=[.87527,-.48362],E=[.48362,.87527],PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const P=(a,b)=>[O[0]+A[0]*a+E[0]*b,O[1]+A[1]*a+E[1]*b],AB=(x,y)=>[(x-O[0])*A[0]+(y-O[1])*A[1],(x-O[0])*E[0]+(y-O[1])*E[1]];
 // levels: court, springing and crown of the arches, underside and top of the fascia, roof deck
@@ -9,7 +9,7 @@ const Z0=35.05,SP=42.7,CR=44.1,HF=44.45,HP=45.68,RF=44.75,BAY=3.57,HW=1.595;
 const DM=[2.1,-.1],RD=11.25,HR=48.98,HA=60.75,DRUM=10.75;
 // minaret: middle and radii of shaft, gallery and lantern
 const MN=[-17.15,10.35],RS=2.46,RG=3.56,RL=1.28;
-const CONC=[196,187,172],CONC2=[174,166,153],FASC=[168,159,146],GREY=[150,145,135],PALE=[196,210,213],BRZ=[62,42,38],RED=[72,32,24],SHD=[96,91,84],COP=[224,148,80],TARN=[60,53,52];
+const CONC=[196,187,172],CONC2=[174,166,153],FASC=[168,159,146],GREY=[150,145,135],PALE=[196,210,213],BRZ=Object.assign([62,42,38],{mt:.8}),RED=[72,32,24],SHD=[96,91,84],COP=[224,148,80],TARN=[60,53,52];
 const RING=[[-65.7,-18],[-65.7,-27.7],[-57.25,-27.7],[-57.2,16.9],[-25.1,16.9],[-25.2,-27.1],[-14.7,-27.1],[-14.7,-14.25],[14.4,-14.25],[14.4,14.3],[-14.2,14.25],[-14.2,27.1],[-54.5,27.1],[-54.5,20.15],[-66.9,20.1],[-66.9,-2.7],[-71.65,-2.7],[-71.7,-18]];
 // how each side is filled: g glass to the floor, h glass over a red panel, b blank pale panel, u open to the car park beneath
 const SIDE=['g','g','u','g','g','g','bggg','h','b','h','gggb','g','g','g','gbg','b','g','b'];

@@ -1,10 +1,10 @@
 // Lancaster House, Stable Yard (Benjamin Dean Wyatt, Robert Smirke and Charles Barry, 1825-40): Bath stone, three storeys, Corinthian
 // order over a channelled ground storey. Set out from three matched photographs: garden side, north-east and north-west.
 // Local axes: u runs east along the garden front, v runs north to Stable Yard; the centre of the house is the origin. Heights above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{corinthian,corPilaster,lump}from'./orders.js?v=2d380640';
-import{glass}from'./facade.js?v=2d380640';
-import{kit,IRON}from'./lm_stjames_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{corinthian,corPilaster,lump}from'./orders.js?v=aeb3b9e0';
+import{glass}from'./facade.js?v=aeb3b9e0';
+import{kit,IRON}from'./lm_stjames_kit.js?v=aeb3b9e0';
 const PI=Math.PI,C=Math.cos(31.8*PI/180),S=Math.sin(31.8*PI/180),O=[-1146-.4*C,-664-.4*S];
 const P=(u,v)=>[O[0]+u*C-v*S,O[1]+u*S+v*C];
 const BATH=[192,170,135],BATHD=[177,155,120],WHITE=[240,240,236],LEAD=[134,150,142];

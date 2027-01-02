@@ -1,10 +1,10 @@
 // Mandarin Oriental Hyde Park, formerly Hyde Park Court (Archer and Green, 1888-92), Knightsbridge.
 // Measured from photographs solved together with the surveyed outline.
 // s runs along the Knightsbridge front from its middle (east positive), d outward to the street from the survey line, heights above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,cornice,band,pediment,balustrade,sign}from'./facade.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
-import{lump,ionic,ionPilaster}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,cornice,band,pediment,balustrade,sign}from'./facade.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
+import{lump,ionic,ionPilaster}from'./orders.js?v=aeb3b9e0';
 const KEY='mandarin',ID=8236;
 export const AT=[-2595,-840];
 const O=[-2607.75,-865.6],TL=Math.hypot(.9559,.2936),T=[.9559/TL,.2936/TL],N=[T[1],-T[0]],S0=18.25;
@@ -14,7 +14,7 @@ const TI=5.7,TA=7.7,TB=10.9,TO=12.9,EX=28.7;     // turret: where it leaves the 
 const CL=Math.hypot(2,2),V1=TI+CL,V2=V1+TB-TA,V3=V2+CL,OFF=V3-TO,VE=EX+OFF; // the same along the unrolled wall
 const FL=[[21.6,23.6],[25,27],[28.4,30.6],[32.3,34.3],[35.8,37.8],[39.3,41.1]]; // windows of six storeys
 const BY=42.3;                                    // the great balcony
-const STN=[160,150,133],STD=[146,137,121],BRK=[126,60,41],SLT=[80,84,87],LEA=[104,110,112],FRM=[150,150,130],IRN=[38,44,46],BLK=[26,27,29],COP=[126,178,150],GOLD=[184,150,82],RED=[120,20,34],SC=[170,162,144];
+const STN=[160,150,133],STD=[146,137,121],BRK=[126,60,41],SLT=[80,84,87],LEA=[104,110,112],FRM=[150,150,130],IRN=[38,44,46],BLK=[26,27,29],COP=[126,178,150],GOLD=Object.assign([184,150,82],{mt:.95}),RED=[120,20,34],SC=[170,162,144];
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const inside=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 export function plan(ctx){const{D}=ctx;for(const b of D.b)if(b.i===ID||b.o===ID)b.hero=KEY;}

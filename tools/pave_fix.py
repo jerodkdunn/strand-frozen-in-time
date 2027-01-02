@@ -10,6 +10,11 @@ K1=[(-318.3,178),(-317.1,169),(-315.3,160),(-313.7,152),(-312.7,145),(-311.9,136
 K2=[(-304.0,-6),(-303.7,8),(-303.5,20),(-303.4,31)]
 Z=[Polygon([*K1,(-330,86),(-330,178)]),Polygon([*K2,(-318,31),(-318,-6)])]
 for x0,y0,x1,y1,w in((-250,-34,-228,-16,1.9),(-10,2,10,14,2.0),(-381,305,-362,327,1.0),(-420,320,-381,330,1.6),(-155,-112,-132,-92,2.2),(-42,-38,-22,-20,.9)):Z.append(solid.buffer(w).intersection(box(x0,y0,x1,y1)))
+# and wherever a wall set right by the laser survey now stands over the kerb: a narrow pavement in front of it
+R0=unary_union([Polygon(u(q[0]),[u(h) for h in q[1:]]).buffer(0) for q in D['road']])
+for b in D['b']:
+    g=Polygon(u(b['p'])).buffer(0)
+    if g.intersection(R0).area>.9:Z.append(g.buffer(1.1).intersection(g.intersection(R0).buffer(6)))
 Z=unary_union(Z)
 R=unary_union([Polygon(u(q[0]),[u(h) for h in q[1:]]).buffer(0) for q in D['road']]);N=R.difference(Z);N=N.buffer(-.5).buffer(.5).union(N.difference(Z.buffer(3))).buffer(.02).buffer(-.02);P=[g for g in polys(N) if g.area>14];N=unary_union(P);cut=R.difference(N).intersection(Z.buffer(3))
 D['road']=[[r_(r.coords) for r in [g.exterior,*[h for h in g.interiors if Polygon(h).area>.3]]] for g in P]

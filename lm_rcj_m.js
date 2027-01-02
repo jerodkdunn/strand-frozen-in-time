@@ -1,8 +1,8 @@
 // The Temple Bar memorial (Horace Jones, 1880) in the middle of Fleet Street: a stone pier on a granite plinth, the Queen and the Prince of Wales in niches, the City's dragon on top.
-import{MAT}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{K,P,AN,fr,ngon,mt,at,wall,sweep,lathe,face,lump,mldg}from'./lm_rcj_k.js?v=2d380640';
-const PI=Math.PI,cos=Math.cos,sin=Math.sin,CU=85.35,CV=-18.6,PST=[170,159,139],CRV=[150,138,118],BRZ=[58,50,40],GRN=[118,108,98],GRB=[112,92,80];
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{K,P,AN,fr,ngon,mt,at,wall,sweep,lathe,face,lump,mldg}from'./lm_rcj_k.js?v=aeb3b9e0';
+const PI=Math.PI,cos=Math.cos,sin=Math.sin,CU=85.35,CV=-18.6,PST=[170,159,139],CRV=[150,138,118],BRZ=Object.assign([58,50,40],{mt:.8}),GRN=[118,108,98],GRB=[112,92,80];
 export const MC=P(CU,CV);
 // four faces of a block with half sizes a (along the street) and b; mitred corners
 const four=(a,b,fn)=>{const C=[[CU-a,CV-b],[CU+a,CV-b],[CU+a,CV+b],[CU-a,CV+b]];for(let i=0;i<4;i++)fn(fr(...C[i],...C[(i+1)%4],null,null,1,1),i)};

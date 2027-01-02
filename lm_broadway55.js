@@ -2,7 +2,7 @@
 // block that fills the street corners; the station entrances at the ends of two arms.
 // Own axes: a along the Broadway arm (north-east), b along the Petty France arm (north-west); heights in metres above sea level.
 // Sizes measured from photographs with solved cameras and the aerial laser survey.
-import{MAT,Frame}from'./builder.js?v=2d380640';import{glass,sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';import{glass,sign}from'./facade.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,TH=35.4*PI/180,CO=cos(TH),SI=sin(TH),O=[-770,-1153];
 const P=(a,b)=>[O[0]+CO*a-SI*b,O[1]+SI*a+CO*b],inv=(x,y)=>[CO*(x-O[0])+SI*(y-O[1]),-SI*(x-O[0])+CO*(y-O[1])];
 const ST=[222,214,196],DIRT=[97,88,77],GR=[150,152,150],GRD=[112,112,110],IRON=[30,31,33],FRM=[206,198,170],BLUE=[24,40,118],RED=[196,34,34],WHITE=[238,238,234],LM0=[1/2048,1/2048];

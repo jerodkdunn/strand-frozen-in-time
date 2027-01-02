@@ -1,13 +1,13 @@
 // Royal Academy of Music, Marylebone Road (Ernest George and Yates, 1910-11): red brick and Portland stone, six storeys with an oval-windowed attic,
 // a stone middle bay under a great segmental pediment with two carved figures, banded chimneys, the lower west wing, and the Duke's Hall to the east.
 // Measured from four photographs matched together with the survey outline. Local axes: s runs east along the front, t north into the block. Heights in metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,inset}from'./lm_picc_kit.js?v=2d380640';
-import{ionPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{ionPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 const PI=Math.PI,O=[-2024.39,1504.55],EX=.99743,EY=.07162;
 const P=(s,t)=>[O[0]+s*EX-t*EY,O[1]+s*EY+t*EX],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*EX+b*EY,-a*EY+b*EX]};
-const RED=[93,48,34],GAUGE=[108,49,31],STONE=[190,178,154],PORT=[201,190,167],SLATE=[92,86,74],COPPER=[112,158,136],LEAD=[140,146,146],IRON=[30,32,34],FRAME=[232,232,224],GOLD=[206,168,80],BRONZE=[62,92,78];
+const RED=[93,48,34],GAUGE=[108,49,31],STONE=[190,178,154],PORT=[201,190,167],SLATE=[92,86,74],COPPER=[112,158,136],LEAD=[140,146,146],IRON=[30,32,34],FRAME=[232,232,224],GOLD=Object.assign([206,168,80],{mt:.95}),BRONZE=Object.assign([62,92,78],{mt:.8});
 const C=13.42,W0=.5,E0=26.34,BK=16.8,G0=26.6,PL=28.84,BT=33.5,FR=44.8,CB=45.5,CT=46.22,CO=48.62,AT=48.94,FL=28.31;
 const WA=[-11.6,-3.32],WB=[.83,-3.43],DA=[25.66,-3.25],DB=[40.79,-1.89],DC=[36.0,37.2],DD=[21.2,34.0];
 const MAIN=[[W0,0],[E0,0],[E0,BK],[W0,BK]],WING=[WA,WB,[.83,0],[W0,0],[W0,22.1],[-11.41,22.3]],HALL=[DA,DB,DC,DD];

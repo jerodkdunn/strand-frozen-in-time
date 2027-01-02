@@ -1,12 +1,12 @@
 // BBC Broadcasting House, Langham Place. The 1932 building (G. Val Myer with Raymond McGrath and others; carving by Eric Gill and Gilbert Bayes)
 // and the additions of 2005-2011 round the piazza, set out from matched photographs, the map outline and the laser survey.
 // Map coordinates throughout; heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign,glass}from'./facade.js?v=2d380640';
-import{Kit,shift,lerp,dist}from'./lm_bbc_kit.js?v=2d380640';
-import{modern}from'./lm_bbc_new.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign,glass}from'./facade.js?v=aeb3b9e0';
+import{Kit,shift,lerp,dist}from'./lm_bbc_kit.js?v=aeb3b9e0';
+import{modern}from'./lm_bbc_new.js?v=aeb3b9e0';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,RD=PI/180;
-export const STONE=[184,178,164],PALE=[192,187,174],STEEL=[188,189,182],IRON=[30,31,33],SLATE=[96,100,104],LEAD=[128,131,132],BRZ=[46,40,34],GILT=[214,160,52],DARK=[24,25,27];
+export const STONE=[184,178,164],PALE=[192,187,174],STEEL=[188,189,182],IRON=[30,31,33],SLATE=[96,100,104],LEAD=[128,131,132],BRZ=Object.assign([46,40,34],{mt:.8}),GILT=Object.assign([214,160,52],{mt:.95}),DARK=[24,25,27];
 export const ROW=[[33.9,36.1],[37.6,39.85],[41.77,43.96],[46.19,48.4],[50.25,52.4],[54.22,55.65],[57.85,59.5]];
 // ------------------------------------------------------------------ the plan
 export const O=[-1455,945.92],R1=12.11,R2=10.29,BL=[-1457.21,933.8],BR=[-1449.34,934.82],BU=[7.87/7.936,1.02/7.936],BN=[BU[1],-BU[0]],FIT={k:.876,f:4.25*Math.PI/180,t:[.49,-1.3],hz:28.6};

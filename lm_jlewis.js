@@ -1,14 +1,14 @@
 // John Lewis, Oxford Street. Plan from the survey outline; bays, levels and depths from street panoramas whose cameras were solved together (typical miss 1-3 cm on the walls facing them).
 // Set out wall by wall: s metres along a front from its left-hand corner seen from the street, d metres out from the survey line (minus = behind it), h metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass}from'./facade.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass}from'./facade.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const OX=[[-1597.53,569.84],[-1516.06,585.93]],HO=[[-1516.036,585.833],[-1539.956,680.653]]/* the survey line moved .1 m south, as both ends of the street show it */,CA=[[-1539.98,680.75],[-1619.61,659.11]],OC=[CA[1],OX[0]];
 const OUT=[OX[0],OX[1],CA[0],CA[1]];
 const P=(w,s,d=0)=>{const[a,b]=w,l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/l,y=(b[1]-a[1])/l;return[a[0]+x*s+y*d,a[1]+y*s-x*d]};
 // Holles Street also gives the grid for the roofs: a metres north, b metres west of it
 const G2=(a,b)=>P(HO,a,-b);
-const STONE=[203,197,186],STONED=[190,184,170],CONC=[166,163,152],SLAB=[172,169,159],SPAN=[46,54,51],YEL=[186,178,108],TILE=[46,66,54],WHITE=[230,229,224],BLK=[20,22,22],DKG=[30,40,36],FRM=[34,37,38],GREY=[176,178,174],GRAN=[64,62,60],BRK=[98,86,84],CREAM=[222,214,188],GOLD=[186,140,58],INK=[44,46,50],ROOF=[128,128,124],BRON=[74,69,63];
+const STONE=[203,197,186],STONED=[190,184,170],CONC=[166,163,152],SLAB=[172,169,159],SPAN=[46,54,51],YEL=[186,178,108],TILE=[46,66,54],WHITE=[230,229,224],BLK=[20,22,22],DKG=[30,40,36],FRM=[34,37,38],GREY=[176,178,174],GRAN=[64,62,60],BRK=[98,86,84],CREAM=[222,214,188],GOLD=Object.assign([186,140,58],{mt:.95}),INK=[44,46,50],ROOF=[128,128,124],BRON=[74,69,63];
 const TOP=46.55,SLB=49.53,SLT=50.27,CAN0=29.07,CAN1=29.72,WB=30.5; // frame top; roof slab; canopy; foot of the upper walls
 // window rows of the front range, [sill, head], and the transoms over and under the slate panels
 const ROW=[[31.41,33.8],[35.36,37.97],[39.49,42.06],[43.63,45.97]];

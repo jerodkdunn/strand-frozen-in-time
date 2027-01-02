@@ -1,8 +1,8 @@
 // Bomber Command Memorial, Green Park, 2012: Liam O'Connor, architect; Philip Jackson, sculptor of the crew. Set out from eight photographs solved together.
-import{MAT}from'./builder.js?v=2d380640';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=aeb3b9e0';
 // local axes: x along the front (right as seen from the park), y toward Piccadilly, h above the paving
 export const BC={o:[-1830.9,-723.25],X:[.8065,.591],z:16.41};
-const S=[214,207,190],SI=[212,203,183],SD=[196,189,171],SHADE=[150,143,128],IRON=[26,29,28],LEADC=[112,116,120],AL=[132,125,112],BRZ=[62,54,45],GR=[86,54,54],GRP=[98,63,62];
+const S=[214,207,190],SI=[212,203,183],SD=[196,189,171],SHADE=[150,143,128],IRON=[26,29,28],LEADC=[112,116,120],AL=[132,125,112],BRZ=Object.assign([62,54,45],{mt:.8}),GR=[86,54,54],GRP=[98,63,62];
 const W=11.17,D=4.78,XI=6.9,YI=4.3,CY=4.88,HC=6.11,HK=7.54,HB=8.6,CX=[1.39,4.18,6.97];
 const run=(K,P,pr,ao=1)=>{for(let i=0;i<pr.length-1;i++){const[a,h]=pr[i],[b,g]=pr[i+1];K.loft(inset(P,-a),h,inset(P,-b),g,{top:0,ao})}};
 // Greek Doric: twenty hollow flutes meeting in sharp arrises, a swelling shaft, rings, cushion and slab

@@ -1,14 +1,14 @@
 // 6 Burlington Gardens: James Pennethorne's front for the University of London (1866-70), now the north face of the Royal Academy. Survey building 25154.
 // A portico and five great arched windows between two clock towers, a wing of three bays and a plain pavilion to each side; scholars of every age stand on the skyline and in the niches.
 // Plan and levels were solved from two photographs taken from opposite ends of the street, the front being the same to left and right of its middle.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const A=[-1196.54,23.87],Z=[-1256.13,-11.51],L=Math.hypot(Z[0]-A[0],Z[1]-A[1]),T=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],P=(s,d)=>[A[0]+T[0]*s+T[1]*d,A[1]+T[1]*s-T[0]*d],C=L/2;
 const BACK=[[-1256.13,-11.51],[-1243.23,-32.23],[-1235.71,-27.62],[-1229.73,-36.87],[-1186.85,-11.29],[-1184.73,-14.85],[-1175.93,-9.61],[-1179.91,-2.96],[-1188.12,-7.86],[-1191.43,-2.32],[-1183.46,2.43],[-1185.35,5.59],[-1184.28,6.22],[-1192.96,20.7],[-1194.19,19.96],[-1196.54,23.87]];
 export const NUM=[25154];
-const STN=[207,199,183],RED=[150,104,82],LEAD=[116,122,126],DARK=[26,28,32],IRON=[24,25,27],BRK=[150,130,102],GILT=[206,164,74],PAVE=[150,146,138];
+const STN=[207,199,183],RED=[150,104,82],LEAD=[116,122,126],DARK=[26,28,32],IRON=[24,25,27],BRK=[150,130,102],GILT=Object.assign([206,164,74],{mt:.95}),PAVE=[150,146,138];
 // distances from the middle: pavilion, two pilasters, tower, columns
 const PV=30.05,P1=25.3,P2=20.25,PW=.42,TO=15.6,TI=11.05,C1=10.15,C2=6.17,C3=2.1;
 // depths from the survey line

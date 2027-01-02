@@ -2,13 +2,13 @@
 // Cream render dressed with Portland stone: an eight-column Corinthian portico (six across, two behind), short wings each with a pair of columns,
 // five-bay sides, a parapet of balusters, and over the entrance a clock storey, a round colonnade and a ribbed dome carried by eight gilded maidens.
 // Measured from matched street photographs and the survey outline. Local axes: u runs south along the nave, v to the east. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim}from'./lm_picc_kit.js?v=2d380640';
-import{corinthian,corPilaster,lump}from'./orders.js?v=2d380640';
-import{kit as stj}from'./lm_stjames_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{corinthian,corPilaster,lump}from'./orders.js?v=aeb3b9e0';
+import{kit as stj}from'./lm_stjames_kit.js?v=aeb3b9e0';
 const PI=Math.PI,RAD=PI/180,AX=[-2060.59,1427.95],CA=Math.cos(-74.49*RAD),SA=Math.sin(-74.49*RAD),V0=.23;
 const P=(u,v)=>[AX[0]+u*CA-v*SA,AX[1]+u*SA+v*CA],inv=(x,y)=>{const a=x-AX[0],b=y-AX[1];return[a*CA+b*SA,-a*SA+b*CA]},m=v=>2*V0-v;
-const CREAM=[226,216,196],STONE=[205,197,180],PORT=[218,211,196],SLATE=[98,102,110],LEAD=[134,137,138],IRON=[34,36,38],BLUE=[22,33,74],TAN=[203,190,166],OLDB=[74,62,50],GOLD=[214,164,62];
+const CREAM=[226,216,196],STONE=[205,197,180],PORT=[218,211,196],SLATE=[98,102,110],LEAD=[134,137,138],IRON=[34,36,38],BLUE=[22,33,74],TAN=[203,190,166],OLDB=[74,62,50],GOLD=Object.assign([214,164,62],{mt:.95});
 // heights
 const FL=28.15,GB=25.4,CB=28.35,CT=38.12,FR=38.8,ET=39.72,CO=40.6,PB=41.42,PT=42.62,FOOT=27.32;
 // plan: columns of the portico, and the ring the cornice runs round (anticlockwise)

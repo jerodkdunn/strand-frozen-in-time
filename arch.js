@@ -1,12 +1,12 @@
 // Admiralty Arch: two crescents back to back, three vaulted carriageways and two footways. Plan from the map, roof from the laser survey,
 // every level and width from one photograph on the Mall (camera solved on the six columns; 2.0 px over 16 points).
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{cornice,balustrade,glass}from'./facade.js?v=2d380640';
-import{ionic,ionPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{gablet,recess,hood}from'./gallery.js?v=2d380640';
-import{archHole,ring}from'./stmartin.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{cornice,balustrade,glass}from'./facade.js?v=aeb3b9e0';
+import{ionic,ionPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{gablet,recess,hood}from'./gallery.js?v=aeb3b9e0';
+import{archHole,ring}from'./stmartin.js?v=aeb3b9e0';
 const GR=7.5,PB=9.76,CAP=18.27,C1=20.35,A2=22.23,C2=22.62,BT=24.2,TOP=29.2;
-const PORT=[204,199,186],SOOT=[142,138,128],ROCK=[168,160,143],LEAD=[128,132,134],IRON=[20,21,22],GOLD=[222,170,72],WHITE=[232,230,222],DARK=[150,143,128],D2=Math.PI/180;
+const PORT=[204,199,186],SOOT=[142,138,128],ROCK=[168,160,143],LEAD=[128,132,134],IRON=[20,21,22],GOLD=Object.assign([222,170,72],{mt:.95}),WHITE=[232,230,222],DARK=[150,143,128],D2=Math.PI/180;
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,PORT),rock=B=>set(B,MAT.CONCRETE,ROCK);
 // composite order: angle volutes over a collar of leaves
 function column6(B,F,s,d,r,h0,h1){ionic(B,F,s,d,r,h0,h1,{cap:r*1.75,pl:.14});if(B.low)return;const rt=r*.84,y=h1-r*1.75;for(let i=0;i<9;i++){const t=(i-4)*.42,a=Math.sin(t),c=Math.cos(t);lump(B,F,s+a*rt*1.02,y+.24,.12,.26,.1,d+c*rt*1.0)}for(const e of[-1,0,1])lump(B,F,s+e*.32,y+.62,.09,.15,.12,d+(e?.6:1)*rt)}

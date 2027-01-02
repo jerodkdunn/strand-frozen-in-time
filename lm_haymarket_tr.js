@@ -1,13 +1,13 @@
 // Theatre Royal, Haymarket (John Nash, 1821): six Corinthian columns with gilded capitals standing out over the pavement, the sheer stucco wall behind with its row of rosette windows.
 // The front was measured in one frontal photograph whose camera is solved against the survey outline; rear and roofs follow the survey.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign,cornice}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{sweep,arc}from'./lm_npg_kit.js?v=2d380640';
-import{capital,leaf}from'./lm_haymarket_cap.js?v=2d380640';
-import{arms}from'./lm_haymarket_orn.js?v=2d380640';
-import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,lit,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=2d380640';
-const G=12.9,CREAM=[216,203,178],TRIM=[222,210,186],WHITE=[236,234,226],GOLD=[222,170,58],IRON=[22,22,24],SLATE=[104,108,114],LEAD=[150,152,150],WOOD=[36,22,13],GLASS=[236,232,222];
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign,cornice}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{sweep,arc}from'./lm_npg_kit.js?v=aeb3b9e0';
+import{capital,leaf}from'./lm_haymarket_cap.js?v=aeb3b9e0';
+import{arms}from'./lm_haymarket_orn.js?v=aeb3b9e0';
+import{S,PI,cos,sin,hyp,mt,bake,at,near,h1,win,lit,wall,bare,poly,xy,rod,walls,flat,round,rim,rake,disc,pierced,reveal,face,sheet}from'./lm_haymarket_kit.js?v=aeb3b9e0';
+const G=12.9,CREAM=[216,203,178],TRIM=[222,210,186],WHITE=[236,234,226],GOLD=Object.assign([222,170,58],{mt:.95}),IRON=[22,22,24],SLATE=[104,108,114],LEAD=[150,152,150],WOOD=[36,22,13],GLASS=[236,232,222];
 const N0=[-623.8,-132.72],S0=[-614.47,-150.18],BODY=[N0,S0,[-588.97,-136.38],[-579.75,-131.38],[-591.32,-109.14],[-607.51,-117.94],[-605.13,-122.38]];
 const C=9.9,SP=2.83,R=.42,DP=4.6,CX=[0,1,2,3,4,5].map(i=>C+(i-2.5)*SP),AC=[-2,-1,0,1,2].map(i=>9.72+i*2.62);
 const A0=20.96,A1=21.62,FR=22.1,LIP=22.43,APX=25.04,TIP=7.95,DF=5.1,DL=5.84;                // architrave, frieze, lip, apex; face and lip of the portico front

@@ -1,13 +1,13 @@
 // Liberty House, 208-222 Regent Street (E. T. and E. S. Hall, 1924-26): set out from three photographs solved together with the surveyed outline.
 // Axes: u runs south along the Regent Street front, d stands out towards the street, heights are metres above the pavement G.
 // The building is symmetrical about u=UC: pavilions at the ends, hollow corner bays at 45 degrees, and between the pavilions a concave screen of eight Ionic columns above a straight shop front.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
 export const NUM=[25618];
 const G=23.6,A=[-1273.18,429.16],U=[.489895,-.871781],D=[-.871781,-.489895],M=(u,d)=>[A[0]+U[0]*u+D[0]*d,A[1]+U[1]*u+D[1]*d];
 const UC=26.83,UN=-.79,US=54.45,D0=-.5,PW=9.72,SAG=3.85,HALF=17.45;
-const STONE=[200,195,184],DARK=[24,31,30],IRON=[27,28,30],METAL=[58,60,60],LEADC=[120,124,128],BRONZE=[20,24,23];
+const STONE=[200,195,184],DARK=[24,31,30],IRON=[27,28,30],METAL=[58,60,60],LEADC=[120,124,128],BRONZE=Object.assign([20,24,23],{mt:.8});
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,LM=[1/2048,1/2048];
 let ctx,B,low,seed=1;
 const hash=k=>{const x=sin(k*91.7+4.3)*43758.5453;return x-Math.floor(x)},rn=()=>hash(seed++);

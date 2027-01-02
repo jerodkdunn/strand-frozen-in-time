@@ -1,7 +1,7 @@
 // Boadicea and Her Daughters (Thomas Thornycroft, modelled 1856-83, cast and set up 1902; plinth by T. G. Jackson), at the north-west end of Westminster Bridge.
 // Laid out from eight photographs solved together: u runs to the group's own left (east), v forward (south), y up from the top of the bronze base.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 export const HD=184.8,C=[-79.63,-966.83];
 const a=HD*Math.PI/180,FW=[Math.sin(a),Math.cos(a)],LF=[-Math.cos(a),Math.sin(a)];
 const W=(u,v)=>[C[0]+LF[0]*u+FW[0]*v,C[1]+LF[1]*u+FW[1]*v];
@@ -20,7 +20,7 @@ function ring(low){const P=[],n=low?6:14,X=2.075,Z=2.305,bx=1.575,bz=2.43,b0=1.2
   const end=k=>{const Q=[[X,Z],[bx,Z],[bx,bz]];for(let i=0;i<=n;i++){const t=half*(1-2*i/n);Q.push([Math.sin(t)*R,bz+s-R+Math.cos(t)*R])}Q.push([-bx,bz],[-bx,Z],[-X,Z]);return k>0?Q:Q.map(q=>[-q[0],-q[1]])};
   P.push([X,0],...end(1),[-X,0],...end(-1),[X,0]);return P}
 // cut and gilded letters, following the bow
-const GILT=[176,136,62],WORN=[109.120,84.320,38.440];
+const GILT=Object.assign([176,136,62],{mt:.95}),WORN=[109.120,84.320,38.440];
 function say(B,ctx,F,s,h,H,t,c=GILT,squeeze=1){const e=ctx.txt(t,'serif');if(!e)return;const w=e.w/64*H*squeeze,s0=s-w/2,br=F.breaks(s0,s0+w);
   const m=B.m,c0=B.c,f=B.flag;for(let i=0;i<br.length-1;i++){const a=br[i],b=br[i+1],q={x:e.x+e.w*(a-s0)/w-(i?1.5:0),w:e.w*(b-a)/w+(i?1.5:0)+(i<br.length-2?1.5:0)};sign(B,F,a,b,h-H/2,h+H/2,.006,{...e,...q},c)}B.m=m;B.c=c0;B.flag=f}
 export function build(ctx){const{B}=ctx,low=B.low,g=Math.min(ctx.GH(...W(0,4.2)),ctx.GH(...W(-3,-3)),ctx.GH(...W(3,-3))),H=12.0,Y=y=>H+y;

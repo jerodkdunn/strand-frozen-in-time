@@ -1,14 +1,14 @@
 // The Dorchester, Park Lane (Owen Williams's concrete frame dressed by W. Curtis Green, 1930-1): a concave front of polished cast stone looking down a
 // planted forecourt, five sweeping balconies with iron lozenge rails, striped awnings, a bowed entrance block carrying the name, and a long side to the park.
 // The front is set out on an arc found by solving three photographs together with the survey. u runs east along the front from its west corner, v into the building.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign,glass}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
-import{bx,set,lit,bare,flat,clear,inPoly,front,open,ring}from'./lm_parklane_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign,glass}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
+import{bx,set,lit,bare,flat,clear,inPoly,front,open,ring}from'./lm_parklane_kit.js?v=aeb3b9e0';
 const A=74.8*Math.PI/180,SU=Math.sin(A),CU=Math.cos(A),L=(u,v)=>[-2071.94+SU*u-CU*v,-312.22+CU*u+SU*v],D2=Math.PI/180;
 const RW=48.76,V0=2.63,P=(r,t)=>L(17+r*Math.sin(t*D2),V0-RW+r*Math.cos(t*D2));
-const STN=[210,200,179],STL=[197,188,168],STD=[182,173,153],BRZ=[44,34,31],IRN=[30,28,28],WHT=[238,236,228],YEL=[232,188,62],BRK=[98,68,60],HED=[60,70,36];
+const STN=[210,200,179],STL=[197,188,168],STD=[182,173,153],BRZ=Object.assign([44,34,31],{mt:.8}),IRN=[30,28,28],WHT=[238,236,228],YEL=[232,188,62],BRK=[98,68,60],HED=[60,70,36];
 const FP=3.647,B0=34.81,COR=52.9,TOP=60.9,PAR=32.42,TE=20.4,TT=16.45,TA=10.6;
 const ROWS=[[32.33,34.28],...[0,1,2,3,4].map(i=>[36.27+i*FP,37.9+i*FP])],UP=[[53.55,55.35],[57.2,58.65]];
 const arc=(r,a,b,n)=>Array.from({length:n+1},(_,i)=>P(r,a+(b-a)*i/n));

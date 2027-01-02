@@ -1,8 +1,8 @@
 // The smaller things at Lord's: the Grace Gates and the wall to St John's Wood Road, Old Father Time, the big screens, the boards round the boundary.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{P,UV,K,mt,sel,face,sheet,box,bar,lathe,hyp,lerp,cl}from'./lm_lords_kit.js?v=2d380640';
-const WHITE=[232,233,230],STONE=[206,198,178],IRON=[30,32,34],GOLD=[206,160,70],BRICK=[134,82,60],PI=Math.PI;
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{P,UV,K,mt,sel,face,sheet,box,bar,lathe,hyp,lerp,cl}from'./lm_lords_kit.js?v=aeb3b9e0';
+const WHITE=[232,233,230],STONE=[206,198,178],IRON=[30,32,34],GOLD=Object.assign([206,160,70],{mt:.95}),BRICK=[134,82,60],PI=Math.PI;
 let B,ctx,low;
 // square pier with base, cap and whatever stands on it
 function pier(u,v,r,g,h,o={}){const c=o.c||STONE;sel(u,v);mt(MAT.ASHLAR,c);box(u-r,u+r,v-r,v+r,g-.3,h,'nswe');box(u-r-.12,u+r+.12,v-r-.12,v+r+.12,g-.3,g+.45,'nswet');box(u-r-.06,u+r+.06,v-r-.06,v+r+.06,g+.45,g+.6,'nswet');const k=.14;box(u-r-.07,u+r+.07,v-r-.07,v+r+.07,h-.5,h-.4,'nswetb');box(u-r-k,u+r+k,v-r-k,v+r+k,h-.02,h+.12,'nswetb');box(u-r-.24,u+r+.24,v-r-.24,v+r+.24,h+.12,h+.28,'nswetb');ctx.colliders.push(['w',...P(u-r,v),...P(u+r,v)],['w',...P(u,v-r),...P(u,v+r)])}

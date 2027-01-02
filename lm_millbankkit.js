@@ -1,10 +1,10 @@
 // What the two Millbank blocks of Sir Frank Baines (1927-30) share: steel casements in rusticated Portland stone, flared lintels, modillion cornices, Ionic columns,
 // iron balconies, mask keystones and ribbed roofs. Heights are above sea level; wall paths run with the street on their right.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{set,ring}from'./lm_parklane_kit.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{set,ring}from'./lm_parklane_kit.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
 export{set,ring};
-export const STN=[207,204,194],RUS=[184,180,168],PALE=[220,217,208],GRN=[166,166,163],GRN2=[150,151,150],FRM=[226,224,214],IRON=[34,35,38],SOOT=[150,144,130],BRZ=[58,48,35];
+export const STN=[207,204,194],RUS=[184,180,168],PALE=[220,217,208],GRN=[166,166,163],GRN2=[150,151,150],FRM=[226,224,214],IRON=[34,35,38],SOOT=[150,144,130],BRZ=Object.assign([58,48,35],{mt:.8});
 export const here=(B,F,s,k='hero')=>{const q=F.at(s,0);B.sel(q[0],q[1],k)};
 // metal casement: two triangles, the small panes drawn by the glass material, which is told the window is kx by ky times larger so that it draws more of them
 export function pane(B,F,a,z,y0,y1,d,seed,kx=2.15,ky=1.75,frame=FRM,ty=1){const S=[B.M,B.m,B.c,B.emis,B.p2,B.flag];B.M=B.mesh(B.kind==='hero'?'hglass':'glass');B.m=Math.min(255,Math.round((z-a)*kx*12));B.emis=Math.min(255,Math.round((y1-y0)*ky*12));B.p2=seed&255;B.flag=ty;B.c=frame;

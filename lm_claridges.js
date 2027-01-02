@@ -2,9 +2,9 @@
 // Measured from two photographs solved together: the Brook Street corner and the Brook's Mews corner, tied to the surveyed outline.
 // Frames: a = Davies Street, s north from the Brook's Mews corner; v = Brook's Mews, s east from the same corner; n = Brook Street, s east from the Davies Street corner.
 // d runs outward to the street; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump}from './orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from './orders.js?v=aeb3b9e0';
 const KEY='claridges',ID=10578;
 export const AT=[-1729,304];
 const SW=[-1759.83,269.52],NW=[-1773.35,315.29],LA=47.72,LN=77.63,LM=78.63;
@@ -13,7 +13,7 @@ const a=fr(SW,[-.2833,.9590],[-.9590,-.2833]),v=fr(SW,[.9546,.2984],[.2984,-.954
 const MD=-.35,PJ=.7,HF=.9,HW=1.75,GD=-.05;          // main wall, bays, ground storey
 const F1=27.45,F2=31.9,F3=36.1,EV=40.3;             // balcony levels and eaves
 const W3=[[27.75,30.65],[32.15,34.8],[36.35,38.95]];
-const BRK=[118,62,42],BRN=[112,84,62],TER=[118,64,46],PAT=[134,76,56],STN=[140,112,90],POR=[200,194,180],WHT=[226,224,216],IRN=[34,35,38],BLK=[24,25,28],SLV=[196,198,198],GILT=[176,136,62],CRM=[218,208,184],TUR=[222,222,216],LEA=[112,116,120],DKG=[44,48,48],SLT=[92,96,102];
+const BRK=[118,62,42],BRN=[112,84,62],TER=[118,64,46],PAT=[134,76,56],STN=[140,112,90],POR=[200,194,180],WHT=[226,224,216],IRN=[34,35,38],BLK=[24,25,28],SLV=[196,198,198],GILT=Object.assign([176,136,62],{mt:.95}),CRM=[218,208,184],TUR=[222,222,216],LEA=[112,116,120],DKG=[44,48,48],SLT=[92,96,102];
 let B,low,ctx,GH;
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const bk=()=>set(B,MAT.BRICK,BRK),te=(k=1)=>set(B,MAT.PLAIN,TER.map(x=>x*k)),sn=()=>set(B,MAT.PLAIN,STN),ir=()=>set(B,MAT.PLAIN,IRN),po=()=>set(B,MAT.ASHLAR,POR),pp=()=>set(B,MAT.PLAIN,POR),bl=()=>set(B,MAT.PLAIN,BLK),wh=()=>set(B,MAT.PLAIN,TUR),ld=()=>set(B,MAT.LEAD,LEA);

@@ -1,10 +1,10 @@
 // Burlington House, Piccadilly: the gatehouse range and side wings (Banks & Barry, 1868-73), the old house across the court (Campbell, c. 1717, with
 // Smirke's third storey of 1873). Burlington Arcade is lm_arcades.js. Survey building 25158.
 // Levels are metres above the sea, measured from eleven photographs whose cameras were solved together (tools/burl_measure.py, burl_court.py, burl_main.py).
-import{MAT}from'./builder.js?v=2d380640';
-import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;P.inv=(x,y)=>[(x-a[0])*t[0]+(y-a[1])*t[1],(x-a[0])*t[1]-(y-a[1])*t[0]];P.hd=Math.atan2(t[1],-t[0])*57.2958;return P};
 // S: along Piccadilly from the west corner, d out into the street. M: along the old house, d out into the court
 const S=line([-1165.12,-160.29],[-1101.61,-126.99]),M=line(S(10.6,-64.3),S(52.3,-66.4));
@@ -20,7 +20,7 @@ const HA=d=>19.05-.011*Math.min(0,d),HC=d=>19.2-.0072*(d-DC); // the archway and
 export function deck(x,y){const[s,d]=S.inv(x,y);if(d>1||d<-72||s<-20||s>62)return null;if(s>25.6&&s<40&&d<=.9&&d>DC)return HA(d);if(inn(COURT,x,y))return HC(d);const[a,b]=M.inv(x,y);if(a>12&&a<29.7&&b<=0&&b>-3.3)return b<-1.1?20.2:Math.max(HC(d),20.2+Math.ceil((b+1.1)/.37)*-.15);return null}
 export const walk=[PASS,[M(12.3,.1),M(29.4,.1),M(29.4,-3.1),M(12.3,-3.1)]];
 const inR_=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};export const open=(x,y)=>walk.some(r=>inR_(r,x,y));
-const ST=[178,171,155],SD=[158,151,135],HONEY=[152,138,113],LEAD=[104,110,114],SLATE=[84,88,94],BRK=[150,126,98],FR=[70,48,36],WHITE=[214,212,204],IRON=[34,26,26],RUST=[52,27,23],GILT=[204,160,78],DARK=[24,25,27];
+const ST=[178,171,155],SD=[158,151,135],HONEY=[152,138,113],LEAD=[104,110,114],SLATE=[84,88,94],BRK=[150,126,98],FR=[70,48,36],WHITE=[214,212,204],IRON=[34,26,26],RUST=[52,27,23],GILT=Object.assign([204,160,78],{mt:.95}),DARK=[24,25,27];
 export function plan(ctx){const O=[S(-.4,1.2),S(66.3,1.2),S(71.8,.4),S(71.5,-11.8),S(66,-20),S(64,-60),S(62.8,-82),S(60.5,-127),S(-8.3,-123.8),S(-3.6,-64.3),S(-.4,-4.6)];claim(ctx,NUM,'burlington',[O,COURT])}
 export function build(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,op,wall,jamb,back,pane,arc,ring,disc,box,teeth,balustrade,balusters,iron,poly,post,lump}=K;

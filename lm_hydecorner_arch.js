@@ -1,7 +1,7 @@
 // Wellington Arch, Decimus Burton 1828, moved here 1883. Set out in code from measurements of a photogrammetric survey; the bronze quadriga is the survey itself, cleaned.
-import{MAT,Frame}from'./builder.js?v=2d380640';import{corinthian,corPilaster,lump}from'./orders.js?v=2d380640';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';import{corinthian,corPilaster,lump}from'./orders.js?v=aeb3b9e0';import{Kit,rect,inset,add}from'./lm_hydecorner_kit.js?v=aeb3b9e0';
 export const WA={o:[-1957.35,-807.25],X:[-.029,-.99958],z:14.32};
-const S=[186,179,162],SD=[172,165,149],IRON=[24,28,26],GILT=[176,136,58],PI=Math.PI;
+const S=[186,179,162],SD=[172,165,149],IRON=[24,28,26],GILT=Object.assign([176,136,58],{mt:.95}),PI=Math.PI;
 // local: x toward the south along the long side, y toward the east; the horses face west (y negative)
 export function arch(ctx){const{B}=ctx,K=new Kit(ctx,WA.o,WA.X,WA.z),low=B.low,z=WA.z;B.sel(...WA.o,'hero');B.bake=true;B.flag=0;B.ao=1;B.emis=0;K.k=.8;
   const F=(x0,y0,x1,y1)=>{const f=new Frame([K.map(x0,y0),K.map(x1,y1)]);f.R=null;return f},run=(P,pr,st)=>{for(let i=0;i<pr.length-1;i++)K.loft(inset(P,-pr[i][0]),pr[i][1],inset(P,-pr[i+1][0]),pr[i+1][1],{top:0,ao:pr[i+1][0]>pr[i][0]+.02?.62:.88,st})};

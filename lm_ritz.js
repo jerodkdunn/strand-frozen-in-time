@@ -1,13 +1,13 @@
 // The Ritz, Piccadilly (Mewes & Davis, 1904-6), survey building 25222.
 // Levels are metres above the sea and were measured from five photographs whose cameras were solved together (see tools/ritz_measure.py).
-import{MAT}from'./builder.js?v=2d380640';
-import{kit,inset,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{swag}from'./orders.js?v=2d380640';
-import{urn}from'./facade.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{kit,inset,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{swag}from'./orders.js?v=aeb3b9e0';
+import{urn}from'./facade.js?v=aeb3b9e0';
 const NE=[-1298.21,-269.76],NW=[-1355.63,-312.74],SW=[-1341.02,-338.03],SE=[-1276.01,-306.78];
 const OUT=[NE,NW,SW,[-1317.69,-323.28],[-1302.18,-313.45],[-1298.15,-319.93],[-1294.07,-317.5],SE];
 export const NUM=[25222];
-const STONE=[190,182,165],STONED=[176,168,150],GRAN=[126,125,121],SLATE=[72,77,71],COP=[112,156,134],COPD=[72,108,94],LEAD=[92,98,106],CREAM=[226,220,200],IRON=[26,30,38],BLUE=[30,36,84],GILT=[196,150,70],DARK=[30,30,32],PAVE=[150,145,134];
+const STONE=[190,182,165],STONED=[176,168,150],GRAN=[126,125,121],SLATE=[72,77,71],COP=[112,156,134],COPD=[72,108,94],LEAD=[92,98,106],CREAM=[226,220,200],IRON=[26,30,38],BLUE=[30,36,84],GILT=Object.assign([196,150,70],{mt:.95}),DARK=[30,30,32],PAVE=[150,145,134];
 // levels
 const SP=22.4,STR=25.5,F1=[25.62,28.25],F2=[29.05,31.87],F3=[33.08,35.6],CO=36.1,F4=[36.95,39.45],PB=40.4,PT=41.9,F5=[41.15,43.25],LG=43.5,RF=44.05,RT=52,DF=-1.35,SL=.34,dr=h=>DF-(h-RF)*SL;
 const LP=71.724,LW=29.205,LA=43.16,WE=27.2,AE=LA-12.9;

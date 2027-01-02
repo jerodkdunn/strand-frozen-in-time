@@ -1,6 +1,6 @@
 // South side of Irving Street from the Charing Cross Road end to the square: gabled red brick houses over Mod Pizza, a plain white house,
 // the white house with arcaded lights, and the ornate one of The Terrace.
-import{MAT}from'./builder.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,JET=[30,31,34],W=[240,238,230];
 export function irvingSouth(ctx,H){
   const{B,low,set,bake,fr,at,fine,op,wall,jamb,pane,box,slab,T,front,sur,mould,back,awning,leaves,arc,disc,ring,teeth,poly,post,lump,lit,PL}=H,{GH}=ctx;

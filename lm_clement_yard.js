@@ -1,10 +1,10 @@
 // The island round St Clement Danes: Hamo Thornycroft's memorial to Gladstone (1905), Faith Winter's two air marshals (1988, 1992), Percy Fitzgerald's Dr Johnson (1910), and the posts and chains.
 // Places and levels are measured from photographs matched against the church. Each monument has its own axes: u to the right as you face its front, v out of the front.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
 const R=Math.PI/180,K8=Math.tan(Math.PI/8);
-const STONE=[204,199,186],GREY=[176,172,162],PORTL=[208,203,190],BRZ=[38,42,42],BRL=[30,33,33];
+const STONE=[204,199,186],GREY=[176,172,162],PORTL=[208,203,190],BRZ=Object.assign([38,42,42],{mt:.8}),BRL=[30,33,33];
 export const YARD={glad:[562.09,353.98,244.5],dow:[576.2,351.1,243],har:[568.66,365.9,244],john:[631.8,380.5,66]};
 const GR={glad:14.33,dow:14.02,har:14.1};
 const LOOK=[[.022,.024,.024,.36],[.044,.050,.047,.46],0,170];

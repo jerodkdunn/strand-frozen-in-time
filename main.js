@@ -1,15 +1,15 @@
-import{arrived}from'./crowd.js?v=2d380640';
-import{drawLettering,SW}from'./brands.js?v=2d380640';
+import{arrived}from'./crowd.js?v=aeb3b9e0';
+import{drawLettering,SW}from'./brands.js?v=aeb3b9e0';
 import*as THREE from'three';
-import{generate,heights,inPoly}from'./core.js?v=2d380640';
-import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=2d380640';
-import*as S from'./shaders.js?v=2d380640';
-import{buildInstances}from'./instances.js?v=2d380640';import{LIFT}from'./trees.js?v=2d380640';
-import{statues,FIGS}from'./statues.js?v=2d380640';
-import{ui}from'./ui.js?v=2d380640';
-import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=2d380640';
-import{marksIn}from'./marks.js?v=2d380640';
-import{STANDS}from'./landmarks.js?v=2d380640';
+import{generate,heights,inPoly}from'./core.js?v=aeb3b9e0';
+import{decodeCity,farGround,farTrees,blobGeo}from'./city.js?v=aeb3b9e0';
+import*as S from'./shaders.js?v=aeb3b9e0';
+import{buildInstances}from'./instances.js?v=aeb3b9e0';import{LIFT}from'./trees.js?v=aeb3b9e0';
+import{statues,FIGS}from'./statues.js?v=aeb3b9e0';
+import{ui}from'./ui.js?v=aeb3b9e0';
+import{pack,squeeze,swell,squeezeAll,canSqueeze}from'./pack.js?v=aeb3b9e0';
+import{marksIn}from'./marks.js?v=aeb3b9e0';
+import{STANDS}from'./landmarks.js?v=aeb3b9e0';
 const V3=THREE.Vector3,DEG=Math.PI/180,Q=new URLSearchParams(location.search);
 const mobile=/Quest|Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),LOW=Q.has('low')||mobile;
 export const tri=(p,h)=>THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),h.map(r=>r.map(q=>new THREE.Vector2(q[0],q[1]))));
@@ -99,16 +99,17 @@ function areaLoader({areas,place,H,ftm}){
   const mark=()=>{const on=areas.filter(a=>a.state===3),d=U.tOn.value.image.data;d.fill(0);for(const a of on)d[a.i]=255;U.tOn.value.needsUpdate=true;on.slice(0,23).forEach((a,k)=>U.uReg.value[k+1].set(...a.box));U.uRegN.value=1+Math.min(23,on.length)};
   const away=(a,x,y)=>Math.hypot(Math.max(a.box[0]-x,0,x-a.box[2]),Math.max(a.box[1]-y,0,y-a.box[3]));
   const make=(text,low)=>new Promise(async(ok,no)=>{
-    const here=async()=>{const{generateArea}=await import('./area.js?v=2d380640');const D=JSON.parse(text),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
+    const here=async()=>{const{generateArea}=await import('./area.js?v=aeb3b9e0');const D=JSON.parse(text),G=generateArea(D,tri,{low,marks:await marksIn(D.box)});return{hc:D.hc,P:await squeezeAll(pack(G.B,low)),signs:G.signs,colliders:G.colliders,statues:G.statues,glow:G.glow,inst:G.inst,ms:G.ms}};
     if(EMB||!window.Worker||Q.has('noworker'))return here().then(ok,no);let w;try{w=new Worker('./worker.js'+(window.BUILD?'?v='+BUILD:''),{type:'module'})}catch{return here().then(ok,no)}
     w.onerror=e=>{w.terminate();console.warn('worker',e.message);here().then(ok,no)};w.onmessage=e=>{w.terminate();e.data.error?no(new Error(e.data.error)):ok(e.data)};w.postMessage({text,low,keep:KEEP})});
   async function load(a){a.state=1;job=a;try{const n='area-'+a.name,[text,lm,gl,gp]=await Promise.all([getBlob(n+'.json').then(b=>b.text()),tex(n+'-lm.webp',{flip:false}),tex(n+'-glm.webp',{flip:false,cpu:im=>a.vis=visOf(im,a.box)}),tex(n+'-gp.webp',{flip:false,pick:1})]);
-      const D=JSON.parse(text);a.D=D;const r=await make(text,LOW),{areaHeights}=await import('./area.js?v=2d380640');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
+      const D=JSON.parse(text);a.D=D;const r=await make(text,LOW);if(r.hc)D.hc=r.hc; // landmarks may have put the survey right about themselves
+        const{areaHeights}=await import('./area.js?v=aeb3b9e0');a.r=r;const mk=await marksIn(D.box);a.openMk=mk.filter(m=>m.open).map(m=>m.open);const h=areaHeights(D,mk);a.GH=h.GH;a.iGH=h.iGH;a.deckAt=h.deckAt;a.raw=h.raw;const[x0,y0,x1,y1]=a.box;
       const u=a.U={...U,tLM:{value:lm||flat(150,120,20)},tGLM:{value:gl||flat(170,120,20)},tGP:{value:gp||flat(0,0,0)},uGB:{value:new THREE.Vector4(x0,y0,1/(x1-x0),1/(y1-y0))},tSign:{value:r.sign?signTex(r.sign):r.signs?.length?signAtlas(r.signs):U.tSign.value}};a.tex=[u.tLM.value,u.tGLM.value,u.tGP.value,...(u.tSign.value===U.tSign.value?[]:[u.tSign.value])];
       const mk2=mkU(u);a.M=mats(mk2);a.sh=[new V3((x0+x1)/2,14,-(y0+y1)/2),(( x1-x0)*.79+(y1-y0)*.62)/2+20,((x1-x0)*.62+(y1-y0)*.79)*.258+95];
       a.meshes=place(r.P,a.M);if(D.lake?.length){const p=[],ix=[];for(const[li,poly]of D.lake.entries()){const q=poly.map(k=>{const o=[];for(let i=0;i<k.length-2;i+=2)o.push([k[i]/100,k[i+1]/100]);return o}),all=q.flat(),b=p.length/3,z=D.lz&&D.lz[li]<1e5?D.lz[li]/100:Math.min(...q[0].map(v=>a.raw(...v)))-.25;for(const v of all)p.push(v[0],z,-v[1]);for(const t of tri(q[0],q.slice(1)))ix.push(...t.map(i=>i+b))}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));g.setIndex(ix);g.computeBoundingSphere();const o=new THREE.Mesh(g,a.M.lake=M.water.clone());o.material.uniforms=U;o.material.side=THREE.DoubleSide;o.matrixAutoUpdate=false;a.meshes.push(o)}
       a.inst=buildInstances({blob:blobGeo(0,true),blobM:ftm,THREE,scene:{add:o=>{o.userData.inst=1;a.meshes.push(o)}},G:{inst:r.inst,GH:a.iGH},D,U:u,mk:mk2,S,LOW,tri,H});
-      await figures(r.statues.filter(q=>q.fig),{add:o=>{o.userData.own=1;a.meshes.push(o)}},u,mk2,a.tex);if(r.statues.some(q=>!q.fig)){const sn='sculpt-'+a.name+(LOW||EMB?'-lo':'');const[t,p]=await Promise.all([getBlob(sn+'.txt').then(b=>b.text()).catch(()=>null),tex(sn+'.webp',{flip:false})]);if(t&&p){a.tex.push(p);await statues({text:t,pic:p,list:r.statues.filter(q=>!q.fig),scene:{add:o=>{o.userData.own=1;a.meshes.push(o)}},U:u,mk:mk2,LOW})}}
+      await figures(r.statues.filter(q=>q.fig),{add:o=>{o.userData.own=1;a.meshes.push(o)}},u,mk2,a.tex,a.GH);if(r.statues.some(q=>!q.fig)){const sn='sculpt-'+a.name+(LOW||EMB?'-lo':'');const[t,p]=await Promise.all([getBlob(sn+'.txt').then(b=>b.text()).catch(()=>null),tex(sn+'.webp',{flip:false})]);if(t&&p){a.tex.push(p);await statues({text:t,pic:p,list:r.statues.filter(q=>!q.fig),scene:{add:o=>{o.userData.own=1;a.meshes.push(o)}},U:u,mk:mk2,LOW,GH:a.GH})}}
       r.P=null;a.state=2;a.todo=a.meshes.slice()}catch(e){console.warn('area',a.name,e.message);a.state=-1}job=null}
   // new pieces enter a few at a time, and the distant stand-ins leave with the last of them
   function enter(a,all){let n=all?1e9:LOW?3:8;while(a.todo.length&&n--)scene.add(a.todo.shift());if(a.todo.length)return;for(const o of a.far)o.visible=false;a.state=3;mark();app.onArea?.(a);shF=undefined}
@@ -120,7 +121,7 @@ function visOf(im,[x0,y0,x1,y1]){const w=Math.round((x1-x0)/4),h=Math.round((y1-
   return(X,Y)=>{let s=0,n=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=Math.round((X-x0)/4)+i,b=Math.round((y1-Y)/4)+j;if(a<0||b<0||a>=w||b>=h){s+=.9;n++;continue}const v=d[(b*w+a)*4]/255;s+=v*v*2;n++}return s/n}}
 const core={};
 // a sculpture that has files of its own: fig_<name>.txt and .webp, fetched by the pieces that show it
-async function figures(L,scene,u,mk,tx){await Promise.all([...new Set(L.map(q=>q.k))].map(async k=>{const n='fig_'+k+(LOW||EMB?'-lo':'');const[t,p]=await Promise.all([getBlob(n+'.txt').then(b=>b.text()).catch(()=>null),tex(n+'.webp',{flip:false})]);if(!t||!p)return;tx?.push(p);await statues({text:t,pic:p,list:L.filter(q=>q.k===k),scene,U:u,mk,LOW}).catch(e=>console.warn('figure',k,e.message))}))}
+async function figures(L,scene,u,mk,tx,GH){await Promise.all([...new Set(L.map(q=>q.k))].map(async k=>{const n='fig_'+k+(LOW||EMB?'-lo':'');const[t,p]=await Promise.all([getBlob(n+'.txt').then(b=>b.text()).catch(()=>null),tex(n+'.webp',{flip:false})]);if(!t||!p)return;tx?.push(p);await statues({text:t,pic:p,list:L.filter(q=>q.k===k),scene,U:u,mk,LOW,GH}).catch(e=>console.warn('figure',k,e.message))}))}
 // ---- boot
 async function boot(){
   app.look=Q.get('look')||'sun';if(!LOOK[app.look])app.look='sun';prog(.04,'Reading the map');
@@ -136,7 +137,7 @@ async function boot(){
   {const t=new THREE.DataTexture(new Uint8Array(256),256,1,THREE.RedFormat,THREE.UnsignedByteType);t.needsUpdate=true;U.tOn.value=t}const H=heights(D),areas=AR.map((a,i)=>({...a,i:i+1,state:a.ready?0:-1,meshes:[],far:[]}));app.areas=areas;app.text=n=>getBlob(n).then(b=>b.text());for(const g of decodeCity(cb,H.far,tri,LOW?1700:1000,LOW)){const o=new THREE.Mesh(g,M.city);o.matrixAutoUpdate=false;scene.add(o);if(LOW&&!g.userData.tall)app.lows.push(o)}
   app.joinStandins=()=>{for(const[i,o]of app.standins||[]){const a=areas.find(a=>a.name===STANDS[i]);if(a&&!a.far.includes(o)){a.far.push(o);o.visible=a.state!==3}}};app.joinStandins();const ftm=mk(S.FTREE_V,S.FTREE_F);for(const o of farTrees(cb,H.far,LOW)){o.material=ftm;scene.add(o);if(LOW)app.lows.push(o)}const fg=new THREE.Mesh(farGround(D.hf),M.fground);fg.frustumCulled=false;scene.add(fg);const wt=new THREE.Mesh(new THREE.PlaneGeometry(12800,8600,1,1).rotateX(-Math.PI/2),M.water);wt.position.set(-1400,.9,-300);scene.add(wt);
   const sk=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),M.sky);sk.frustumCulled=false;sk.renderOrder=10;scene.add(sk);
-  const sc=await stq;if(sc[0]&&sc[1])await statues({text:sc[0],pic:sc[1],list:G.statues.filter(q=>!q.fig),scene,U,mk,LOW}).catch(e=>console.warn('statues',e));await figures(G.statues.filter(q=>q.fig),scene,U,mk);
+  const sc=await stq;if(sc[0]&&sc[1])await statues({text:sc[0],pic:sc[1],list:G.statues.filter(q=>!q.fig),scene,U,mk,LOW,GH:G.GH}).catch(e=>console.warn('statues',e));await figures(G.statues.filter(q=>q.fig),scene,U,mk,null,G.GH);
   app.areaAt=(x,y)=>areas.find(a=>a.state===3&&x>a.box[0]&&x<a.box[2]&&y>a.box[1]&&y<a.box[3]);app.GH=(x,y,h)=>(app.areaAt(x,y)?.GH||G.GH)(x,y,h);app.vis=(x,y)=>(app.areaAt(x,y)?.vis||core.vis)(x,y);
   areaLoader({areas,place,H,ftm});
   app.inst=buildInstances({blob:blobGeo(0,true),blobM:ftm,THREE,scene,G,D,U,mk,S,LOW,tri,H});prog(.85,'Shadows and sky');await tick();

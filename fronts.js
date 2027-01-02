@@ -1,10 +1,10 @@
 // Seven house fronts of the Strand drawn from photographs instead of from a pattern: bay counts, storey levels and trim are read off the pictures,
 // overall heights off the aerial laser survey. Heights below are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,balustrade,FX,ground}from'./facade.js?v=2d380640';
-import{lump,swag,corPilaster,corinthian}from'./orders.js?v=2d380640';
-import{recess,hood,surround}from'./gallery.js?v=2d380640';
-import{ring,disc}from'./stmartin.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,balustrade,FX,ground}from'./facade.js?v=aeb3b9e0';
+import{lump,swag,corPilaster,corinthian}from'./orders.js?v=aeb3b9e0';
+import{recess,hood,surround}from'./gallery.js?v=aeb3b9e0';
+import{ring,disc}from'./stmartin.js?v=aeb3b9e0';
 const PI=Math.PI,WHITE=[236,235,229],DK=[46,48,50];
 const set=(B,m,c)=>{B.m=m;B.c=c};
 // a stretch of wall between two levels with its windows cut out; hole: {c,w,y0,y1,a rise of arch,t glass,f frame,d depth}
@@ -168,6 +168,14 @@ export function fronts(ctx){const{B,triF,GH,D}=ctx,low=B.low;B.ao=1;B.flag=0;B.e
     const ped=(F,h)=>{const L=F.L,a=-.7,z=L+.7,c=L/2,rise=2.5;B.q(F,[a,h,0],[z,h,0],[c,h+rise+.05,0],[c,h+rise+.05,0],[0,0,1]);for(const[p,q]of[[a,c],[z,c]]){const e=p<q?-1:1;B.q(F,[p,h,.7],[q,h+rise,.7],[q,h+rise+.42,.7],[p,h+.42,.7],[0,0,1]);B.q(F,[p,h,.7],[q,h+rise,.7],[q,h+rise,0],[p,h,0],[-e*.38,-.92,0],'t',[.6,.6,.4,.4])}};ped(FW,36.1);
     set(B,MAT.LEAD,[150,146,134]);const rf=[at(-hw-.7,.7),at(hw+.7,.7),at(hw+.7,-9.3),at(-hw-.7,-9.3)],C1=at(0,.7),C2=at(0,-9.3),V=(q,h,x,y)=>B.v(q[0],q[1],h,x,y,.92,q[0],q[1],1/2048,1/2048,1);for(const[a,z,e]of[[rf[0],rf[3],-1],[rf[1],rf[2],1]]){const I=[V(a,36.52,t[0]*.38*e,t[1]*.38*e),V(z,36.52,t[0]*.38*e,t[1]*.38*e),V(C2,39.02,t[0]*.38*e,t[1]*.38*e),V(C1,39.02,t[0]*.38*e,t[1]*.38*e)];B.tri(I[0],I[1],I[2]);B.tri(I[0],I[2],I[3])}B.bake=false;
     cw();{const F=FW,c=hw;const G=(a,z,y0,y1,k)=>{glass(B,F,a,z,y0,y1,.015,0,k,[58,60,62])};glass(B,F,c-1.75,c+1.75,32.4,34.15,.02,0,7,[58,60,62],{arch:1.7});cw();ring(B,F,c,32.45,1.75,2.1,0,.16,18,0,PI);B.box(F,c-2.2,c+2.2,32.22,32.42,0,.2,'flrtb');for(const e of[-1,1]){const s=c+e*4.1;for(const[a,z,y0,y1]of[[s-.8,s+.8,32.3,34.6]]){B.box(F,a,a+.12,y0,y1,0,.08,'flr');B.box(F,z-.12,z,y0,y1,0,.08,'flr');B.box(F,a,z,y0,y0+.12,0,.08,'flrtb');B.box(F,a,z,y1-.12,y1,0,.08,'flrtb')}ring(B,F,c+e*2.45,34.65,.18,.3,0,.1,12);B.box(F,s-1.35,s-1.05,31.4,35.5,0,.12,'flr');B.box(F,s+1.05,s+1.35,31.4,35.5,0,.12,'flr');for(const[y0,y1]of[[17.6,19.55],[20.95,23.1],[24.35,26.35],[28.75,30.35]]){void y0;void y1}}}
+    // its roofs, off the laser survey: a steep slate mansard round an open three-cornered court, and a wing of its own to the west
+    {const nv=b.p.length/2,inset=(p,d)=>{const n=p.length;return p.map((q,i)=>{const a=p[(i+n-1)%n],c=p[(i+1)%n],u=[q[0]-a[0],q[1]-a[1]],v=[c[0]-q[0],c[1]-q[1]],l=Math.hypot(...u),k=Math.hypot(...v),n1=[-u[1]/l,u[0]/l],n2=[-v[1]/k,v[0]/k],s=1+n1[0]*n2[0]+n1[1]*n2[1],w=Math.min(2.2,1/Math.max(.3,s));return[q[0]+(n1[0]+n2[0])*d*w,q[1]+(n1[1]+n2[1])*d*w]})};
+      const sk=(p,q,h0,h1)=>{for(let i=0;i<p.length;i++){const j=(i+1)%p.length,A=p[i],C=p[j],l=Math.hypot(C[0]-A[0],C[1]-A[1]);if(l<.05)continue;const F=new Frame([A,C]),e=Math.hypot((q[i][0]+q[j][0]-A[0]-C[0])/2,(q[i][1]+q[j][1]-A[1]-C[1])/2),dh=h1-h0,m=Math.hypot(e,dh),I=[[A,h0,0],[C,h0,l],[q[j],h1,l],[q[i],h1,0]].map(([r,h,s])=>B.v(r[0],r[1],h,F.nx*dh/m,F.ny*dh/m,e/m,s,h-h0,1/2048,1/2048,1));B.tri(I[0],I[1],I[2]);B.tri(I[0],I[2],I[3])}},Y=31.9,Z=37.6,bk=B.bake;B.bake=false;B.sel(-160,-10,'base');
+      // the main block's corners, without the small breaks in its long south front; then the court
+      const M=[4,5,10,15,16,17,19,21,22].filter(k=>k<nv).map(P),K=[[-180.5,-13.6],[-145.6,-13.6],[-150.6,5.6],[-163.6,5.6],[-181.8,-9]],W=[0,1,24,25,26,27,31].filter(k=>k<nv).map(P);
+      for(const[p,c]of[[M,K],[W,null]]){const e=inset(p,.55),r=inset(p,c?2.9:2.4);set(B,MAT.SLATE,[88,94,104]);sk(e,r,Y-.3,Z);set(B,MAT.LEAD,[128,130,132]);B.poly(p,[e],Y-.3,1,triF);if(c){const o=inset(c,-2.9);B.poly(r,[o],Z+.02,1,triF);set(B,MAT.SLATE,[92,98,106]);sk([...o].map((_,i)=>c[c.length-1-i]),[...o].map((_,i)=>o[c.length-1-i]),Y,Z+.02);set(B,MAT.BRICK,[168,150,118]);const q=c[3],g=GH(q[0],q[1]);for(let i=0;i<c.length;i++){const F=new Frame([c[(i+1)%c.length],c[i]]);B.panel(F,0,F.L,g-.4,Y);for(let y=g+1;y<Y-2;y+=3.5)for(let s=1.6;s<F.L-1.5;s+=3)glass(B,F,s-.55,s+.55,y+.4,y+2.3,.02,0,(s*7+y)|0,WHITE);set(B,MAT.BRICK,[168,150,118])}}else B.poly(r,[],Z+.02,1,triF)}
+      // dormers along the street sides
+      if(!low)for(let i=0;i<M.length;i++){const F=new Frame([M[i],M[(i+1)%M.length]]);if(F.L<9)continue;const n=Math.round(F.L/4.4);for(let k=0;k<n;k++){const s=(k+.5)*F.L/n;cw();B.box(F,s-.75,s+.75,32.6,34.9,-2.1,-.75,'flr');set(B,MAT.LEAD,[120,124,128]);B.box(F,s-.85,s+.85,34.9,35.02,-2.3,-.65,'flrt');glass(B,F,s-.55,s+.55,32.9,34.7,-.73,0,(i*31+k*7)&255,[58,60,62])}}B.bake=bk;B.sel(-126,-22,'hero')}
     // round portico: a two-storey drum, then columns two storeys high with windows between, entablature and parapet
     const R=4.15,N=low?14:24,rp=(r,a)=>{const x=Math.cos(a),y=Math.sin(a);return at(x*r,y*r-.35)},ringF=(r,H,y0)=>lit([...Array(N+1)].map((_,i)=>rp(r,PI*(1-i/N))).map(p=>p),H,y0,.45);
     const D0=ringF(R,8,13.6),D1=ringF(R-.75,9,19.8),D2=ringF(R-.1,4,26);B.bake=true;cw();

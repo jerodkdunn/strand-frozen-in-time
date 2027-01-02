@@ -20,7 +20,7 @@ NEW='/tmp/s/wm/new/'
 @functools.lru_cache(None)
 def LN(n):return json.load(open(NEW+n+'.json'))
 @functools.lru_cache(None)
-def TR():return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/trees.json')))
+def TR():return [[round(t[0]+.9,2),round(t[1]-.3,2),*t[2:]] if t[5]==0 else t for t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/trees.json')))] # laser-only trees were placed that much too far north-west
 @functools.lru_cache(None)
 def prof():return {r['i']:r for r in LN('roads')}
 @functools.lru_cache(None)
@@ -34,7 +34,25 @@ def SG():
 @functools.lru_cache(None)
 def FIX():
     f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/fix.json');return json.load(open(f)) if os.path.exists(f) else {}
-def mv(i,g):d=FIX().get('shift',{}).get(str(i));return shapely.affinity.translate(g,*d) if d else g
+# where the laser survey puts each building (tools/outline.py): every corner of an outline with its move
+@functools.lru_cache(None)
+def OUTL():
+    f=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data/outline.json');return json.load(open(f)) if os.path.exists(f) else {}
+def mv(i,g):
+    o=OUTL().get(str(i))
+    if not o:return g
+    r=[[(q[k]+q[k+2]/100,q[k+1]+q[k+3]/100) for k in range(0,len(q),4)] for q in o];n=Polygon(r[0],[h for h in r[1:] if len(h)>2]).buffer(0);return n if not n.is_empty and n.geom_type=='Polygon' and abs(n.area/max(g.area,1)-1)<.25 else shapely.affinity.translate(g,float(np.mean(o[0][2::4]))/100,float(np.mean(o[0][3::4]))/100)
+def mvpt(i,x,y):
+    # a point on the old outline of building i -> where it has gone
+    o=OUTL().get(str(i))
+    if not o:return x,y
+    b=(9e9,0,0)
+    for q in o:
+        m=len(q)//4
+        for k in range(m):
+            ax,ay,au,av=q[4*k:4*k+4];k=(k+1)%m;cx,cy,cu,cv=q[4*k:4*k+4];l=(cx-ax)**2+(cy-ay)**2 or 1;t=max(0,min(1,((x-ax)*(cx-ax)+(y-ay)*(cy-ay))/l));e=(ax+t*(cx-ax)-x)**2+(ay+t*(cy-ay)-y)**2
+            if e<b[0]:b=(e,au+t*(cu-au),av+t*(cv-av))
+    return x+b[1]/100,y+b[2]/100
 @functools.lru_cache(None)
 def BG():return [(i,q,mv(i,Polygon(xy(q['p'][0]),[xy(h) for h in q['p'][1:] if len(h)>5]).buffer(0))) for i,q in enumerate(L('buildings'))]
 W=dict(motorway=7,trunk=5.2,primary=4.6,secondary=4.4,tertiary=3.9,residential=3.0,unclassified=3.1,living_street=2.8,service=1.9)

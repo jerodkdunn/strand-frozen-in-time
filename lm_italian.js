@@ -1,6 +1,6 @@
 // The Italian Gardens at the head of the Long Water, Kensington Gardens (1860-61): four basins round a small central one, the pump house, the Tazza fountain and the
 // water nymphs, balustrades and urns, and the seat with Jenner's statue. Local plan: e runs east across the axis, n runs up it from the middle of the central basin.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';import{glass,reveal,sign}from'./facade.js?v=2d380640';import{lump}from'./orders.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';import{glass,reveal,sign}from'./facade.js?v=aeb3b9e0';import{lump}from'./orders.js?v=aeb3b9e0';
 const O=[-3667.95,84.25],T=[-.1386,.99035],N=[T[1],-T[0]],AX=Math.atan2(N[1],N[0]),PI=Math.PI;
 const P=(e,n)=>[O[0]+N[0]*e+T[0]*n,O[1]+N[1]*e+T[1]*n],inv=(x,y)=>{const u=x-O[0],v=y-O[1];return[u*N[0]+v*N[1],u*T[0]+v*T[1]]};
 const G=16.4,TOP=G+1.15,WATER=14.83,POOL=15.12; // terrace, top of every pedestal and rail, the Long Water, the Tazza's pool

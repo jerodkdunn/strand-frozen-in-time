@@ -1,10 +1,10 @@
 // Whiteleys, Queensway (Belcher & Joass 1911, carried north by Curtis Green 1925): the kept stone fronts with the 2020s rebuilding behind and above.
 // F is the whole historic front as one path: Porchester Gardens from west to east, round the south-east corner, north up Queensway, round the north-east corner. Heights are above sea level.
 // The south-east corner (columns, bowed windows, balconies, ground order) is measured from street photographs.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign,balustrade}from'./facade.js?v=2d380640';
-import{lump,swag}from'./orders.js?v=2d380640';
-import{flag}from'./palace.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign,balustrade}from'./facade.js?v=aeb3b9e0';
+import{lump,swag}from'./orders.js?v=aeb3b9e0';
+import{flag}from'./palace.js?v=aeb3b9e0';
 export const NUM=[5973];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;
@@ -26,7 +26,7 @@ const ring=(x,y,r)=>Array.from({length:24},(_,i)=>[x+cos(i*PI/12)*r,y+sin(i*PI/1
 function fill(F,pts,d,ao=1){const c=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]),V=p=>B.fv(F,p[0],p[1],d,0,0,1,p[0],p[1],ao),m=V(c),v=pts.map(V);for(let i=0;i<v.length;i++)B.tri(m,v[i],v[(i+1)%v.length])}
 const flat=(pts,h,up=1)=>B.poly(pts,[],h,up,ctx.triF);
 const PW=[-4577.87,447.51],PSE=[-4528.26,453.2],PB=[-4536.39,493.39],PNE=[-4558.32,620.78],PNW=[-4646.28,602.57],OUT=[PW,PSE,PB,PNE,PNW,[-4631.34,521.26],[-4618.07,460.59],[-4580.22,465.5]];
-const STONE=[214,208,193],WHITE=[226,226,220],BRONZE=[74,66,54],IRON=[26,27,28],LEADC=[128,134,134],VERD=[120,150,136],ROOFC=[142,142,138],DARK=[36,38,40],NEW=[206,199,184];
+const STONE=[214,208,193],WHITE=[226,226,220],BRONZE=Object.assign([74,66,54],{mt:.8}),IRON=[26,27,28],LEADC=[128,134,134],VERD=[120,150,136],ROOFC=[142,142,138],DARK=[36,38,40],NEW=[206,199,184];
 const R0=7.5,ENT=29.9,POD=31.75,MID=37.0,CAPT=42.2,COR=44.7,ATT=47.9,TER=48.1,L1=55.1,L2=58.4,PITCH=5.6;
 const st=(k=1)=>mt(MAT.ASHLAR,STONE,k),inv=(a,b,r,n)=>{};
 // round off corner b of a-b-c (left turn) with radius r

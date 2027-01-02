@@ -1,9 +1,9 @@
 // Odeon, Leicester Square (Weedon and Mather, 1937; rebuilt inside and at street level 2018), measured from matched street photographs.
 // s runs south along the front from the corner with the purple house, d comes out into the square, h is metres above sea level.
-import{MAT}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{putMark}from'./brands.js?v=2d380640';
-const BLK=[86,90,97],BLK2=[66,69,76],JET=[34,36,40],GOLD=[206,182,118],GOLD2=[176,152,92],LILAC=[206,158,226],BLUE=[58,54,232],ALU=[226,228,232],PI=Math.PI;
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{putMark}from'./brands.js?v=aeb3b9e0';
+const BLK=[86,90,97],BLK2=[66,69,76],JET=[34,36,40],GOLD=Object.assign([206,182,118],{mt:.95}),GOLD2=[176,152,92],LILAC=[206,158,226],BLUE=[58,54,232],ALU=[226,228,232],PI=Math.PI;
 const mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));return a.map((q,i)=>q+(b[i]-q)*t)};
 // dusk over a bay, for a film that does not exist
 function coast(u,v){const hz=.33,x=(u-.70)*2.4;if(v>hz){const y=(v-hz)/(1-hz);let c=y<.3?mix([255,188,112],[226,108,98],y/.3):y<.62?mix([226,108,98],[98,58,118],(y-.3)/.32):mix([98,58,118],[20,26,66],(y-.62)/.38);const r=Math.hypot(x,(v-hz-.05)*1.0);c=mix(c,[255,232,170],Math.exp(-r*r*26)*.9);const w=Math.sin(u*9+y*16+Math.sin(u*23)*.7);return mix(c,[255,170,140],Math.max(0,w-.35)*.5*Math.exp(-((y-.42)**2)*22))}

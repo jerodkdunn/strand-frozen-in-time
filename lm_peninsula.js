@@ -2,8 +2,8 @@
 // between grooved piers, an open loggia under the cornice and two dark glazed storeys set back behind terraces.
 // Measured from the survey outline, the airborne laser survey and street photographs of the finished building whose cameras were solved together.
 // s runs along a front from its left-hand corner, d outward, h above sea level. U(s,w): s from the east corner along Hyde Park Corner, w back from that front.
-import{MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
+import{MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
 const KEY='peninsula',IDS=[12354,30596];export const AT=[-2044,-915];
 const A=[-1992.4,-922.34],Z=[-2045.68,-867.34],LN=76.575,T=[(Z[0]-A[0])/LN,(Z[1]-A[1])/LN],U=(s,w)=>[A[0]+T[0]*s-T[1]*w,A[1]+T[1]*s+T[0]*w];
 const NW0=[-2050.43,-869.06],W0=[-2099,-916.43],S0=[-2042.92,-974.17],E0=[-1994.03,-927.29],E1=[-1995.68,-925.48],N1=[-2048.89,-870.64];
@@ -11,7 +11,7 @@ const RO=8,CW=3;                            // open corners of the top stone sto
 const SI=22.45,SJ=54.1,RC=1.8;               // ends of the two end blocks, depth of the middle
 // ---- levels
 const PL=12.6,FL=12,L0=16.25,L1=17.05,C0=19.78,C1=20.9,BD=[[24.44,24.84],[28.36,28.77],[32.29,32.71]],K0=35.6,K1=36.25,T0=40.12,T1=40.5,SL=[43.75,44.2],EV=48.1;
-const STN=[232,230,222],STP=[237,235,228],GRA=[150,150,147],GRV=[96,93,86],JT=[176,172,162],BRZ=[50,44,39],BRD=[36,32,29],BRL=[78,66,53],BRT=[104,90,66],DK=[38,39,41],DKW=[58,58,60],FRM=[44,39,35],LED=[120,120,118],LEAF=[54,74,40],LEA2=[66,86,46],FLW=[232,226,222],PAV=[186,180,166],MRB=[236,234,226];
+const STN=[232,230,222],STP=[237,235,228],GRA=[150,150,147],GRV=[96,93,86],JT=[176,172,162],BRZ=Object.assign([50,44,39],{mt:.8}),BRD=[36,32,29],BRL=[78,66,53],BRT=[104,90,66],DK=[38,39,41],DKW=[58,58,60],FRM=[44,39,35],LED=[120,120,118],LEAF=[54,74,40],LEA2=[66,86,46],FLW=[232,226,222],PAV=[186,180,166],MRB=[236,234,226];
 const set=(B,m,c)=>{B.m=m;B.c=c;B.flag=0};
 const here=(B,F,s,k='hero')=>{const q=F.at(s,0);B.sel(q[0],q[1],k)};
 const bare=(a,b,k0=0,k1=0)=>{const F=new Frame([a,b],k0,k1);F.R=null;return F};

@@ -1,14 +1,14 @@
 // Wigmore Street: the Wigmore Hall (Bechstein Hall, T. E. Collcutt, 1901) and, across the way, Debenham & Freebody's great shop (Wallace & Gibson, 1908).
 // Measured from nine street views and four openly licensed photographs; each camera was solved against surveyed corners and repeated points.
 // s runs along a wall from its left-hand corner as one faces it from outside (for the shop: from its east end westward); d outward; h above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump}from'./orders.js?v=2d380640';
-import{ring}from'./stmartin.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump}from'./orders.js?v=aeb3b9e0';
+import{ring}from'./stmartin.js?v=aeb3b9e0';
 const KEY='wigmore',HALL=10331,SHOP=10455,PI=Math.PI;
 let B,ctx,low,seed=7;
 const set=(m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},k3=(c,k)=>c.map(v=>Math.min(255,v*k));
-const TIL=[193,187,186],COLM=[97,102,93],CAPG=[50,58,52],BRZ=[34,27,23],IRN=[30,34,32],GIR=[38,46,40],OAK=[70,46,31],SLT=[104,110,120],LED=[128,132,136],GLZ=[62,66,68];
+const TIL=[193,187,186],COLM=[97,102,93],CAPG=[50,58,52],BRZ=Object.assign([34,27,23],{mt:.8}),IRN=[30,34,32],GIR=[38,46,40],OAK=[70,46,31],SLT=[104,110,120],LED=[128,132,136],GLZ=[62,66,68];
 const TER=[182,128,101],POR=[178,172,159],WHT=[234,232,226],RED=[102,64,54],STO=[184,166,130];
 const tile=(k=1)=>set(MAT.ASHLAR,k3(TIL,k)),carv=(k=1)=>set(MAT.PLAIN,k3(TIL,k)),iron=()=>set(MAT.PLAIN,IRN),slate=()=>set(MAT.SLATE,SLT),lead=()=>set(MAT.LEAD,LED);
 const terra=(k=1)=>set(MAT.BLOCK,k3(TER,k)),terc=(k=1)=>set(MAT.PLAIN,k3(TER,k)),port=(k=1)=>set(MAT.ASHLAR,k3(POR,k)),porc=(k=1)=>set(MAT.PLAIN,k3(POR,k));

@@ -1,9 +1,9 @@
 // The Wellington, 351 Strand, the red brick pub with stone bands at the corner of Wellington Street: round stone turret, two canted bays, balcony, gables, ox-blood shopfront.
-import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,arc,line,axes,pl,oc,rect,words,band,h01}from'./lm_lyceum_kit.js?v=2d380640';
-import{bake,at,win,poly,flat,rim,walls,sheet,face}from'./lm_haymarket_kit.js?v=2d380640';
+import{MAT,Frame,S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,arc,line,axes,pl,oc,rect,words,band,h01}from'./lm_lyceum_kit.js?v=aeb3b9e0';
+import{bake,at,win,poly,flat,rim,walls,sheet,face}from'./lm_haymarket_kit.js?v=aeb3b9e0';
 // W runs up Wellington Street from the corner, K comes along the Strand to it
 const C0=[220.84,173.38],W=axes(C0,[-.565,.825]),K=axes(C0,[.83,.558]),EAST=[1.31,1.93];
-const STONE=[190,176,148],DARK=[166,153,128],BRICK=[152,98,78],OX=[84,50,42],OXD=[58,34,30],INK=[18,18,20],GOLD=[214,172,82],LEADC=[112,116,120],WOOD=[152,106,62],ASH=MAT.STUCCO;
+const STONE=[190,176,148],DARK=[166,153,128],BRICK=[152,98,78],OX=[84,50,42],OXD=[58,34,30],INK=[18,18,20],GOLD=Object.assign([214,172,82],{mt:.95}),LEADC=[112,116,120],WOOD=[152,106,62],ASH=MAT.STUCCO;
 const TC=K(-.9,-.9),DI=Math.atan2(K.N[1]+W.N[1],K.N[0]+W.N[0]),TR=1.35,tp=(t,r=TR)=>[TC[0]+cos(DI+t*PI/180)*r,TC[1]+sin(DI+t*PI/180)*r],TF=[-92,-46,0,46,92];
 const BL=[[4.35,0],[5.28,.75],[7.53,.75],[8.5,0]],BRT=[[10.8,0],[11.75,.75],[14.05,.75],[15.1,0]];
 // walls in this block were surveyed about 2.3 m south-west of where the photographs put them: the three houses west of the pub go along with it

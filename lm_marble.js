@@ -1,10 +1,10 @@
 // Marble Arch (John Nash, 1827, moved here in 1851) and, at Brook Gate, David Backhouse's Animals in War memorial (2004).
 // The arch: every level and width was solved together from five photographs (north, south and the narrow east end) and pinned to the survey;
 // heights are metres above the paving, x runs east along the arch and n north from its middle.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
-import{corinthian,lump}from'./orders.js?v=2d380640';
-import{ring,disc}from'./stmartin.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
+import{corinthian,lump}from'./orders.js?v=aeb3b9e0';
+import{ring,disc}from'./stmartin.js?v=aeb3b9e0';
 const D2=Math.PI/180,set=(B,m,c)=>{B.m=m;B.c=c},add=(p,g)=>p.map(q=>[q[0],q[1]+g]);
 const MB=[222,221,219],MD=[206,204,200],IRON=[22,23,25],GLOW=[150,150,140];
 export const AT=[-2517.86,376.48],A0=11.65*D2,EX=[Math.cos(A0),Math.sin(A0)],NX=[-Math.sin(A0),Math.cos(A0)],W2=(x,n)=>[AT[0]+EX[0]*x+NX[0]*n,AT[1]+EX[1]*x+NX[1]*n];
@@ -13,7 +13,8 @@ const XE=8.63,WN=3.04,X1=3.24,X2=7.75,AX=4.06,RC=.37,RB=.32,PD=.53,MH=2.355,MS=6
 export const LOOK=[[.88,.85,.81,1],[.92,.89,.84,.6],1,80];
 const LK=[[.86,.83,.79,1],[.92,.89,.84,.6],1,170]; // the carvings: soot has settled deeper here
 const HD=Math.atan2(NX[0],NX[1])/D2; // compass heading of north side
-export function plan(ctx){const{D}=ctx;for(const b of D.b)if((b.i===9422||b.o===9422))b.hero='marble';
+export function plan(ctx){const{D}=ctx;for(const b of D.b)if((b.i===9422||b.o===9422)){b.hero='marble'; // the survey leaves the ground open under the arch: carry the forecourt's stone through
+    const g=D.g,P=b.p,n0=g.v.length/3,pts=[];for(let i=0;i<P.length;i+=2){g.v.push(P[i],P[i+1],0);pts.push([P[i]/100,P[i+1]/100])}for(const t of ctx.triF(pts,[]))g.i.push(...(Array.isArray(t)?t:[t]).map(k=>n0+k))}
   const near=(x,y,r)=>Math.hypot(x-AT[0],y-AT[1])<r;for(const k of['person','bench','signal','bin','lamp'])if(ctx.inst[k])ctx.inst[k]=ctx.inst[k].filter(q=>!near(q[0],q[1],k==='person'?9:7));
   D.gates=(D.gates||[]).filter(g=>!near(g[0],g[1],12));
   // no tree stands so close that its crown hangs over the attic

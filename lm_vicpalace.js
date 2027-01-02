@@ -1,13 +1,13 @@
 // Victoria Palace Theatre (Frank Matcham, 1911): a white faience front with a great arch, an open gallery of Ionic columns, a pediment between two seated women,
 // and a domed turret of eight columns with a gilded dancer. With it the Duke of York public house next door, and Little Ben, the cast-iron clock across the road.
 // Plan (x,d): x runs east along the front, d comes out towards Victoria Street. Set out from four matched photographs and the laser survey, which puts both fronts 2.5 m nearer the street than the map.
-import{MAT}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{ionic}from'./orders.js?v=2d380640';
-import*as K from'./lm_vickit.js?v=2d380640';
+import{MAT}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{ionic}from'./orders.js?v=aeb3b9e0';
+import*as K from'./lm_vickit.js?v=aeb3b9e0';
 const{PI,cos,sin,mt,tone,bake,fr,op,wall,chan,extr,arc,sweep,key,corn,strg,surr,leaves,blk,rake,solid,lump,coil}=K;
 const A=K.axes([-1387.44,-1464.01],[.99381,-.11126],[-.11126,-.99381]),P=A.P;
-const FA=[180,180,176],JT=[74,76,77],GR=[92,95,100],LD=[104,108,112],WD=[64,43,30],GILT=[196,150,64],IR=[30,31,34],WH=[205,204,197],RN=[170,170,164];
+const FA=[180,180,176],JT=[74,76,77],GR=[92,95,100],LD=[104,108,112],WD=[64,43,30],GILT=Object.assign([196,150,64],{mt:.95}),IR=[30,31,34],WH=[205,204,197],RN=[170,170,164];
 let ctx,B,low,LOTS=[];
 const G=4.55,W=17.18,C=8.52,M={m0:1,m1:1};
 const at=(x,d,k='hero')=>B.sel(...P(x,d),k),F2=(a,b,c,d,hb,ht,res)=>fr(P(a,b),P(c,d),hb,ht,res),fa=(k=1)=>mt(MAT.ASHLAR,tone(FA,k));

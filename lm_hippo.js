@@ -3,13 +3,13 @@
 // Set out from eleven street photographs whose cameras were solved together with the survey outline.
 // One path P runs round the public sides: Leicester Court, the west turret, Cranbourn Street (s), the cut corner, Charing Cross Road (u), the north turret.
 // s and u are metres along the two fronts, d stands out towards the street, heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{SW,SH}from'./brands.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
-import{lump,ionic,ionPilaster,swag}from'./orders.js?v=2d380640';
-import{kit}from'./lm_mch_kit.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{SW,SH}from'./brands.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
+import{lump,ionic,ionPilaster,swag}from'./orders.js?v=aeb3b9e0';
+import{kit}from'./lm_mch_kit.js?v=aeb3b9e0';
 const KEY='hippo',NUM=[39,40],PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,min=Math.min,max=Math.max,abs=Math.abs;
-const TC=[180,126,89],TCD=[160,104,64],LEA=[104,110,114],SLT=[74,76,82],BLK=[22,23,26],GRN=[58,60,63],FRM=[62,38,32],BRK=[146,92,72],DRS=[214,206,188],CRN=[54,46,39],LET=[238,238,234],GOLD=[150,112,54];
+const TC=[180,126,89],TCD=[160,104,64],LEA=[104,110,114],SLT=[74,76,82],BLK=[22,23,26],GRN=[58,60,63],FRM=[62,38,32],BRK=[146,92,72],DRS=[214,206,188],CRN=[54,46,39],LET=[238,238,234],GOLD=Object.assign([150,112,54],{mt:.95});
 // ---------------------------------------------------------------- setting out
 const O=[-453.52,159.94],T=(l=>[39.37/l,15.08/l])(hyp(39.37,15.08)),N=[T[1],-T[0]],S=(s,d=0)=>[O[0]+T[0]*s+N[0]*d,O[1]+T[1]*s+N[1]*d];
 const V=S(44.25),T2=(a=>[sin(a),cos(a)])(Math.atan2(1.76,27.68)-.0059),N2=[T2[1],-T2[0]],X=(u,d=0)=>[V[0]+T2[0]*u+N2[0]*d,V[1]+T2[1]*u+N2[1]*d];

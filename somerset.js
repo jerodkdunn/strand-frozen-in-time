@@ -1,11 +1,11 @@
 // Somerset House. Plan from the map, roofs and court level from the laser survey, every level and width of the Strand block from one photograph taken
 // in the court (camera solved on eight pilasters, 2.2 px over 19 points), the ranges from a second one down the court.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{cornice,balustrade,glass}from'./facade.js?v=2d380640';
-import{corinthian,corPilaster,lump,swag}from'./orders.js?v=2d380640';
-import{gablet,recess,hood}from'./gallery.js?v=2d380640';
-import{archHole,ring}from'./stmartin.js?v=2d380640';
-import{sub,inset,column}from'./arch.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{cornice,balustrade,glass}from'./facade.js?v=aeb3b9e0';
+import{corinthian,corPilaster,lump,swag}from'./orders.js?v=aeb3b9e0';
+import{gablet,recess,hood}from'./gallery.js?v=aeb3b9e0';
+import{archHole,ring}from'./stmartin.js?v=aeb3b9e0';
+import{sub,inset,column}from'./arch.js?v=aeb3b9e0';
 const O=[352.04,198.56],P=(s,v)=>[O[0]+.9104*s-.4137*v,O[1]+.4137*s+.9104*v],L=(x,y)=>[.9104*(x-O[0])+.4137*(y-O[1]),-.4137*(x-O[0])+.9104*(y-O[1])];
 const ST=[196,192,181],SOOT=[134,131,122],LEAD=[126,130,132],SLATE=[80,82,87],WHITE=[230,229,223],DARK=[124,120,110],BR=[116,152,132];
 const set=(B,m,c)=>{B.m=m;B.c=c},cw=B=>set(B,MAT.ASHLAR,ST),rw=B=>set(B,MAT.RUSTIC,ST);
@@ -150,7 +150,7 @@ function river(B,ctx,lit,triF,FC,FS){for(const[v0,dir]of[[-104.6,1],[-117,-1]]){
 function clock(B,s,v){B.sel(...P(s,v),'hero');cw(B);const w=1.65,T=(h0,h1,k,fn)=>{for(let i=0;i<4;i++){const c=[[-k,-k],[k,-k],[k,k],[-k,k]],a=P(s+c[i][0],v+c[i][1]),b=P(s+c[(i+1)%4][0],v+c[(i+1)%4][1]),F=new Frame([a,b],1,1);F.R=null;B.panel(F,0,F.L,h0,h1);fn?.(F)}};B.bake=true;T(29.5,36,w,F=>{const L=F.L;B.bake=false;set(B,MAT.PLAIN,[238,236,226]);const N=18;for(let i=0;i<N;i++){const t=i*2*Math.PI/N,u=(i+1)*2*Math.PI/N;B.q(F,[L/2,34.4,.05],[L/2+Math.cos(t)*.85,34.4+Math.sin(t)*.85,.05],[L/2+Math.cos(u)*.85,34.4+Math.sin(u)*.85,.05],[L/2,34.4,.05],[0,0,1])}set(B,MAT.PLAIN,[30,30,32]);B.box(F,L/2-.04,L/2+.04,34.4,35.05,.05,.08,'flrt');B.box(F,L/2,L/2+.45,34.36,34.44,.05,.08,'flrt');cw(B);ring(B,F,L/2,34.4,.85,1.02,0,.12,18);for(const e of[.18,L-.18])B.box(F,e-.18,e+.18,30.5,35.7,0,.1,'flrt');B.bake=true;B.mould(F,0,L,[[0,35.7],[.12,35.8],[.4,36],[.45,36.2],[0,36.3]])});
   const c=P(s,v);set(B,MAT.LEAD,LEAD);B.lathe(...c,[[1.75,36.25],[1.5,36.4],[1.5,36.8],[1.42,37.3],[1.1,37.9],[.6,38.3],[.2,38.45],[.12,38.9],[.2,39.05],[.05,39.2],[.03,40.2],[0,40.25]],16);B.bake=false;set(B,MAT.PLAIN,[214,164,66]);const F=new Frame([P(s-.5,v),P(s+.5,v)]);B.box(F,.05,.95,39.75,39.95,-.02,.02,'flrtb')}
 // Pennethorne's front to Waterloo Bridge: six great columns, a line of statues, a pediment. Heights share the ranges' own levels; widths measured off the photo
-function newWing(B,ctx,lit,fr){const F=fr([-89,-60.8],[-89,-74.1],24,12.8,.6),L=F.L,c=L/2,h0=20.35,cap=27.1,Q=1.15,G=lit(sub(F,0,L,Q),9,12.8,.6);let sd=9;const S=()=>(sd+=31)&255,GOLD=[214,164,66];
+function newWing(B,ctx,lit,fr){const F=fr([-89,-60.8],[-89,-74.1],24,12.8,.6),L=F.L,c=L/2,h0=20.35,cap=27.1,Q=1.15,G=lit(sub(F,0,L,Q),9,12.8,.6);let sd=9;const S=()=>(sd+=31)&255,GOLD=Object.assign([214,164,66],{mt:.95});
   for(const fine of[false,true]){B.sel(...P(-90,-67),fine?'hi':'hero');B.bake=!fine;
     for(const s of[-2.85,0,2.85]){const m=c+s,l=s<0?0:m-1.425,r=s>0?L:m+1.425,w=s?.66:.78;
       if(!fine){rw(B);if(s)archHole(B,G,m-w,m+w,15.3,18.62,12.8,20.1);else{column(B,G,m-w,m+w,m,w,[[14.3,18.45]],12.8,20.1);recess(B,G,m-w,m+w,14.3,18.45,.6)}B.panel(G,l,m-w,12.8,20.1);B.panel(G,m+w,r,12.8,20.1);cw(B);const W=[[21.1,23],[24.4,26.15]];column(B,F,l,r,m,.56,W,h0-.3,cap);for(const q of W)recess(B,F,m-.56,m+.56,...q,.24);column(B,F,l,r,m,.52,[[29.3,30.55]],28.4,31.9);recess(B,F,m-.52,m+.52,29.3,30.55,.24)}

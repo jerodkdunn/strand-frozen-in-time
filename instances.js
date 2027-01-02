@@ -1,10 +1,10 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=2d380640';
-import{fleet}from'./vehicles.js?v=2d380640';
-import{crowd}from'./crowd.js?v=2d380640';
-import{tree,MODELS,crown,LIFT}from'./trees.js?v=2d380640';
-import{KIT,KITS}from'./street_kit.js?v=2d380640';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=2d380640';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=aeb3b9e0';
+import{fleet}from'./vehicles.js?v=aeb3b9e0';
+import{crowd}from'./crowd.js?v=aeb3b9e0';
+import{tree,MODELS,crown,LIFT}from'./trees.js?v=aeb3b9e0';
+import{KIT,KITS}from'./street_kit.js?v=aeb3b9e0';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=aeb3b9e0';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12,STOP:13};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
@@ -99,12 +99,23 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
   // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
   const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});
   const folk=crowd({THREE,O,GH,mat,LOW,put:m=>{scene.add(m);all.push(m)}});
+  // the dark where tyres and shoes meet the ground: one soft patch each, laid on the ground itself
+  {const P=[],T=[],I=[],lay=(x,y,hd,hw,hl,sf,k,n)=>{const c=Math.cos(hd*Math.PI/180),s=Math.sin(hd*Math.PI/180),w=hw+sf,l=hl+sf;for(let i=0;i<=n;i++)for(const u of[-w,w]){const v=-l+2*l*i/n,X=x+u*c+v*s,Z=y-u*s+v*c;P.push(X,GH(X,Z)+.018,-Z);T.push(u,v,hw,hl,sf,k)}const b=P.length/3-2*n-2;for(let i=0;i<n;i++){const q=b+2*i;I.push(q,q+1,q+3,q,q+3,q+2)}};
+    for(const[k,w,l]of[['bus',1.2,5.4],['cab',.84,2.15],['car',.82,2.1]])for(const v of O[k]||[])lay(v[0],v[1],v[2],w,l,.34,.86,k==='bus'?5:3);if(!LOW)for(const v of O.person||[])lay(v[0],v[1],v[2],.10,.10,.24,.55,1);
+    if(I.length){const gg=new THREE.BufferGeometry(),ib=new THREE.InterleavedBuffer(new Float32Array(T),6);gg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));gg.setAttribute('aQ',new THREE.InterleavedBufferAttribute(ib,4,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(ib,2,4));gg.setIndex(I);
+      const m=new THREE.Mesh(gg,new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
+        vertexShader:'in vec4 aQ;in vec2 aS;out vec4 q;out vec3 k;void main(){q=aQ;vec4 v=viewMatrix*vec4(position,1.);k=vec3(aS,-v.z);gl_Position=projectionMatrix*v;}',
+        fragmentShader:'precision highp float;in vec4 q;in vec3 k;out vec4 o;void main(){float r=min(q.z,q.w)*.6;vec2 d=abs(q.xy)-q.zw+r;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-r,a=1.-smoothstep(-k.x*.7,k.x,s);o=vec4(0.,0.,0.,a*a*k.y*(1.-smoothstep(90.,220.,k.z)));}'}));
+      m.userData.cast=false;m.matrixAutoUpdate=false;m.renderOrder=1;scene.add(m);all.push(m)}}
   add(g.pigeon,mat,O.pigeon.filter(p=>!p[4]),{far:LOW?40:110});add(g.flyer,mat,O.pigeon.filter(p=>p[4]),{far:LOW?60:150});
   for(let v=0;v<MODELS;v++){const L=O.tree.filter(t=>t[4]===v);if(!L.length)continue;const[a,b]=once('t'+v,()=>tree(v,LOW).map(geo));const D0=LOW?0:120;
     if(LOW){add(a,mat,L,{far:110,cell:60});add(b,leaf,L,{depth:leafD,far:110,cell:60});add(blob,blobM,L.map(t=>{const c=crown(t);return[t[0],t[1],t[2],c.v,0,c.z,c.r]}),{near:110,cell:60,cast:false})}
     else{const[c,d]=once('u'+v,()=>tree(v,true).map(geo));add(a,mat,L,{far:D0,cell:70});add(b,leaf,L,{depth:leafD,far:D0,cell:70});add(c,mat,L,{near:D0,cell:70,cast:false});add(d,leaf,L,{near:D0,cell:70,depth:leafD,cast:false})}}
   // droplets hanging in the air above the fountains
-  if(ctxF(GG).length){const P=[],r=rng(12);for(const[x,y,h,J]of ctxF(GG))for(let i=0;i<(LOW?1700:6000);i++){let px,py,pz,s;const k=r();if(k<.42){const a=r()*6.283,sp=r()*.55,t=r()*2.0,v0=9.2;px=x+Math.cos(a)*sp*t;py=y+Math.sin(a)*sp*t;pz=h+5.2+v0*.42*t-4.9*t*t*.42;if(pz<h+(Math.hypot(px-x,py-y)<2.4?4.9:2.4))continue;s=.5+r()}
+  if(ctxF(GG).length||O.spray?.length){const P=[],r=rng(12);
+    // low jets: [x, y, water, height, radius]; drops climb in a narrow plume, break at the top and come down wider
+    for(const[x,y,z,h,R]of O.spray||[])for(let i=0,n=Math.round((LOW?260:1100)*Math.sqrt(h));i<n;i++){const t=r(),a=r()*6.283,up=r()<.5,w=up?R*(.55+.5*t)*Math.sqrt(r()):R*(1.1+1.5*(1-t))*Math.sqrt(r());P.push(x+Math.cos(a)*w,z+h*(up?t:1.06-Math.pow(1-t,2)*1.02)*(.82+.24*r()),-y-Math.sin(a)*w,.35+r()*.75)}
+    for(const[x,y,h,J]of ctxF(GG))for(let i=0;i<(LOW?1700:6000);i++){let px,py,pz,s;const k=r();if(k<.42){const a=r()*6.283,sp=r()*.55,t=r()*2.0,v0=9.2;px=x+Math.cos(a)*sp*t;py=y+Math.sin(a)*sp*t;pz=h+5.2+v0*.42*t-4.9*t*t*.42;if(pz<h+(Math.hypot(px-x,py-y)<2.4?4.9:2.4))continue;s=.5+r()}
       else if(k<.62&&J){const[u,v,z,du,dv,up,dp]=J[Math.floor(r()*J.length)],t=r(),w=.05+.15*t;px=u+du*t+(r()-.5)*w;py=v+dv*t+(r()-.5)*w;pz=z+up*t-dp*t*t+(r()-.5)*w;if(pz<h+.44)continue;s=.4+r()*.7}    // from the dolphins' mouths: where, which way, how far, rise, drop
       else{const a=r()*6.283,t=r(),lo=r()<.22,R=(lo?1.6:2.42)+.32*t+r()*.08;px=x+Math.cos(a)*R;py=y+Math.sin(a)*R;pz=h+(lo?3.55-1.15*t*t:4.9-2.5*t*t);s=.4+r()*.6}P.push(px,pz,-py,s)}
     const gg=new THREE.BufferGeometry(),a=new THREE.InterleavedBuffer(new Float32Array(P),4);gg.setAttribute('position',new THREE.InterleavedBufferAttribute(a,3,0));gg.setAttribute('aS',new THREE.InterleavedBufferAttribute(a,1,3));const m=mk(S.DROP_V,S.DROP_F,{p:{transparent:true,depthWrite:false}});U.uPx={value:innerHeight};const pt=new THREE.Points(gg,m);pt.frustumCulled=false;pt.renderOrder=5;scene.add(pt)}

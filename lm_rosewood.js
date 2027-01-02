@@ -1,8 +1,8 @@
 // The Chancery Rosewood, formerly the United States Embassy (Eero Saarinen, 1960; rebuilt behind its fronts by David Chipperfield Architects, 2025), Grosvenor Square.
 // Measured from three photographs of the old building and three of the finished hotel, solved together with the surveyed outline: one module is a window, 1.724 m; 52 to the square, 28 to each side.
 // s runs along a wall from its left-hand corner, d outward from the stone face, h above sea level.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{glass,sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{glass,sign}from'./facade.js?v=aeb3b9e0';
 const KEY='rosewood',ID=9639,Q=[[-2091.06,115.79],[-2116.09,201.86],[-2161.88,188.61],[-2136.85,102.54]];
 export const AT=[-2126,152];
 const N=[52,28,52,28];                       // modules on the front, north, west and south sides
@@ -12,7 +12,7 @@ const TB=33.7,CF=-2.2,GP=-2.95,BD=[28.35,29.07]; // foot of the beams, column fa
 const F0=26.87,PL={a:36.3,z:53.3,d:8.1,n:5,r:.42}; // the platform before the doors and its steps on three sides
 const CN={a:33.3,z:56.5,d:10.7,y0:30.75,y1:31.17,hub:30.0,ps:[39.1,50.7],pd:4.75}; // the gilt canopy on its two posts
 const P1=58.9,P2=60.8;                       // golden pavilion and the plant above it
-const STN=[224,222,215],STD=[206,203,194],FLU=[208,204,194],COL=[218,215,207],SOF=[216,213,206],GOLD=[172,146,84],GOLDP=[200,178,122],BRZ=[92,80,56],DK=[40,42,44],FRM=[52,50,46],FRG=[150,126,70],GRY=[150,146,138];
+const STN=[224,222,215],STD=[206,203,194],FLU=[208,204,194],COL=[218,215,207],SOF=[216,213,206],GOLD=Object.assign([172,146,84],{mt:.95}),GOLDP=[200,178,122],BRZ=Object.assign([92,80,56],{mt:.8}),DK=[40,42,44],FRM=[52,50,46],FRG=[150,126,70],GRY=[150,146,138];
 const set=(B,m,c,f=0)=>{B.m=m;B.c=c;B.flag=f};
 const at=(i,s,d)=>{const a=Q[i],b=Q[(i+1)%4],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l];return[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d]};
 // the rectangle moved outward by d (inward when negative)

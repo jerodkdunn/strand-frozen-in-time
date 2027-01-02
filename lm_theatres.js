@@ -1,9 +1,9 @@
 // The Palace Theatre, Cambridge Circus (T. E. Collcutt and G. H. Holloway, 1888-91, built as the Royal English Opera House). Survey building 27453.
 // Levels are metres above the sea. Plan, storeys and openings were measured on pictures of the four walls drawn flat from street photographs with solved
 // cameras; roofs come from the national laser survey. The front is a hollow curve struck from a point on the circus, 21.98 m away.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,E}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 export const NUM=[27453];
 const PI=Math.PI,rad=a=>a*PI/180,cos=Math.cos,sin=Math.sin;
 // ---- plan
@@ -20,7 +20,7 @@ const T={t1:{c:[-511.07,342.08],rot:312.9,f:[-3,-2,-1,0,1]},t2:{c:S(11.83,-.99),
   t6:{c:[-475.85,374.61],rot:0,f:[-2,-1,0,1,2]},n6:{c:[-484.5,391.7],rot:8.4,f:[-1,0,1,2,3]},n5:{c:RO(10.5,-1.108),rot:RO.ang+22.5,f:[-1,0]}};
 const octV=(o,r=AP)=>k=>{const a=rad(o.rot+22.5+45*(k-1));return[o.c[0]+r*W8*cos(a),o.c[1]+r*W8*sin(a)]};
 // ---- colours
-const BR=[140,84,67],BRD=[118,74,58],TC=[196,156,132],TCD=[162,126,106],TCW=[206,178,158],SOOT=[112,94,80],ROOF=[96,86,80],GREY=[128,126,120],IRON=[20,21,22],FRM=[38,40,40],STN=[150,120,88],PLN=[18,17,17],DOOR=[92,38,24],OAK=[142,86,40],GILT=[214,176,104],TILE=[104,84,70],DARK=[16,15,15];
+const BR=[140,84,67],BRD=[118,74,58],TC=[196,156,132],TCD=[162,126,106],TCW=[206,178,158],SOOT=[112,94,80],ROOF=[96,86,80],GREY=[128,126,120],IRON=[20,21,22],FRM=[38,40,40],STN=[150,120,88],PLN=[18,17,17],DOOR=[92,38,24],OAK=[142,86,40],GILT=Object.assign([214,176,104],{mt:.95}),TILE=[104,84,70],DARK=[16,15,15];
 const OUT=()=>{const p=[];for(let s=0;s<50;s+=5)p.push(S(s,.1));p.push(T.t6.c.map((v,i)=>v+(i?0:1.5)));for(let s=1.3;s<18.4;s+=2)p.push(arcAt(s,.1));p.push([-483.1,392.3],RO(0,.1),RO(43.9,.1),GR(0,.1),GR(27.5,.1),[-512.4,341.2]);return p};
 export function plan(ctx){claim(ctx,NUM,'theatres',[OUT()])}
 export function build(ctx){

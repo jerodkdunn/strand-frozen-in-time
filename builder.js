@@ -38,7 +38,7 @@ export class Builder{
     const c=M.col;c.need(4);c.a[c.n++]=this.c[0];c.a[c.n++]=this.c[1];c.a[c.n++]=this.c[2];c.a[c.n++]=Math.max(0,Math.min(255,ao*this.ao*255));
     const t=M.uv;t.need(2);t.a[t.n++]=u;t.a[t.n++]=w;
     const l=M.lm;l.need(2);l.a[l.n++]=lu*65535;l.a[l.n++]=lv*65535;
-    const m=M.mat;m.need(4);m.a[m.n++]=this.m;m.a[m.n++]=this.emis;m.a[m.n++]=this.p2||0;m.a[m.n++]=this.flag;
+    const m=M.mat;m.need(4);m.a[m.n++]=this.m;m.a[m.n++]=this.emis;const mt=this.flag||!/^(hi|lo|base|hero|stand)/.test(M.kind)?0:this.c.mt||0;m.a[m.n++]=mt?mt*255:this.p2||0;m.a[m.n++]=mt?23:this.flag; // 23: bare metal, how much of it in the spare byte
     return i
   }
   tri(a,b,c){const I=this.M.idx;I.need(3);if(!this.raw){const p=this.M.pos.a,n=this.M.nrm.a,A=a*3,Bq=b*3,C=c*3,ux=p[Bq]-p[A],uy=p[Bq+1]-p[A+1],uz=p[Bq+2]-p[A+2],vx=p[C]-p[A],vy=p[C+1]-p[A+1],vz=p[C+2]-p[A+2];const d=(uy*vz-uz*vy)*(n[a*4]+n[b*4]+n[c*4])+(uz*vx-ux*vz)*(n[a*4+1]+n[b*4+1]+n[c*4+1])+(ux*vy-uy*vx)*(n[a*4+2]+n[b*4+2]+n[c*4+2]);if(d<0){const t=b;b=c;c=t}}I.a[I.n++]=a;I.a[I.n++]=b;I.a[I.n++]=c;

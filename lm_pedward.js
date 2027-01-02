@@ -1,8 +1,8 @@
 // The Prince Edward Theatre, Old Compton Street (E. A. Stone, 1930), and the small houses of Soho round it: Frith Street on both sides with Ronnie Scott's and Bar Italia,
 // Old Compton Street and the corner of Greek Street. Read from street photographs of 2026 whose cameras were solved together against the survey walls; levels are metres above the sea.
-import{MAT,Frame}from'./builder.js?v=2d380640';
-import{kit,claim,inset}from'./lm_picc_kit.js?v=2d380640';
-import{sign}from'./facade.js?v=2d380640';
+import{MAT,Frame}from'./builder.js?v=aeb3b9e0';
+import{kit,claim,inset}from'./lm_picc_kit.js?v=aeb3b9e0';
+import{sign}from'./facade.js?v=aeb3b9e0';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const line=(a,b)=>{const l=hyp(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d=0)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;return P};
 // ---- the theatre's ground plan
@@ -12,7 +12,7 @@ export const NUM=[27275,27269,27270,27274,27273,27272,27271,27279,27280,27278,27
 // Frith Street east side, its west side, and the north side of Old Compton Street, as wall lines with the street on the right of travel
 const FE=line([-620.9,444.88],[-595.51,387.46]),FW0=line([-607.6,388.64],[-622.83,424.5]),OW=line([-595.51,387.46],[-575.12,399.59]),OS=line([-549.6,400.61],[-570.82,387.63]),GS=line([-543.6,387.68],[-549.6,400.61]),PA=line([-535.774,408.467],[-539.61,406.89]),PB=line([-539.61,406.89],[-536.33,398.24]),IG=line([-550.41,432.41],[-544.68,418.71]),IO=line([-543.99,418.23],[-538.94,421.3]);
 export function plan(ctx){claim(ctx,NUM,'pedward',[BODY,WING,[FE(0),FE(62.7),OW(23),[-588,418],[-599,451]],[FW0(0),FW0(32.6),FW0(32.6,-14),FW0(0,-14)],[OS(0),OS(24.8),OS(24.8,-13),OS(0,-13)],[PA(-5.3),PA(4.1),PB(9.2),PA(-5.3,-9)],[IG(0),IG(14.8),IO(0),IO(5.9),[-543,435]]])}
-const BRK=[75,67,62],BRD=[61,54,50],GRN=[69,46,38],GRD=[56,36,32],BRZ=[78,67,50],BRZD=[52,30,25],WHT=[232,232,226],SHT=[40,98,86],TAU=[150,132,124],TIM=[66,44,34],SLT=[84,99,103],IRON=[26,26,28],GLD=[176,138,74],CRM=[244,204,92],RDD=[118,44,36],FRM=[104,104,100],LEAD=[120,126,128],BOWL=[72,55,45];
+const BRK=[75,67,62],BRD=[61,54,50],GRN=[69,46,38],GRD=[56,36,32],BRZ=Object.assign([78,67,50],{mt:.8}),BRZD=[52,30,25],WHT=[232,232,226],SHT=[40,98,86],TAU=[150,132,124],TIM=[66,44,34],SLT=[84,99,103],IRON=[26,26,28],GLD=[176,138,74],CRM=[244,204,92],RDD=[118,44,36],FRM=[104,104,100],LEAD=[120,126,128],BOWL=[72,55,45];
 export function build(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,mld,run,slab,wall,jamb,back,pane,arc,ring,disc,box,teeth,poly,slope,iron}=K;
   B.R=null;B.ao=1;B.flag=0;B.emis=0;B.p2=0;
