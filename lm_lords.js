@@ -1,10 +1,10 @@
 // Lord's Cricket Ground: the turf with its slope, the Pavilion (Thomas Verity, 1890), the stands round the field, the Media Centre, and the Grace Gates.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{glass,sign}from'./facade.js?v=dd270d3e';
-import{pane,P,UV,K,mt,sel,baked,face,sheet,patch,box,bar,lathe,poly,Line,tier,hyp,lerp,cl,O,U,V}from'./lm_lords_kit.js?v=dd270d3e';
-import{pavilion}from'./lm_lords_pav.js?v=dd270d3e';
-import{stands}from'./lm_lords_st.js?v=dd270d3e';
-import{extras,NURS}from'./lm_lords_ex.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{glass,sign}from'./facade.js?v=3d391b97';
+import{pane,P,UV,K,mt,sel,baked,face,sheet,patch,box,bar,lathe,poly,Line,tier,hyp,lerp,cl,O,U,V}from'./lm_lords_kit.js?v=3d391b97';
+import{pavilion}from'./lm_lords_pav.js?v=3d391b97';
+import{stands}from'./lm_lords_st.js?v=3d391b97';
+import{extras,NURS}from'./lm_lords_ex.js?v=3d391b97';
 const WHITE=[232,233,230],CONC=[178,174,164],STEEL=[206,209,210],DARK=[46,48,50],SHADE=[92,94,96];
 // survey numbers of what is drawn here instead
 const MINE=new Set([16524,16496,16490,16491,16495,16497,16503,16504,16529,16522]);

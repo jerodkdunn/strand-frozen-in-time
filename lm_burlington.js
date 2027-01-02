@@ -1,10 +1,10 @@
 // Burlington House, Piccadilly: the gatehouse range and side wings (Banks & Barry, 1868-73), the old house across the court (Campbell, c. 1717, with
 // Smirke's third storey of 1873). Burlington Arcade is lm_arcades.js. Survey building 25158.
 // Levels are metres above the sea, measured from eleven photographs whose cameras were solved together (tools/burl_measure.py, burl_court.py, burl_main.py).
-import{MAT}from'./builder.js?v=dd270d3e';
-import{kit,claim,E}from'./lm_picc_kit.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
-import{flag}from'./palace.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{kit,claim,E}from'./lm_picc_kit.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
+import{flag}from'./palace.js?v=3d391b97';
 const line=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],P=(s,d)=>[a[0]+t[0]*s+t[1]*d,a[1]+t[1]*s-t[0]*d];P.L=l;P.inv=(x,y)=>[(x-a[0])*t[0]+(y-a[1])*t[1],(x-a[0])*t[1]-(y-a[1])*t[0]];P.hd=Math.atan2(t[1],-t[0])*57.2958;return P};
 // S: along Piccadilly from the west corner, d out into the street. M: along the old house, d out into the court
 const S=line([-1165.12,-160.29],[-1101.61,-126.99]),M=line(S(10.6,-64.3),S(52.3,-66.4));

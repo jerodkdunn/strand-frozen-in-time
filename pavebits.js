@@ -1,7 +1,9 @@
 // the small change of a London pavement: dimpled slabs behind the kerb at crossings, glass cellar lights and strips of setts along the shopfronts,
 // mended squares, and the round iron coal plates in front of the old terraces. All laid a centimetre proud of the paving, none of it baked.
-import{MAT,rng}from'./builder.js?v=dd270d3e';
+import{MAT,rng}from'./builder.js?v=3d391b97';
 const inP=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+// streets given over to people on foot, laid in setts between granite edges: the middle line and how wide
+const SETTED=[[[[-103,370],[-76.5,331],[-40,280]],4.7]];
 export function paveBits(ctx){
   const{B,D,un,area}=ctx,raw=(x,y)=>ctx.raw(x,y),cm=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i]/100,r[i+1]/100]);return o};
   // the roads, in squares of 40 m for quick asking
@@ -12,8 +14,10 @@ export function paveBits(ctx){
   const kerb=(x,y)=>{let d=9,q=null;for(const i of G.get(key(x,y))||[]){const[a,b]=E[i],u=b[0]-a[0],v=b[1]-a[1],l=u*u+v*v||1e-9,t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/l)),e=Math.hypot(a[0]+u*t-x,a[1]+v*t-y);if(e<d){d=e;q=[a[0]+u*t,a[1]+v*t,u/Math.sqrt(l),v/Math.sqrt(l)]}}return q&&[d,...q]};
   const hole=(x,y)=>(D.holes||[]).some(h=>Math.hypot(h[0]-x,h[1]-y)<Math.max(h[3],h[4])*.6+.4);
   // a flat piece: o corner, along (ux,uy) for l, out (nx,ny) for w
-  const flat=(o,ux,uy,nx,ny,l,w,up,u0=0,v0=0)=>{B.sel(Math.floor(o[0]/160)*160+80,Math.floor(o[1]/160)*160+80,'marks');const V=[[0,0],[l,0],[l,w],[0,w]].map(([s,t])=>{const x=o[0]+ux*s+nx*t,y=o[1]+uy*s+ny*t;return B.v(x,y,raw(x,y)+up,0,0,1,u0+s,v0+t,0,0,1)});B.tri(V[0],V[1],V[2]);B.tri(V[0],V[2],V[3])};
+  const flat=(o,ux,uy,nx,ny,l,w,up,u0=0,v0=0,turn=0)=>{B.sel(Math.floor(o[0]/160)*160+80,Math.floor(o[1]/160)*160+80,'marks');const V=[[0,0],[l,0],[l,w],[0,w]].map(([s,t])=>{const x=o[0]+ux*s+nx*t,y=o[1]+uy*s+ny*t;return B.v(x,y,raw(x,y)+up,0,0,1,turn?v0+t:u0+s,turn?u0+s:v0+t,0,0,1)});B.tri(V[0],V[1],V[2]);B.tri(V[0],V[2],V[3])};
   const f0=B.flag,b0=B.bake,r=rng(D.b.length*7+11);B.flag=22;B.bake=false;B.ao=1;B.emis=0;
+  {const X=D.box||[-560,-400,500,340];for(const[L,w]of SETTED){let run=0;for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l,n=Math.round(l/1.2);for(let k=0;k<n;k++){const s0=l*k/n,g=l/n,x=a[0]+ux*s0,y=a[1]+uy*s0;if(x<X[0]||x>=X[2]||y<X[1]||y>=X[3]||onRoad(x+ux,y+uy))continue;
+      B.m=MAT.SETT;B.c=[112,108,104];for(const h of[1,0])flat([x-uy*h*w/2,y+ux*h*w/2],ux,uy,uy,-ux,g,w/2,.009,run+s0,-h*w/2,1);B.m=MAT.GRANITE;B.c=[150,147,143];for(const h of[-w/2,w/2+.3])flat([x-uy*h,y+ux*h],ux,uy,uy,-ux,g,.3,.0105,run+s0,0)}run+=l}}}
   // crossings: where two rows of studs meet a kerb side by side
   {const L=D.mk.filter(m=>m[0]===2).map(m=>cm(m[1])),N=[];L.forEach((p,k)=>{for(const[a,b]of[[p[0],p[p.length-1]],[p[p.length-1],p[0]]]){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l>2.5)N.push([a,[(a[0]-b[0])/l,(a[1]-b[1])/l],k])}});const used=new Set();
     for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const[a,d,k]=N[i],[b,e,m]=N[j];if(k===m||used.has(i)||used.has(j))continue;const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1.7||l>5.5||d[0]*e[0]+d[1]*e[1]<.95||Math.abs((b[0]-a[0])*d[0]+(b[1]-a[1])*d[1])>1.6)continue;
@@ -33,4 +37,12 @@ export function paveBits(ctx){
     }}
   function coal(x,y){B.sel(Math.floor(x/160)*160+80,Math.floor(y/160)*160+80,'marks');const n=B.low?8:14,z=(R,up,c,m)=>{B.m=m;B.c=c;const h=raw(x,y)+up,o=B.v(x,y,h,0,0,1,x,y,0,0,1),V=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;V.push(B.v(x+Math.cos(t)*R,y+Math.sin(t)*R,h,0,0,1,x+Math.cos(t)*R,y+Math.sin(t)*R,0,0,1))}for(let i=0;i<n;i++)B.tri(o,V[i],V[(i+1)%n])};
     if(!B.low)z(.235,.008,[104,101,97],MAT.STUCCO);z(.17,.0115,[62,60,57],MAT.METAL);if(!B.low)z(.045,.0135,[92,88,82],MAT.PLAIN)}
+  // the square of soil or bound gravel every street tree stands in, laid along the kerb; only where the ground there is paved
+  ctx.pits=T=>{const g0=B.flag,q0=B.bake;B.flag=22;B.bake=false;B.ao=1;B.emis=0;const M=new Map(),k2=(x,y)=>(x>>3)+','+(y>>3),ok=new Uint8Array(T.length),V=D.g.v,I=D.g.i;T.forEach((t,i)=>{const k=k2(t[0],t[1]);(M.get(k)||M.set(k,[]).get(k)).push(i)});
+    for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ax=V[a]/100,ay=V[a+1]/100,bx=V[b]/100,by=V[b+1]/100,cx=V[c]/100,cy=V[c+1]/100,t=V[a+2],x0=Math.min(ax,bx,cx),x1=Math.max(ax,bx,cx),y0=Math.min(ay,by,cy),y1=Math.max(ay,by,cy),good=t===0||t===3||t===14;if(t===1||t===7)continue;
+      for(let u=x0>>3;u<=x1>>3;u++)for(let v=y0>>3;v<=y1>>3;v++)for(const j of M.get(u+','+v)||[]){const[x,y]=T[j];if(x<x0||x>x1||y<y0||y>y1)continue;if(inP([[ax,ay],[bx,by],[cx,cy]],x,y))ok[j]|=good?1:2}}
+    T.forEach(([x,y],i)=>{if(ok[i]!==1||onRoad(x,y))return;const q=rng(Math.round(x*7+y*13)),K=kerb(x,y);let ux=1,uy=0,nx=0,ny=1,w=1.05+(q()*3|0)*.15,d=w,o=-w/2;const sort=q();if(sort>.93)return;
+      if(K&&K[0]<8){ux=K[3];uy=K[4];nx=x-K[1];ny=y-K[2];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if(l<.55)return;if(l-w/2<.36)o=.36-l;if(Math.abs(nx*ux+ny*uy)>.2){nx=-uy;ny=ux;if((x-K[1])*nx+(y-K[2])*ny<0){nx=-nx;ny=-ny}}}
+      const at=(s,t)=>[x+ux*s+nx*t,y+uy*s+ny*t];if([[-w/2,o],[w/2,o],[w/2,o+d],[-w/2,o+d]].some(c=>onRoad(...at(...c))||hole(...at(...c))))return;
+      B.m=MAT.GRANITE;B.c=[140,137,132];flat(at(-w/2-.1,o-.1),ux,uy,nx,ny,w+.2,d+.2,.0085);B.m=MAT.TARMAC;B.c=sort<.56?[88,72,55]:sort<.84?[158,134,99]:[104,101,96];flat(at(-w/2,o),ux,uy,nx,ny,w,d,.0115)});B.flag=g0;B.bake=q0};
   B.flag=f0;B.bake=b0}

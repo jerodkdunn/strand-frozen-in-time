@@ -1,9 +1,9 @@
 // Street's Gothic for the Royal Courts of Justice: walls with pointed lights, shafts, linked hoods, bartizans, slate roofs. Shared by the lm_rcj*.js files.
 // Local axes: u runs east along the Strand front, v runs north into the building. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{glass}from'./facade.js?v=dd270d3e';
-import{arc,prism,pan,plain}from'./gothic.js?v=dd270d3e';
-import{lump}from'./orders.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{glass}from'./facade.js?v=3d391b97';
+import{arc,prism,pan,plain}from'./gothic.js?v=3d391b97';
+import{lump}from'./orders.js?v=3d391b97';
 export const AN=18.1526*Math.PI/180,O=[653.8,424.1],U=[Math.cos(AN),Math.sin(AN)],V=[-U[1],U[0]];
 export const P=(u,v)=>[O[0]+U[0]*u+V[0]*v,O[1]+U[1]*u+V[1]*v],loc=(x,y)=>[(x-O[0])*U[0]+(y-O[1])*U[1],(x-O[0])*V[0]+(y-O[1])*V[1]];
 export const STONE=[190,182,165],GREY=[158,153,142],RED=[116,72,60],GRAN=[116,78,66],CARV=[150,137,115],SHD=[122,114,100],SLATE=[74,78,88],SLB=[92,89,84],LEADC=[150,154,158],IRON=[30,31,34],DARK=[24,25,28],BAND=[124,112,92];

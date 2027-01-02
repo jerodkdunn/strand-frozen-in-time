@@ -1,9 +1,9 @@
 // Mason's tools shared by the north side of Leicester Square: carved panels, wreathed ovals, balusters, casements, mansards, plain backs.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
-import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=dd270d3e';
-import{frond,band as strap,scroll,boss,badge}from'./lm_haymarket_orn.js?v=dd270d3e';
-import{S,PI,cos,sin,hyp,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet}from'./lm_haymarket_kit.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
+import{sweep,arc,line,qn}from'./lm_npg_kit.js?v=3d391b97';
+import{frond,band as strap,scroll,boss,badge}from'./lm_haymarket_orn.js?v=3d391b97';
+import{S,PI,cos,sin,hyp,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet}from'./lm_haymarket_kit.js?v=3d391b97';
 export{MAT,Frame,sign,sweep,arc,line,qn,frond,strap,scroll,boss,badge,S,PI,cos,sin,hyp,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet};
 let sd=11;export const seed=()=>sd+=7;export const reseed=()=>{sd=11};
 export const bx=(f,a,b,y0,y1,d0,d1,s='flrtb',ao)=>S.B.box(f,a,b,y0,y1,d0,d1,s,ao);

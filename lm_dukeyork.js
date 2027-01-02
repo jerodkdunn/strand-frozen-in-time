@@ -1,6 +1,6 @@
 // The Duke of York Column and Steps (Benjamin Dean Wyatt, 1831-34), King George III in Cockspur Street (Matthew Cotes Wyatt, 1836)
 // and the Royal Marines memorial in the Mall (Adrian Jones, 1903). Set out from photographs whose cameras were solved together.
-import{Frame,MAT}from'./builder.js?v=dd270d3e';import{sign}from'./facade.js?v=dd270d3e';
+import{Frame,MAT}from'./builder.js?v=3d391b97';import{sign}from'./facade.js?v=3d391b97';
 const PI=Math.PI,S1=1/2048,cor=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 // ---- a set-out: local u to the right and v toward whoever looks at the front, h above the base level
 function place(cx,cy,hd,G){const a=hd*PI/180,N=[Math.sin(a),Math.cos(a)],T=[-N[1],N[0]];return{cx,cy,hd,G,T,N,W:(u,v)=>[cx+u*T[0]+v*N[0],cy+u*T[1]+v*N[1]],D:(a,b)=>[a*T[0]+b*N[0],a*T[1]+b*N[1]],inv:(x,y)=>{x-=cx;y-=cy;return[x*T[0]+y*T[1],x*N[0]+y*N[1]]}}}

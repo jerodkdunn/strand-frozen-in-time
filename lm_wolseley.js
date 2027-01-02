@@ -2,11 +2,11 @@
 // Set out from six street photographs whose cameras were solved together with the surveyed corners (tools/measure/solve_wolseley.py).
 // FP is the Piccadilly front: s runs from the Ritz side (0) to the Arlington Street corner (24.15). FA is the Arlington Street front, from the corner (0) to 23.46.
 // Heights are metres above the sea. d is measured out from the surveyed wall line.
-import{MAT}from'./builder.js?v=dd270d3e';
-import{claim,inset}from'./lm_picc_kit.js?v=dd270d3e';
-import{ug}from'./lm_ug_kit.js?v=dd270d3e';
-import{corinthian}from'./orders.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{claim,inset}from'./lm_picc_kit.js?v=3d391b97';
+import{ug}from'./lm_ug_kit.js?v=3d391b97';
+import{corinthian}from'./orders.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
 export const NUM=[25226];
 const PB=[-1265.23,-251.05],PA=[-1285.69,-263.89],PD=[-1272.87,-283.54],P1=[-1256.69,-273.16],P2=[-1253.83,-271.15],P3=[-1260.25,-260.82];
 const STONE=[201,195,183],STONED=[172,165,150],BRONZE=[30,31,32],SPAN=[58,61,64],IRON=[24,26,27],GOLD=[150,122,66],LEAD=[112,115,118],SLATE=[104,98,94];

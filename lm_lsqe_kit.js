@@ -1,7 +1,7 @@
 // Shared hands for the east side of Leicester Square: fronts with cut openings, sash and casement bars, lettering in relief, plain backs and roofs.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
-import{kit,E}from'./lm_picc_kit.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
+import{kit,E}from'./lm_picc_kit.js?v=3d391b97';
 export{E,MAT,Frame,sign};
 export function hands(ctx){
   const K=kit(ctx),{B,low,set,bake,fr,at,fine,op,wall,jamb,pane,box,slab}=K,P=MAT.PLAIN;

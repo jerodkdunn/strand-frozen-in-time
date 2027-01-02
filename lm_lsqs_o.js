@@ -1,5 +1,5 @@
 // The Londoner (2021) with the Odeon Luxe under its corner: white stone piers, windows cut slantwise into cobalt glazed tile, a fin-clad block over a curved glass foyer.
-import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=dd270d3e';import{union}from'./lm_clubs_kit.js?v=dd270d3e';
+import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=3d391b97';import{union}from'./lm_clubs_kit.js?v=3d391b97';
 const P=[[-575.06,1.91],[-575.71,.07],[-557.17,-40.64],[-556.19,-41.05],[-516.46,-32.55],[-515.87,-30.95],[-522.9,5.06],[-521.74,6.22],[-522.78,16.82],[-524.53,17.6],[-534.11,14.53],[-534.88,12.63],[-573.74,2.95],[-573.52,2.16]];
 const ST=[214,209,197],BL=[25,36,90],BZ=[92,78,62],DK=[30,28,27],G=15.6,WT=44.3,TP=49.7,SG=21.9,BD=23.2;
 export function londonerBuild(ctx){const K=local(ctx,[0,0],0,'hero'),{B,low}=K,st=(k=1)=>K.mt(MAT.ASHLAR,ST,k),bz=(k=1)=>K.mt(MAT.PLAIN,BZ,k),bl=(k=1)=>K.mt(MAT.GRANITE,BL,k);let sd=7;K.bare=(a,b)=>{const F=new Frame([a,b]);F.R=null;return F};

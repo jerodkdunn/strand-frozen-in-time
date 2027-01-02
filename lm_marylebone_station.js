@@ -1,8 +1,8 @@
 // Marylebone station (1899, H. W. Braddock for the Great Central Railway): the red brick and terracotta front on Melcombe Place, the concourse and the train shed.
 // Footprints from the survey, heights from the laser survey. Axes here are the map's own: x east, y north.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{kit}from'./lm_marylebone_kit.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{kit}from'./lm_marylebone_kit.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
 const PI=Math.PI,BR=[130,72,55],TC=[196,150,98],SL=[62,68,82],LD=[120,126,132];
 export const Q={w:[-2858.79,1395.2],c0:[-2853.82,1386.51],c1:[-2850.12,1384.97],c2:[-2845.14,1386.39],p0:[-2832.47,1389.98],p1:[-2821.52,1393.1],k2:[-2845.14,1386.39],k3:[-2842.6,1390.07],m1:[-2807.58,1397.75],m2:[-2795.52,1401.48],m3:[-2796.15,1403.57],e0:[-2766.11,1413.32],e1:[-2765.62,1411.94],e2:[-2755.68,1414.63],e3:[-2767.34,1454.63]};
 // level footways in front of the building: origin, direction, from a to b along it, d0 to d1 back from it, height at each end

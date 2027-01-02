@@ -1,10 +1,10 @@
 // The Queen's Tower, Imperial College (T. E. Collcutt, 1887-93): what is left of the Imperial Institute, standing free on the Queen's Lawn.
 // Measured off two photographs solved together from the corners of its ten stages; 87 m from the lawn to the tip of the finial.
 // Four like faces: i = 0 west, 1 north (the door), 2 east, 3 south; t metres along a face from its middle, o metres out from the axis.
-import{MAT}from'./builder.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
-import{GK}from'./lm_gore_kit.js?v=dd270d3e';
-import{claim}from'./lm_picc_kit.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
+import{GK}from'./lm_gore_kit.js?v=3d391b97';
+import{claim}from'./lm_picc_kit.js?v=3d391b97';
 const LOOK={brick:[MAT.BRICK,[108,62,46]],red:[MAT.PLAIN,[106,58,42]],stone:[MAT.ASHLAR,[180,172,154]],st:[MAT.PLAIN,[184,176,158]],white:[MAT.PLAIN,[176,168,150]],copper:[MAT.PLAIN,[74,122,102]],lead:[MAT.LEAD,[120,126,130]],iron:[MAT.PLAIN,[34,33,34]],dark:[MAT.PLAIN,[40,34,32]],step:[MAT.YORK,[142,130,110]],oak:[MAT.PLAIN,[88,54,32]],soot:[MAT.PLAIN,[138,132,122]],lion:[MAT.PLAIN,[176,170,158]],kerb:[MAT.YORK,[150,146,136]],pale:[MAT.PLAIN,[190,184,170]],old:[MAT.PLAIN,[132,126,112]]};
 const C=[-3766.18,-1271.63],S=[.1098,-.99395],E=[.99395,.1098],DT=[S,[-E[0],-E[1]],[-S[0],-S[1]],E],DO=[[-E[0],-E[1]],[-S[0],-S[1]],E,S];
 const pt=(i,t,o)=>[C[0]+DT[i][0]*t+DO[i][0]*o,C[1]+DT[i][1]*t+DO[i][1]*o],{PI,sin,cos,min,max,round,abs,SQRT2}=Math,G=9.5,P0=11.25;

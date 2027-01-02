@@ -1,9 +1,9 @@
 // The Pall Mall clubs: the Athenaeum (Decimus Burton, 1830), the Travellers (Charles Barry, 1832) and the Reform (Barry, 1841), side by side
 // between Waterloo Place and Carlton Gardens. Street fronts and the Waterloo Place side are measured from matched photographs; the garden
 // fronts of the Travellers and the Reform are set out from the survey and from what can be seen of them over the trees.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{glass,sign}from'./facade.js?v=dd270d3e';
-import{kit,carve,sh,FIG,HORSE,union,level}from'./lm_clubs_kit.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{glass,sign}from'./facade.js?v=3d391b97';
+import{kit,carve,sh,FIG,HORSE,union,level}from'./lm_clubs_kit.js?v=3d391b97';
 const NUM=[28366,28365,24896];
 const CR=[222,208,180],CR2=[205,189,156],PS=[186,178,160],BLUE=[40,70,98],IRON=[24,26,27],WHITE=[236,233,224],LEAD=[118,122,124],STN=[160,152,136],TILE=[138,112,90],SL=[92,98,106];
 const inP=(p,[x,y])=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};

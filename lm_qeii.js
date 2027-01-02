@@ -1,8 +1,8 @@
 // Queen Elizabeth II Centre, Broad Sanctuary (Powell Moya & Partners, 1981-86). South front measured from five street photos with solved cameras (Mapillary, CC BY-SA 4.0): fins every 9.60 m, levels good to about 0.3 m.
 // Other sides follow the same levels; their lower floors are only glimpsed.
 // Local axes: u runs east along Broad Sanctuary, v runs north; the origin is the south-west corner. Heights are metres above sea level.
-import{kit}from'./lm_mch_kit.js?v=dd270d3e';
-import{glass,sign}from'./facade.js?v=dd270d3e';
+import{kit}from'./lm_mch_kit.js?v=3d391b97';
+import{glass,sign}from'./facade.js?v=3d391b97';
 const O=[-473.76,-1062.65],NUM=[23365,23366];
 const CONC=[196,191,180],WHITE=[226,226,220],LEADC=[132,138,144],LEADD=[108,105,97],DARK=[30,33,36],FR=[54,58,62],STEEL=[150,153,154];
 const Z={g:3.2,b2:8.4,t2:10.1,b3:12.3,t3:13.85,sof:16.65,sill:17.25,g3:19.3,l3:21.9,ea:22.5,rt:24.5,g5:26.2,s5:27.05,p5:28.15,g6:29.4,eu:30.0,ru:32.0,pl:35.1,pt:36.2};

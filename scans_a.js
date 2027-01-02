@@ -1,5 +1,5 @@
 // see scanned.js. Plinths are drawn here from the measurements of the scans; u runs to the figure's right, v the way it faces.
-import{Frame,MAT,rng}from'./builder.js?v=dd270d3e';import{sign}from'./facade.js?v=dd270d3e';
+import{Frame,MAT,rng}from'./builder.js?v=3d391b97';import{sign}from'./facade.js?v=3d391b97';
 const R=Math.PI/180;
 const face=(x,y,hd)=>{const a=hd*R,f=[Math.sin(a),Math.cos(a)];return(u,v)=>[x+f[1]*u+f[0]*v,y-f[0]*u+f[1]*v]};
 const rect=(W,w,d,u=0,v=0)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(p=>W(p[0]+u,p[1]+v));

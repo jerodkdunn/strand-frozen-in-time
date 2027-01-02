@@ -1,10 +1,10 @@
 // The old Royal College of Organists, 26 Kensington Gore (H. H. Cole, 1874-75), facing the Albert Hall: cream plaster scratched all over with
 // ornament (F. W. Moody), three stacks of dark timber windows, the middle one on a canted bay. Measured off two photographs solved against the survey.
 // s metres north along the front from its south corner, d metres out from the wall, heights in metres above sea level.
-import{MAT}from'./builder.js?v=dd270d3e';
-import{glass,sign}from'./facade.js?v=dd270d3e';
-import{GK}from'./lm_gore_kit.js?v=dd270d3e';
-import{claim}from'./lm_picc_kit.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{glass,sign}from'./facade.js?v=3d391b97';
+import{GK}from'./lm_gore_kit.js?v=3d391b97';
+import{claim}from'./lm_picc_kit.js?v=3d391b97';
 const WOOD=[42,30,27],LOOK={plas:[MAT.PLAIN,[166,154,124]],wood:[MAT.PLAIN,WOOD],brown:[MAT.PLAIN,[84,66,58]],red:[MAT.PLAIN,[108,62,54]],grey:[MAT.PLAIN,[66,60,54]],ink:[MAT.PLAIN,[152,142,116]],fig:[MAT.PLAIN,[164,146,112]],gilt:[MAT.PLAIN,[118,98,58]],stone:[MAT.PLAIN,[160,150,126]],white:[MAT.PLAIN,WOOD],slate:[MAT.SLATE||MAT.PLAIN,[84,88,92]],lead:[MAT.LEAD,[104,110,112]],iron:[MAT.PLAIN,[24,24,26]],door:[MAT.PLAIN,[20,20,23]],brick:[MAT.BRICK,[140,74,54]],sand:[MAT.PLAIN,[168,112,66]]};
 const A=[-3862.36,-1005.92],Z=[-3864.27,-987.49],L=18.53,T=[(Z[0]-A[0])/L,(Z[1]-A[1])/L],N=[T[1],-T[0]],wp=(s,d)=>[A[0]+T[0]*s+N[0]*d,A[1]+T[1]*s+N[1]*d];
 const OUT=[A,Z,[-3869.93,-988.07],[-3869.54,-991.94],[-3874.35,-992.43],[-3874.76,-988.38],[-3882.03,-989.13],[-3882.55,-984.11],[-3893.88,-985.27],[-3892.21,-1001.51],[-3891.36,-1001.42],[-3890.59,-1008.81]];

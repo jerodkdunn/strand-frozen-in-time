@@ -1,9 +1,9 @@
 // Tate Britain (Sidney R. J. Smith, 1897) and its Clore Gallery (James Stirling, 1987), set out from matched photographs and the survey outline.
 // Local axes: a runs along the river front from its centre (+ = north-east), o runs out towards the river. Heights are metres above sea level.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{glass,column,pilaster}from'./facade.js?v=dd270d3e';
-import{corinthian,corPilaster,ionic,ionPilaster,lump}from'./orders.js?v=dd270d3e';
-import{gablet}from'./gallery.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{glass,column,pilaster}from'./facade.js?v=3d391b97';
+import{corinthian,corPilaster,ionic,ionPilaster,lump}from'./orders.js?v=3d391b97';
+import{gablet}from'./gallery.js?v=3d391b97';
 const V=[.44327,.89639],N=[.89639,-.44327],O=[-310.51-1.16*V[0]-.85*N[0],-2105.48-1.16*V[1]-.85*N[1]];
 export const NUM=[23266],DONE=["tsphinx","tbritannia","tlion","tunicorn"];
 const P=(a,o)=>[O[0]+V[0]*a+N[0]*o,O[1]+V[1]*a+N[1]*o],loc=(x,y)=>{x-=O[0];y-=O[1];return[x*V[0]+y*V[1],x*N[0]+y*N[1]]};

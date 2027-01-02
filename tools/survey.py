@@ -26,6 +26,7 @@ class Survey:
         mews=unary_union([g.buffer(7) for q,g in C.road if q.get('c') in('service','living_street','track') or any(w in (q.get('n') or '') for w in(' Mews',' Yard',' Court',' Passage',' Alley',' Row'))]+[Polygon()]).difference(unary_union([g.buffer(6) for q,g in C.road if q.get('c') in('primary','secondary','tertiary')]+[Polygon()]))
         z=unary_union([p for p in polys(r.difference(rd.buffer(.1)).intersection(C.solid.buffer(1.6)).difference(mews).buffer(-.2).buffer(.25)) if p.area>3]+[Polygon()]);z=z.difference(rd.buffer(.02))
         if not z.is_empty:k=r.difference(z);r=k.buffer(-.5).buffer(.5).union(k.difference(z.buffer(2))).buffer(.02).buffer(-.02);s.given=z.area;print('pavement given back',round(z.area),'m2')
+        import dejog;r=dejog.smooth(r).intersection(s.REG).buffer(0)
         t=trk.intersection(r.buffer(.3)).buffer(0);r=r.difference(t.buffer(.02)).buffer(0) if not t.is_empty else r
         # the width each way from the middle of every street, measured again to the new kerbs
         bd=r.union(t).buffer(.05);B=shapely.boundary(bd);shapely.prepare(B);P=[]

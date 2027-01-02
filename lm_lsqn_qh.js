@@ -1,9 +1,9 @@
 // Queen's House: white stucco in a French manner, two canted bays, shell-niched gables, a green lantern over the roof, and the arcaded terrace in front.
 // Frame F: square front, s from the west end, d out from the main wall. C = its middle.
-import{ionic}from'./orders.js?v=dd270d3e';
-import{console as bracket}from'./lm_npg_kit.js?v=dd270d3e';
-import{mask}from'./lm_haymarket_orn.js?v=dd270d3e';
-import*as K from'./lm_lsqn_kit.js?v=dd270d3e';
+import{ionic}from'./orders.js?v=3d391b97';
+import{console as bracket}from'./lm_npg_kit.js?v=3d391b97';
+import{mask}from'./lm_haymarket_orn.js?v=3d391b97';
+import*as K from'./lm_lsqn_kit.js?v=3d391b97';
 const{MAT,S,PI,cos,sin,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet,sweep,arc,line,frond,boss,badge,strap,scroll,curl,bx,mo,rect,oc,oval,ring,P3,text,casement,balus,ovalGlass,rings,inset,plain}=K;
 const WT=[238,238,233],WS=[226,226,221],BRN=[112,82,74],DK=[40,42,46],SL=[116,102,90],LEAD=[140,144,146],GRN=[16,48,40],RED=[190,36,46];
 const P0=[-533.88,120.23],T=[.8771,.4803],N=[.4803,-.8771],ST=(s,d=0)=>[P0[0]+T[0]*s+N[0]*(d-.1),P0[1]+T[1]*s+N[1]*(d-.1)];

@@ -1,7 +1,7 @@
 // The Strand Underpass: a narrow ramp between retaining walls in the middle of Lancaster Place, falling to a portal under the Strand.
 // Its walls follow the mapped ones; s and d are the bridge's own axes (see bridge.js), h comes from the survey.
-import{MAT,Frame}from'./builder.js?v=dd270d3e';
-import{bridgePt}from'./bridge.js?v=dd270d3e';
+import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{bridgePt}from'./bridge.js?v=3d391b97';
 const S0=-34,S1=-94.6,TOP=14.5,LOW=9.95,w=s=>2.1+(s+29.5)*(2.7/65.4),e=s=>-2.6+(s+29.2)*(3.1/65.1),T0=.32;
 const A=bridgePt(0,0),P1=bridgePt(1,0),N1=bridgePt(0,1),TX=P1[0]-A[0],TY=P1[1]-A[1],NX=N1[0]-A[0],NY=N1[1]-A[1];
 const lev=s=>s>-36?TOP:LOW+(TOP-LOW)*Math.max(0,(s-S1)/(-36-S1));

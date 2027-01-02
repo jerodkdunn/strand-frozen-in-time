@@ -2,10 +2,10 @@
 // Set out from eight street photographs whose cameras were solved together with the surveyed outline (tools/measure/solve_devonshire.py).
 // Ground plan: x runs east along Piccadilly from the Stratton Street corner (0..60.7), y runs back to Mayfair Place (0..48.5). Heights are metres above the sea.
 // Four six-storey wings stand on the corners; between and behind them rises the tall block, a T in plan. A two-storey front with a shop order runs all the way round.
-import{MAT}from'./builder.js?v=dd270d3e';
-import{claim,E}from'./lm_picc_kit.js?v=dd270d3e';
-import{ug}from'./lm_ug_kit.js?v=dd270d3e';
-import{sign}from'./facade.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{claim,E}from'./lm_picc_kit.js?v=3d391b97';
+import{ug}from'./lm_ug_kit.js?v=3d391b97';
+import{sign}from'./facade.js?v=3d391b97';
 export const NUM=[25274];
 const CS=[-1409.47,-328],CE=[-1361.6,-290.67],CN=[-1390.68,-252.1],CW=[-1439.66,-289.72],X=60.7,Y=48.5;
 const Q=(x,y)=>{const a=x/X,b=y/Y;return[0,1].map(i=>(CS[i]*(1-a)+CE[i]*a)*(1-b)+(CW[i]*(1-a)+CN[i]*a)*b)};

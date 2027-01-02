@@ -1,10 +1,10 @@
 // Instanced street contents. Geometry is built in local space (x right, y forward, h up) with the same Builder.
-import{Builder,MAT,Frame,rng}from'./builder.js?v=dd270d3e';
-import{fleet}from'./vehicles.js?v=dd270d3e';
-import{crowd}from'./crowd.js?v=dd270d3e';
-import{tree,MODELS,crown,LIFT}from'./trees.js?v=dd270d3e';
-import{KIT,KITS}from'./street_kit.js?v=dd270d3e';
-import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=dd270d3e';
+import{Builder,MAT,Frame,rng}from'./builder.js?v=3d391b97';
+import{fleet}from'./vehicles.js?v=3d391b97';
+import{crowd}from'./crowd.js?v=3d391b97';
+import{tree,MODELS,crown,LIFT}from'./trees.js?v=3d391b97';
+import{KIT,KITS}from'./street_kit.js?v=3d391b97';
+import{sculpt,stamp,human,cap,ell,rbox}from'./sdf.js?v=3d391b97';
 const K={PLAIN:0,CAB:1,BUS:2,CAR:3,PERSON:4,METAL:5,EM:6,PHONE:7,WOOD:8,LEAF:9,SHELTER:10,BARK:12,STOP:13};
 function local(fn){const B=new Builder();B.sel(0,0,'p');B.flag=0;B.m=K.PLAIN;B.c=[128,128,128];fn(B);return B.M}
 const bx=(B,x,y,h,w,l,H,ao=1)=>{const F=new Frame([[x-w/2,y-l/2],[x+w/2,y-l/2]]);B.box(F,0,w,h,h+H,-l,0,'flrtb',ao);B.q(F,[0,h,-l],[w,h,-l],[w,h+H,-l],[0,h+H,-l],[0,0,-1])};
@@ -44,7 +44,17 @@ const G={
     for(const[s,z]of[[1,7.86],[-1,6.66]]){M(BK);const X=s*.85,A=[],nA=LQ?5:10;for(let i=0;i<=nA;i++){const t=i/nA*Math.PI*.94;A.push([s*(.44-.41*Math.cos(t)),z+.16+.74*Math.sin(t)*(1-.16*Math.cos(t))])}A.push([X,z+.2]);rod(A,.024);
       if(!LQ){const S=(cx,ch,r,d,a0)=>{const P=[];for(let i=0;i<=12;i++){const a=a0+d*i*.5,k=r*(1-i/15);P.push([cx+s*Math.cos(a)*k,ch+Math.sin(a)*k])}rod(P,.011,4)};S(.19*s,z+.3,.15,1,3.4);S(.34*s,z+.62,.11,-1,2.6);S(.1*s,z+.02,.09,-1,1.2)}
       B.lathe(X,0,[[.03,z+.24],[.05,z+.19],[.09,z+.16],[.1,z+.08],[.17,z+.04],[.27,z-.03],[.325,z-.1],[.325,z-.13],[.28,z-.125]],n);B.m=K.EM;B.c=[255,228,184];B.lathe(X,0,[[0,z-.36],[.09,z-.34],[.16,z-.27],[.19,z-.17],[.19,z-.11]],n)}}),
-  bollard:()=>local(B=>{B.m=K.METAL;B.c=[24,25,27];B.lathe(0,0,[[.13,0],[.13,.1],[.09,.16],[.075,.72],[.1,.76],[.1,.8],[.075,.84],[.09,.92],[.06,1.0],[0,1.02]],10);B.c=[206,202,190];B.lathe(0,0,[[.078,.6],[.078,.68]],10)}),
+  // the borough's bollards, each after its photographs. T: square, black, tapered, close horizontal ribs over a plain foot, low pyramid cap
+  bollardT:()=>local(B=>{B.m=K.METAL;B.c=[25,26,28];const k=Math.SQRT1_2,a={a0:Math.PI/4,a1:Math.PI*2.25},w=h=>(.215-.085*h)*k/.7071,P=[[w(0),0],[w(.02),.3]];if(!LQ)for(let i=0;i<13;i++){const h=.33+i*.043;P.push([w(h)-.011,h],[w(h),h+.013],[w(h),h+.03])}P.push([w(.92),.92]);B.lathe(0,0,P,4,a);B.lathe(0,0,[[w(.92),.92],[w(.92)+.008,.925],[w(.92)+.008,.94],[0,1.0]],4,a)}),
+  // R: round cast iron, spreading foot, two rings, a moulded neck and a button cap
+  bollardR:()=>local(B=>{B.m=K.METAL;B.c=[22,23,25];B.lathe(0,0,LQ?[[.135,0],[.135,.1],[.1,.15],[.086,.72],[.103,.75],[.078,.8],[.09,.9],[0,1.02]]:[[.135,0],[.135,.085],[.12,.1],[.113,.14],[.1,.17],[.096,.33],[.109,.345],[.109,.37],[.095,.385],[.084,.72],[.1,.735],[.102,.76],[.083,.78],[.078,.85],[.098,.875],[.098,.895],[.075,.915],[.053,.935],[.045,.95],[.052,.975],[.04,1.0],[0,1.015]],LQ?8:14)}),
+  // S: brushed steel tube, its top cut on the slant
+  bollardS:()=>local(B=>{B.m=K.METAL;B.c=[150,152,152];const n=LQ?8:16,V=[],T=[];for(let i=0;i<=n;i++){const a=i/n*6.2832,c=Math.cos(a),s=Math.sin(a),h=.95+c*.045;V.push([B.v(c*.085,s*.085,0,c,s,0,0,0,0,0,.7),B.v(c*.085,s*.085,h,c,s,0,0,0,0,0,1)]);T.push(B.v(c*.085,s*.085,h,-.45,0,.89,0,0,0,0,1))}for(let i=0;i<n;i++){B.tri(V[i][0],V[i+1][0],V[i+1][1]);B.tri(V[i][0],V[i+1][1],V[i][1]);if(i)B.tri(T[0],T[i],T[i+1])}}),
+  // P: a plain round black post with a shallow domed top. N: the same, slimmer, with a pale band
+  bollardP:()=>local(B=>{B.m=K.METAL;B.c=[26,27,29];B.lathe(0,0,[[.09,0],[.085,.9],[.082,.93],[.06,.965],[0,.98]],LQ?7:12)}),
+  bollardN:()=>local(B=>{B.m=K.METAL;B.c=[24,25,27];const n=LQ?7:12;B.lathe(0,0,[[.085,0],[.085,.05],[.062,.07],[.058,.62]],n);B.lathe(0,0,[[.058,.68],[.056,.9],[.07,.91],[.07,.93],[.045,.97],[0,.99]],n);B.m=K.PLAIN;B.c=[206,204,196];B.lathe(0,0,[[.063,.62],[.063,.68]],n)}),
+  // W: the black and white wand that keeps cars off a cycle track
+  bollardW:()=>local(B=>{const n=LQ?6:10;B.m=K.PLAIN;B.c=[30,31,32];B.lathe(0,0,[[.1,0],[.1,.02],[.045,.04],[.042,.14]],n);B.lathe(0,0,[[.042,.62],[.042,.78],[0,.79]],n);B.c=[214,214,208];B.lathe(0,0,[[.042,.14],[.042,.62]],n)}),
   bench:()=>local(B=>{B.m=K.WOOD;B.c=[120,88,58];for(let i=0;i<5;i++)bx(B,0,-.18+i*.1,.44,1.8,.08,.035);for(let i=0;i<4;i++)bx(B,0,-.27-i*.02,.56+i*.11,1.8,.03,.085);B.m=K.METAL;B.c=[30,32,32];for(const x of[-.82,.82]){bx(B,x,.2,0,.06,.06,.64);bx(B,x,-.24,0,.06,.06,.95);bx(B,x,0,.62,.07,.52,.05)}}),
   signal:()=>local(B=>{B.m=K.METAL;B.c=[30,31,33];B.lathe(0,0,[[.09,0],[.075,.2],[.057,.25],[.057,3.6],[0,3.62]],8);rounded(B,0,.16,2.95,.3,.24,.95,.05,2);B.c=[20,21,22];bx(B,0,.12,2.4,.44,.02,1.1);const c=[[255,40,26],[70,44,8],[8,50,30]];for(let i=0;i<3;i++){B.m=i?K.PLAIN:K.EM;B.c=c[i];const id=[],z=3.24-i*.29,o=B.v(0,.293,z,0,1,0,0,0,0,0,1);for(let k=0;k<=12;k++){const a=k*Math.PI/6;id.push(B.v(Math.cos(a)*.095,.292,z+Math.sin(a)*.095,0,1,0,0,0,0,0,1))}for(let k=0;k<12;k++){B.tri(o,id[k+1],id[k])}B.m=K.METAL;B.c=[22,23,24];bx(B,0,.35,z+.1,.24,.14,.015)}B.c=[214,180,30];bx(B,0,.1,1.05,.12,.1,.2)}),
   post:()=>local(B=>{B.m=K.METAL;B.c=[190,26,24];B.lathe(0,0,[[.27,.18],[.24,.24],[.24,1.42],[.28,1.45],[.28,1.5],[.2,1.6],[.06,1.66],[0,1.66]],20);B.c=[16,16,18];B.lathe(0,0,[[.28,0],[.28,.18],[.24,.19]],20);bx(B,0,.225,1.28,.24,.05,.04);B.c=[230,228,220];bx(B,0,.232,1.0,.13,.03,.17)}),
@@ -83,7 +93,8 @@ export function buildInstances({THREE,scene,G:GG,D,U,mk,S,LOW,blob,blobM}){LQ=LO
   const g=GEO??=Object.fromEntries(Object.keys(G).map(k=>{const q=geo(G[k]());q.name=k;return[k,q]}));
   const far=LOW?90:260;
   {const o={far:LOW?300:1200};add(g.lampStreet,mat,O.lamp.filter(l=>!l[3]).map(l=>[l[0],l[1],l[2],1]),o);add(g.lampHeritage,mat,O.lamp.filter(l=>l[3]===1).map(l=>[l[0],l[1],l[2],1]),o);const ml=O.lamp.filter(l=>l[3]===2);if(ml.length)add(g.lampMall,mat,ml.map(l=>[l[0],l[1],l[2],1]),o);const sl=O.lamp.filter(l=>l[3]===3);if(sl.length)add(g.lampStrand,mat,sl.map(l=>[l[0],l[1],l[2],1]),o)}
-  for(const k of['bollard','bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,mat,O.shelter,{cast:true});add(g.shelterGlass,glassy,O.shelter,{far:LOW?90:260});
+  for(let i=0;i<6;i++)add(g['bollard'+'TRSPNW'[i]],mat,O.bollard.filter(b=>(b[4]||0)===i).map(b=>b.slice(0,4)),{far:LOW?110:300});
+  for(const k of['bench','signal','post','bin','phone','planter'])add(g[k],mat,O[k],{far:k==='signal'||k==='phone'?LOW?230:700:far});add(g.shrub,leaf,O.planter,{far,depth:leafD});add(g.shelter,mat,O.shelter,{cast:true});add(g.shelterGlass,glassy,O.shelter,{far:LOW?90:260});
   for(const k in KITS){const L=O[k]||[],V=KITS[k],H=p=>Math.abs(Math.round(p[0]*7.3+p[1]*3.1))%V.length;V.forEach((v,i)=>{if(V.indexOf(v)===i)add(g[v],mat,L.filter(p=>V[H(p)]===v).map(p=>[p[0],p[1],p[2],1]),{far:k[0]==='s'?LOW?110:320:LOW?70:220,cast:k!=='hoop'})})}
   // buses, cabs, cars and vans: each kind once for the whole piece, drawn finer as you come near
   const veh=fleet({THREE,O,GH,mat,LOW,geo,Builder,put:m=>{scene.add(m);all.push(m)}});

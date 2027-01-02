@@ -1,11 +1,11 @@
 // The Royal School of Mines, Prince Consort Road: Sir Aston Webb, 1909-13. Two long wings of thirteen bays either side of a centre with giant Ionic
 // pilasters and a half-domed entrance niche; the memorial groups to Wernher and Beit by Paul Montford stand before it; eleven bays on Exhibition Road.
 // Measured off four photographs solved together: s metres westward from the corner, d metres out from the survey's street line; on the east front k southward.
-import{MAT}from'./builder.js?v=dd270d3e';
-import{sign,glass}from'./facade.js?v=dd270d3e';
-import{GK}from'./lm_gore_kit.js?v=dd270d3e';
-import{claim,inset}from'./lm_picc_kit.js?v=dd270d3e';
-import{lump}from'./orders.js?v=dd270d3e';
+import{MAT}from'./builder.js?v=3d391b97';
+import{sign,glass}from'./facade.js?v=3d391b97';
+import{GK}from'./lm_gore_kit.js?v=3d391b97';
+import{claim,inset}from'./lm_picc_kit.js?v=3d391b97';
+import{lump}from'./orders.js?v=3d391b97';
 const LOOK={stone:[MAT.ASHLAR,[193,188,178]],st:[MAT.PLAIN,[197,192,182]],dark:[MAT.PLAIN,[176,169,155]],plinth:[MAT.ASHLAR,[170,165,153]],carve:[MAT.PLAIN,[170,163,149]],inn:[MAT.ASHLAR,[146,141,131]],inst:[MAT.PLAIN,[152,147,137]],moss:[MAT.ASHLAR,[112,110,99]],white:[MAT.PLAIN,[228,226,216]],lead:[MAT.LEAD,[150,154,152]],slate:[MAT.SLATE,[84,86,84]],brick:[MAT.BRICK,[176,160,128]],iron:[MAT.PLAIN,[34,36,38]],york:[MAT.YORK,[170,166,156]],oak:[MAT.PLAIN,[44,48,40]],lamp:[MAT.PLAIN,[232,226,204]]};
 const O=[-3612.78,-1100.83],T=[-.99211,-.12542],N=[-.12542,.99211],OS=[.1443,-.98953],OE=[.98953,.1443];
 export const P=(s,d)=>[O[0]+T[0]*s+N[0]*d,O[1]+T[1]*s+N[1]*d],Q=(k,d)=>[O[0]+OS[0]*k+OE[0]*d,O[1]+OS[1]*k+OE[1]*d],SD=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*N[0]+b*N[1]]};
