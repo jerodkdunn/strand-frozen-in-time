@@ -1,8 +1,8 @@
 // The back of the National Gallery: the pilastered west side on the passage to Orange Street, the recessed link with its panelled door,
 // and the 1970s north extension, blank stone below and its top storey pushed out over the street. From photographs N2, N3 and N4; the far ends are carried on by the same rhythm.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{cornice,glass}from'./facade.js?v=4d62eca2';
-import{surround,hood,recess}from'./gallery.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{cornice,glass}from'./facade.js?v=9e65f2b7';
+import{surround,hood,recess}from'./gallery.js?v=9e65f2b7';
 const PORT=[214,208,194],PALE=[208,200,184],GREY=[150,152,152],DARK=[92,92,90],WHITE=[230,229,224];
 export function build(ctx){const{B,GH}=ctx,H=17.5,low=B.low,bk=B.bake;B.flag=0;B.emis=0;B.ao=1;
   const set=(m,c)=>{B.m=m;B.c=c},fr=(a,b,d,h,res,y)=>{const t=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...t),n=[t[1]/l*d,-t[0]/l*d],F=new Frame([[a[0]+n[0],a[1]+n[1]],[b[0]+n[0],b[1]+n[1]]]);F.R=B.rect(F.L,h,res);F.R.y0=y;F.R.pts=F.p;return F};

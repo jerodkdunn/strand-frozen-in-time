@@ -1,9 +1,9 @@
 // Leicester Square station over the road: the way in of 1935 on the south corner of Cranbourn Street, a wedge of Portland stone with the great roundel on it and a
 // thin blue-edged canopy on two ribbed columns; the stone flats and the brick house with the Brewmaster under them; the blue doorway under the
 // Hippodrome's canopy; and the things standing on the pavement.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{claim}from'./lm_ug_kit.js?v=4d62eca2';
-import{openRing}from'./lm_picc_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{claim}from'./lm_ug_kit.js?v=9e65f2b7';
+import{openRing}from'./lm_picc_kit.js?v=9e65f2b7';
 const A=[-391.8,166.65],E=[-368.92,181.60],B0=[-391.47,162.42],LN=Math.hypot(E[0]-A[0],E[1]-A[1]),TX=[(E[0]-A[0])/LN,(E[1]-A[1])/LN],N=(s,d=0)=>[A[0]+TX[0]*s-TX[1]*d,A[1]+TX[1]*s+TX[0]*d];// s along Cranbourn Street from the corner, d out into the street
 const CC=N(4.05),D0=[-388.12,162.5],S1=[-383.84,162.89],S2=[-356.24,163.04],S3=[-352.65,166.29],S4=[-352.95,172.89],S5=[-362.67,172.68],S6=[-362.77,178.99],S7=[-368.77,179.06],M1=[-379.22,162.95],P15=N(15.05),H1=[-379.22,168.4],H2=[-368.85,175.2];
 const OUT=[A,B0,S1,S2,S3,S4,S5,S6,S7,E],NUM=[46,47],DA=[-390.16,167.67],DB=[-389.55,166.0],DC=[-389.45,163.12],DD=[-389.62,162.45],HV=[-412.2,175.77],HA=Math.atan2(1.76,27.68)-.0059,X=(u,d=0)=>[HV[0]+Math.sin(HA)*u+Math.cos(HA)*d,HV[1]+Math.cos(HA)*u-Math.sin(HA)*d];

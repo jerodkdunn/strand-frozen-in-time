@@ -1,4 +1,4 @@
-"""far_own.py : tells the far city which detailed piece stands in for each of its blocks and trees, for the districts beyond the borough (pieces with an "order"). Run after adding such a piece."""
+"""far_own.py : tells the far city which detailed piece stands in for each of its blocks and trees, for the districts beyond the borough (pieces with an "order"). Run after adding such a piece, and again after tools/farmarks.py (which frees the blocks under a far landmark once a piece has its own)."""
 import json,struct,glob,numpy as np
 A=sorted(glob.glob('tools/areas/*.json'),key=lambda f:(json.load(open(f)).get('order',0),f));A=[json.load(open(f)) for f in A]
 T=[(k+1,a['box']) for k,a in enumerate(A) if a.get('order')];lo=min(k for k,_ in T)

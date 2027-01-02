@@ -1,8 +1,8 @@
 // The Coventry Street front of the London Trocadero block, west to east: the corner house over the burger shop, the yellow front with the tall arch,
 // the white faience bays of the Trocadero, and the domed corner house at Rupert Street. Distances run along the wall from its west end.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=4d62eca2';
-import*as T from'./lm_trocadero_kit.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=9e65f2b7';
+import*as T from'./lm_trocadero_kit.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 const{words,board,flagSign,roundSign,awning,shop,column,pilaster,broken,shield,carved,storey,spread,tracery,balus,dome,roof,chimney,pole,INK,STEEL}=T;
 export const A0=[-750.1,44.0],B0=[-677.13,63.16],L0=hyp(B0[0]-A0[0],B0[1]-A0[1]),TX=[(B0[0]-A0[0])/L0,(B0[1]-A0[1])/L0];
 export const PT=(s,d=0)=>[A0[0]+TX[0]*s+TX[1]*d,A0[1]+TX[1]*s-TX[0]*d];

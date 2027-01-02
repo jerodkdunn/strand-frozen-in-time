@@ -1,10 +1,10 @@
 // The White Tower and the inner ward of the Tower of London.
-import{init,hyp}from'./lm_whitetower_kit.js?v=4d62eca2';
-import{keep,walls}from'./lm_whitetower_keep.js?v=4d62eca2';
-import{ground,plan as planGround,deck,inside}from'./lm_whitetower_ground.js?v=4d62eca2';
-import{waterloo,fusiliers}from'./lm_whitetower_barracks.js?v=4d62eca2';
+import{init,hyp}from'./lm_whitetower_kit.js?v=9e65f2b7';
+import{keep,walls}from'./lm_whitetower_keep.js?v=9e65f2b7';
+import{ground,plan as planGround,deck,inside}from'./lm_whitetower_ground.js?v=9e65f2b7';
+import{waterloo,fusiliers}from'./lm_whitetower_barracks.js?v=9e65f2b7';
 export{deck};
-import{chapel,hospital,armouries,green}from'./lm_whitetower_houses.js?v=4d62eca2';
+import{chapel,hospital,armouries,green}from'./lm_whitetower_houses.js?v=9e65f2b7';
 // survey rows drawn here
 const OWN=[200332,200334,200335,200337,200338,200360,200361,200362,200364,200372,200734,200741,200742,200745,200761,200733].filter(i=>i!==200733);
 const wide=(x,y)=>x>3128&&x<3296&&y>-256.5&&y<-112&&deck(x,y)!=null;

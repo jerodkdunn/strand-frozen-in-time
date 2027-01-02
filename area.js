@@ -1,25 +1,26 @@
-import{withKinds}from'./bollards.js?v=4d62eca2';
-import{paveBits}from'./pavebits.js?v=4d62eca2';
-import{tube,tubePlan}from'./tube.js?v=4d62eca2';
-import{placeTree,shade}from'./trees.js?v=4d62eca2';
-import{rooftops}from'./rooftops.js?v=4d62eca2';
-import{terraces}from'./terraces.js?v=4d62eca2';
+import{withKinds}from'./bollards.js?v=9e65f2b7';
+import{paveBits}from'./pavebits.js?v=9e65f2b7';
+import{tube,tubePlan}from'./tube.js?v=9e65f2b7';
+import{placeTree,shade}from'./trees.js?v=9e65f2b7';
+import{rooftops}from'./rooftops.js?v=9e65f2b7';
+import{terraces}from'./terraces.js?v=9e65f2b7';
 // A piece of the city beyond the first: one data file in, geometry and light-map layout out. Runs in a worker, on the page, or in the baker.
-import{ramps}from'./ramps.js?v=4d62eca2';
-import{PATH2}from'./westminster.js?v=4d62eca2';
-import{MAT,Builder,Frame,rng}from'./builder.js?v=4d62eca2';
-import{building,ground,inPoly}from'./core.js?v=4d62eca2';
-import{lettering}from'./brands.js?v=4d62eca2';
-import{LANDMARKS}from'./landmarks.js?v=4d62eca2';
-import{nameplates,nearestWall}from'./plates.js?v=4d62eca2';
-import{bikes}from'./cycle.js?v=4d62eca2';
-import{hedges,gardens}from'./garden.js?v=4d62eca2';
-import{deckIndex,decks}from'./deck.js?v=4d62eca2';import{trueDecks}from'./lm_bridge_kit.js?v=4d62eca2';
+import{ramps}from'./ramps.js?v=9e65f2b7';
+import{PATH2}from'./westminster.js?v=9e65f2b7';
+import{MAT,Builder,Frame,rng}from'./builder.js?v=9e65f2b7';
+import{building,ground,inPoly}from'./core.js?v=9e65f2b7';
+import{lettering}from'./brands.js?v=9e65f2b7';
+import{LANDMARKS}from'./landmarks.js?v=9e65f2b7';
+import{nameplates,nearestWall}from'./plates.js?v=9e65f2b7';
+import{bikes}from'./cycle.js?v=9e65f2b7';
+import{hedges,gardens}from'./garden.js?v=9e65f2b7';
+import{deckIndex,decks}from'./deck.js?v=9e65f2b7';import{trueDecks}from'./lm_bridge_kit.js?v=9e65f2b7';
 const un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
 const area=p=>{let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return s/2};
 export function areaHeights(D,marks=[]){
   const g=D.hc,raw=(x,y)=>{const u=Math.max(0,Math.min(g.nx-1.001,(x-g.x0)/g.d)),v=Math.max(0,Math.min(g.ny-1.001,(y-g.y0)/g.d)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*g.nx+i;return((g.v[o]*(1-a)+g.v[o+1]*a)*(1-b)+(g.v[o+g.nx]*(1-a)+g.v[o+g.nx+1]*a)*b)/100};
-  trueDecks(D,raw);const L=LANDMARKS[D.name]||{},dk=deckIndex(D.deck),RP=ramps(D,raw),MD=marks.filter(m=>m.deck).map(m=>m.deck),md=MD.length?(x,y)=>{let h;for(const d of MD)if((h=d(x,y,raw))!=null)return h}:null,base=(x,y)=>RP?.at(x,y)??md?.(x,y)??L.deck?.(x,y,raw)??raw(x,y),up=new Set((D.up||[]).map(q=>q[0]+','+q[1])),GH=dk?(x,y,h)=>dk(x,y,h)??base(x,y):base;return{GH,raw,deckAt:dk,iGH:dk?(x,y)=>up.has(x+','+y)?GH(x,y):base(x,y):base,RP}
+  trueDecks(D,raw);const L=LANDMARKS[D.name]||{},dk=deckIndex(D.deck),RP=ramps(D,raw),MD=marks.filter(m=>m.deck).map(m=>m.deck),md=MD.length?(x,y)=>{let h;for(const d of MD)if((h=d(x,y,raw))!=null)return h}:null,base=(x,y)=>RP?.at(x,y)??md?.(x,y)??L.deck?.(x,y,raw)??raw(x,y),up=new Set((D.up||[]).map(q=>q[0]+','+q[1])),GH=dk?(x,y,h)=>dk(x,y,h)??base(x,y):base;D.lift=(x,y)=>up.add(x+','+y); // for people a bridge's own module puts on its deck
+  return{GH,raw,deckAt:dk,iGH:dk?(x,y)=>up.has(x+','+y)?GH(x,y):base(x,y):base,RP}
 }
 export function generateArea(D,triF,opt={}){
   const B=new Builder(),{GH:dGH,raw,iGH:GH,RP}=areaHeights(D,opt.marks),T0=Date.now(),L=LANDMARKS[D.name]||{},LT=lettering();B.bakeCol=[];B.low=!!opt.low;if(D.rv)Object.assign(B,{resK:1,shelves:[]});

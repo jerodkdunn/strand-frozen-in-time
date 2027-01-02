@@ -1,7 +1,7 @@
 // West One: the pale concrete block of 1980s canted bays over the station, its two white steel prows, and the black sports shop on the corner of Davies Street.
 // Set out from the street photographs: the survey draws the Oxford Street front a metre and a half too far north.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{hyp,PL,BLK,WH,NAVY}from'./lm_bondst_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{hyp,PL,BLK,WH,NAVY}from'./lm_bondst_kit.js?v=9e65f2b7';
 export const CB=[-1850.3,494.6],W=[-1873.72,490.91],CA=[-1847.5,492.9],D0=[-1838.3,462.4];
 export const RING=[D0,[-1837.7,464.4],[-1846.6,494],[-1850.2,495.9],W,[-1872.64,484.43],[-1871.24,478.58],[-1870.9,474.94],[-1874.47,473.76],[-1883.4,471.63],[-1884.22,475.06],[-1891.54,473.32],[-1890.7,470.57],[-1893.36,469.84],[-1885.73,444.37],[-1880.47,426.8],[-1869.13,430.18],[-1871.15,436.28],[-1847.11,443.75],[-1851.99,461.34]];
 const CON=[204,194,170],CON2=[186,176,154],ROOF=[142,138,128],DARK=[46,48,54],STL=[196,198,200],WHT=[232,232,230];

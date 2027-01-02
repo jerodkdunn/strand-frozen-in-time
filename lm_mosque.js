@@ -1,6 +1,6 @@
 // London Central Mosque (Frederick Gibberd, 1977). Measured from six photographs solved together with the surveyed plan.
 // Axes: a runs along the qibla (119 degrees) from the middle of the prayer hall, b to its left; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
 const O=[-2918.98,2117.64],A=[.87527,-.48362],E=[.48362,.87527],PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 const P=(a,b)=>[O[0]+A[0]*a+E[0]*b,O[1]+A[1]*a+E[1]*b],AB=(x,y)=>[(x-O[0])*A[0]+(y-O[1])*A[1],(x-O[0])*E[0]+(y-O[1])*E[1]];
 // levels: court, springing and crown of the arches, underside and top of the fascia, roof deck

@@ -1,7 +1,7 @@
 // The ironwork of Tower Bridge: the curved chains and their rods, the lifting leaves, the two walkways in the air, the parapets and the girders under the side spans.
-import{rng}from'./builder.js?v=4d62eca2';
-import{MAT,C,H,pt,mix,clamp,tab,lin,TOP,BOT,LAND,LOW0,SOUTH,HANG,CH,EB,PC,edge,kerb,KERB,arch}from'./lm_twrbridge_kit.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{rng}from'./builder.js?v=9e65f2b7';
+import{MAT,C,H,pt,mix,clamp,tab,lin,TOP,BOT,LAND,LOW0,SOUTH,HANG,CH,EB,PC,edge,kerb,KERB,arch}from'./lm_twrbridge_kit.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 const PL=MAT.PLAIN;
 // ---------------------------------------------------------------- chains
 export function chains(K){const{B,low,set,F}=K;

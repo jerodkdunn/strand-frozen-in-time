@@ -1,9 +1,9 @@
 // One of the two great towers over the river piers. Drawn once and used twice: o=1 is the north tower, o=-1 the south, turned half round.
 // a runs out along the bridge from the tower's middle toward its own bank, e across it.
-import{rng,Frame}from'./builder.js?v=4d62eca2';
-import{MAT,C,H,HP,orders,arch,mix}from'./lm_twrbridge_kit.js?v=4d62eca2';
-import{prism,hood}from'./gothic.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{rng,Frame}from'./builder.js?v=9e65f2b7';
+import{MAT,C,H,HP,orders,arch,mix}from'./lm_twrbridge_kit.js?v=9e65f2b7';
+import{prism,hood}from'./gothic.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 const TA=5.09,TE=9.27,WA=5.5,WE=9.62; // turret middles; wall planes
 // slate roof: height, half length across, half width along
 const ROOF=[[53.5,7.55,4.7],[54.7,6.95,4.2],[57.5,5.95,3.38],[61,4.78,2.4],[65,3.6,1.42],[69,2.72,.62]];

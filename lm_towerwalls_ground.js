@@ -1,7 +1,7 @@
 // The ground round the walls: the dry moat with its meadow and paths, the lane between the two curtains, the causeway, the wharf, and the wall that holds the moat's outer edge.
-import{MAT,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,face,cope,back,vn,prof,pipe,KENT,COPE,IRON,box4,GILT}from'./lm_towerwalls_kit.js?v=4d62eca2';
-import{CH,MOAT,LANE,WHARF,REV}from'./lm_towerwalls_ground_data.js?v=4d62eca2';
-import{deck as ward,inside,railing}from'./lm_whitetower_ground.js?v=4d62eca2';
+import{MAT,B,ctx,low,rng,PI,cos,sin,sqrt,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,rod,face,cope,back,vn,prof,pipe,KENT,COPE,IRON,box4,GILT}from'./lm_towerwalls_kit.js?v=9e65f2b7';
+import{CH,MOAT,LANE,WHARF,REV}from'./lm_towerwalls_ground_data.js?v=9e65f2b7';
+import{deck as ward,inside,railing}from'./lm_whitetower_ground.js?v=9e65f2b7';
 const N=CH.length,dec=g=>{const r=new Float32Array(g.nx*g.ny);for(let i=0;i<r.length;i++)r[i]=(CH.indexOf(g.v[i*2])*N+CH.indexOf(g.v[i*2+1]))*.02-1;return{...g,h:r}},M=dec(MOAT),L=dec(LANE),W=dec(WHARF);
 const look=(g,x,y)=>{const u=max(0,min(g.nx-1.001,(x-g.x)/g.st)),v=max(0,min(g.ny-1.001,(y-g.y)/g.st)),i=u|0,j=v|0,a=u-i,b=v-j,o=j*g.nx+i;return(g.h[o]*(1-a)+g.h[o+1]*a)*(1-b)+(g.h[o+g.nx]*(1-a)+g.h[o+g.nx+1]*a)*b};
 export const moat=(x,y)=>max(1.25,look(M,x,y)) /* the sunken corner by the Middle Tower lies lower than the river is drawn, and is dry */,lane=(x,y)=>look(L,x,y);

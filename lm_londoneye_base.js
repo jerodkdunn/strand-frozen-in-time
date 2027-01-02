@@ -1,7 +1,7 @@
 // London Eye: the four drive towers astride the foot of the wheel, and the boarding platform with its glass hall on the river wall.
-import{MAT,rng}from'./builder.js?v=4d62eca2';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,ZC,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,RED,GREYW,PINK}from'./lm_londoneye_kit.js?v=4d62eca2';
-import{person}from'./lm_londoneye_pod.js?v=4d62eca2';
+import{MAT,rng}from'./builder.js?v=9e65f2b7';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,ZC,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,RED,GREYW,PINK}from'./lm_londoneye_kit.js?v=9e65f2b7';
+import{person}from'./lm_londoneye_pod.js?v=9e65f2b7';
 const PALE=mt([214,216,219],.06),SHADE=[150,152,155],CONC=[150,145,136],RUST=[204,58,26],TYRE=[30,31,33],MESH=[150,154,158];
 export const DECK=5.35,BOARD=6.78;
 const rimZ=(s,r=60.9)=>ZC-Math.sqrt(r*r-s*s);

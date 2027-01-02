@@ -1,6 +1,6 @@
 // Draws a building from tools/oc_near.py: flat faces, each with its kind of stone, glass or roof; the walls carry baked light.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass}from'./facade.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass}from'./facade.js?v=9e65f2b7';
 const raw=(T,s)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
 // look: colour of the source -> [material, colour] or 'glass'; skip(x,y,h): leave a face out
 // a plain solid a step inside the walls, so no daylight shows through the gaps of the source
@@ -12,7 +12,7 @@ export function ocModel(ctx,D,look,{skip,res=1.1,dh=0,pane=[228,226,220]}={}){
   const F=D.w.map(w=>{const f=new Frame([[w[0],w[1]],[w[2],w[3]]]);if(skip?.(...mid(w),w[5]))return null;f.R=B.rect(f.L,w[5]-w[4],res);f.R.y0=w[4]+dh;f.R.pts=f.p;return f});
   B.flag=0;B.emis=0;B.p2=0;B.ao=1;let v=0,t=0;
   for(let i=0;i<G.length;i+=4){const big=G[i]>>8&1,dbl=G[i]>>9&1,m=G[i]&255,wi=G[i+1],nv=G[i+2],nt=G[i+3],P=[],I=T.subarray(t,t+nt*3);t+=nt*3;for(let k=0;k<nv;k++,v+=3)P.push([x0+V[v]/100,y0+V[v+1]/100,h0+V[v+2]/100]);
-    const L=look[D.m[m].split('#')[1]]||[MAT.STUCCO,[200,196,184]],gl=L==='glass';if(low&&!big&&!gl)continue;
+    const ky=D.m[m].split('#')[1];if(look[ky]===null)continue;const L=look[ky]||[MAT.STUCCO,[200,196,184]],gl=L==='glass';if(low&&!big&&!gl)continue;
     let nx=0,ny=0,nz=0;for(let k=0;k<nt*3;k+=3){const a=P[I[k]],b=P[I[k+1]],c=P[I[k+2]],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];nx+=u[1]*w[2]-u[2]*w[1];ny+=u[2]*w[0]-u[0]*w[2];nz+=u[0]*w[1]-u[1]*w[0]}
     const l=Math.hypot(nx,ny,nz)||1,ar=l/2;nx/=l;ny/=l;nz/=l;let cx=0,cy=0,ch=0;for(const p of P){cx+=p[0]/nv;cy+=p[1]/nv;ch+=p[2]/nv}
     if(skip?.(cx,cy,ch))continue;const f=wi>=0?F[wi]:null;if(wi>=0&&!f)continue;

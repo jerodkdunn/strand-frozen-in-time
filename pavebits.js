@@ -1,6 +1,6 @@
 // the small change of a London pavement: dimpled slabs behind the kerb at crossings, glass cellar lights and strips of setts along the shopfronts,
 // mended squares, and the round iron coal plates in front of the old terraces. All laid a centimetre proud of the paving, none of it baked.
-import{MAT,rng}from'./builder.js?v=4d62eca2';
+import{MAT,rng}from'./builder.js?v=9e65f2b7';
 const inP=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 // streets given over to people on foot, laid in setts between granite edges: the middle line and how wide
 const SETTED=[[[[-103,370],[-76.5,331],[-40,280]],4.7]];

@@ -1,8 +1,8 @@
 // The Pavilion at Lord's (Thomas Verity, 1889-90): red brick and terracotta, two towers with open belvederes, a long centre with two balconies and an open deck of benches between them.
 // Measured from a photograph taken from the Grand Stand, solved against the survey. Distances along the front are counted from the middle, VC.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass,sign}from'./facade.js?v=4d62eca2';
-import{P,UV,K,mt,sel,baked,face,sheet,box,bar,lathe,poly,pane,hyp,lerp,cl}from'./lm_lords_kit.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass,sign}from'./facade.js?v=9e65f2b7';
+import{P,UV,K,mt,sel,baked,face,sheet,box,bar,lathe,poly,pane,hyp,lerp,cl}from'./lm_lords_kit.js?v=9e65f2b7';
 const VC=5,T=-82.2,M=-82.5,HT=4.68,CT=20.25,PI=Math.PI;
 const BRICK=[86,45,34],TERRA=[154,98,67],TERRA2=[130,76,53],WHITE=[232,232,228],LEADG=[112,114,116],STONE=[170,164,150],DARK=[30,32,34];
 let B,ctx,low;

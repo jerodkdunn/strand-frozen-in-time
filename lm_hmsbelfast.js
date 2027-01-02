@@ -1,5 +1,5 @@
 // HMS Belfast in the Pool of London, bow upstream, with her dolphins, gangway and the pavilion on the Queen's Walk.
-import{MAT}from'./builder.js?v=4d62eca2';import{Bel,area,D,L,A,G,W,M,DECK,FP}from'./lm_hmsbelfast_kit.js?v=4d62eca2';import{hull,fittings}from'./lm_hmsbelfast_hull.js?v=4d62eca2';import{turret,drum}from'./lm_hmsbelfast_guns.js?v=4d62eca2';import{bridge,masts,funnels,dress}from'./lm_hmsbelfast_top.js?v=4d62eca2';import{waist,gundecks,after,quarter,alongside}from'./lm_hmsbelfast_mid.js?v=4d62eca2';import{pier,clear}from'./lm_hmsbelfast_pier.js?v=4d62eca2';import{deck,open,solids}from'./lm_hmsbelfast_walk.js?v=4d62eca2';export{deck,open};
+import{MAT}from'./builder.js?v=9e65f2b7';import{Bel,area,D,L,A,G,W,M,DECK,FP}from'./lm_hmsbelfast_kit.js?v=9e65f2b7';import{hull,fittings}from'./lm_hmsbelfast_hull.js?v=9e65f2b7';import{turret,drum}from'./lm_hmsbelfast_guns.js?v=9e65f2b7';import{bridge,masts,funnels,dress}from'./lm_hmsbelfast_top.js?v=9e65f2b7';import{waist,gundecks,after,quarter,alongside}from'./lm_hmsbelfast_mid.js?v=9e65f2b7';import{pier,clear}from'./lm_hmsbelfast_pier.js?v=9e65f2b7';import{deck,open,solids}from'./lm_hmsbelfast_walk.js?v=9e65f2b7';export{deck,open};
 export const O=[2835.176,-349.56],X=[-.9585,.2851];
 // the drawn river stands at .9; she was surveyed afloat at 3.2
 export const DZ=-2.3;

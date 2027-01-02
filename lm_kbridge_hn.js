@@ -1,7 +1,7 @@
 // Harvey Nichols (C. W. Stephens, 1889-1894): red brick banded with cream stone, stone end bays and the stone middle with its great clock, slated pavilions, the domed corner to Sloane Street.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{SASH,BLK,WHITE}from'./lm_kbridge_kit.js?v=4d62eca2';
-import{inset}from'./lm_picc_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{SASH,BLK,WHITE}from'./lm_kbridge_kit.js?v=9e65f2b7';
+import{inset}from'./lm_picc_kit.js?v=9e65f2b7';
 const ST=[196,184,160],BR=[130,66,50],SL=[104,108,108];
 export const H0=[-2554,-878],H1=[-2605.25,-899],H2=[-2605.75,-902.75],H3=[-2597.25,-941.5],REST=[[-2566.5,-935],[-2565.75,-938.25],[-2557.25,-937],[-2557,-938.25],[-2540.25,-935.5]];
 export const HN=[H0,H1,H2,H3,...REST];

@@ -1,8 +1,8 @@
 // New Scotland Yard, Victoria Embankment: William Curtis Green's Metropolitan Police annexe of 1935-40, with the glass entrance pavilion and roof storey added in 2013-16.
 // Bays, storey levels and the steps of the wall were read through solved photographs; the south and west sides and the roof behind are simplified.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass,sign}from'./facade.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass,sign}from'./facade.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 const ST=[212,206,192],SH=[196,189,174],BZ=[44,38,33],WHT=[226,227,225],GREY=[120,122,122],BRN=[98,57,36],BRD=[60,37,26],STEEL=[176,178,178],WALL=[224,220,210];
 const ROWS=[[11.45,13.26],[14.7,17.18],[18.62,20.3],[21.71,23.3]],STR=11.45,SHO=24.55,CAP=30.0;
 let B,ctx,low,sd;

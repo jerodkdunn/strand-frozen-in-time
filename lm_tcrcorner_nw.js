@@ -1,7 +1,7 @@
 // The north-west corner, where Oxford Street meets Tottenham Court Road: the striped red and stone block with its corner bay, The Flying Horse under its tall gable, the two houses of the hamburger shop, the small money changer and the red terracotta front with a lantern on top.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{kit2,PI,cos,sin,hyp,mix,sh,lerp,unit,bare}from'./lm_tcrcorner_kit.js?v=9e65f2b7';
 const RED=[98,57,45],PAL=[128,114,96],PAD=[104,93,79],SASH=[206,202,192],DKW=[46,46,46],YB=[116,95,62],CRE=[152,140,120],TER=[108,62,48],TERL=[124,76,59],SLT=[74,78,84],BLK=[24,24,26],YEL=[244,186,36];
 // ---- plan. S = the Oxford Street side from west to east, E0 and eu = the Tottenham Court Road side going north
 const S=[[-583.57,740.22],[-579.18,740.59],[-573.61,741.06],[-567.45,742.08],[-561.33,743.09],[-557.45,743.74]],Q1=[-556.4,743.5],Q2=[-555.2,744.85],E0=[-555.67,746.64],eu=unit(E0,[-562.52,771.49]),en=[eu[1],-eu[0]],Ep=(s,d=0)=>[E0[0]+eu[0]*s+en[0]*d,E0[1]+eu[1]*s+en[1]*d],LE=23.6,LB=32.1,LX=34.2;

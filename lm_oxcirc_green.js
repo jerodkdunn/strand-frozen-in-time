@@ -1,9 +1,9 @@
 // The ox-blood station at the corner of Argyll Street: glazed blocks, two half-round windows to each street, the name of the line's station cut in the band below
 // them; and the five storeys of Portland stone offices that were set on top, with their swagged panels, two cornices and slate roof.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{ug,claim,OXD,IVORY}from'./lm_ug_kit.js?v=4d62eca2';
-import{inset,openRing}from'./lm_picc_kit.js?v=4d62eca2';
-import{rod}from'./lm_oxcirc.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{ug,claim,OXD,IVORY}from'./lm_ug_kit.js?v=9e65f2b7';
+import{inset,openRing}from'./lm_picc_kit.js?v=9e65f2b7';
+import{rod}from'./lm_oxcirc.js?v=9e65f2b7';
 const W1=[-1312.56,604.48],W2=[-1310.04,595.10],M1=[-1304.86,596.49],S1=[-1302.48,587.61],S0=[-1293.78,589.93],C=[-1299.75,607.92],OUT=[W1,W2,M1,S1,S0,C],NUM=25704;
 const OX=[49,18,16],OXL=[60,23,20];
 const G=26.95,ST=[186,180,168],STL=[200,194,182],WHT=[226,224,214],hyp=Math.hypot;

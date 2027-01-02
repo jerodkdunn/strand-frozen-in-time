@@ -1,5 +1,5 @@
 // HMS Belfast: timber dolphins, the gangway and its trestle, the brow to her quarterdeck, and the entrance pavilion with its ramp on the Queen's Walk.
-import{MAT}from'./builder.js?v=4d62eca2';import{FOOT}from'./lm_hmsbelfast_walk.js?v=4d62eca2';import{Bel,un,sub,cr,mix,CANV}from'./lm_hmsbelfast_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';import{FOOT}from'./lm_hmsbelfast_walk.js?v=9e65f2b7';import{Bel,un,sub,cr,mix,CANV}from'./lm_hmsbelfast_kit.js?v=9e65f2b7';
 const XS=[-.9585,.2851],OS=[2835.176,-349.56],T1=[28,27,27],T2=[39,37,35],PALE=[168,174,178],STEEL=[150,156,160];
 export const clear=ctx=>{const d=ctx.D,I=ctx.inst||d.inst||{},near=(x,y)=>x>2844&&x<2872&&y>-428.5+(x-2857)*-.25&&y<-405;
   d.boats=(d.boats||[]).filter(([,q])=>{const x=(q[0][0]+q[2][0])/2,y=(q[0][1]+q[2][1])/2;return!(x>2770&&x<2960&&y>-420&&y<-318)});

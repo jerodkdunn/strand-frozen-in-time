@@ -1,14 +1,14 @@
 // Victoria Embankment: the quay at the height the laser survey gives it, the granite river wall with its dolphin lamps, and Cleopatra's Needle.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 const O=[156,-151],T=[.62524,.78043],N=[.78043,-.62524]; // u runs downstream along the quay, d towards the river
 const Q=4.55,P0=-9.5,P1=24.2,PD=6.4,NU=7.7,ND=-3.2,LOWF=3.75;
 const W=(u,d)=>[O[0]+T[0]*u+N[0]*d,O[1]+T[1]*u+N[1]*d],inv=(x,y)=>{const a=x-O[0],b=y-O[1];return[a*T[0]+b*T[1],a*N[0]+b*N[1]]};
 const UP=[[-276.4,53.3],[-267,51],[-255,48],[-229.5,47.8],[-208,42.7],[-191.4,31.7],[-168.5,28],[-147.2,22.6],[-131.6,15.5],[-117,12.3],[-95.2,7.5],[-74.1,3.1],[-57,.6],[-38.5,-1.7],[-26.7,-2.9],[P0,-3.4]];
-const DN=[[P1,-3.8],[36,-4.5],[49.4,-4],[66.5,-2.3],[86,.3],[106.8,3.8],[124.7,7.8],[147.3,13.3],[169.7,23],[193,31.4],[205.5,36.1],[219.3,48],[244,54],[274,67.3],[298,73.9],[335,95.3]];
+const DN=[[P1,-3.8],[36,-4.5],[49.4,-4],[66.5,-2.3],[86,.3],[106.8,3.8],[124.7,7.8],[147.3,13.3],[169.7,23],[193,31.4],[205.5,36.1],[219.3,48],[244,54],[274,67.3],[298,73.9],[335,95.3],[346.6,101.9],[389.3,129.7]];
 const ALL=[...UP,...DN],wall=u=>{for(let i=1;i<ALL.length;i++)if(u<=ALL[i][0]){const a=ALL[i-1],b=ALL[i],k=(u-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k}return 1e9};
 const inPlat=(u,d)=>u>P0+.2&&u<P1-.2&&d>-3.6&&d<PD+.1,ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-export function embankGround(x,y,h){if(x<-22||y<-405||x>445||y>75)return h;const[u,d]=inv(x,y);if(u<-277||u>334)return h;const r=d-wall(u);if(r<-38)return h;if(u>P0-.3&&u<P1+.3&&d>-3&&d<PD+.3)return 3.2;const k=ss((r+38)/12);return h+(Math.max(h,Q)-h)*k}
+export function embankGround(x,y,h){if(x<-22||y<-405||x>500||y>75)return h;const[u,d]=inv(x,y);if(u<-277||u>389.3)return h;const r=d-wall(u);if(r<-38)return h;if(u>P0-.3&&u<P1+.3&&d>-3&&d<PD+.3)return 3.2;const k=ss((r+38)/12)*(1-ss((x-470)/30));return h+(Math.max(h,Q)-h)*k}
 // steps down to the lower landing round the foot of the Needle
 const FL=(u,d)=>{const e=Math.abs(u-NU)<4.6?1:0;if(e)return Q;const k=Math.max(0,Math.min(5,Math.floor((d+1.4)/.34)+1));return Q-.16*k};
 export function embankDeck(x,y){const[u,d]=inv(x,y);return inPlat(u,d)?FL(u,d):null}
@@ -19,7 +19,7 @@ export const needle=[W(NU,ND),W(NU-10.2,ND),W(NU+10.2,ND)];
 const GRAN=[172,166,156],PINK=[176,150,134],BRZ=Object.assign([58,62,54],{mt:.8}),IRON=[34,40,38];
 const set=(B,m,c)=>{B.m=m;B.c=c};
 // a swept tube through points [x,y,h] with a radius for each
-import{SIGN}from'./signs.js?v=4d62eca2';import{SW,SH}from'./brands.js?v=4d62eca2';
+import{SIGN}from'./signs.js?v=9e65f2b7';import{SW,SH}from'./brands.js?v=9e65f2b7';
 function tube(B,P,R,seg){const rows=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...t)||1;t=t.map(v=>v/l);let e=Math.abs(t[2])>.95?[1,0,0]:[0,0,1];let s=[t[1]*e[2]-t[2]*e[1],t[2]*e[0]-t[0]*e[2],t[0]*e[1]-t[1]*e[0]];const m=Math.hypot(...s);s=s.map(v=>v/m);const q=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],row=[];
     for(let j=0;j<=seg;j++){const A=j/seg*6.2832,c=Math.cos(A),n=Math.sin(A),[ra,rb]=Array.isArray(R[i])?R[i]:[R[i],R[i]],v=[0,1,2].map(k=>s[k]*c+q[k]*n);row.push(B.v(P[i][0]+s[0]*c*ra+q[0]*n*rb,P[i][1]+s[1]*c*ra+q[1]*n*rb,P[i][2]+s[2]*c*ra+q[2]*n*rb,...v,j*.1,i*.1,1/2048,1/2048,.75+.25*Math.max(-.5,v[2])))}rows.push(row)}
   for(let i=0;i<rows.length-1;i++)for(let j=0;j<seg;j++){B.tri(rows[i][j],rows[i][j+1],rows[i+1][j+1]);B.tri(rows[i][j],rows[i+1][j+1],rows[i+1][j])}}

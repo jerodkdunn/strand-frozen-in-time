@@ -1,7 +1,7 @@
 // Round the plaza of Tottenham Court Road station: Centre Point with its hourglass columns, fin screen and glass link, and the gold and black front of the Outernet with its screens.
 // Measured from street photographs (see CREDITS.txt). x east, y north, h metres above sea level.
-import{MAT,Frame,rng}from'./builder.js?v=4d62eca2';
-import{tools,mix}from'./lm_cx_kit.js?v=4d62eca2';
+import{MAT,Frame,rng}from'./builder.js?v=9e65f2b7';
+import{tools,mix}from'./lm_cx_kit.js?v=9e65f2b7';
 const PI=Math.PI,hyp=Math.hypot,LU=1/2048;
 export const CON=[196,188,168],COND=[150,143,128],DARK=[30,31,33],GOLD=Object.assign([150,118,66],{mt:.95}),GOLDD=[98,74,40],BLK=[24,25,27];
 // ---- plan of the tower: front of every upright, walked with the tower on the left; m = where the face bends between two uprights. The plan is the same turned half round.

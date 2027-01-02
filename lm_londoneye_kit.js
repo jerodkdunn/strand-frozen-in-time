@@ -1,5 +1,5 @@
 // London Eye: tools. Everything about the wheel is set out in its own frame: s along the river (north +), t across it (land +, river -), z above sea level.
-import{MAT}from'./builder.js?v=4d62eca2';import{SW,SH}from'./brands.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';import{SW,SH}from'./brands.js?v=9e65f2b7';
 export const PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,max=Math.max,min=Math.min,hyp=Math.hypot,mix=(a,b,t)=>a+(b-a)*t;
 export const BR=7.61*PI/180,HUB=[202.94,-718.0],ZC=73.6,US=[sin(BR),cos(BR)],UT=[cos(BR),-sin(BR)];
 export const W=(s,t,z)=>[HUB[0]+US[0]*s+UT[0]*t,HUB[1]+US[1]*s+UT[1]*t,z];

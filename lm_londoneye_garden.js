@@ -1,7 +1,7 @@
 // Jubilee Gardens: low granite seat walls, setts, the playground, grasses and hedges, twin lamps, benches, flagpole, Jubilee Oracle, memorial.
-import{MAT,rng}from'./builder.js?v=4d62eca2';
-import{PI,cos,sin,abs,max,min,hyp,mix,add,un,lerp,mt,STEEL,sub,cr}from'./lm_londoneye_kit.js?v=4d62eca2';
-import{PLAY}from'./lm_londoneye_data.js?v=4d62eca2';
+import{MAT,rng}from'./builder.js?v=9e65f2b7';
+import{PI,cos,sin,abs,max,min,hyp,mix,add,un,lerp,mt,STEEL,sub,cr}from'./lm_londoneye_kit.js?v=9e65f2b7';
+import{PLAY}from'./lm_londoneye_data.js?v=9e65f2b7';
 const PALE=[176,173,165],LOG=[112,92,70],BRONZE=mt([86,70,48],.55);
 export function garden(K,G){const{ctx,B,low}=K,g=(x,y)=>ctx.GH(x,y),r=rng(7717);
   // ---- seat walls: the lawn lies level with the top, the paths half a metre lower

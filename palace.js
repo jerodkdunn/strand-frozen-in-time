@@ -1,8 +1,8 @@
 // The Palace of Westminster: clock tower, Victoria Tower, central lantern, river pavilions, Westminster Hall. Levels scaled from the river photographs against the known 96.3, 98.5 and 91.4 m.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
-import{ring,disc}from'./stmartin.js?v=4d62eca2';
-import{HONEY,HONEYD,IRON,GOLD,set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
+import{ring,disc}from'./stmartin.js?v=9e65f2b7';
+import{HONEY,HONEYD,IRON,GOLD,set,pan,plain,ghole,gwin,hood,prism,pinnacle,butt,strg,turret,arc}from'./gothic.js?v=9e65f2b7';
 const A0=-.1124,T=[Math.cos(A0),Math.sin(A0)],N=[-T[1],T[0]]; // the building's own axes: along the short side, and up its length
 const at=(O,u,v)=>[O[0]+T[0]*u+N[0]*v,O[1]+T[1]*u+N[1]*v];
 // four faces of a square tower, each as a wall frame with s measured from its centre line

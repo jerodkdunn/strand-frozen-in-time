@@ -1,8 +1,8 @@
 // Fronts built from measurements taken off square-on photographs (tools/fronts.py writes b.fs): every storey, window, bay, balcony, cornice, gable and shopfront stands where it was read.
 // A measured front: w ends [x,y,x,y] on the map (dm), W its width, then heights in metres above the pavement. Stretches of wall nobody photographed carry on the same rhythm.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=4d62eca2';
-import{brand,putMark,wide}from'./brands.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass,reveal,archFill,cornice,band,pediment,balustrade,pilaster,column,sign}from'./facade.js?v=9e65f2b7';
+import{brand,putMark,wide}from'./brands.js?v=9e65f2b7';
 const PL=MAT.PLAIN,IRON=[30,32,34],fr=(c,k)=>c.map(v=>Math.min(255,v*k)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MT={b:MAT.BRICK,s:MAT.ASHLAR,u:MAT.STUCCO,p:MAT.BRICK,t:MAT.ASHLAR,l:PL,c:MAT.CONCRETE,m:PL,g:PL};
 const BARS=[3,0,1,3,3];

@@ -1,7 +1,7 @@
 // The street posts of Westminster, each drawn from its photographs.
 // bollard: the black cast-iron post of the Strand and Charing Cross, square and tapered, plain at the foot, ribbed above, with a low pointed cap. 0.92 m high.
 // castBollard: the round black post with a collar and a domed head. stoneBollard: the round granite post of Trafalgar Square.
-import{MAT}from'./builder.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
 const TAU=Math.PI*2;
 // square rings [half width, height] stacked up and closed by a cap; every side keeps its own flat light, so the edges stay crisp
 function rings(B,x,y,h,hd,R){const a=hd*Math.PI/180,c=Math.cos(a),s=Math.sin(a),C=[[-1,-1],[1,-1],[1,1],[-1,1]];

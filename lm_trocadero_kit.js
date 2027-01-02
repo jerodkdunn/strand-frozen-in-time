@@ -1,6 +1,6 @@
 // Coventry Street kit: shopfronts, fascia lettering, striped awnings, columns, broken pediments and ribbed domes used by both sides of the street.
-import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
+import{MAT,Frame,EP,PI,cos,sin,hyp,abs,max,min,IRON,WHITE,B,ctx,low,stone,set,st,sm,at,bake,fine,wall,plain,path,slab,disc,arc,holed,cheeks,pane,win,arched,bands,cornice,rail,ringPts,frame,glass,sign}from'./lm_helios_kit.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
 export const INK=[24,24,26],STEEL=[58,60,62],GREEN=[44,62,56],LEADG=[112,118,118];
 export const gy=(F,s,d=.5)=>{const q=F.at(s,d);return ctx.GH(q[0],q[1])};
 // lettering: H is the height of the capitals, W its width if it must fill one; n gives the letters a body

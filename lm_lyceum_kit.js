@@ -1,8 +1,8 @@
 // Shared by the Lyceum Theatre and The Wellington: local axes, arches, sloping cornices, plain boxes, lettering and the boards of an invented play.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{sign}from'./facade.js?v=4d62eca2';
-import{sweep as sweep0,arc,line as line0}from'./lm_npg_kit.js?v=4d62eca2';
-import{S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face}from'./lm_haymarket_kit.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{sign}from'./facade.js?v=9e65f2b7';
+import{sweep as sweep0,arc,line as line0}from'./lm_npg_kit.js?v=9e65f2b7';
+import{S,PI,cos,sin,hyp,mt,near,bare,lit,disc,rod,face}from'./lm_haymarket_kit.js?v=9e65f2b7';
 // headset: profiles lose the points that lie within e of the straight line between their neighbours, drawn lines become flat ribbons
 const thin=(p,e)=>{if(p.length<3)return p;const a=p[0],b=p.at(-1),x=b[0]-a[0],y=b[1]-a[1],l=hyp(x,y);let m=0,k=0;for(let i=1;i<p.length-1;i++){const q=p[i],d=l<1e-6?hyp(q[0]-a[0],q[1]-a[1]):Math.abs((q[0]-a[0])*y-(q[1]-a[1])*x)/l;if(d>m){m=d;k=i}}return m>e?[...thin(p.slice(0,k+1),e).slice(0,-1),...thin(p.slice(k),e)]:[a,b]};
 export const plain=B=>{if(!B.low)return()=>{};const{mould,lathe}=B;B.mould=function(F,a,b,p,o){return mould.call(this,F,a,b,thin(p,.05),o)};B.lathe=function(x,y,p,n,o){const r=Math.max(...p.map(q=>q[0]));return lathe.call(this,x,y,thin(p,r*.16),r<.2?Math.min(n,5):n,o)};return()=>{B.mould=mould;B.lathe=lathe}};

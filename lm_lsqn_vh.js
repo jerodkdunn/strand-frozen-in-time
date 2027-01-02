@@ -1,8 +1,8 @@
 // Victory House (Leicester Square and Leicester Place): terracotta front in a free French Renaissance manner, turrets with square copper domes, bowed stone balcony.
 // Frames: S = square front, s runs west to east; W = Leicester Place front, s runs north to south. Both lie in the plane of the main wall.
-import{console as bracket}from'./lm_npg_kit.js?v=4d62eca2';
-import{ionic}from'./orders.js?v=4d62eca2';
-import*as K from'./lm_lsqn_kit.js?v=4d62eca2';
+import{console as bracket}from'./lm_npg_kit.js?v=9e65f2b7';
+import{ionic}from'./orders.js?v=9e65f2b7';
+import*as K from'./lm_lsqn_kit.js?v=9e65f2b7';
 const{MAT,S,PI,cos,sin,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet,sweep,arc,line,frond,boss,badge,strap,scroll,bx,mo,rect,oc,oval,ring,P3,text,casement,balus,wreath,ovalGlass,carve,spandrel,rings,inset,plain}=K;
 const TC=[208,150,110],TL=[216,162,124],PN=[192,160,134],PINK=[150,116,104],GREY=[58,62,64],LEAD=[120,126,124],SLATE=[74,78,84],COP=[124,124,112],W=[238,238,234],RED=[196,28,40];
 const Cn=[-504.91,134.09],T=[.857,.516],N=[.516,-.857],at2=(s,d)=>[Cn[0]+T[0]*s+N[0]*d,Cn[1]+T[1]*s+N[1]*d];

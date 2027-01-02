@@ -1,9 +1,9 @@
 // The Ritz, Piccadilly (Mewes & Davis, 1904-6), survey building 25222.
 // Levels are metres above the sea and were measured from five photographs whose cameras were solved together (see tools/ritz_measure.py).
-import{MAT}from'./builder.js?v=4d62eca2';
-import{kit,inset,claim,E}from'./lm_picc_kit.js?v=4d62eca2';
-import{swag}from'./orders.js?v=4d62eca2';
-import{urn}from'./facade.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{kit,inset,claim,E}from'./lm_picc_kit.js?v=9e65f2b7';
+import{swag}from'./orders.js?v=9e65f2b7';
+import{urn}from'./facade.js?v=9e65f2b7';
 const NE=[-1298.21,-269.76],NW=[-1355.63,-312.74],SW=[-1341.02,-338.03],SE=[-1276.01,-306.78];
 const OUT=[NE,NW,SW,[-1317.69,-323.28],[-1302.18,-313.45],[-1298.15,-319.93],[-1294.07,-317.5],SE];
 export const NUM=[25222];

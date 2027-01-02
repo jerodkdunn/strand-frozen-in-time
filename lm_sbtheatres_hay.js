@@ -1,7 +1,7 @@
 // Hayward Gallery (1968): stacked ribbed boxes of rough concrete, trays thrown out over the walkways, rows of white glass pyramids on the roof,
 // the glazed pavilion and the yellow stair beside Waterloo Bridge.
-import{SB,MAT,CONC,CONL,COND,WHITE,STEEL,PAVE,RIB,YEL,rib,ribs,beams}from'./lm_sbtheatres_kit.js?v=4d62eca2';
-import{QF}from'./lm_sbtheatres_qeh.js?v=4d62eca2';
+import{SB,MAT,CONC,CONL,COND,WHITE,STEEL,PAVE,RIB,YEL,rib,ribs,beams}from'./lm_sbtheatres_kit.js?v=9e65f2b7';
+import{QF}from'./lm_sbtheatres_qeh.js?v=9e65f2b7';
 const D=9.7;
 export function hay(ctx){const K=new SB(ctx,...QF),{B}=K,low=K.low,at=(a,b)=>K.at(a,b),gh=(a,b)=>ctx.GH(...at(a,b));B.bake=true;
   // ---- raised walks between the halls and the gallery, out over Belvedere Road's corner

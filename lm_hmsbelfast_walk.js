@@ -1,5 +1,5 @@
 // Where visitors can walk: up the ramp, past the doors, out along the gangway and down the brow to her quarterdeck. Heights in map metres.
-import{BD,HK}from'./lm_hmsbelfast_lines.js?v=4d62eca2';
+import{BD,HK}from'./lm_hmsbelfast_lines.js?v=9e65f2b7';
 const O=[2835.176,-349.56],X=[-.9585,.2851],DZ=-2.3,G=[2866,-415];
 export const FOOT=3.67,HEAD=5.9,R0=[2873.9,-430],R1=[2858.9,-427.1];
 // straight pieces: from, to, half width, height at each end

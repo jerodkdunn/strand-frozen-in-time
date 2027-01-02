@@ -1,7 +1,7 @@
 // The statues of Whitehall Gardens and the lawn east of the Ministry of Defence: General Gordon, Lord Portal, the Iraq and Afghanistan Memorial, Sir Bartle Frere, and the true stonework under the Chindits' chinthe, Lord Trenchard and the Fleet Air Arm.
 // Places and sizes were solved together with the cameras of fifteen street photographs. In each local frame x runs north, -y looks at the river, h is up from the ground beside the stone.
 // Nothing here carries baked light: every piece is drawn with B.bake off.
-import{MAT}from'./builder.js?v=4d62eca2';import{Kit,rect,inset,ngon,add}from'./lm_hydecorner_kit.js?v=4d62eca2';import{Face}from'./lm_korea_relief.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';import{Kit,rect,inset,ngon,add}from'./lm_hydecorner_kit.js?v=9e65f2b7';import{Face}from'./lm_korea_relief.js?v=9e65f2b7';
 const D2=Math.PI/180,P=MAT.PLAIN,frame=(x,y,t,z,r)=>({x,y,t,z,r});
 export const AT={gordon:frame(-83.71,-586.80,9.61,4.70,2.5),portal:frame(-77.76,-622.09,11.14,4.81,3.5),fleet:frame(-93.9,-635.05,9.3,4.80,1.1),trenchard:frame(-92.30,-699.89,11.45,4.68,3.1),gulf:frame(-113.42,-707.06,9.0,4.62,2.4),chindit:frame(-96.44,-722.07,9.19,4.73,3.2),frere:frame(-53.90,-455.74,8.0,5.53,2.9)};
 const BRZ=[[.046,.048,.042,.40],[.085,.105,.090,.45],0,170],DARK=[[.034,.035,.036,.40],[.060,.068,.066,.4],0,190],BROWN=[[.060,.042,.028,.38],[.085,.066,.046,.4],0,210];

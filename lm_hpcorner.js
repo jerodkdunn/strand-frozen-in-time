@@ -1,10 +1,10 @@
 // Hyde Park Corner at street level: the ramps and stairs of the station and its subways, the wall along Piccadilly, Lanesborough Place,
 // and the old station building of 1906 by Leslie Green, now the foot of The Wellesley hotel.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{tools,cutOut,mend,well,off,inside,mix,RED,BLUE,STEEL,INK}from'./lm_cx_kit.js?v=4d62eca2';
-import{claim}from'./lm_ug_kit.js?v=4d62eca2';
-import{castBollard}from'./lm_bollard.js?v=4d62eca2';
-import{shutOld}from'./lm_oxcirc.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{tools,cutOut,mend,well,off,inside,mix,RED,BLUE,STEEL,INK}from'./lm_cx_kit.js?v=9e65f2b7';
+import{claim}from'./lm_ug_kit.js?v=9e65f2b7';
+import{castBollard}from'./lm_bollard.js?v=9e65f2b7';
+import{shutOld}from'./lm_oxcirc.js?v=9e65f2b7';
 const hyp=Math.hypot,PI=Math.PI,NAME=/Hyde Park Corner/;
 const OX=[58,21,22],OXD=[40,14,15],OXL=[68,26,27]; // the old glazed blocks: liver red
 const CON=[132,129,121],CAP=[124,121,112],ASH=[150,142,124],IRON=[25,26,28],CREAM=[206,202,188];

@@ -1,7 +1,7 @@
 // Tools shared by the South Bank theatres: board-marked concrete in flat boards, terraces with parapets and coffered undersides, glazed foyers, tube rails, flights of steps, painted walls.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass,sign}from'./facade.js?v=4d62eca2';
-import{Kit,LM0}from'./lm_bbc_kit.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass,sign}from'./facade.js?v=9e65f2b7';
+import{Kit,LM0}from'./lm_bbc_kit.js?v=9e65f2b7';
 export{MAT,Frame,glass,sign,LM0};
 export const CONC=[121,118,110],CONL=[134,131,123],COND=[104,100,91],COFF=[116,113,106],DARK=[34,35,37],BRONZE=[58,52,46],WHITE=[232,232,228],STEEL=Object.assign([176,178,180],{mt:.7}),PAVE=[152,148,140],BLACK=[22,22,24];
 const h1=(a,b=0)=>{let t=Math.imul((a*374761393+b*668265263)|0,1274126177);t^=t>>>13;t=Math.imul(t,1103515245);t^=t>>>16;return(t>>>0)/4294967296};

@@ -1,9 +1,9 @@
 // The two curtain walls of the Tower of London with their towers and gates, the moat, the lanes between the walls and the wharf.
-import{init}from'./lm_towerwalls_kit.js?v=4d62eca2';
-import{plan as planGround,deck,open,ground}from'./lm_towerwalls_ground.js?v=4d62eca2';
-import{west,north,east,bastions,houses,south}from'./lm_towerwalls_outer.js?v=4d62eca2';
-import{curtains,northTowers,eastTowers,westTowers}from'./lm_towerwalls_inner.js?v=4d62eca2';
-import{middle,byward,bloody,wakefield,stthomas,small}from'./lm_towerwalls_gates.js?v=4d62eca2';
+import{init}from'./lm_towerwalls_kit.js?v=9e65f2b7';
+import{plan as planGround,deck,open,ground}from'./lm_towerwalls_ground.js?v=9e65f2b7';
+import{west,north,east,bastions,houses,south}from'./lm_towerwalls_outer.js?v=9e65f2b7';
+import{curtains,northTowers,eastTowers,westTowers}from'./lm_towerwalls_inner.js?v=9e65f2b7';
+import{middle,byward,bloody,wakefield,stthomas,small}from'./lm_towerwalls_gates.js?v=9e65f2b7';
 export{deck,open};
 // survey rows drawn here: every castle row the White Tower's piece leaves, save what stands outside the moat
 const KEEP=[200345,200346,200347,200357,200359,200376,200377,200378,200380,200393,200394,200758,200772,200774];

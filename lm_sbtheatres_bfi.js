@@ -1,6 +1,6 @@
 // BFI Southbank (National Film Theatre of 1957 and later), built in under the last arches of Waterloo Bridge: long roofs with glass domes either side
 // of the roadway, the bar with its green copper edge, the book market on trestles, and the pink street kitchen with its picnic tables.
-import{SB,MAT,CONC,CONL,COND,WHITE,STEEL,PAVE,DARK,h1,glass}from'./lm_sbtheatres_kit.js?v=4d62eca2';
+import{SB,MAT,CONC,CONL,COND,WHITE,STEEL,PAVE,DARK,h1,glass}from'./lm_sbtheatres_kit.js?v=9e65f2b7';
 const BF=[495.22,-286.71,-60.9],NAVY=[28,34,60],LIME=[196,214,40],PINK=[232,96,164];
 export function bfi(ctx){const K=new SB(ctx,...BF),{B}=K,low=K.low,at=(a,b)=>K.at(a,b),// under the bridge GH answers with the height of the roadway, raw with the ground below it
     gh=(a,b)=>b>-.9&&b<26.3?ctx.raw(...at(a,b)):ctx.GH(...at(a,b)),T=15.9;

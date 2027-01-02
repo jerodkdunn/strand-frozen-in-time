@@ -1,7 +1,7 @@
 // London Eye: the wheel itself. Rim, spokes, hub, spindle, legs and back-stays; measured from laser heights and lined-up photographs.
-import{MAT,rng}from'./builder.js?v=4d62eca2';
-import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,ZC,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,RED,GREYW,PINK}from'./lm_londoneye_kit.js?v=4d62eca2';
-import{pods,PHASE}from'./lm_londoneye_pod.js?v=4d62eca2';
+import{MAT,rng}from'./builder.js?v=9e65f2b7';
+import{PI,cos,sin,abs,max,min,hyp,mix,W,wd,P,ZC,sub,add,cr,un,lerp,mt,WHITE,DARK,STEEL,RED,GREYW,PINK}from'./lm_londoneye_kit.js?v=9e65f2b7';
+import{pods,PHASE}from'./lm_londoneye_pod.js?v=9e65f2b7';
 export const RO=60.9,RI=55.05,TO=4.1,DA=PI/32,NODE=i=>PHASE+(i-.5)*DA; // 64 cross tubes; a capsule sits between tubes 2k and 2k+1
 const CABLE=mt([92,96,102],.25),BAND=mt([128,132,138],.4);
 export function wheel(K){rim(K);hub(K);cables(K);legs(K);stays(K);pods(K)}

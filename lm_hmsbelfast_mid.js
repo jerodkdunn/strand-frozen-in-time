@@ -1,5 +1,5 @@
 // HMS Belfast: waist, 4-inch decks, after superstructure, quarterdeck, and what hangs on her starboard side.
-import{MAT}from'./builder.js?v=4d62eca2';import{un,sub,cr,sm,D,L,A,G,W,M,BLK,MAST,FP,DECK,WOOD,CANV,RAIL,RED,BOOT,mix,ell}from'./lm_hmsbelfast_kit.js?v=4d62eca2';import{MID,HK,SHEER,BD,low as lo}from'./lm_hmsbelfast_lines.js?v=4d62eca2';import{four,bofors,hacs,drum}from'./lm_hmsbelfast_guns.js?v=4d62eca2';import{trough,ports}from'./lm_hmsbelfast_top.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';import{un,sub,cr,sm,D,L,A,G,W,M,BLK,MAST,FP,DECK,WOOD,CANV,RAIL,RED,BOOT,mix,ell}from'./lm_hmsbelfast_kit.js?v=9e65f2b7';import{MID,HK,SHEER,BD,low as lo}from'./lm_hmsbelfast_lines.js?v=9e65f2b7';import{four,bofors,hacs,drum}from'./lm_hmsbelfast_guns.js?v=9e65f2b7';import{trough,ports}from'./lm_hmsbelfast_top.js?v=9e65f2b7';
 const R=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
 export function waist(K){const low=K.low;K.reg=null;
   // port side of B gun house: white door, lifebuoy, ladder up to the gun

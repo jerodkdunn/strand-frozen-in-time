@@ -1,9 +1,9 @@
 // The house south of the Salisbury (survey building 458): plum brick with white painted stone, a canted stone bay on its corner, a tiled mansard with one white dormer,
 // and the restaurant in its foot. Seen in the same photographs; the side alley and the back are guessed.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{sign}from'./facade.js?v=4d62eca2';
-import{MARK,WHO}from'./logos.js?v=4d62eca2';
-import{putMark}from'./brands.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{sign}from'./facade.js?v=9e65f2b7';
+import{MARK,WHO}from'./logos.js?v=9e65f2b7';
+import{putMark}from'./brands.js?v=9e65f2b7';
 const PL=[120,66,56],WS=[222,218,206],RD=[150,30,38];
 export function next(X){const{K,B,ctx,low,E,pl,Z0,win,rod,nub}=X,{set,bake,fr,at,fine,mld,run,wall,jamb,ring,disc,box,poly,balustrade,op}=K;
   const st=(c=WS)=>set(MAT.STUCCO,c),br=()=>set(MAT.BRICK,PL),SE=[-313.9,106.69],SW=[-325.6,106.36],W2=[-326.44,113.93],o=s=>s+6.85,T=36.1;

@@ -1,8 +1,8 @@
 // Drawing tools shared by the landmarks round Victoria Station: walls with cut openings, channelled masonry, hoods, mouldings, dormers and chimneys.
 // Everything is set out on a wall frame: s runs to the right as you face the wall, h is height above sea level, d is out from the wall.
-import{MAT,Frame}from'./builder.js?v=4d62eca2';
-import{glass}from'./facade.js?v=4d62eca2';
-import{lump as nut}from'./orders.js?v=4d62eca2';
+import{MAT,Frame}from'./builder.js?v=9e65f2b7';
+import{glass}from'./facade.js?v=9e65f2b7';
+import{lump as nut}from'./orders.js?v=9e65f2b7';
 export const PI=Math.PI,cos=Math.cos,sin=Math.sin,DARK=[24,24,26];
 // a carved boss: a rosette of curling petals, hollowed between them
 export function lump(B,F,s,h,rs,rh,d,x=0,t=0){if(B.low||rs<.12)return nut(B,F,s,h,rs,rh,d,x,t);const pt=4+Math.abs(Math.round(s*13+h*7))%3,N=pt*2,c=Math.cos(t),n=Math.sin(t),R=[];for(let i=0;i<4;i++){const k=[1,.82,.45,0][i],z=[0,.55,1,.72][i]*d+x,row=[];for(let j=0;j<=(k?N:0);j++){const a=(j+i*.35)*2*Math.PI/N,w=k*(j&1?.84:1.07),u=Math.cos(a)*rs*w,v=Math.sin(a)*rh*w,o=i<2?1:i===2?.25:0,l=Math.hypot(o,.25+i*.35);row.push(B.fv(F,s+u*c-v*n,h+u*n+v*c,z-(j&1&&i<3?d*.22:0),(Math.cos(a)*c-Math.sin(a)*n)*o/l,(Math.cos(a)*n+Math.sin(a)*c)*o/l,(.25+i*.35)/l,u,v,(j&1?.55:1)*[.55,.85,1,.6][i]))}R.push(row)}

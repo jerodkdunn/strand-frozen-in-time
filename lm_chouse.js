@@ -2,12 +2,12 @@
 // Portland stone dressings; four ranges round the circular Assembly Hall, and the chapel range that bridges the way from Tufton Street to Dean's Yard.
 // Great Smith Street, Tufton Street and the chapel range are measured off eleven street photographs with solved cameras (levels from the brick courses);
 // Little Smith Street, the Dean's Yard front, the courts and the hall follow the survey outline and the written description.
-import{MAT}from'./builder.js?v=4d62eca2';
-import{glass,sign}from'./facade.js?v=4d62eca2';
-import{lump}from'./orders.js?v=4d62eca2';
-import{GK}from'./lm_gore_kit.js?v=4d62eca2';
-import{shift,lerp,LM0}from'./lm_bbc_kit.js?v=4d62eca2';
-import{claim,inset}from'./lm_picc_kit.js?v=4d62eca2';
+import{MAT}from'./builder.js?v=9e65f2b7';
+import{glass,sign}from'./facade.js?v=9e65f2b7';
+import{lump}from'./orders.js?v=9e65f2b7';
+import{GK}from'./lm_gore_kit.js?v=9e65f2b7';
+import{shift,lerp,LM0}from'./lm_bbc_kit.js?v=9e65f2b7';
+import{claim,inset}from'./lm_picc_kit.js?v=9e65f2b7';
 const{max,min,round,floor,sin,cos,abs,PI,hypot,atan2,sqrt}=Math;
 const LOOK={brick:[MAT.BRICK,[111,89,81]],red:[MAT.PLAIN,[152,80,58]],redb:[MAT.BRICK,[126,86,74]],flint:[MAT.PLAIN,[83,76,77]],stone:[MAT.ASHLAR,[208,198,176]],st:[MAT.PLAIN,[208,198,176]],std:[MAT.PLAIN,[182,170,148]],white:[MAT.PLAIN,[236,234,228]],
   tile:[MAT.SLATE,[92,74,66]],mans:[MAT.SLATE,[70,62,60]],lead:[MAT.LEAD,[120,122,120]],copper:[MAT.LEAD,[116,158,142]],cop:[MAT.PLAIN,[112,154,138]],iron:[MAT.PLAIN,[26,27,29]],met:[MAT.PLAIN,[46,47,50]],oak:[MAT.PLAIN,[102,62,40]],oakd:[MAT.PLAIN,[56,37,29]],gold:[MAT.PLAIN,[214,170,74]],york:[MAT.YORK,[176,170,158]],dark:[MAT.PLAIN,[34,33,32]],plast:[MAT.STUCCO,[206,200,186]],asph:[MAT.ASPHALT,[112,112,112]],pipe:[MAT.PLAIN,[96,98,100]],shut:[MAT.PLAIN,[92,104,106]]};

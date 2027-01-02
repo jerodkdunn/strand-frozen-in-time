@@ -1,6 +1,6 @@
 // The outer curtain wall with its bastions, and the casemate houses that stand behind it along Mint Street and Water Lane.
-import{MAT,B,ctx,low,rng,PI,cos,sin,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,flat,arch,fill,sides,sashw,quoins,face,cope,back,crenel,rhythm,prof,loop,slit,pipe,win,tower,turret,block,box4,walls,proud,vn,stack,ring,notched,foot as footing,KENT,DARKR,GREYR,DRESS,COPE,COPED,ROOFC,SLATE}from'./lm_towerwalls_kit.js?v=4d62eca2';
-import{moat,lane,lamp}from'./lm_towerwalls_ground.js?v=4d62eca2';
+import{MAT,B,ctx,low,rng,PI,cos,sin,abs,max,min,hyp,set,mul,bake,at,wall,bare,beam,bar,flat,arch,fill,sides,sashw,quoins,face,cope,back,crenel,rhythm,prof,loop,slit,pipe,win,tower,turret,block,box4,walls,proud,vn,stack,ring,notched,foot as footing,KENT,DARKR,GREYR,DRESS,COPE,COPED,ROOFC,SLATE}from'./lm_towerwalls_kit.js?v=9e65f2b7';
+import{moat,lane,lamp}from'./lm_towerwalls_ground.js?v=9e65f2b7';
 const hs=(i,j=0)=>{const t=Math.sin(i*91.7+j*47.3)*9631.7;return t-Math.floor(t)};
 const WEST=[156,148,131],NORTH=[154,143,121],EAST=[168,144,112],SOUTH=[168,157,135];
 // coping sections: steep weathering that leans back from the face, and a plain slab
