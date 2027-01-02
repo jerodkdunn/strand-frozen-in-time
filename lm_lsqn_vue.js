@@ -1,6 +1,6 @@
 // Vue West End, built as the Warner (1938): buff stone pylons with Edward Bainbridge Copnall's two flying figures, hollow fluted front between them, tower with the blade sign, pierced balcony over the big screen.
 // With it the house of Bella Italia and the low shop beside it. Frame V: s along the survey front from the west corner, d outward.
-import*as K from'./lm_lsqn_kit.js?v=3d391b97';
+import*as K from'./lm_lsqn_kit.js?v=3c857997';
 const{MAT,S,PI,cos,sin,mt,bake,at,near,win,wall,bare,poly,xy,rod,walls,flat,rim,disc,face,sheet,sweep,arc,line,frond,boss,bx,mo,rect,oc,P3,text,casement,rings,inset,plain,share}=K;
 const ST0=[212,194,166],STD=[196,178,150],BRN=[116,82,62],NEON=[240,140,92],BLK=[26,28,32],CRM=[236,224,184],BB=[74,62,54],LEAD=[126,130,134];
 const P0=[-481.15,149.25],T=[.9314,.3641],N=[.3641,-.9314],V=(s,d=0)=>[P0[0]+T[0]*s+N[0]*d,P0[1]+T[1]*s+N[1]*d],TOP=35.65,G=19.4;

@@ -1,6 +1,6 @@
 // The Serpentine Bridge, Hyde Park (George and John Rennie, 1825-28): five segmental arches over the water, a round-headed land arch in each abutment.
 // Local plan: s runs north along the east face from the first springing, d runs east from that face (so the bridge lies between d = -W and 0).
-import{MAT,Frame}from'./builder.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
 const O=[-3480,-441],T=[.44535,.89536],N=[.89536,-.44535],W=17.53,L=84.88,BAY=L/5,E0=10.3,WL=14.8;
 const P=(s,d)=>[O[0]+T[0]*s+N[0]*d,O[1]+T[1]*s+N[1]*d],inv=(x,y)=>{const u=x-O[0],v=y-O[1];return[u*T[0]+v*T[1],u*N[0]+v*N[1]]};
 // the surveyed level of the road along the bridge and its approaches

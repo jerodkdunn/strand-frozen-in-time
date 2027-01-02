@@ -1,10 +1,10 @@
 // Wigmore Street: the Wigmore Hall (Bechstein Hall, T. E. Collcutt, 1901) and, across the way, Debenham & Freebody's great shop (Wallace & Gibson, 1908).
 // Measured from nine street views and four openly licensed photographs; each camera was solved against surveyed corners and repeated points.
 // s runs along a wall from its left-hand corner as one faces it from outside (for the shop: from its east end westward); d outward; h above sea level.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{glass,sign}from'./facade.js?v=3d391b97';
-import{lump}from'./orders.js?v=3d391b97';
-import{ring}from'./stmartin.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{glass,sign}from'./facade.js?v=3c857997';
+import{lump}from'./orders.js?v=3c857997';
+import{ring}from'./stmartin.js?v=3c857997';
 const KEY='wigmore',HALL=10331,SHOP=10455,PI=Math.PI;
 let B,ctx,low,seed=7;
 const set=(m,c,f=0)=>{B.m=m;B.c=c;B.flag=f},k3=(c,k)=>c.map(v=>Math.min(255,v*k));

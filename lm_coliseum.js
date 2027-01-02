@@ -1,9 +1,9 @@
 // The London Coliseum, St Martin's Lane (Frank Matcham, 1904): buff terracotta front, square tower, columned stage, drum and lettered globe.
 // Set out from eight street photographs and three long-lens views solved together with the survey outline.
 // Axes: s runs south along the front from its north joint, d stands out towards the street, heights are metres above G.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{glass,sign}from'./facade.js?v=3d391b97';
-import{lump,ionic}from'./orders.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{glass,sign}from'./facade.js?v=3c857997';
+import{lump,ionic}from'./orders.js?v=3c857997';
 export const NUM=[28170,28174,31348,31349,31351,31353,31440,31441,31442,31443,31444,31445,31446,31447,31448],CORE=[448,452];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,min=Math.min,max=Math.max,abs=Math.abs,rad=PI/180;
 const G=16.4,UL=hyp(1.30,27.24),U=[1.30/UL,-27.24/UL],D=[U[1],-U[0]],O=[-292.18,18.69],M=(s,d)=>[O[0]+U[0]*s+D[0]*d,O[1]+U[1]*s+D[1]*d];

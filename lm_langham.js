@@ -1,9 +1,9 @@
 // The Langham, Portland Place (Giles and Murray, 1863-65): seven storeys of yellow stock brick with stone dressings round a court,
 // the north-east tower with its leaden roof, two slated pavilions, the carriage porch, and the low pavilion at the corner of Chandos Street.
 // Plan (s,o): s metres eastwards along the north front from the Chandos Street corner, o metres out from it. Levels are heights above the sea.
-import{MAT}from'./builder.js?v=3d391b97';
-import{glass,balustrade,sign,pediment,urn}from'./facade.js?v=3d391b97';
-import{Kit,shift,lerp,dist}from'./lm_bbc_kit.js?v=3d391b97';
+import{MAT}from'./builder.js?v=3c857997';
+import{glass,balustrade,sign,pediment,urn}from'./facade.js?v=3c857997';
+import{Kit,shift,lerp,dist}from'./lm_bbc_kit.js?v=3c857997';
 const BR=[168,152,118],BD=[150,131,98],STN=[196,190,174],SLT=[84,90,98],LED=[128,136,142],IRN=[28,29,31],WHT=[226,226,220],RED=[150,104,82];
 const NW=[-1528.99,890.26],UX=.9656,UY=.2598,W=(s,o=0)=>[NW[0]+UX*s-UY*o,NW[1]+UY*s+UX*o],PI=Math.PI,{sin,cos,hypot,round,max,min}=Math;
 // one storey to a line: sill, crown, width, rise of the arch (0 flat), springing band

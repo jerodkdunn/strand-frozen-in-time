@@ -1,0 +1,18 @@
+Street photographs used as reference (Mapillary, licence CC BY-SA 4.0). The comparison sheets out/final_1..8.jpg show crops of the photos marked *.
+Piccadilly Circus, 2025-06-14, andreymaznyak * https://www.mapillary.com/app/?pkey=1044477918682377
+Piccadilly Circus, 2025-06-14, andreymaznyak * https://www.mapillary.com/app/?pkey=1781520429778124
+Piccadilly Circus, 2025-06-14, andreymaznyak https://www.mapillary.com/app/?pkey=1447813526762514
+Piccadilly Circus, 2025-06-14, andreymaznyak https://www.mapillary.com/app/?pkey=1151285027763346
+Piccadilly Circus, 2026-06, cernbyln https://www.mapillary.com/app/?pkey=1957347214969181
+Piccadilly Circus, 2026-06, cernbyln https://www.mapillary.com/app/?pkey=1067414249078127
+Piccadilly Circus, 2023-06-23, jeffreymartin https://www.mapillary.com/app/?pkey=640804838251656
+Piccadilly Circus, 2023-06-23, jeffreymartin * https://www.mapillary.com/app/?pkey=325370580133068
+Piccadilly Circus, 2023-06-23, jeffreymartin * https://www.mapillary.com/app/?pkey=1340312826624404
+Piccadilly Circus, 2023-06-23, jeffreymartin * https://www.mapillary.com/app/?pkey=337739468759349
+Piccadilly Circus, 2023, jeffreymartin * https://www.mapillary.com/app/?pkey=1801913333589000
+Piccadilly Circus, 2023, jeffreymartin https://www.mapillary.com/app/?pkey=352094267236833
+Piccadilly Circus, 2023-06-30, marikocco https://www.mapillary.com/app/?pkey=274272968605896
+Piccadilly Circus, 2023-06-30, marikocco * https://www.mapillary.com/app/?pkey=264124569548759
+Piccadilly Circus, 2024-05-11, laye https://www.mapillary.com/app/?pkey=7498528210266867
+Piccadilly Circus, 2018-03-31, rsandu https://www.mapillary.com/app/?pkey=2968290860079786
+Positions of the guard rails: OpenStreetMap contributors, ODbL (as held in the piece's data).

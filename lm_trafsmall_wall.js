@@ -1,8 +1,8 @@
 // North wall of Trafalgar Square between the west stairs and the George IV plinth, with the piers of Cunningham, Jellicoe and Beatty.
 // Heights and depths of the piers were solved from 17 photographs together (tools/fit/pier.py); the rhythm of the parapet is read off a level view of the whole wall.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{place,say,clearing}from'./lm_trafsmall.js?v=3d391b97';
-import{SW,SH}from'./brands.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{place,say,clearing}from'./lm_trafsmall.js?v=3c857997';
+import{SW,SH}from'./brands.js?v=3c857997';
 /** grains of the granite over a flat face (d one depth, or the two depths at foot and head of a sloping one): bands of one printed strip, each begun at another place */
 function grain(B,ctx,F,s0,s1,h0,h1,d,c,seed=1){const e=ctx.glyph('speck',1024);if(!e||B.low)return;const m=B.m,k=B.c,f=B.flag;B.m=MAT.PLAIN;B.c=c;B.flag=2;const PX=.00125,H=62*PX,W=1000*PX;let n=seed*7;const v1=(e.y+1)/SH,v0=(e.y+63)/SH;
   for(let h=h0;h<h1-.01;h+=H)for(let s=s0,g=0;s<s1-.005;g++){n=(n*73+41)%997;const o=g?0:n/997*.8,w=Math.min(W*(1-o),s1-s),t=Math.min(H,h1-h),u0=(e.x+12+o*1000)/SW,u1=u0+w/PX/SW,a=n%2?[v0,v0+(v1-v0)*t/H]:[v1,v1+(v0-v1)*t/H],i=[[s,h,u0,a[0]],[s+w,h,u1,a[0]],[s+w,h+t,u1,a[1]],[s,h+t,u0,a[1]]].map(([x,y,u,v])=>B.fv(F,x,y,d.length?d[0]+(d[1]-d[0])*(y-h0)/(h1-h0):d,0,0,1,u,v,1));B.tri(i[0],i[1],i[2]);B.tri(i[0],i[2],i[3]);s+=w}

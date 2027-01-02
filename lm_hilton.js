@@ -1,9 +1,9 @@
 // London Hilton on Park Lane (Lewis Solomon, Kaye & Partners, 1963): a tower of three wings on a two-storey podium.
 // Measured from five photographs whose cameras were solved together with the surveyed ground plan. Each wing has its own axes: u runs outward from the
 // centre along the wing, v to its left; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{glass,sign}from'./facade.js?v=3d391b97';
-import{flag}from'./palace.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{glass,sign}from'./facade.js?v=3c857997';
+import{flag}from'./palace.js?v=3c857997';
 const C=[-1908.87,-471.27],AZ={W:245.67,N:7.03,S:125.25},D={};for(const k in AZ){const a=AZ[k]*Math.PI/180;D[k]=[Math.sin(a),Math.cos(a)]}
 const P=(k,u,v)=>{const d=D[k];return[C[0]+d[0]*u-d[1]*v,C[1]+d[1]*u+d[0]*v]};
 // plan of a wing: half width, root and end of the curtain wall, splay, pier, balcony corner and bow, blank end slab

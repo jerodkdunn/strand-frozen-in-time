@@ -1,25 +1,26 @@
 // Navigation: guided tour, walking with collision, free flight, WebXR. Plus the interface around them.
-import{inPoly}from'./core.js?v=3d391b97';
-import{archOpen}from'./arch.js?v=3d391b97';
-import{marketOpen,marketIn}from'./market.js?v=3d391b97';
-import{savoyOpen}from'./savoy.js?v=3d391b97';
-import{courtOpen}from'./somerset.js?v=3d391b97';
-import{PATH as PATH1}from'./props.js?v=3d391b97';
-import{borough}from'./borough.js?v=3d391b97';
-import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=3d391b97';
+import{inPoly}from'./core.js?v=3c857997';
+import{archOpen}from'./arch.js?v=3c857997';
+import{marketOpen,marketIn}from'./market.js?v=3c857997';
+import{savoyOpen}from'./savoy.js?v=3c857997';
+import{courtOpen}from'./somerset.js?v=3c857997';
+import{PATH as PATH1}from'./props.js?v=3c857997';
+import{borough}from'./borough.js?v=3c857997';
+import{PATH2,STOPS2,NAMES2,areaNav}from'./westminster.js?v=3c857997';
 const PATH=[...PATH1,...PATH2];
-import{handsUI}from'./hands.js?v=3d391b97';
+import{handsUI}from'./hands.js?v=3c857997';
 const DEG=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=(a,k=100)=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/k,a[i+1]/k]);return r};
-import{deck}from'./bridge.js?v=3d391b97';
-import{embankOpen}from'./embank.js?v=3d391b97';
-import{pane}from'./window.js?v=3d391b97';
+import{deck}from'./bridge.js?v=3c857997';
+import{embankOpen}from'./embank.js?v=3c857997';
+import{pane}from'./window.js?v=3c857997';
+import{embstnOpen}from'./lm_embstn.js?v=3c857997';
 const st={h:20};
 const BOX=[-615,-1400,500,336],EYE=1.68;
 // ---- the tour. node: x, y, eye height above ground, [stop index]
 export const STOPS=[
   {n:'St Mary le Strand',at:[446,281],look:[401,266,27],t:'James Gibbs’s first church, finished in 1717. Traffic ran either side of it until this end of the Strand became a square for people on foot.'},
   {n:'Waterloo Bridge',at:[376.8, -19.6],look:[402.2,-149.7,8],r:46,t:'Five shallow spans of concrete faced in Portland stone, opened during the Second World War, with many women among its builders. The Eye and Westminster are upriver.'},
-  {n:'Cellar Door',at:[241.6,164.4],look:[226.3,182,16.6],r:13,t:'A bar in what used to be a public lavatory under the pavement. The glass box is only the top of the stairs.'},
+  {n:'Cellar Door',at:[241.6,164.4],look:[230.6,187.2,17],r:13,t:'A bar in what used to be a public lavatory under the pavement. The green glass shelter is only the top of the stairs.'},
   {n:'Strand Palace',at:[150,116.25],look:[131,118,20.5],r:9,t:'Open since 1909. The glittering Art Deco entrance it was given around 1930 is now in the collection of the V&A.'},
   {n:'The Strand',at:[126,102],look:[20,36,19],r:8,t:'The name is an old word for shore. Before the Embankment was built, the Thames came up much closer to this street.'},
   {n:'Savoy Court',at:[110,92.4],look:[125.5,60,20.3],r:8,t:'The Savoy keeps to the end of its own short street, where cars drive on the right. Count Peter of Savoy stands over the canopy in gilt.'},
@@ -46,7 +47,7 @@ export function ui(app){
   // on the deck you stay between the parapets, as far as the South Bank; below it the Embankment is its own street
   const bridgeSide=(x,y)=>{const u=x-306.7,v=y-26.1,s=u*.4862-v*.8739,d=Math.abs(-u*.8739-v*.4862);if(st.h<7||s<-26||s>395||d>60)return undefined;return s>372?false:d<11.9?true:s>-20&&d<40?false:undefined};
   const an=(x,y)=>{const a=app.areaAt?.(x,y);return a?a.nav??=areaNav(a):null};
-  const open=(x,y)=>{const A=an(x,y);if(A)return A.open(x,y,st.h);if(y<-400)return false;const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
+  const open=(x,y)=>{const A=an(x,y);if(A)return A.open(x,y,st.h);if(y<-400)return false;const q=bridgeSide(x,y);if(q!==undefined)return q;if(archOpen(x,y))return true;if(embstnOpen(x,y))return true;const eb=embankOpen(x,y);if(eb!==undefined)return eb;const c=courtOpen(x,y);if(c!==undefined)return c;const v=savoyOpen(x,y);if(v!==undefined)return v;const k=marketOpen(x,y);if(k!==undefined)return k;if(!inPoly(walk[0],x,y))return false;for(const h of walk.slice(1))if(inPoly(h,x,y)){if(h!==hall)return false;return!solid.some(s=>inPoly(s,x,y))}return true};
   const free=(x,y)=>{for(const[a,b]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])if(!open(x+a,y+b))return false;const A=an(x,y);for(const c of A?A.circ(x,y):circ)if(Math.hypot(x-c[0],y-c[1])<c[2]+.25)return false;for(const s of A?A.segs(x,y,st.h):segs)if(segD(x,y,...s)<.32)return false;return true};
   // a piece of the city that is still on its way: hold the spot, and settle once it has come
   const wait=(x,y)=>app.areas?.find(a=>a.state>=0&&a.state<3&&x>a.box[0]&&x<a.box[2]&&y>a.box[1]&&y<a.box[3]);

@@ -1,17 +1,17 @@
-import{standins}from'./landmarks.js?v=3d391b97';
-import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=3d391b97';
-import{smHero,TOP as SM_TOP}from'./stmartin.js?v=3d391b97';
+import{standins}from'./landmarks.js?v=3c857997';
+import{myHero,footprint as myFoot,TOP as MY_TOP}from'./stmary.js?v=3c857997';
+import{smHero,TOP as SM_TOP}from'./stmartin.js?v=3c857997';
 // Landmarks, modelled to survey positions (footprints, column centres, roof ridges) from OpenStreetMap via Overture.
-import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=3d391b97';
-import{MAT,rng,Frame}from'./builder.js?v=3d391b97';
-import{charingPlan,charingShed}from'./charing.js?v=3d391b97';
-import{nelsonShaft,nelsonCapital}from'./nelson.js?v=3d391b97';
-import{market}from'./market.js?v=3d391b97';
-import{roh}from'./roh.js?v=3d391b97';
-import{stpaul,stpaulPlan}from'./stpaul.js?v=3d391b97';
-import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=3d391b97';
+import{ngHero,galleryLights,belvedere,TOP as NG_TOP}from'./gallery.js?v=3c857997';
+import{MAT,rng,Frame}from'./builder.js?v=3c857997';
+import{charingPlan,charingShed}from'./charing.js?v=3c857997';
+import{nelsonShaft,nelsonCapital}from'./nelson.js?v=3c857997';
+import{market}from'./market.js?v=3c857997';
+import{roh}from'./roh.js?v=3c857997';
+import{stpaul,stpaulPlan}from'./stpaul.js?v=3c857997';
+import{glass,cornice,band,pediment,balustrade,column,pilaster,facade,styleOf,urn}from'./facade.js?v=3c857997';
 
-import{inPoly}from'./core.js?v=3d391b97';
+import{inPoly}from'./core.js?v=3c857997';
 const PORT=[214,207,190],BRONZE=[62,72,62],GRAN=[176,170,162],LEADC=[132,140,146],GOLD=[206,160,64];
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return[x,y]};
 export function preHero(b,un){ // trim porticos out of footprints so walls sit behind the columns; returns true if the body goes through the normal building path
@@ -167,7 +167,4 @@ function skyline(ctx){const{B,raw}=ctx;B.flag=0;B.bake=false;
     B.c=[232,234,238];bar(pt(0,0,-5),pt(0,0,14),1.6);for(const e of[-1,1])bar([x+uy*18+ux*e*22,y-ux*18+uy*e*22,3],pt(0,0,12),1.1)}
   // St Paul's Cathedral
   {const x=1678,y=445,g=16,C=[206,200,186];T(x,y,.1,[{n:12,r:20,h0:g+22,h1:g+36,cor:1,c:C},{n:12,r:16.5,h0:g+37,h1:g+56,cor:1.4,c:C,pil:1.4,op:{w:.4,y:.1,h:.7}},{n:12,r:15.4,h0:g+57,h1:g+62,cor:.8,c:C}]);B.m=MAT.LEAD;B.c=[132,142,150];B.lathe(x,y,[[16,g+62.5],[15.6,g+68],[13.6,g+74],[10,g+79.5],[5.4,g+83],[3.2,g+84],[3.2,g+93],[3.6,g+93.4],[2.2,g+97],[.5,g+100],[1.2,g+101],[1.2,g+102.5],[.2,g+103],[.2,g+108],[0,g+108]],28);for(const[u,v]of[[-94,-12],[-94,14]])T(x+u,y+v,.1,[{r:5.5,h0:g,h1:g+42,cor:1,c:C,pil:1.2},{n:8,r:4,h0:g+43,h1:g+54,cor:.8,c:C,op:{w:.5,y:.1,h:.8}},{n:8,r:2.4,h0:g+55,h1:g+62,cor:.6,c:C}])}
-  // Hungerford Bridge and the Golden Jubilee footbridges
-  {const a=[-22,-262],b=[262,-520],F=new Frame([a,b]);F.R=null;B.sel(120,-390,'hero');B.m=MAT.PLAIN;B.c=[112,72,62];for(const d of[-8,8]){B.box(F,0,F.L,8.4,9.4,d-.4,d+.4,'flrtb');B.box(F,0,F.L,13.4,14.1,d-.4,d+.4,'flrtb');const n=60;for(let i=0;i<n;i++){const s=F.L*i/n,e=F.L/n;B.q(F,[s,9.4,d+.2],[s+.5,9.4,d+.2],[s+e+.5,13.4,d+.2],[s+e,13.4,d+.2],[0,0,1]);B.q(F,[s,9.4,d-.2],[s+.5,9.4,d-.2],[s+e+.5,13.4,d-.2],[s+e,13.4,d-.2],[0,0,-1])}}B.box(F,0,F.L,8.2,8.8,-8,8,'tb');
-    B.c=[236,236,238];for(const d of[-16,16]){B.box(F,-10,F.L+10,9.6,10,d-2.3,d+2.3,'flrtb');for(let i=1;i<7;i++){const s=F.L*i/7,o=Math.sign(d);const q=F.at(s,d+o*3.5);B.lathe(q[0],q[1],[[.5,-1],[.5,32],[0,32.4]],6);for(let k=-3;k<=3;k++){if(!k)continue;const u=s+k*5.4;B.q(F,[s,30,d+o*3.5],[s+.09,30,d+o*3.5],[u+.09,10,d],[u,10,d],[0,0,1]);B.q(F,[s,30,d+o*3.5],[s+.09,30,d+o*3.5],[u+.09,10,d],[u,10,d],[0,0,-1])}}}B.c=[150,104,84];for(let i=1;i<7;i++)B.box(F,F.L*i/7-2,F.L*i/7+2,-1,8.2,-10,10,'flrt')}
 }

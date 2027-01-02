@@ -4,7 +4,7 @@ import json,sys,os,numpy as np
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter,uniform_filter
 from PIL import Image
-S=.5;R='/home/user/strand/'
+S=.5;R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'')
 def un(r,pre=100.):
     a=np.asarray(r,float).reshape(-1,2)/pre;return a
 def dp(p,tol):

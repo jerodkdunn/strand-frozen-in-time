@@ -1,9 +1,9 @@
 // Oxford Circus station at street level, the circus itself: four flights of steps down from the corners, each between stone pedestals with iron lamps, a railed
 // well lined in white tile, the lit name over the top step; the blue posts with their roundels; and the pavements as they were widened about them.
 // The ox-blood building at the Argyll Street corner stands in lm_oxcirc_green.js, the terracotta one across the way in lm_argyll.js.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{ug}from'./lm_ug_kit.js?v=3d391b97';
-import*as green from'./lm_oxcirc_green.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{ug}from'./lm_ug_kit.js?v=3c857997';
+import*as green from'./lm_oxcirc_green.js?v=3c857997';
 const R=Math.PI/180,hyp=Math.hypot,NAME=/^Oxford Circus/;
 // middle of the top step, the way one walks down, width between the lamps, length from lamps to end posts
 export const WELLS=[['SE',-1327.9,599.66,218.9,2.8,5.55],['NE',-1336.64,628.17,120.3,2.8,5.5],['SW',-1357.48,593.92,117.8,2.86,5.7],['NW',-1359.74,624.33,211.4,2.8,5.58]].map(([k,x,y,hd,w,l])=>{const ux=Math.sin(hd*R),uy=Math.cos(hd*R),P=(u,v)=>[x+uy*u+ux*v,y-ux*u+uy*v];return{k,x,y,hd,w,l,ux,uy,P,uv:(X,Y)=>[(X-x)*uy-(Y-y)*ux,(X-x)*ux+(Y-y)*uy],i:w/2-.2}});
@@ -35,7 +35,7 @@ function newKerb(D,K,triF){const S=p=>p.map(v=>Math.round(v*100)),near=(l,p)=>{l
       const area=[...old,...[...mid].reverse()];return{area,tri:triF(ccw(area),[]).map(t=>t.map(i=>ccw(area)[i]))}}
   return null}
 // long marks are left out where the new pavement lies over them
-function unmark(D,A){D.mk=(D.mk||[]).flatMap(([t,c,...z])=>{const bb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<c.length;i+=2){bb[0]=Math.min(bb[0],c[i]/100);bb[2]=Math.max(bb[2],c[i]/100);bb[1]=Math.min(bb[1],c[i+1]/100);bb[3]=Math.max(bb[3],c[i+1]/100)}if(!hit(bb,[A[0][0],A[0][1],A[1][0],A[1][1]]))return[[t,c,...z]];
+function unmark(D,A){D.mk=(D.mk||[]).flatMap(([t,c,...z])=>{if(t>25)return[[t,c]];const bb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<c.length;i+=2){bb[0]=Math.min(bb[0],c[i]/100);bb[2]=Math.max(bb[2],c[i]/100);bb[1]=Math.min(bb[1],c[i+1]/100);bb[3]=Math.max(bb[3],c[i+1]/100)}if(!hit(bb,[A[0][0],A[0][1],A[1][0],A[1][1]]))return[[t,c,...z]];
     const out=[];let run=[],any=false;const put=p=>run.push(Math.round(p[0]*100),Math.round(p[1]*100));for(let i=0;i<c.length-2;i+=2){const a=[c[i]/100,c[i+1]/100],b=[c[i+2]/100,c[i+3]/100],n=Math.max(1,Math.ceil(hyp(b[0]-a[0],b[1]-a[1])/.25));let was=run.length>0;for(let k=0;k<=n;k++){const p=[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n],o=A[2](...p);if(o){any=true;if(run.length>=4)out.push([t,run,...z]);run=[]}else if(!run.length||k===n)put(p);else if(A[2](a[0]+(b[0]-a[0])*(k+1)/n,a[1]+(b[1]-a[1])*(k+1)/n))put(p)}}
     if(run.length>=4)out.push([t,run,...z]);return any?out:[[t,c,...z]]})}
 export function plan(ctx){const{D}=ctx;shut(D,NAME);

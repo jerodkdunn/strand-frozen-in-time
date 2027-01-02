@@ -1,7 +1,7 @@
 // The Law Courts' other three sides and the blocks inside: red brick ranges dressed with stone.
-import{MAT}from'./builder.js?v=3d391b97';
-import{glass}from'./facade.js?v=3d391b97';
-import{K,P,mt,st,br,sl,ir,ld,at,bake,fr,pr,lathe,face,roof,wall,light,row,rowDress,mldg,leaf,corbels,sweep,gab,finial,shaft,RED,STONE,DARK,arc,tref}from'./lm_rcj_k.js?v=3d391b97';
+import{MAT}from'./builder.js?v=3c857997';
+import{glass}from'./facade.js?v=3c857997';
+import{K,P,mt,st,br,sl,ir,ld,at,bake,fr,pr,lathe,face,roof,wall,light,row,rowDress,mldg,leaf,corbels,sweep,gab,finial,shaft,RED,STONE,DARK,arc,tref}from'./lm_rcj_k.js?v=3c857997';
 let B,low,ctx;const g=(u,v)=>ctx.GH(...P(u,v));
 // one wall of a brick range: storeys of two-light windows in stone dressings between stone strings. Alternate storeys have pointed heads.
 export function bwall(u0,v0,u1,v1,gr,he,o={}){const nx=v1-v0,ny=u0-u1,pub=ny>1&&v0>118||nx<-1&&u0<-33||nx>1&&u0>83||ny<-1&&v0<20,low=K.low||!pub;// walls no street can see stay flat

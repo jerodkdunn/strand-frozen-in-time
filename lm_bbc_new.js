@@ -1,9 +1,9 @@
 // The additions of 2005-2011 round the piazza of Broadcasting House: the glass horseshoe, the stone John Peel Wing with its rounded end,
 // the glass cone on its roof ("Breathing", Jaume Plensa), the north range to Portland Place, and the paving of the piazza.
 // Map coordinates; heights in metres above sea level, set out from two matched photographs that share the same storeys.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{sign,glass}from'./facade.js?v=3d391b97';
-import{shift,lerp,dist,curve}from'./lm_bbc_kit.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{sign,glass}from'./facade.js?v=3c857997';
+import{shift,lerp,dist,curve}from'./lm_bbc_kit.js?v=3c857997';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos;
 export const SMOOTH=[196,191,180],ROUGH=[166,154,136],OPAL=[160,187,185],DK=[34,39,42],MET=[150,153,152];
 // ---- the long wall: round the horseshoe, down the east arm and about the rounded end; S = metres along the surveyed line

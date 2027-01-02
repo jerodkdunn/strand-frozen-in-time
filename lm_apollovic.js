@@ -1,8 +1,8 @@
 // Apollo Victoria Theatre, built as the New Victoria Cinema (E. Wamsley Lewis, 1930): two nearly equal fronts, Wilton Road (west) and Vauxhall Bridge Road (east).
 // Levels and windows of the stage end come from street photographs flattened on the survey line. u runs from the stage end (south) to the entrance end (north) on both fronts, heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=3d391b97';
-import{glass,sign}from'./facade.js?v=3d391b97';
-import{lump}from'./orders.js?v=3d391b97';
+import{MAT,Frame}from'./builder.js?v=3c857997';
+import{glass,sign}from'./facade.js?v=3c857997';
+import{lump}from'./orders.js?v=3c857997';
 export const NUM=[24609];
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot;
 let ctx,B,low,seed=3;

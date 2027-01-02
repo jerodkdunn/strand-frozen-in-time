@@ -8,11 +8,6 @@
 const PSX='PUBLIC SUBWAY';
 export const SITES=[
   // Piccadilly Circus: lantern posts, a dark bar with the roundel in the middle of it, cast iron rails
-  {n:'Piccadilly Circus',k:'stair',at:[-871.3,21.4],hd:117,w:1.7,l:4.3,s:'picc',g:'picc',t:PSX},
-  {n:'Piccadilly Circus',k:'stair',at:[-857.3,-2.9],hd:6.6,w:1.75,l:4.1,s:'picc',g:'picc',t:PSX},
-  {n:'Piccadilly Circus',k:'stair',at:[-848.55,-25.35],hd:110.3,w:2.25,l:6.3,s:'picc',g:'picc',t:PSX},
-  {n:'Piccadilly Circus',k:'stair',at:[-793.05,34.2],hd:271,w:2.8,l:5.5,s:'picc',g:'picc',t:PSX},
-  {n:'Piccadilly Circus',k:'stair',at:[-825,-22.3],hd:15,w:2.8,l:6,s:'picc',g:'picc',t:PSX},
   // Westminster: the tall hooped post with a roundel in it
   {n:'Westminster',k:'stair',at:[-265.4,-951.1],hd:-174,w:2.7,l:6.5,fit:1,s:'west',g:'west',t:'Westminster Station',t2:'Public Subway · Toilets'},
   {n:'Westminster',k:'stair',at:[-234,-952.9],hd:-177.4,w:2.4,l:7.5,fit:1,s:'west',g:'west',t:'Westminster Station',t2:'Public Subway'},
