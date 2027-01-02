@@ -1,5 +1,5 @@
 // Victorian glass: acid-etched grounds left frosted around clear scrolls, and brilliant-cut lines - V grooves whose two sides catch different parts of the sky.
-import{sign}from'./facade.js?v=1696f85c';
+import{sign}from'./facade.js?v=2d380640';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,FR=[186,198,194],BC=[236,244,240];
 // a ribbon along points [s,h], w wide (number or function of 0..1); o.v: cut as a groove with two facets
 export function strip(X,G,P,w,d,o={}){const{B}=X,n=P.length,W=i=>typeof w==='function'?w(i/(n-1)):w,rows=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,p=[-(b[1]-a[1])/l,(b[0]-a[0])/l],h=W(i)/2,c=P[i];

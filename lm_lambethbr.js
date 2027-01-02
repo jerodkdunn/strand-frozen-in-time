@@ -1,5 +1,5 @@
 // Lambeth Bridge (1932; Sir George Humphreys, with Sir Reginald Blomfield and G. Topham Forrest): five low steel arches painted red and black, granite piers with lantern pylons, and the two obelisks of the Lambeth bank.
-import{MAT,Frame}from'./builder.js?v=1696f85c';import{lump,swag}from'./orders.js?v=1696f85c';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';import{lump,swag}from'./orders.js?v=2d380640';import{BR,kit,level,clearBridge,fenceWalk,mix,clamp}from'./lm_bridge_kit.js?v=2d380640';
 const b=BR['Lambeth Bridge'],W=b.W;
 const PIER=[-77.3,-27.4,27.4,77.3],SPAN=[[-118.2,-79.5],[-75.1,-29.6],[-25.2,25.2],[29.6,75.1],[79.5,117.4]],SPR=4.9,RIB=.8;
 const BLACK=[34,38,42],BLUE=[62,76,90],PINK=[196,92,98],PINKF=[120,104,100],MAUVE=[112,108,114],WHITE=[206,202,196],GREY=[74,74,74],GRN=[134,128,115],GRD=[108,103,92],WET=[92,92,72],IRON=[30,36,42];

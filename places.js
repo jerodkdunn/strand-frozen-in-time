@@ -1,11 +1,11 @@
 // The particular places: hotels, theatres, the bar under the pavement, Tube stairs, flags, street names.
 // Positions are surveyed; the look of each is modelled by hand.
-import{MAT,Frame,rng}from'./builder.js?v=1696f85c';
-import{sign,glass,column,pediment}from'./facade.js?v=1696f85c';
-import{human,stamp}from'./sdf.js?v=1696f85c';
-import{PATH}from'./props.js?v=1696f85c';
-import{SW,SH}from'./brands.js?v=1696f85c';
-import{nameplates}from'./plates.js?v=1696f85c';
+import{MAT,Frame,rng}from'./builder.js?v=2d380640';
+import{sign,glass,column,pediment}from'./facade.js?v=2d380640';
+import{human,stamp}from'./sdf.js?v=2d380640';
+import{PATH}from'./props.js?v=2d380640';
+import{SW,SH}from'./brands.js?v=2d380640';
+import{nameplates}from'./plates.js?v=2d380640';
 const W=[244,243,238],K=[24,24,26],STEEL=[196,200,204],GOLD=[226,176,84],GILT=[214,176,92],BRONZE=[58,48,38];
 const FLAG={us:[[238,238,236],['us',[186,24,46]],['uc',[34,42,104]]],fr:[[238,238,236],['fl',[24,44,130]],['fr',[210,30,44]]],uk:[[22,40,108],['uw',[238,238,236]],['ur',[196,20,44]]],ca:[[240,240,238],['ca',[214,24,34]]],za:[[240,240,238],['zr',[214,56,40]],['zb',[26,48,132]],['zg',[0,120,76]],['zy',[240,180,34]],['zk',[20,20,22]]],ug:[[196,20,30],['gk',[20,20,22]],['gy',[240,206,20]],['gw',[240,240,238]]],in:[[240,240,238],['is',[240,140,50]],['ig',[20,124,56]],['ib',[20,30,120]]]};
 const pathD=(x,y)=>{let d=1e9;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];if(!a[3]&&a[2]>6&&b[2]>6)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d};
@@ -86,20 +86,12 @@ export function places(ctx){
     ['uk','in','uk','ca','uk'].forEach((f,i)=>wallFlag(R,s+(i-2)*4.6,R.h0+R.gf+2.9,'uk'));for(const d of[-4.4,4.4]){const p=F.at(s+d,1.0);topiary(p[0],p[1],g,1.1)}for(const d of[-5.6,5.6]){const p=F.at(s+d,2.8);set(MAT.PLAIN,GOLD,12);B.lathe(p[0],p[1],[[.12,g-.05],[.12,g+.1],[.08,g+.15],[.08,h]],10);colliders.push([p[0],p[1],.3])}}
   // ================= other hotels, houses and halls: [x,y,building,name,width,style...]
   const hotel=(x,y,b,t,o={})=>{const R=at(x,y,b),L=R.F.L,w=Math.min(o.w||5.5,L-.8),s=Math.min(L-w/2-.3,Math.max(w/2+.3,R.s));canopy(R,s,w,o.dep||2.4,R.g+3.7,.7,{c:o.c||K,t,y:o.y||'serif',tc:o.tc||GILT,rods:1});doors(R,s,w*.62,3.2,o.n||3,o.d||BRONZE,{mat:o.mat});for(const k of[-1,1]){const p=R.F.at(s+k*w*.45,.75);if(L>w+1)topiary(p[0],p[1],R.g,.9);if(o.fl)wallFlag(R,Math.min(L-.6,Math.max(.6,s+k*w*.42)),R.h0+R.gf+1.6,o.fl)}};
-  // One Aldwych: no canopy, a tall arched doorway with iron gates in the rounded corner, and the name in gold on its transom
-  {const R=at(232,194,623),F=R.F,s=Math.min(F.L-1.5,Math.max(1.5,R.s)),g=R.g,w=1.22,y=3.55,arc=(r,d)=>Array.from({length:13},(_,i)=>{const t=Math.PI*i/12;return[s+Math.cos(t)*r,g+y+Math.sin(t)*r]});B.sel(...F.at(s,0).slice(0,2),'hero');
-    const fill=(r,d)=>{const P=[[s-r,g+.02],[s+r,g+.02],...arc(r)],id=P.map(p=>B.fv(F,p[0],p[1],d,0,0,1,p[0],p[1],1));for(let i=1;i<id.length-1;i++)B.tri(id[0],id[i],id[i+1])};
-    set(MAT.ASHLAR,[176,168,152]);fill(w+.3,.03);set(MAT.PLAIN,[14,14,16],10);fill(w,.045);set(MAT.PLAIN,[30,30,32],6);for(let k=-5;k<=5;k++){const x=s+k*.22,t=g+y+Math.sqrt(Math.max(0,w*w-k*k*.0484))-.03;B.box(F,x-.014,x+.014,g+.05,t,.045,.085,'flr')}
-    for(const h of[.1,1.1,3.0,y])B.box(F,s-w,s+w,g+h,g+h+.05,.045,.09,'ftb');set(MAT.PLAIN,[18,18,20]);B.box(F,s-w,s+w,g+3.1,g+3.5,.045,.1,'ftb');say(F,s,g+3.3,.19,.105,'ONE ALDWYCH','serif',GILT,{max:w*1.8})}
   hotel(262,315,617,'THE WALDORF HILTON',{w:8,fl:'uk',mat:[80,20,30]});hotel(276,220,638,'ME LONDON',{w:5,c:[18,18,20],tc:W,y:'deco'});
   {const F=ctx.cxF;B.sel(...F.at(F.L/2,0).slice(0,2),'hero');say(F,F.L*.62,17.35,.8,.05,'CHARING CROSS STATION','sans',W,{back:[24,36,92]});const p=F.at(5,.9);roundel(p[0],p[1],16.1,.6,Math.atan2(F.ny,F.nx))}
   // ================= theatres
   const theatre=(x,y,b,t,o={})=>{const R=at(x,y,b);if(R.d>16)return;const L=R.F.L,w=Math.min(o.w||9,L-.6),s=Math.min(L-w/2-.2,Math.max(w/2+.2,R.s)),c=o.c||[120,20,28],tc=o.tc||[250,214,130];canopy(R,s,w,o.dep||2.6,R.g+3.9,1.05,{c,t:o.show||t,y:o.y||'serif',tc,bulbs:1,rods:1});doors(R,s,w*.7,3.3,Math.round(w*.7/1.1),o.d||[70,24,24]);const F=R.F,bg=o.bg||c;for(const k of[-1,1])if(L>w+2.2)poster(F,s+k*(w/2-.1),R.g+.9,1.0,1.7,(o.show||t).replace(' ','|'),bg,tc,'serif',.3);
     const y0=R.h0+R.gf+.6;if(!o.nob){blade(R,Math.max(.6,s-w/2+.3),y0,y0+Math.min(9,R.top-y0-2),t,'serif',c,tc)}if(o.big){const W2=Math.min(L*.8,o.big);poster(F,s,y0+.3,W2,Math.min(4.2,W2*.45),(o.show||t).replace(' ','|'),bg,tc,o.y||'serif',.4)}};
   theatre(-24,28,283,'ADELPHI THEATRE',{w:13,c:[22,22,24],tc:W,y:'deco',dep:3,big:9});theatre(16,50,null,'VAUDEVILLE THEATRE',{w:9});theatre(-306,50,null,'DUKE OF YORK’S',{w:8});theatre(205,270,null,'DUCHESS THEATRE',{w:7,c:[24,44,70]});theatre(236,274,618,'NOVELLO THEATRE',{w:9,c:[24,30,60]});theatre(-333,-350,null,'TRAFALGAR THEATRE',{w:8,c:[20,30,60]});
-  // the Lyceum's portico on Wellington Street
-  {const a=[204.3,202.4],b=[210,193.2],F=new Frame([b,a]),G=F.ny*0+F.nx>0?F:new Frame([a,b]),L=G.L,g=GH(...G.at(L/2,3).slice(0,2));B.sel(207,198,'hero');set(MAT.STUCCO,[232,226,210]);B.bake=true;B.box(G,-.6,L+.6,g-.3,g+.35,-.2,2.6,'flrt');for(let i=0;i<6;i++){column(B,G,.5+i*(L-1)/5,1.7,.52,g+.5,g+10.2,{order:'cor',seg:12});}set(MAT.STUCCO,[232,226,210]);B.box(G,-.5,L+.5,g+10.2,g+12,0,2.35,'flrtb');pediment(B,G,-.6,L+.6,g+12,2.3,1.9,false,.6);B.bake=false;
-    set(MAT.PLAIN,[246,186,20],0,70);B.box(G,.3,L-.3,g+10.35,g+11.85,2.35,2.42,'flrtb');say(G,L/2,g+11.1,1.35,2.44,'THE LION KING','heavy',[20,18,16],{max:L*.86,e:0});set(MAT.PLAIN,[60,20,26]);B.box(G,.4,L-.4,g+4.2,g+5.1,2.3,2.4,'flrtb');say(G,L/2,g+4.65,.8,2.42,'LYCEUM  THEATRE','times',GILT,{max:L*.8});for(const s of[L*.2,L*.8])poster(G,s,g+1,1.3,2.2,'THE|LION|KING',[246,186,20],[20,18,16],'heavy');for(let i=0;i<6;i++){const p=G.at(.5+i*(L-1)/5,1.7);colliders.push([p[0],p[1],.75])}}
   // ================= flags of the great houses round the square
   roofFlag(-448,-205,539,'ca',9,1.5);roofFlag(-446,-235,539,'ca',9,1.2);roofFlag(-388,-284,1660,'ug',7,1.1);roofFlag(-300,-243,392,'uk',8,1.2);roofFlag(-315,-284,1476,'uk',7,1);
   {const R=at(-449,-221,539);say(R.F,R.s,R.h0+R.gf-.82,.55,.36,'CANADA HOUSE','times',[34,30,24],{e:0});wallFlag(R,Math.max(1,R.s-7),R.h0+R.gf+2,'ca');wallFlag(R,Math.min(R.F.L-1,R.s+7),R.h0+R.gf+2,'ca');const U=at(-392,-284,1660);wallFlag(U,U.s,U.h0+U.gf+1.6,'ug')}

@@ -1,12 +1,12 @@
 // Holy Trinity, Prince Consort Road: G. F. Bodley, 1901-06. A wide front of cream stone between terraces: nave with a great window of six lights under a
 // bellcote, a broad aisle to the east, a narrow one and a chapel to the west, three doors below; four traceried windows along the yard.
 // Measured off a street photograph solved against the survey's street line: s metres eastward from the west corner, d metres out towards the road.
-import{MAT}from'./builder.js?v=1696f85c';
-import{sign}from'./facade.js?v=1696f85c';
-import{GK}from'./lm_gore_kit.js?v=1696f85c';
-import{claim}from'./lm_picc_kit.js?v=1696f85c';
-import{arc}from'./gothic.js?v=1696f85c';
-import{lump}from'./orders.js?v=1696f85c';
+import{MAT}from'./builder.js?v=2d380640';
+import{sign}from'./facade.js?v=2d380640';
+import{GK}from'./lm_gore_kit.js?v=2d380640';
+import{claim}from'./lm_picc_kit.js?v=2d380640';
+import{arc}from'./gothic.js?v=2d380640';
+import{lump}from'./orders.js?v=2d380640';
 const LOOK={stone:[MAT.ASHLAR,[200,176,132]],st:[MAT.PLAIN,[202,180,138]],weather:[MAT.PLAIN,[150,134,100]],carve:[MAT.PLAIN,[178,156,114]],deep:[MAT.PLAIN,[120,108,84]],slate:[MAT.SLATE,[86,86,88]],lead:[MAT.LEAD,[140,143,142]],oak:[MAT.PLAIN,[58,42,32]],iron:[MAT.PLAIN,[34,34,36]],board:[MAT.PLAIN,[40,36,34]],bframe:[MAT.PLAIN,[74,58,42]],red:[MAT.PLAIN,[92,26,30]],paper:[MAT.PLAIN,[222,224,218]],render:[MAT.STUCCO,[204,200,190]],brick:[MAT.BRICK,[148,84,62]],bell:[MAT.PLAIN,[62,58,46]],white:[MAT.PLAIN,[226,224,216]]};
 const O=[-3911.83,-1107],L=24.542,T=[.99338,.1149],N=[.1149,-.99338];
 export const P=(s,d=0)=>[O[0]+T[0]*s+N[0]*d,O[1]+T[1]*s+N[1]*d];

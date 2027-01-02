@@ -1,10 +1,10 @@
 // 43 King Street, Covent Garden (Thomas Archer for the Earl of Orford, 1716-17): seven bays of painted brick between four giant Composite pilasters.
 // s runs along the front from its west end, d outward from the face of the rusticated end piers, heights above sea level.
 // Levels, bays and setbacks come from five street photographs solved together with the map outline; the roof from the laser survey.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{glass,sign}from'./facade.js?v=1696f85c';
-import{kit}from'./lm_mch_kit.js?v=1696f85c';
-import{lump}from'./orders.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{glass,sign}from'./facade.js?v=2d380640';
+import{kit}from'./lm_mch_kit.js?v=2d380640';
+import{lump}from'./orders.js?v=2d380640';
 const PI=Math.PI,NUM=176,A=[-93.01,241.87],C=[-77.35,252.67],OUT=[[-77.35,252.67],[-92.82,273.74],[-107.84,263.53],[-99.75,252.38],[-93.01,241.87]];
 const TL=Math.hypot(C[0]-A[0],C[1]-A[1]),T=[(C[0]-A[0])/TL,(C[1]-A[1])/TL],N=[T[1],-T[0]],OF=.21; // the end piers stand this far in front of the map line
 const P=(s,d)=>[A[0]+T[0]*s+N[0]*(d+OF),A[1]+T[1]*s+N[1]*(d+OF)];

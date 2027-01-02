@@ -1,9 +1,9 @@
 // The Palace Theatre, Cambridge Circus (T. E. Collcutt and G. H. Holloway, 1888-91, built as the Royal English Opera House). Survey building 27453.
 // Levels are metres above the sea. Plan, storeys and openings were measured on pictures of the four walls drawn flat from street photographs with solved
 // cameras; roofs come from the national laser survey. The front is a hollow curve struck from a point on the circus, 21.98 m away.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{kit,claim,E}from'./lm_picc_kit.js?v=1696f85c';
-import{sign}from'./facade.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
+import{sign}from'./facade.js?v=2d380640';
 export const NUM=[27453];
 const PI=Math.PI,rad=a=>a*PI/180,cos=Math.cos,sin=Math.sin;
 // ---- plan

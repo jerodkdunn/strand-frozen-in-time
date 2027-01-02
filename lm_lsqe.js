@@ -1,11 +1,11 @@
 // The east side of Leicester Square and the mouth of Irving Street, from the glass drum over Burger King to The Terrace.
 // Measured from street photographs (Mapillary, CC BY-SA 4.0) whose cameras were solved against the surveyed walls, and from the laser heights.
-import{claim}from'./lm_picc_kit.js?v=1696f85c';
-import{hands}from'./lm_lsqe_kit.js?v=1696f85c';
-import{odeon}from'./lm_lsqe_odeon.js?v=1696f85c';
-import{moon,global,irvingNorth}from'./lm_lsqe_south.js?v=1696f85c';
-import{drum,market,jollibee}from'./lm_lsqe_north.js?v=1696f85c';
-import{irvingSouth}from'./lm_lsqe_irving.js?v=1696f85c';
+import{claim}from'./lm_picc_kit.js?v=2d380640';
+import{hands}from'./lm_lsqe_kit.js?v=2d380640';
+import{odeon}from'./lm_lsqe_odeon.js?v=2d380640';
+import{moon,global,irvingNorth}from'./lm_lsqe_south.js?v=2d380640';
+import{drum,market,jollibee}from'./lm_lsqe_north.js?v=2d380640';
+import{irvingSouth}from'./lm_lsqe_irving.js?v=2d380640';
 const MINE=[529,528,523,524,522,521,520,519,506,508,509,510];
 export function plan(ctx){const D=ctx.D,S=new Set(MINE),rings=[];
   for(const b of D.b)if(S.has(b.i)){const p=[];for(let i=0;i<b.p.length;i+=2)p.push([b.p[i]/100,b.p[i+1]/100]);rings.push(p)}

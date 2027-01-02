@@ -1,8 +1,8 @@
 // Edgware Road Station, Bakerloo line (Leslie W. Green, 1907), survey building 20373, with The Green Man next door (15398), which shares its walls and hides its flank.
 // Plan from the survey; every height and opening measured by crossing sight lines from street photographs with solved cameras. Metres above sea level.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{ug,claim,OX,OXD,OXL,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=1696f85c';
-import{urn}from'./facade.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{ug,claim,OX,OXD,OXL,FAI,IVORY,BLACK,E}from'./lm_ug_kit.js?v=2d380640';
+import{urn}from'./facade.js?v=2d380640';
 const NAVY=[9,12,32],BLUE=[17,21,76];
 export const NUM=[20373,20374,15398,32278,32279];
 const A=[-3310.87,1166.59],BB=[-3302.93,1156.98],S1=[-3299.65,1159.06],S2=[-3297.33,1156.17],S3=[-3286.08,1165.5],S4=[-3279.59,1171.41],E1=[-3282.84,1176.04],E2=[-3287.62,1182.85],E3=[-3291.35,1188.38],IN=[-3304.05,1180.0],PE=[-3305.65,1181.96],P2=[-3315.39,1174.3],P1=[-3315.7,1172.42],PK=[-3304.69,1172.36];

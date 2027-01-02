@@ -1,8 +1,8 @@
 // A small kit for London's old Underground stations: ox-blood glazed blocks, moulded arches with half-round windows, cut letters, the roundel, the blue canopy.
 // A wall is a Frame: s to the right as you face it, d towards you, h metres above sea level.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{kit,claim,E}from'./lm_picc_kit.js?v=1696f85c';
-import{sign}from'./facade.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
+import{sign}from'./facade.js?v=2d380640';
 export{claim,E};
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,rad=a=>a*PI/180,hyp=Math.hypot;
 export const OX=[54,17,16],OXD=[33,11,10],OXL=[63,20,19],FAI=[226,222,208],BLUE=[22,30,112],NAVY=[16,22,52],RED=[206,32,36],IVORY=[232,230,220],BLACK=[20,20,21],IRON=[30,31,33];

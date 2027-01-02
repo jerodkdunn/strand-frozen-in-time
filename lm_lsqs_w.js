@@ -1,5 +1,5 @@
 // 48 Leicester Square (Fanum House rebuilt): Portland stone, bronze shop windows, a band of bird reliefs, giant Corinthian order, attic, and a bronze vault of curved fins with three rows of glass.
-import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=1696f85c';import{corinthian,corPilaster}from'./orders.js?v=1696f85c';import{putMark}from'./brands.js?v=1696f85c';
+import{MAT,Frame,local,walls,sign,PI,cos,sin,hyp,rnd}from'./lm_lsqs_kit.js?v=2d380640';import{corinthian,corPilaster}from'./orders.js?v=2d380640';import{putMark}from'./brands.js?v=2d380640';
 const P=[[-600.53,61.23],[-602.23,56.78],[-582.29,14.24],[-578.55,12.3],[-552.06,19.58],[-550.78,22.73],[-574.86,72.43],[-579,72.91]];
 const ST=[206,202,192],BZ=[66,54,44],DKB=[44,38,33],G=16.9,SH=23.5,S1=24.35,S2=27.6,O0=28.5,CT=37.05,CO=37.95,C1=39.2,AT=42.55,RF=43.5;
 export function fanumBuild(ctx){const K=local(ctx,[0,0],0,'hero'),{B,low}=K,X=walls(K),st=(k=1)=>K.mt(MAT.ASHLAR,ST,k),bz=(k=1)=>K.mt(MAT.PLAIN,BZ,k);

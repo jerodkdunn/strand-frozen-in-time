@@ -1,9 +1,9 @@
 // Cellar Door (the glass pavilion over the stairs of the old public lavatory at Aldwych) and Wellington Street as it is now, from Aldwych to Exeter Street:
 // the two-way cycle track C10, tarmac near Aldwych and grey blocks beyond, flush with the pavement, with its markings, bollards, round planters and cycle hire dock.
 // Every place and size is measured off street photographs with solved cameras: see CREDITS.txt.
-import{MAT,Frame,rng}from'./builder.js?v=1696f85c';
-import{tools,cutOut,mend,well,inside}from'./lm_cx_kit.js?v=1696f85c';
-import{sign}from'./facade.js?v=1696f85c';
+import{MAT,Frame,rng}from'./builder.js?v=2d380640';
+import{tools,cutOut,mend,well,inside}from'./lm_cx_kit.js?v=2d380640';
+import{sign}from'./facade.js?v=2d380640';
 const PI=Math.PI,cos=Math.cos,sin=Math.sin,hyp=Math.hypot,LU=1/2048,mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),un=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/100,a[i+1]/100]);return r};
 // ---------------------------------------------------------------- the street: s metres from Aldwych along the middle line, d metres to the hotel's side of it
 const CP=[[232.3,174.2],[230.6,177],[226.7,183.2],[222.7,189.4],[218.3,196],[213.9,202.8],[210.6,207.9],[206.8,212.3],[202,216.5],[196.5,220.4],[190,224]];
@@ -193,8 +193,6 @@ export function build(ctx){
       // ivy down the side towards the track
       if(i<3){const q=Math.atan2(t[0],-t[1]);const ix=x+cos(q)*dr*.95,iy=y+sin(q)*dr*.95;heart(ix,iy,z-.02,.44,.72,[48,70,38]);leaves(ix,iy,z,.66,.95,low?24:330,[[54,80,42],[70,96,52],[44,68,36]],.4)}
       ctx.colliders.push([x,y,r])});
-    // black boxes of shrubs at the feet of the Lyceum's columns
-    for(const[s,d]of[[30.7,-5],[33.2,-5],[35.9,-5.05],[39.3,-5.05]]){const[x,y]=at(s,d),h=hd(s),z=raw(x,y);B.sel(x,y,'hero');pl([24,25,26]);bx(x,y,h,.9,1.5,z-.05,z+.62,'k');pl([30,31,32]);bx(x,y,h,.96,1.56,z+.56,z+.66,'ktb');pl([52,44,36]);bx(x,y,h,.84,1.44,z+.6,z+.665,'t');B.sel(x,y,'hi');for(const o of low?[0]:[-.38,.36]){const t=dir(s);heart(x+t[0]*o,y+t[1]*o,z+.6,low?.62:.42,.62,[58,72,46]);leaves(x+t[0]*o,y+t[1]*o,z+.64,.56,.78,low?30:170,o>0?DR:GR,.5)}ctx.colliders.push([x,y,.75])}
     // square litter and recycling bins
     for(const[s,d]of[[23.95,2.35],[37.2,2.62]]){const[x,y]=at(s,d),h=hd(s),z=raw(x,y);B.sel(x,y,'hi');pl(INK);bx(x,y,h,.52,.78,z-.04,z+1.02,'k');bx(x,y,h,.56,.82,z+.06,z+.1,'kt');pl([150,118,62]);bx(x,y,h,.535,.795,z+.14,z+.16,'k');bx(x,y,h,.535,.795,z+.94,z+.96,'k');pl(INK);bx(x,y,h,.56,.84,z+1.02,z+1.07);bx(x,y,h,.4,.7,z+1.07,z+1.2);pl([96,190,40]);bx(x,y,h,.41,.3,z+1.09,z+1.17,'k');const a=(h+90)*PI/180,n=[sin(a),cos(a)];for(const g of[1,-1])for(const[k,c]of[[.78,[36,132,128]],[.66,[46,120,182]],[.54,[196,70,48]],[.42,[50,70,140]]]){pl(c);const m=[x+n[0]*g*.263,y+n[1]*g*.263],q=[n[1]*.13,-n[0]*.13];face([[m[0]-q[0],m[1]-q[1],z+k],[m[0]+q[0],m[1]+q[1],z+k],[m[0]+q[0],m[1]+q[1],z+k+.1],[m[0]-q[0],m[1]-q[1],z+k+.1]],[n[0]*g,n[1]*g])}ctx.colliders.push([x,y,.45])}
     const pole=(s,d,H,r=.045,c=INK)=>{const[x,y]=at(s,d),z=raw(x,y);B.sel(x,y,'hi');pl(c);B.lathe(x,y,[[r*1.7,z-.04],[r*1.7,z+.3],[r,z+.34],[r,z+H],[0,z+H+.02]],low?6:10);ctx.colliders.push([x,y,.15]);return[x,y,z]};

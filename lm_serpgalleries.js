@@ -1,7 +1,7 @@
 // The two Serpentine galleries in Kensington Gardens. north: the Magazine, a gunpowder store of 1805 behind a Tuscan colonnade, with Zaha Hadid's white tent of a restaurant (2013).
 // south: the tea pavilion by J. Grey West (1934), brick with a cupola. Sizes solved from matched street photographs and the survey outlines.
 // Each half has its own local plan: e along the entrance front, n into the building. Landmark entries: load m.north and m.south.
-import{MAT,Frame,rng}from'./builder.js?v=1696f85c';import{glass,reveal,sign,column}from'./facade.js?v=1696f85c';
+import{MAT,Frame,rng}from'./builder.js?v=2d380640';import{glass,reveal,sign,column}from'./facade.js?v=2d380640';
 let B,ctx,low,A,E,N;
 const P=(e,n)=>[A[0]+E[0]*e+N[0]*n,A[1]+E[1]*e+N[1]*n],inv=(x,y)=>{const u=x-A[0],v=y-A[1];return[u*E[0]+v*E[1],u*N[0]+v*N[1]]};
 const use=(a,e)=>{const l=Math.hypot(...e);A=a;E=e.map(v=>v/l);N=[-E[1],E[0]]};

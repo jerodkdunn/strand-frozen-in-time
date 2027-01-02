@@ -1,7 +1,7 @@
 // Carlton House Terrace (John Nash, 1827-33): two terraces of nine houses above the Mall, either side of the Duke of York Steps.
 // Plan from the survey outlines and laser heights, bays and storey levels from photographs whose cameras were solved together.
 // Set out in one frame for both halves: u metres along the Mall from the axis of the steps, v metres toward the Mall, h metres above the sea.
-import{Frame,MAT}from'./builder.js?v=1696f85c';
+import{Frame,MAT}from'./builder.js?v=2d380640';
 const CX=-633.51,CY=-387.91,HD=149.74*Math.PI/180,N=[Math.sin(HD),Math.cos(HD)],T=[-N[1],N[0]],PI=Math.PI,S1=1/2048,EP=1e-9;
 export const W=(u,v)=>[CX+u*T[0]+v*N[0],CY+u*T[1]+v*N[1]];
 const inv=(x,y)=>{x-=CX;y-=CY;return[x*T[0]+y*T[1],x*N[0]+y*N[1]]};

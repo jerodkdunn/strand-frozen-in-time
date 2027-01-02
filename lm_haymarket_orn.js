@@ -1,7 +1,7 @@
 // Carved and gilded ornament for the Haymarket theatres: leaves, scrolls, shields, masks and the royal arms, all built of crisp facets.
-import{MAT}from'./builder.js?v=1696f85c';
-import{S,PI,cos,sin,hyp,mt}from'./lm_haymarket_kit.js?v=1696f85c';
-import{line,sweep}from'./lm_npg_kit.js?v=1696f85c';
+import{MAT}from'./builder.js?v=2d380640';
+import{S,PI,cos,sin,hyp,mt}from'./lm_haymarket_kit.js?v=2d380640';
+import{line,sweep}from'./lm_npg_kit.js?v=2d380640';
 const cr=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=(hyp(...n)||1)*(n[2]<0?-1:1);return n.map(q=>q/l)};
 const t3=(F,a,b,c,o=1)=>{const B=S.B,n=cr(a,b,c);B.tri(...[a,b,c].map(p=>B.fv(F,p[0],p[1],p[2],...n,p[0],p[1],o)))};
 // a lobed leaf growing from (x,y) in direction a; the tip curls forward

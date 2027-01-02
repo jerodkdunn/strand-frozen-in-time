@@ -1,10 +1,10 @@
 // The Dilly, formerly the Piccadilly Hotel (Norman Shaw, 1905-08), survey buildings 24993 and 24994: the Piccadilly front with its open screen of
 // columns, the gabled pavilion, the return to Piccadilly Place, the range behind the terrace, the Air Street end and the arch over Air Street.
 // Measured from street photographs whose cameras were solved together with the front itself.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{ionic,lump}from'./orders.js?v=1696f85c';
-import{sign,column}from'./facade.js?v=1696f85c';
-import{kit,claim,E}from'./lm_picc_kit.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{ionic,lump}from'./orders.js?v=2d380640';
+import{sign,column}from'./facade.js?v=2d380640';
+import{kit,claim,E}from'./lm_picc_kit.js?v=2d380640';
 // S: along Piccadilly from the Piccadilly Place corner, d out into the street. W: down Piccadilly Place to that corner. N: Air Street, northwards
 const A=[-988.53,-69.49],B0=[-937.14,-43.95],W0=[-1004.68,-38.69],N0=[-928.77,-28.24],N1=[-933.51,-16.42];
 const LT=Math.hypot(B0[0]-A[0],B0[1]-A[1]),T=[(B0[0]-A[0])/LT,(B0[1]-A[1])/LT],P=(s,d)=>[A[0]+T[0]*s+T[1]*d,A[1]+T[1]*s-T[0]*d];

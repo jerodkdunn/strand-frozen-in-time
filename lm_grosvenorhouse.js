@@ -2,11 +2,11 @@
 // from the road than the last, tied in pairs by cross wings, with stone bases, single-storey ranges along the pavements and stone pavilions on the roofs.
 // Set out on the survey; levels come from three photographs whose cameras were solved together with it.
 // u runs south along the fronts, v east from the north-west corner; heights are above sea level.
-import{MAT,Frame}from'./builder.js?v=1696f85c';
-import{sign,balustrade,glass,pilaster}from'./facade.js?v=1696f85c';
-import{corinthian,corPilaster,ionPilaster,lump,swag}from'./orders.js?v=1696f85c';
-import{flag}from'./palace.js?v=1696f85c';
-import{bx,set,lit,bare,bays,flat,solid,run,clear,inPoly,front,sash,ring,open}from'./lm_parklane_kit.js?v=1696f85c';
+import{MAT,Frame}from'./builder.js?v=2d380640';
+import{sign,balustrade,glass,pilaster}from'./facade.js?v=2d380640';
+import{corinthian,corPilaster,ionPilaster,lump,swag}from'./orders.js?v=2d380640';
+import{flag}from'./palace.js?v=2d380640';
+import{bx,set,lit,bare,bays,flat,solid,run,clear,inPoly,front,sash,ring,open}from'./lm_parklane_kit.js?v=2d380640';
 const A=163.3*Math.PI/180,SU=Math.sin(A),CU=Math.cos(A),L=(u,v)=>[-2312.62+SU*u-CU*v,23.2+CU*u+SU*v];
 const BRI=[134,109,96],BRW=[160,104,82],STN=[196,189,172],STD=[168,161,145],WHT=[234,232,224],FRM=[241,240,234],BLK=[30,31,33],LEAD=[122,124,124],TILE=[120,104,92];
 // storeys: stone base and its mezzanine, arched storey, five brick storeys to the corner notches, one more to the parapet
